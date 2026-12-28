@@ -14,3 +14,5 @@
 Échantillon déterministe de trois lignes au maximum par strate source, péremption, estimation et divergence de date, soit 34 sur neuf sources. 34 reliées, 26 actives, 24 hors fenêtre conservatrice, 20 estimées et décalées, trois libellés de lieu, trois clés partagées. Il est volontairement enrichi en cas rares. Ne pas extrapoler les proportions. Les lignes de résultat sont agrégées sans texte d’annonce ni identité.
 
 Le déclenchement de la découverte est actif toutes les six heures. Sur 30 jours, 120 déclenchements déclarés réussis. La réponse de 18 h 15 UTC était HTTP 200 avec 71 détections, zéro création, zéro actualisation et trois expirations. Deux sources en erreur, DevNetJobs sur parseDate et UNjobnet sans cause exploitable. Le signal HTTP seul est insuffisant. La nouvelle ingestion protège la date initiale et les entrées terminales, sans rejouer de capture.
+
+[Lecture ultérieure du télétravail explicite](PILOTE-DISTANT.md) • hors du relevé de 19 h 53 UTC.

@@ -1,0 +1,1 @@
+select statement_timestamp() as ts,c.code,count(distinct p.item->>'id') as explicit_remote,0 as local,0 as new_verified from public."JoblyCountry" c left join public."JoblyRemotePilotCM" p on p.state='READY' and p.until_at>now() and (p.item->'eligibleCodes')?c.code where c.enabled group by c.code order by c.code;
