@@ -1,0 +1,20 @@
+name: Jobly • Kiosko 16 • archive privée hors ligne
+on:
+  push:
+    branches: ['archive/kiosko-16-prive-793db31a']
+    paths: ['.github/workflows/jobly-kiosko16-archive.yml']
+permissions:
+  contents: write
+jobs:
+  archive:
+    if: github.repository == 'kenzimayaka-glitch/NAXA-Android-Recette' && github.event.repository.private && github.event.before == '0386ac28d09f0e0d11430c65ad3787560aa7f313'
+    runs-on: [self-hosted, Windows, X64, android-physique]
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          path: kiosko16-package
+          fetch-depth: 1
+          persist-credentials: true
+      - name: Vérifier chaque fragment puis publier les deux objets privés
+        uses: ./kiosko16-package/.github/actions/kiosko16-archive
