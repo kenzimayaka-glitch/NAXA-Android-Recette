@@ -1,0 +1,31 @@
+{
+  "source": "793db31af2d2d1e8ba0c580184c9902dc3fe4941",
+  "jobly": 52306668199,
+  "sha256": "9320955bef8afc3b1428faffe5ca86e40cd6bc3b47eb0bc054bf21bdbadd7b00",
+  "observations": {
+    "captures/films/26-KioskoSurfaceJourneyTest.mp4": {
+      "sha256": "7f848793995b2c9eb49a2178c2985065d1a18feeeefcf131f744baf93912a104",
+      "bytes": 910655,
+      "blob": "b8cf842c0c4589186efdcbdaf4b0bb7518e3161f",
+      "file": "films-26-KioskoSurfaceJourneyTest.mp4"
+    },
+    "captures/films/35-KioskoOfferComposeTest.mp4": {
+      "sha256": "65a5eaf490d7f729b4f7936017828f246d8ee0353242ba943d1858d2784519d9",
+      "bytes": 3221565,
+      "blob": "b4d6b9f1f2b48c4eba012f0ef386d87295116afa",
+      "file": "films-35-KioskoOfferComposeTest.mp4"
+    },
+    "captures/films/26-KioskoOfferComposeTest.mp4": {
+      "sha256": "0057ec4cf5d8365f4fc095d564cafcaf72216d6014e24867ee93442095b91da6",
+      "bytes": 717130,
+      "blob": "ec5e7fd55b4aae604cb21d576281d35602247aa4",
+      "file": "films-26-KioskoOfferComposeTest.mp4"
+    },
+    "captures/films/35-KioskoSurfaceJourneyTest.mp4": {
+      "sha256": "959ed6cab0be3d99f6b69125c4e57cb23fe3f16b33db5e63eed2c9d10ee26a3b",
+      "bytes": 4576010,
+      "blob": "bee809305748d1dd89b77b587d263258955d2f1c",
+      "file": "films-35-KioskoSurfaceJourneyTest.mp4"
+    }
+  }
+}
