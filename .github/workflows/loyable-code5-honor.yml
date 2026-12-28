@@ -1,0 +1,54 @@
+name: "Loyable 0.1.4 (5) · Honor BND-L21 · créneau manuel"
+on:
+  workflow_dispatch:
+    inputs:
+      creneau:
+        description: "Pilote central uniquement après attribution du créneau. Confirmer LOYABLE-5-BND-L21"
+        required: true
+        type: string
+      mode:
+        description: "Inspection seule ou installation contrôlée et ouverture"
+        type: choice
+        required: true
+        default: Inspect
+        options:
+          - Inspect
+          - InstallAndLaunch
+permissions:
+  contents: read
+concurrency:
+  group: android-physique
+  cancel-in-progress: false
+jobs:
+  honor:
+    if: >-
+      github.repository == 'kenzimayaka-glitch/NAXA-Android-Recette' &&
+      github.event_name == 'workflow_dispatch' &&
+      github.ref == 'refs/heads/main' &&
+      github.run_attempt == 1 &&
+      inputs.creneau == 'LOYABLE-5-BND-L21' &&
+      (inputs.mode == 'Inspect' || inputs.mode == 'InstallAndLaunch')
+    runs-on: [self-hosted, Windows, X64, android-physique]
+    timeout-minutes: 12
+    steps:
+      - name: Récupérer uniquement la charge contrôlée
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: 6ef3db961e9c537410dbd01b97b09ad7e9508e02
+          path: loyable-5-${{ github.run_id }}
+          persist-credentials: false
+          fetch-depth: 1
+          submodules: false
+          lfs: false
+          clean: false
+      - name: Vérifier le script et le fichier puis contrôler le Honor
+        shell: powershell
+        env:
+          HONOR_WINDOW: ${{ inputs.creneau }}
+          HONOR_MODE: ${{ inputs.mode }}
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $root = Join-Path $env:GITHUB_WORKSPACE ('loyable-5-'+$env:GITHUB_RUN_ID)
+          $script = Join-Path $root 'Loyable.ps1'
+          if ((Get-FileHash -Algorithm SHA256 -LiteralPath $script).Hash -ne '7A6946579BFAB95410CC1A8C91165A4423E24F5A76002B554148AF03EDC9D8B3') { throw 'Script digest' }
+          & $script -Parts (Join-Path $root 'payload') -Mode $env:HONOR_MODE
