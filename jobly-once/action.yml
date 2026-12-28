@@ -1,0 +1,5 @@
+name: Jobly private archive
+description: One-time private archive without device access
+runs:
+  using: node24
+  main: receive.cjs

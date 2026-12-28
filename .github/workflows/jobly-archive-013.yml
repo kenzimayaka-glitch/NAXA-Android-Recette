@@ -1,0 +1,33 @@
+name: Jobly • Archive hors ligne 13 sans appareil
+on:
+  push:
+    branches: ['jobly/payload-013-552e6fb0']
+    paths: ['.github/workflows/jobly-archive-013.yml']
+permissions:
+  contents: write
+jobs:
+  transfer:
+    if: github.repository_id == '1514636164' && github.repository == 'kenzimayaka-glitch/NAXA-Android-Recette' && github.event.repository.private == true && github.event_name == 'push' && github.actor == 'kenzimayaka-glitch' && github.run_attempt == 1 && github.event.before == '8fc7e633d845796276b5c9a5ea907362ed1192b8'
+    runs-on: [self-hosted, Windows, X64, android-physique]
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          path: rx
+          sparse-checkout: |
+            jobly-once
+            recettes/jobly/0.1.12-13
+      - name: Recevoir le seul binaire authentifié en mémoire et archiver en privé
+        uses: ./rx/jobly-once
+        id: archive
+        env:
+          JOBLY_REPO_TOKEN: ${{ github.token }}
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          ref: ${{ steps.archive.outputs.commit }}
+          path: proof
+          sparse-checkout: recettes/jobly/0.1.12-13
+      - name: Relecture indépendante des fragments et des deux certificats sans téléphone
+        uses: ./proof/recettes/jobly/0.1.12-13/verify
