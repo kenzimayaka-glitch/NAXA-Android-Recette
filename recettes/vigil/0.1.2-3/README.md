@@ -1,20 +1,23 @@
-# Vigil by Naxa 0.1.2 (3) — réservé au pilote central
+# Vigil by Naxa 0.1.2 (3) — remise privée au pilote central
 
-**Inactif.** Ce répertoire n’ouvre aucune connexion et ne déclenche aucune installation. Il ne contient ni APK, ni données d’accès, ni workflow. Il attend une remise authentifiée depuis le circuit officiel Jobly. La version 0.1.1 (2) ne doit jamais être remise comme cette version.
+**Kit inactif.** Le reçu est lié au fichier Android signé. Ce dépôt ne démarre aucune installation. Les conditions d’attribution du téléphone et les droits existants sont inchangés.
 
-Source Audrey `4860e2fad71e8beee112f91a4d8fa34ba2b255cb` · paquet `cm.naxa.naxasecurity` · Android 8 (26) à cible 35.
+[APK officiel privé](https://github.com/kenzimayaka-glitch/NAXA/releases/download/untagged-b8ee1f28b0fedca98707/Vigil-by-Naxa-0.1.2-3.apk) · [Brouillon GitHub](https://github.com/kenzimayaka-glitch/NAXA/releases/tag/untagged-b8ee1f28b0fedca98707) · [Production Jobly](https://github.com/kenzimayaka-glitch/NAXA/actions/runs/52303679574) · [Archivage et relecture](https://github.com/kenzimayaka-glitch/NAXA/actions/runs/52307299732) · [Contrôle hors ligne sur le binaire signé](https://github.com/kenzimayaka-glitch/NAXA/actions/runs/52307724615/job/161770241340)
 
-## Avant le créneau
-
-1. Conserver `receipt.json` verrouillé tant que le pilote n’a pas validé la provenance de la remise, la tâche d’installation, la signature avec le certificat historique et le SHA-256 du fichier privé téléchargé. Aucune empreinte de Release non signée ne peut remplacer ce contrôle.
-2. Seulement à partir de la preuve du job Jobly protégé sur main, renseigner dans un nouveau commit privé contrôlé les valeurs exactes de `joblyRun`, `bytes`, `sha256` et l’état `signed-verified`. Conserver la source, les versions et le certificat. Un reçu local ne prouve pas la provenance à lui seul.
-3. Dans ce dossier, lancer `python verify.py --self-test` puis `python verify.py "<APK signé privé>" "<dossier build-tools 35.0.0>"` sur une machine de confiance équipée de Java. Vérifier l’intégrité de l’outil avant usage. Exiger `OFFLINE_CHECK_PASSED`. Toute erreur suspend la remise. Le script n’installe rien.
-4. [Qualification isolée](https://github.com/kenzimayaka-glitch/NAXA/actions/runs/52301663530/job/161749807741) du vérificateur et du reçu fermé. Cas positif synthétique et dix rejets. Aucune preuve d’installation.
-
-| Objet | SHA-256 avant signature |
+| Objet | Valeur |
 |---|---|
-| verify.py | `130688cf3b0eda1004e02f9ef587114821b4afce1e07a646abcc7888e8569289` |
-| receipt.json | `a11eabbb833f51bfc8618c5ae38c381c3423e75660310a25027f48b98283d785` |
+| Source Audrey | `4860e2fad71e8beee112f91a4d8fa34ba2b255cb` |
+| Commit de signature | `870e965c619a06c5c65f9b29f36d9f65c45c1f09` |
+| Paquet | `cm.naxa.naxasecurity` · 0.1.2 (3), minSdk 26, cible 35 |
+| Distribution privée | `Vigil-by-Naxa-0.1.2-3.apk` · 11 512 657 octets · actif GitHub 958724833 |
+| SHA-256 APK | `9ab7552b5bff3abb1948e37564fbfd7ed34ebcfd29c89c1f33a6a6d549910022` |
+| SHA-256 certificat historique | `364970e2214382222f03dd71d32ecb86fdb104c836b31b35554edce9235a0f6c` |
+| SHA-256 verify.py | `130688cf3b0eda1004e02f9ef587114821b4afce1e07a646abcc7888e8569289` |
+| SHA-256 receipt.json | `898befbd3ed6a84d9b9ab38969f420353efca388dc709c572be533cc08cbb2a9` |
+
+Seul le code 3 ci-dessus correspond à cette remise. Le code 2 sert à l’essai de mise à niveau. Conserver la visibilité privée et vérifier la provenance dans les résultats des jobs épinglés avant de déposer l’APK auprès du pilote.
+
+Télécharger le fichier avec le compte GitHub habilité. Dans ce répertoire, sur un poste de confiance équipé de Java et du SDK, exécuter `python verify.py --self-test` puis `python verify.py "<APK signé privé>" "<dossier build-tools 35.0.0>"`. Exiger `OFFLINE_CHECK_PASSED` sur le fichier obtenu. Le reçu et le script n’ouvrent aucune connexion. Suspendre la remise en cas d’erreur.
 
 ## Recette réservée au pilote
 

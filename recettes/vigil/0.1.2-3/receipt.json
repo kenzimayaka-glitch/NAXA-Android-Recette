@@ -1,9 +1,9 @@
 {
-  "state": "awaiting-signature",
+  "state": "signed-verified",
   "source": "4860e2fad71e8beee112f91a4d8fa34ba2b255cb",
-  "joblyRun": null,
-  "sha256": null,
-  "bytes": null,
+  "joblyRun": 52303679574,
+  "sha256": "9ab7552b5bff3abb1948e37564fbfd7ed34ebcfd29c89c1f33a6a6d549910022",
+  "bytes": 11512657,
   "certificate": "364970e2214382222f03dd71d32ecb86fdb104c836b31b35554edce9235a0f6c",
   "versionCode": 3,
   "versionName": "0.1.2"
