@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "applicationId": "cm.naxa.finance",
+  "versionName": "0.25",
+  "versionCode": 25,
+  "minSdk": 26,
+  "targetSdk": 36,
+  "source": {
+    "repository": "audreymendomo23-netizen/FAMILLE-NAXA",
+    "commit": "40c92802a64f59c54cfa285084ea08b9bab4c51d",
+    "financeTree": "b7027db98fe6aa6b392fc2bd168e0d9d7e64ec21"
+  },
+  "status": "HOLD",
+  "activation": false,
+  "adb": false,
+  "published": false,
+  "apk": null,
+  "signature": null,
+  "sha256": null,
+  "bytes": null,
+  "expectedSignerSha256": "bf466e564929e349de80e889dc774a18ca724d6b2da1866d16f2acf8d6ed0559",
+  "previous": {
+    "name": "NAXA-Finance-0.21-21-Audrey.apk",
+    "versionCode": 21,
+    "bytes": 9121128,
+    "documentedSha256": "a696db2744c578660bf6d13264557f787863c642c13fb53cb30ab51aba182237",
+    "signingRun": 51819060736,
+    "verifiedHere": false
+  }
+}
