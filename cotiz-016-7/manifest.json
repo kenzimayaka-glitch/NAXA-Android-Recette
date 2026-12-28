@@ -1,0 +1,140 @@
+{
+  "product": "Cotiz",
+  "sourceRepository": "audreymendomo23-netizen/FAMILLE-NAXA",
+  "sourceCommit": "e279a63da2645d7a0ac9a32b9001a9866097b212",
+  "releaseRun": "https://github.com/kenzimayaka-glitch/NAXA/actions/runs/52280927446",
+  "filename": "Cotiz-Distribution-0.1.6-7-e279a63d.apk",
+  "versionCode": 7,
+  "versionName": "0.1.6",
+  "package": "cm.naxa.cotiz",
+  "minSdkVersion": 26,
+  "targetSdkVersion": 35,
+  "activity": "cm.naxa.cotiz.MainActivity",
+  "signers": {
+    "v2": "0e1865f3d17fa93d3126b1a383278aa9a96feb9870e9c6f97e89f2bc36b583a9",
+    "v3": "0e1865f3d17fa93d3126b1a383278aa9a96feb9870e9c6f97e89f2bc36b583a9",
+    "v1": "0e1865f3d17fa93d3126b1a383278aa9a96feb9870e9c6f97e89f2bc36b583a9"
+  },
+  "permissions": [
+    "android.permission.INTERNET",
+    "android.permission.USE_BIOMETRIC",
+    "android.permission.ACCESS_NETWORK_STATE",
+    "android.permission.READ_SMS",
+    "android.permission.POST_NOTIFICATIONS",
+    "android.permission.RECEIVE_BOOT_COMPLETED",
+    "android.permission.USE_FINGERPRINT",
+    "android.permission.WAKE_LOCK",
+    "android.permission.FOREGROUND_SERVICE",
+    "cm.naxa.cotiz.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
+  ],
+  "bytes": 10917643,
+  "sha256": "8e06db0c8f94d77447f71e3617b50150c0c3f2ea123d6a3ef164da07b36b6b25",
+  "abis": [
+    "arm64-v8a",
+    "armeabi-v7a",
+    "x86",
+    "x86_64"
+  ],
+  "hardware": {
+    "model": "BND-L21",
+    "api": 26
+  },
+  "parts": [
+    {
+      "file": "part00.bin",
+      "sha256": "b1a74a84a15b7f92b3ed08947d571a763621542f5f5ddb21e3bd5f1f3302444c",
+      "count": 700000,
+      "git": "848d0cfac61d4564de9f953108543c932b7fca71"
+    },
+    {
+      "file": "part01.bin",
+      "sha256": "4607d821f28221f711ec6bf9d094167f45ab2be05332112993eca4ddc380e021",
+      "count": 700000,
+      "git": "c73350b312d985c963c2998fd1cd821ee35bcf55"
+    },
+    {
+      "file": "part02.bin",
+      "sha256": "4c32a27cb7ad20b8c26970295d6b843bab3d950f4a8994c82d6fb65872a63fbd",
+      "count": 700000,
+      "git": "abee5370291fb5c44817e2644921501ef2159df9"
+    },
+    {
+      "file": "part03.bin",
+      "sha256": "493a27a0615daeae3e9de42dc3963a3f9d6f3b35a8f6e2c6e2d23e90d7ce34d2",
+      "count": 700000,
+      "git": "d04ffbb2c26a98fa129a5316ffbcd0ad83325eca"
+    },
+    {
+      "file": "part04.bin",
+      "sha256": "a7c2bfd5ccdb5cc595b6b9484156a4a5e9bcefa011bbe98ef2c90656d9d80538",
+      "count": 700000,
+      "git": "b2caa1f10b421762e48ce23563c00cebadc87796"
+    },
+    {
+      "file": "part05.bin",
+      "sha256": "e87f532e1809454f27837bf54e68ee0acee49e91f4bebf16e38b8bfd1647c715",
+      "count": 700000,
+      "git": "fc7c85585bdb16b37fc62d71473375239b643eda"
+    },
+    {
+      "file": "part06.bin",
+      "sha256": "e9f275327aa213a0b59dba52ce3a36595e6a4fbe7a2aa287a6bdb3f9fafb2062",
+      "count": 700000,
+      "git": "399139e4897f3a07e4f0ba2cde84f6d42d6b1c9b"
+    },
+    {
+      "file": "part07.bin",
+      "sha256": "681b44dc985dfc24658cfc4714cb5644c69f6db87f5d40f6b54e5c906fc2b70f",
+      "count": 700000,
+      "git": "7a0aa8955599efb79e91f78c5e02735e53993a20"
+    },
+    {
+      "file": "part08.bin",
+      "sha256": "af81510c04e31f99faaa1d95caaf0cf386875b9843d1ce1a218944cee3543288",
+      "count": 700000,
+      "git": "9a2bf9ca387ed0e873e40e0a3ededc8ae8cf4868"
+    },
+    {
+      "file": "part09.bin",
+      "sha256": "2af7c4c06a33849ede192d6fc11c1a2d26cba279eccafdce4aa25f668d6924c0",
+      "count": 700000,
+      "git": "94995514a2e687eb70cc443b80dee217e7dd33f7"
+    },
+    {
+      "file": "part10.bin",
+      "sha256": "f27d15b8c013c7f313e44c12a758628adc53328997bbbfd1ab18ebf101c51734",
+      "count": 700000,
+      "git": "f487cf990edc3cff9aa1412a41dc2c2803163e5c"
+    },
+    {
+      "file": "part11.bin",
+      "sha256": "b9c6bb140573f8f7b8c96c2db9d93e53b0f5e05b51dad2a319fe4f440818d902",
+      "count": 700000,
+      "git": "1b070bd871ce0a405962ea15f69eb0fb51efbb77"
+    },
+    {
+      "file": "part12.bin",
+      "sha256": "bd60ebde00f4be0df2f8e0d870f8d66b3c2a58286618c79e4129821cb777c328",
+      "count": 700000,
+      "git": "2c1fe16a65f164e2653546442269118a5a467eca"
+    },
+    {
+      "file": "part13.bin",
+      "sha256": "d20eff4a090a4bcc8f6d5657bb2d931665fbedde3fd3927ef8a9eecedd1726be",
+      "count": 700000,
+      "git": "03f720f754999355604608ca31e550c91f97643b"
+    },
+    {
+      "file": "part14.bin",
+      "sha256": "813bb5f2d0064d4ca4a60cf7ee487292c99237e878a0894f638347c42004cc6b",
+      "count": 700000,
+      "git": "7734dcf1996f1f54428732f85753c02ce6062a4f"
+    },
+    {
+      "file": "part15.bin",
+      "sha256": "c935d9876c9e5af9b138d6c636e72f24978558f3ad00902125625aa8dbb79c44",
+      "count": 417643,
+      "git": "6dc8e509b938533d6cbbea8dd91264d2921b3a37"
+    }
+  ]
+}
