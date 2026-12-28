@@ -94,9 +94,9 @@ def verify_bundle(cli,cli_sha,root,root_sha,artifact,bundle,context):
 
 def verified_report(tools,lock,proc,run,artifact,bundle,claim):
     repo=lock['executor']['name']
-    need(lock['executor']['private'] is True and lock['executor']['owner']==287622093,'executor')
+    need(lock['executor']['private'] is True and lock['executor']['owner'] not in (287622093,337470304),'executor')
     need(repo not in ('kenzimayaka-glitch/NAXA','kenzimayaka-glitch/NAXA-Android-Recette'),'scope')
-    context=dict(repo=repo,repo_id=lock['executor']['id'],owner_id=287622093,visibility='private',
+    context=dict(repo=repo,repo_id=lock['executor']['id'],owner_id=lock['executor']['owner'],visibility='private',
         control=lock['J'],signer=lock['J'],run=run,workflow=proc['path'],name='evidence.zip',
         san='https://github.com/'+repo+'/'+proc['path']+'@refs/heads/main',
         type='https://github.com/kenzimayaka-glitch/GrillaD/predicates/qualification/v1')

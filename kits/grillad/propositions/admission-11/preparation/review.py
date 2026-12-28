@@ -20,11 +20,12 @@ def policy_checks(policy,lock):
     need(lock['policy_digest']==sha(canonical(policy)),'policy')
     need(lock['anchor']==BASE and lock['prior']==HISTORY and lock['S']!=BASE,'lineage')
     source=lock['source']
-    equal(source,dict(name=AUDREY,id=1457255045,owner=337470304,branch=BRANCH,tip=lock['S'],private=True),'source')
+    from staging import binding
+    binding(policy,lock)
     e=lock['executor']
-    need(e['name'].startswith('kenzimayaka-glitch/') and e['name'] not in DENIED and
+    need(e['name'] not in DENIED and
          e['id'] not in (1403444880,1514636164,1362240027) and e['name']==ex['approved_repo_name'],'dedicated')
-    equal(e,dict(name=ex['approved_repo_name'],id=ex['approved_repo_id'],owner=287622093,
+    equal(e,dict(name=ex['approved_repo_name'],id=ex['approved_repo_id'],owner=ex['owner_id'],
                  branch='main',tip=ex['approved_control_sha'],private=True),'executor')
     need(e['tip']==lock['J'] and lock['S']!=lock['J'],'control')
     for k in ('S','T','J'):
@@ -43,6 +44,7 @@ def policy_checks(policy,lock):
     for name,cells in required.items():
         pin=lock['procedures'][name]
         base=policy['gates'].get(name,policy['official_controller'])
+        need(pin['path'].startswith('.github/workflows/') and pin['path']!='.github/workflows/audrey-grillad-proprietaire.yml','owner-only')
         need(pin['baseline']==base['blob'] and pin['run'] not in seen and
              type(pin['run']) is int and pin['run']>0,'binding')
         seen.add(pin['run'])

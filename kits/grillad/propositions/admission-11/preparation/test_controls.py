@@ -145,8 +145,50 @@ def scoped_run():
             dict(run=live['id'],workflow_id=live['workflow_id'],path=live['path'])))
     print('JOBLY_LIVE_PUSH_DENIED 1')
 
+def migration():
+    from staging import chain,resources,controls,stage
+    hist=Path('ancestry.tsv').read_bytes()
+    print('ANCESTRY 185 '+chain(hist).upper())
+    rows=hist.splitlines(True)
+    blocked('history-count',lambda:chain(b''.join(rows[:-1])))
+    blocked('history-link',lambda:chain(b''.join(rows[:25]+[rows[26],rows[25]]+rows[27:])))
+    snap=parse(Path('resources.json').read_bytes())
+    src,shared,physical=snap
+    blocked('private-successor',lambda:resources(src,physical))
+    proposed=dict(name='audreymendomo23-netizen/synthetic-only',id=100,private=True,owner=337470304)
+    blocked('dedicated-executor',lambda:resources(proposed,shared))
+    blocked('dedicated-executor',lambda:resources(proposed,physical))
+    blocked('enterprise-organization-required',lambda:resources(proposed,dict(physical,id=222,name='user/example')))
+    class Projection:
+        def __init__(self):
+            self.rules=[dict(type=k) for k in ['deletion','non_fast_forward','required_signatures']]
+            self.rules.append(dict(type='pull_request',parameters=dict(required_approving_review_count=1,
+                dismiss_stale_reviews_on_push=True,require_last_push_approval=True)))
+            self.env=dict(id=32,name='grillad-signing',can_admins_bypass=False,
+                deployment_branch_policy=dict(protected_branches=True),protection_rules=[dict(type='required_reviewers',
+                prevent_self_review=True,reviewers=[dict(type='User',reviewer={'id':11})])])
+        def get(self,path):
+            return self.env if path.startswith('/environments/') else self.rules
+    def check(x):controls(x,dict(branch='main'),dict(owner=11,environment_id=32),True)
+    f=Projection()
+    check(f)
+    f.env['can_admins_bypass']=True
+    blocked('environment',lambda:check(f))
+    f=Projection()
+    f.env['protection_rules'][0]['prevent_self_review']=False
+    blocked('reviewer-rules',lambda:check(f))
+    f=Projection()
+    f.env['protection_rules'][0]['reviewers'][0]['reviewer']['id']=99
+    blocked('reviewer-pin',lambda:check(f))
+    f=Projection()
+    f.rules.pop(1)
+    blocked('missing-rules',lambda:check(f))
+    blocked('unapproved-policy',lambda:stage(b'{}','0'*64,{}, {},hist,{},None,None))
+    print('ANCESTRY_DENIED 2 REPOSITORY_DENIED 4 RULES_DENIED 4 POLICY_DENIED 1')
 import sys
-if 'attestation' in sys.argv:
+if 'migration' in sys.argv:
+    migration()
+elif 'attestation' in sys.argv:
     scoped_run()
     attest()
 else:
