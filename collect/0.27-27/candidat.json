@@ -1,0 +1,179 @@
+{
+  "status": "INACTIF",
+  "activation": false,
+  "product": "NAXA Collect",
+  "candidate": {
+    "repo": "audreymendomo23-netizen/FAMILLE-NAXA",
+    "commit": "e570b9c971d4e0b0268fc94e2805e4faa31eaffe",
+    "root": "apps/android/naxa-collect/",
+    "tree": "a8494ed7349c9567b01588451109ac62103a7ade",
+    "git_objects": {
+      "app/build.gradle.kts": "d9837b5d932fe04708d1afcbf4072909d5319001",
+      "app/src/main": "7ed45b2899ce9ceae4fffcc963972e0fcc13a306",
+      "app/src/main/AndroidManifest.xml": "87885684756fc91fe9792ee4cd328117074d4c44",
+      "app/src/main/java/InstallationPanel.kt": "61184a9ef82008c177469f804b9130fc807eeaba",
+      "app/src/main/res/drawable-nodpi/brand.png": "0e6b3e94f90c1ce5a0031f0b1e1541f12964428d",
+      "scripts/qualification-naxa-six/release.sh": "43d1cb686a407a8da8fa74b30b716f0dc86664de",
+      "scripts/qualification-naxa-six/sources.tsv": "89632b199b04e5bec6346cafd18aeb716b46c2f8",
+      "tests/check_distribution.py": "9fc10c8edabb510f44dc146ef3d0f2018f3039e1",
+      "app/src/release": "e4315832a5e1db97d1138b16f702f77245d173b8",
+      "app/src/main/java/ReleaseChannel.kt": "49995aa946771f408ba02b9bb5f564d27670b93f",
+      "app/src/main/java/PublishedUpdate.kt": "1f39dece1f90f0d9afffe1dcd0d87bf201f1b2cc",
+      "app/src/main/java/UpdateInbox.kt": "ca263524fce25da49b876826f55d670e4fa6f1c8",
+      "app/src/main/java/CaseDesk.kt": "aeaede858695bd26fc2a7194a898e3ad202400c5",
+      "app/src/main/java/Workspace.kt": "ffe9f9f616caceaa5e82ada798a539a3c8001b96",
+      "app/src/main/java/Vault.kt": "4620a5b5077b45f6eba37be00f13549e2e71ba61",
+      "database": "f10a9c52c5ccae1d8e98e085e766ab484d5e631a"
+    }
+  },
+  "identity": {
+    "package": "cm.naxa.collect",
+    "versionName": "0.27",
+    "versionCode": 27,
+    "minSdk": 26,
+    "targetSdk": 36,
+    "expected_signer_sha256_from_app": "edd24d6f2d638d471cfee2d303810985ee42581c2c7996307940a766850a1f9b",
+    "verified_signed_apk_sha256": null,
+    "verified_der_sha256": null
+  },
+  "protected_source_read_only": {
+    "repo": "kenzimayaka-glitch/NAXA",
+    "main": "091706450af142defa0459fae1b82bf5b6adca81",
+    "workflow": "audrey-six-qualification.yml",
+    "workflow_blob": "a93d128aeb47f65abdfd1092b6e6c245032e3cc5",
+    "source": "2825ba4223083b64132edc445f8254c8ab53622e",
+    "app": "naxa-collect",
+    "base": "657ba118a6b98a085bb47dcd1940ae8ea878021c",
+    "digest": "073f55760ab3aa221ef52c0ab18230c475839626561975fd1218d279b40ced3d",
+    "gradle": "8.14.3",
+    "compatible": false,
+    "rechecked_main_same_blobs": "091706450af142defa0459fae1b82bf5b6adca81"
+  },
+  "historical_not_for_use": {
+    "workflow": "android-protected-sign.yml",
+    "workflow_blob": "5f8b01e53c69a990e9cadd9ea153b4ad83a576c5",
+    "run": 51755308940,
+    "commit": "6935fa6985cf01aab59354501e4c8d006256a41c"
+  },
+  "required_evidence": {
+    "protected_approval": null,
+    "approved_qualification_job": null,
+    "approved_mobile_profile": null,
+    "approved_bundle_sha256": null,
+    "release_manifest": null,
+    "signature_job": null,
+    "previous_release": null,
+    "fresh_install": null,
+    "in_place_upgrade": null,
+    "after_download_sha256": null,
+    "release_url": null,
+    "approved_notice_contract": null
+  },
+  "offline_proposal": {
+    "transfer_permitted_by_kit": false,
+    "includes_approved_profile": false,
+    "sha256_without_profile": null
+  },
+  "targeted_receipt": {
+    "id": 52394241972,
+    "wc": "9947440768a41c3f6e50e466a3569678719f417a",
+    "sha": "e570b9c971d4e0b0268fc94e2805e4faa31eaffe",
+    "tree": "a8494ed7349c9567b01588451109ac62103a7ade",
+    "job": 162066260233,
+    "result": "success",
+    "withdrawal": "ca4ba248a238f7f67ae8e1d92a5b01ed58eef051",
+    "url": "https://github.com/kenzimayaka-glitch/NAXA/actions/runs/52394241972/job/162066260233",
+    "marks": [
+      "Verified e570b9c971d4e0b0268fc94e2805e4faa31eaffe a8494ed7349c9567b01588451109ac62103a7ade",
+      "Collect unsigned release inspected 46f7dc2f3f55800757d277a8f505911d2af4ffbe2b43ea334add77f272c6795f 10122274",
+      "Synthetic profiles checked",
+      "ReviewHoldTest passed",
+      "ReleaseNoticeTest passed",
+      "ReleaseNoticeTest passed"
+    ],
+    "steps": [
+      [
+        "Set up job",
+        "success"
+      ],
+      [
+        "Run actions/checkout@v4",
+        "success"
+      ],
+      [
+        "Session",
+        "success"
+      ],
+      [
+        "Run actions/upload-artifact@v4",
+        "success"
+      ],
+      [
+        "Verify Collect",
+        "success"
+      ],
+      [
+        "Run actions/setup-java@v4",
+        "success"
+      ],
+      [
+        "Run gradle/actions/setup-gradle@v4",
+        "success"
+      ],
+      [
+        "Run supabase/setup-cli@v1",
+        "success"
+      ],
+      [
+        "Prepare isolated database",
+        "success"
+      ],
+      [
+        "Compile Android",
+        "success"
+      ],
+      [
+        "KVM",
+        "success"
+      ],
+      [
+        "Collect · vérifications API 35",
+        "success"
+      ],
+      [
+        "Collect · annonce API 26",
+        "success"
+      ],
+      [
+        "Close local database",
+        "success"
+      ],
+      [
+        "Post Run gradle/actions/setup-gradle@v4",
+        "success"
+      ],
+      [
+        "Post Run actions/setup-java@v4",
+        "success"
+      ],
+      [
+        "Post Run actions/checkout@v4",
+        "success"
+      ],
+      [
+        "Complete job",
+        "success"
+      ]
+    ],
+    "kind": "isolated_qa_unsigned",
+    "commercial": false
+  },
+  "runner": {
+    "state": "INACTIF",
+    "dispatch": false,
+    "device_access": false,
+    "attachment": null,
+    "installation_authorized": false
+  },
+  "readonly_admission": "admission-inactive.json"
+}
