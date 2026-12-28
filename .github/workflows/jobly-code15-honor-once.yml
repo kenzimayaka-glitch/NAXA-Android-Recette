@@ -1,0 +1,41 @@
+name: "Jobly code15 - mise à niveau privée Honor"
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/jobly-code15-honor-once.yml']
+permissions:
+  contents: read
+concurrency:
+  group: android-physique
+  cancel-in-progress: false
+jobs:
+  jobly:
+    if: github.repository == 'kenzimayaka-glitch/NAXA-Android-Recette' && github.repository_id == '1514636164' && github.event.repository.private == true && github.ref == 'refs/heads/main' && github.event_name == 'push' && github.run_attempt == 1 && github.actor == 'kenzimayaka-glitch' && github.event.before == '81d3d8fef34ac52d693ac9cde84367b875a54973'
+    runs-on: [self-hosted, Windows, X64, android-physique]
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: '2239d5cb85f8c071e4169f11f323a64f85b01c58'
+          path: jobly15-${{ github.run_id }}
+          sparse-checkout: recettes/jobly/0.1.14-15
+          sparse-checkout-cone-mode: true
+          fetch-depth: 1
+          persist-credentials: false
+          submodules: false
+          lfs: false
+      - name: "Vérifier puis mettre à niveau uniquement Jobly 13 vers 15"
+        shell: cmd
+        working-directory: jobly15-${{ github.run_id }}
+        run: |
+          @echo off
+          node -e "const f=require('fs'),p=require('path'),c=require('crypto'),cp=require('child_process'),e=process.env,k='com.jobly.android',act=k+'/.JoblyDeskActivity',sha='5e154d087355bbb8f96b5922df356278e957d145f48cf11ab3ac9826650a2abd',oldsha='043141b789e5de1c0618105fba20487557d6d9a5fa6545c85af0f6d97e137725',cert='0314e54e8688ea8739bad754ab26b9b10524177c623e166b57cedc1b27d19c9a';let stage='guard',dir,serial,installStarted=false,verified=false;const adb=p.join(e.USERPROFILE,'NAXA-ADB','platform-tools','adb.exe'),kit='recettes/jobly/0.1.14-15';function req(x){if(!x)throw Error('stop')}function hash(x){return c.createHash('sha256').update(f.readFileSync(x)).digest('hex')}function r(args){let q=cp.spawnSync(adb,args,{encoding:'utf8',shell:false,windowsHide:true,maxBuffer:4*1024*1024,timeout:120000}),o=(q.stdout||'').trim();req(!q.error&&!q.signal&&q.status===0);return o}function a(args){return r(['-s',serial,...args])}function check(){let m=r(['devices']).match(/^List of devices attached\s*\r?\n([A-Za-z0-9_-]+)\s+device$/);req(m&&!m[1].startsWith('emulator-')&&m[1]===r(['-d','get-serialno'])&&(!serial||serial===m[1]));serial=m[1];req(a(['shell','getprop','ro.product.model'])==='BND-L21'&&a(['shell','getprop','ro.build.version.sdk'])==='26'&&a(['shell','getprop','ro.kernel.qemu'])!=='1'&&a(['shell','am','get-current-user'])==='0')}function pid(){return a(['shell','pidof',k])}function focus(){return a(['shell','dumpsys','window','windows']).split(/\r?\n/).some(x=>/mCurrentFocus|mFocusedApp/.test(x)&&x.includes(k+'/'))}function pause(ms){Atomics.wait(new Int32Array(new SharedArrayBuffer(4)),0,0,ms)}try{req(e.GITHUB_ACTIONS==='true'&&e.GITHUB_REPOSITORY==='kenzimayaka-glitch/NAXA-Android-Recette'&&e.GITHUB_REPOSITORY_ID==='1514636164'&&e.GITHUB_RUN_ATTEMPT==='1'&&e.RUNNER_OS==='Windows'&&e.GITHUB_REF==='refs/heads/main'&&e.GITHUB_EVENT_NAME==='push'&&e.GITHUB_ACTOR==='kenzimayaka-glitch'&&!e.ADB_SERVER_SOCKET&&!e.ANDROID_ADB_SERVER_PORT&&!e.ANDROID_ADB_SERVER_ADDRESS&&Date.now()<Date.parse('2026-12-28T18:43:22.613Z'));const event=JSON.parse(f.readFileSync(e.GITHUB_EVENT_PATH,'utf8'));req(event.repository.private===true&&event.before==='81d3d8fef34ac52d693ac9cde84367b875a54973'&&event.after===e.GITHUB_SHA);stage='kit';const helper=p.resolve(kit,'check.cjs');req(hash(helper)==='2891a8b9fa4a27d3734d3cfffe39e94bd96dfd1a517dd7f6154b5bfaf2615293');const v=require(helper);const data=v.read();req(data.length===18998546&&c.createHash('sha256').update(data).digest('hex')===sha);dir=f.mkdtempSync(p.join(e.RUNNER_TEMP,'jobly15-pilot-'));const apk=p.join(dir,'approved.apk');f.writeFileSync(apk,data,{flag:'wx'});req(hash(apk)===sha);console.log('JOBLY_PAYLOAD_OK code=15 parts=37 sha256='+sha+' cert='+cert+' signature_CI=52345650207');stage='device';check();console.log('JOBLY_DEVICE_OK BND-L21 API26 user0');function inspect(label){let d=a(['shell','dumpsys','package',k]),m=d.match(/^\s*versionCode=(13|15)\s+minSdk=24\s+targetSdk=36/m),u=d.match(/^\s*userId=(\d+)\b/m),b=a(['shell','pm','path','--user','0',k]).match(/^package:(\/data\/app\/com\.jobly\.android-[A-Za-z0-9_=+-]+\/base\.apk)$/);req(m&&u&&b&&/^\s*User 0:.*\binstalled=true\b/m.test(d));let code=Number(m[1]);req(d.includes('versionName='+ (code===13?'0.1.12':'0.1.14')));let dest=p.join(dir,label+'.apk');a(['pull',b[1],dest]);let bytes=f.readFileSync(dest);req(bytes.length===18998546&&hash(dest)===(code===13?oldsha:sha));v.verify(bytes,code);return{code,uid:u[1]}}stage='package_preflight';let before=inspect('before'),mode='already_present';console.log('JOBLY_BEFORE code='+before.code+' HISTORICAL_CERT_OK');if(before.code!==15){stage='install_guard';check();let again=inspect('guard');req(before.code===13&&again.code===before.code&&again.uid===before.uid&&hash(apk)===sha&&Date.now()<Date.parse('2026-12-28T18:43:22.613Z'));stage='one_install_attempt';installStarted=true;req(/^Success$/m.test(a(['install','-r','--user','0',apk])));mode='upgrade_13_to_15'}stage='readback';check();let after=inspect('after');req(after.code===15&&before.uid===after.uid&&f.readFileSync(p.join(dir,'after.apk')).equals(data));verified=true;console.log('JOBLY_PACKAGE_OK mode='+mode+' sha256='+sha+' UID_PRESERVED');stage='launch';let result=a(['shell','am','start','-W','-n',act]);req(/^Status:\s*ok\s*$/m.test(result));let t=result.match(/^TotalTime:\s*(\d+)/m);if(t)console.log('JOBLY_START_MS='+t[1]);pause(2500);req(focus()&&/^\d+(?:\s+\d+)*$/.test(pid()));let first=pid();pause(12000);req(focus()&&pid()===first);console.log('JOBLY_LAUNCH_OK stable_seconds=12');}catch{console.log('STOP stage='+stage+' installation_requested='+installStarted+' installed_copy_verified='+verified+' inspect_before_retry');process.exitCode=1}finally{if(dir)try{f.rmSync(dir,{recursive:true,force:true})}catch{console.log('TEMP_CLEANUP_REQUIRED');process.exitCode=1}}"
+      - name: "Supprimer uniquement le checkout privé"
+        if: always()
+        shell: cmd
+        run: |
+          @echo off
+          set "DIR=%GITHUB_WORKSPACE%\jobly15-%GITHUB_RUN_ID%"
+          if exist "%DIR%" rmdir /s /q "%DIR%"
+          if exist "%DIR%" exit /b 1
+          exit /b 0
