@@ -4,7 +4,7 @@
 
 ## Paquet
 
-Le manifeste décrit le binaire officiel Android `cm.naxa.rh` 0.9.4 (13), son origine et ses 19 fragments binaires privés à lire dans l’ordre. Le manifeste binaire de l’APK indique minSdk 26 et targetSdk 35. Les ABI ARM 32 et 64 bits sont présentes. Les empreintes APK et certificat sont également fixées dans `verify.cjs`. Aucun téléchargement, aucune dépendance npm, aucune clé de signature ou identifiant de compte. Le contrôle local de signature vérifie le signataire v2 unique, la clef publique, la signature RSA SHA-256 et le contenu signé. Android 8 utilise v2. Un profil de signature inconnu est refusé.
+Le manifeste décrit le binaire officiel Android `cm.naxa.rh` 0.9.5 (14), son origine et ses 19 fragments binaires privés à lire dans l’ordre. Le manifeste binaire de l’APK indique minSdk 26 et targetSdk 35. Les ABI ARM 32 et 64 bits sont présentes. Les empreintes APK et certificat sont également fixées dans `verify.cjs`. Aucun téléchargement, aucune dépendance npm, aucune clé de signature ou identifiant de compte. Le contrôle local de signature vérifie le signataire v2 unique, la clef publique, la signature RSA SHA-256 et le contenu signé. Android 8 utilise v2. Un profil de signature inconnu est refusé.
 
 ## Contrat du pilote
 
@@ -48,6 +48,10 @@ La phase observe est un passage distinct sous verrou du pilote, sans installatio
 À remettre au pilote après passage effectif uniquement : SHA du kit, SHA du workflow contrôleur, run/job, mode d’installation, intégrité et préservation UID, temps et mesures disponibles, verdict H01 à H07 et limites. Mettre alors à jour la continuité RH. Ne jamais confondre préparation, passage technique et qualification commerciale.
 
 
-## Passage au code 13
+## Passage au code 14
 
-Le code 12 reste archivé. Ne planifier que le code validé par le pilote. Vérifier avec des identités synthétiques le refus de connexion suivi d’une correction sans ressaisie, le masquage à la soumission et le retour au masque. Vérifier la reprise après veille, le rendu des deux barres système, le clavier, la police agrandie et les annonces TalkBack du refus puis de l’état de visibilité. Ne saisir ni montrer de secret réel, ne déclencher aucun message de récupération. Contrôler les préférences après fermeture, puis les vues jour, semaine et mois. Si un périmètre synthétique est fourni, examiner la boîte privée en lecture seule sans envoyer d’accusé. Ne créer aucun service et ne confirmer aucune action métier. La signature Android API 26 est vérifiée hors téléphone. L’installation et la mise à jour 12 vers 13 restent à constater par le pilote.
+Le code 13 reste archivé. Ne planifier que le code validé par le pilote. Vérifier avec des identités synthétiques le refus de connexion suivi d’une correction sans ressaisie, le masquage à la soumission et le retour au masque. Vérifier la reprise après veille, le rendu des deux barres système, le clavier, la police agrandie et les annonces TalkBack du refus puis de l’état de visibilité. Ne saisir ni montrer de secret réel, ne déclencher aucun message de récupération. Contrôler les préférences après fermeture, puis les vues jour, semaine et mois. Si un périmètre synthétique est fourni, examiner la boîte privée en lecture seule sans envoyer d’accusé. Ne créer aucun service et ne confirmer aucune action métier. La signature Android API 26 est vérifiée hors téléphone. L’installation et la mise à jour 13 vers 14 restent à constater par le pilote.
+
+## Services d’équipe
+
+La recette isolée du client 14 couvre les échanges, les pièces, la délégation et les alertes. Le bouton dépend du champ team du planning authentifié. Le serveur de production ne publie pas cette capacité. Ne pas modifier de données depuis le téléphone. Le transport ERP et Jobly reste simulé. Aucune intervention sur le Honor sans le verrou du pilote et une attribution explicite.
