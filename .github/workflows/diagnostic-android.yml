@@ -15,21 +15,36 @@ jobs:
     timeout-minutes: 5
     steps:
       - name: "Vérifier uniquement ADB et Kiosko"
-        shell: powershell
+        shell: cmd
         run: |
-          $ErrorActionPreference = 'Stop'
-          $adb = Join-Path $env:USERPROFILE 'NAXA-ADB\platform-tools\adb.exe'
-          if (-not (Test-Path -LiteralPath $adb)) { throw 'ADB absent dans le compte Windows du runner.' }
-          $devices = @(& $adb devices | Where-Object { $_ -match '^\S+\s+device\s*$' })
-          if ($LASTEXITCODE -ne 0 -or $devices.Count -ne 1) { throw 'Un seul appareil ADB autorisé doit être connecté.' }
-          $serial = ($devices[0] -split '\s+')[0]
-          $model = (& $adb -s $serial shell getprop ro.product.model).Trim()
-          $android = (& $adb -s $serial shell getprop ro.build.version.release).Trim()
-          if ($model -ne 'BND-L21') { throw 'Appareil non prévu pour ce diagnostic.' }
-          Write-Host "Téléphone de recette : $model ; Android $android"
-          $info = & $adb -s $serial shell dumpsys package cm.naxa.kiosko
-          if ($LASTEXITCODE -ne 0) { throw 'Lecture Kiosko impossible.' }
-          $version = @($info | Select-String 'versionCode=|versionName=' | Select-Object -First 2)
-          if ($version.Count -eq 0) { Write-Host 'Kiosko non installé.' }
-          else { $version | ForEach-Object { Write-Host $_.Line.Trim() } }
-          Write-Host 'Banc : connexion ADB physique opérationnelle. Aucun APK installé, aucune donnée modifiée.'
+          @echo off
+          setlocal EnableExtensions DisableDelayedExpansion
+          set "ADB=%USERPROFILE%\NAXA-ADB\platform-tools\adb.exe"
+          if not exist "%ADB%" (
+            echo ADB absent dans le compte Windows du runner.
+            exit /b 1
+          )
+          set COUNT=0
+          set "SERIAL="
+          for /f "tokens=1,2" %%A in ('call "%ADB%" devices') do if "%%B"=="device" (
+            set /a COUNT+=1 >nul
+            set "SERIAL=%%A"
+          )
+          if not "%COUNT%"=="1" (
+            echo Un seul appareil ADB autorise doit etre connecte.
+            exit /b 1
+          )
+          set "MODEL="
+          set "ANDROID="
+          for /f "delims=" %%A in ('call "%ADB%" -s "%SERIAL%" shell getprop ro.product.model') do set "MODEL=%%A"
+          for /f "delims=" %%A in ('call "%ADB%" -s "%SERIAL%" shell getprop ro.build.version.release') do set "ANDROID=%%A"
+          if not "%MODEL%"=="BND-L21" (
+            echo Appareil non prevu pour ce diagnostic.
+            exit /b 1
+          )
+          echo Telephone de recette : %MODEL% ; Android %ANDROID%
+          "%ADB%" -s "%SERIAL%" shell dumpsys package cm.naxa.kiosko | findstr /C:"versionCode=" /C:"versionName="
+          if errorlevel 1 echo Kiosko non installe ou version indisponible.
+          echo Banc ADB physique operationnel. Aucun APK installe, aucune donnee modifiee.
+          endlocal
+          exit /b 0
