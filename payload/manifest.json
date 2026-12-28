@@ -1,0 +1,21 @@
+{
+  "package": "cm.naxa.qa.keystoreprobe",
+  "versionCode": 1,
+  "versionName": "0.0.1-qa",
+  "size": 16811,
+  "sha256": "baf08b7cd014baabc00659a3af00f6c4039f498908eb49d0dacaafc750c5225b",
+  "certificate_sha256": "416b29c2afb0268ad52a42b0a12a785d5915cb19cd99a368b32bac33039db45e",
+  "source": "c0fcad63161ae2e056f67dff69420751366668be",
+  "run": "52277063984",
+  "emulator_api": 26,
+  "schema": 1,
+  "purpose": "Temporary independent QA probe, manually run then remove only probe",
+  "job": 161667807000,
+  "parts": [
+    {
+      "file": "part00.bin",
+      "size": 16811,
+      "sha256": "baf08b7cd014baabc00659a3af00f6c4039f498908eb49d0dacaafc750c5225b"
+    }
+  ]
+}
