@@ -1,0 +1,473 @@
+{
+  "repositoryId": 1514636164,
+  "source": "1a10edcd570bcdf7f2dcc4c4b5b2e835e7ff4cc4",
+  "package": "cm.naxa.naxaservices",
+  "versionName": "0.3.4",
+  "versionCode": 9,
+  "minSdk": 26,
+  "certificateSha256": "AD8CDF74F2ADB15C0EB6D9384247A8B02F867CCA3FDA4627AFE5B73A2EF4E16D",
+  "apk": {
+    "file": "NAXA-Services-0.3.4-9.apk",
+    "bytes": 33672463,
+    "sha256": "f351dd75d8af66e9d93933e8a186bbd225843b140d7d6dada3ac19ee96a6b332"
+  },
+  "kit": {
+    "file": "Services-034-Honor.zip",
+    "bytes": 22449732,
+    "sha256": "aa0d4ecef0adcae07128a5042af0dad5727dfc62e68630b414108a540f2e067b"
+  },
+  "signingRun": 52258063795,
+  "job": 161604888474,
+  "parts": [
+    {
+      "path": "apk/part00.bin",
+      "length": 750000,
+      "sha256": "a52730bbd7345bbcf59a2264946b8a636bef6c20e668e8fcba81bc44b96999f2",
+      "sha": "f4eefacbad32f59c1bafd3bc2ece77870c69415e"
+    },
+    {
+      "path": "apk/part01.bin",
+      "length": 750000,
+      "sha256": "d267a443c86d7537599e97b596fd6995f371b3d5934961024e197ccca5485d2e",
+      "sha": "64ef9719b3a2dda0420b9c701002a5651f2838cf"
+    },
+    {
+      "path": "apk/part02.bin",
+      "length": 750000,
+      "sha256": "8e5f681af8950113a71c63d542f777f2a0f649c709688915b7cd73d5423074b9",
+      "sha": "b5e473d62a752d7dfa0a9bcba0e9e1883a8c2927"
+    },
+    {
+      "path": "apk/part03.bin",
+      "length": 750000,
+      "sha256": "8354d1d4385d1be141cfa3eae6cc0807dfb0edb07b339d44edec8575fb5b53a2",
+      "sha": "3e15201fccfff6deb11f8cf0bb6edb1b82b6deb6"
+    },
+    {
+      "path": "apk/part04.bin",
+      "length": 750000,
+      "sha256": "7faf874880b7dd17eb9007ec4aedaa69b76f0741d7bf08e10c3b26edbcea48d0",
+      "sha": "fd13492d3a10a4895e1a082c6bbc2bce6da175f9"
+    },
+    {
+      "path": "apk/part05.bin",
+      "length": 750000,
+      "sha256": "5c2f5c9852f363ea94c5ca54a7814272fd41ae5d3c334cc8a2627f2f84636f94",
+      "sha": "71f2fa250f14133ebd162ac5642548e34f7fc7f1"
+    },
+    {
+      "path": "apk/part06.bin",
+      "length": 750000,
+      "sha256": "671584a789bf8769846200a39f8c15ab239a361bc4a721487770f67c08a2daed",
+      "sha": "4f46fc5a9ca1e40918152d3dc4ab5511035c4398"
+    },
+    {
+      "path": "apk/part07.bin",
+      "length": 750000,
+      "sha256": "b4d6930c5f734c33dfa31390f1e51880a6721c99e4cd090c5a755d1f2e80d222",
+      "sha": "257e7f14c83691c455713915394fee024a736aec"
+    },
+    {
+      "path": "apk/part08.bin",
+      "length": 750000,
+      "sha256": "a35de5e400b7db7846821c92fb7002fcc965d78a4a14b5d4bb236fe4ec1c8e81",
+      "sha": "b05322a5264fc320cd0a5814ab20e7fffe1125a3"
+    },
+    {
+      "path": "apk/part09.bin",
+      "length": 750000,
+      "sha256": "9c9f596f6e5c7256634f7816dbedd90e5f2d612a825499d5eb6687d1718cfc70",
+      "sha": "481f2834872297de3d0ed509d8f9999e1868d2e7"
+    },
+    {
+      "path": "apk/part10.bin",
+      "length": 750000,
+      "sha256": "46ea2a007600763719ed480a83f965a18efc9a3ddf0701c9523461cea3f12075",
+      "sha": "22507c9a84386e8643b81e4683adb6c2e483f029"
+    },
+    {
+      "path": "apk/part11.bin",
+      "length": 750000,
+      "sha256": "22c1d8a9964fe502c0836abc548c772941ae03e49fc63c6f44fd76bc3be4a5b7",
+      "sha": "34a6a6ec56bd4bc3fa14a685c3b303975f9c0635"
+    },
+    {
+      "path": "apk/part12.bin",
+      "length": 750000,
+      "sha256": "b630db6b06c6cd7f04f083a3d5eacf8c06c2168728b045b8c203bb69269a4dfb",
+      "sha": "cdd72c5d86cc6c3db8a17807f078716ecf6de67e"
+    },
+    {
+      "path": "apk/part13.bin",
+      "length": 750000,
+      "sha256": "583f57f8317e2e1038044a997347eb567b11e26d01a51be0bc6e496de15a27b1",
+      "sha": "5297755b86a8685492742271ce750835708a7034"
+    },
+    {
+      "path": "apk/part14.bin",
+      "length": 750000,
+      "sha256": "d390e7d85abd4b38507062f0aa15aa09d9b4002d248d76ea063e2241817d5446",
+      "sha": "8b9ab4e5e72960c7db1353f60f5e45b7e6946a6a"
+    },
+    {
+      "path": "apk/part15.bin",
+      "length": 750000,
+      "sha256": "3ba71b960f3006f6bc67357748601ad9a324706c054665c0f6b74a505b407860",
+      "sha": "bd121b2945591221410b0a804dce2ba3f2a0f722"
+    },
+    {
+      "path": "apk/part16.bin",
+      "length": 750000,
+      "sha256": "6b07d50da7db92431f5cc1260c96ba592558503f745aae5c259f377a21c28168",
+      "sha": "6b6e27771dcf143900e3015e6091613c46095a0e"
+    },
+    {
+      "path": "apk/part17.bin",
+      "length": 750000,
+      "sha256": "dca4ddac09167be4453698c410f3baf280204e2d6c98ef3876a75c878beed436",
+      "sha": "b4a5b1d32b4f727e34b5de143a4d4702ae9cecf7"
+    },
+    {
+      "path": "apk/part18.bin",
+      "length": 750000,
+      "sha256": "f500429b77de8468212651a38f6234c61777b22c1d2f56e978354ed448fbf922",
+      "sha": "2a96f13b43780de491449e67886f98670afed3c2"
+    },
+    {
+      "path": "apk/part19.bin",
+      "length": 750000,
+      "sha256": "ccea9953b97f98055942574a48bcd8b0e1b9c1e1959f4fa346697c39fa6d252c",
+      "sha": "ac608289c59d3e844dadc44ef74802f5cec95f4b"
+    },
+    {
+      "path": "apk/part20.bin",
+      "length": 750000,
+      "sha256": "2336e9422895ef29f6fa94d0f20d3ae8b669f896676a7dd379acc94cdc712401",
+      "sha": "6bd4a791bbc35078a0e90929d66ad9f59299cdfe"
+    },
+    {
+      "path": "apk/part21.bin",
+      "length": 750000,
+      "sha256": "f0aa54da9002b398285e39944fa999c7bbcd2ab830863bd3a951608a4e39c992",
+      "sha": "b7dbc8a4763b6eef8ff2043eb24c4222d0eea6f0"
+    },
+    {
+      "path": "apk/part22.bin",
+      "length": 750000,
+      "sha256": "eb2f4941435d00d8dd201532ab1a4942f11fbbc73ce26c525bb8aafb413cab2b",
+      "sha": "15630e55aaa2446fffdfd595e93091569e0dc509"
+    },
+    {
+      "path": "apk/part23.bin",
+      "length": 750000,
+      "sha256": "418e38e5dc3ac85f4976ae130936da22a96af73bdce064f3277666794f2ecdd3",
+      "sha": "ae0da00b108a9a820a45016fa21222a645a0082b"
+    },
+    {
+      "path": "apk/part24.bin",
+      "length": 750000,
+      "sha256": "99a5fe75123a7b39327e79fb8c2e8cb32b0c063b424da1d82ae16f005367ddfe",
+      "sha": "31056ae2e78ebe216c609160ba102fc57d06dd69"
+    },
+    {
+      "path": "apk/part25.bin",
+      "length": 750000,
+      "sha256": "19c182ba1b327e3b493cd4cc044e0c7184e8fc0dbb6e0403560156bec3ae3655",
+      "sha": "94f0e7c10086a6b65ebd0f9acb505a0e953d7427"
+    },
+    {
+      "path": "apk/part26.bin",
+      "length": 750000,
+      "sha256": "4d95dafd02330b4fb10dd2a39c5a6791a90d2def7fb3440b02f6f22f457ce4e8",
+      "sha": "e8919caf65c47db814ea984ea92a207cc0efe69a"
+    },
+    {
+      "path": "apk/part27.bin",
+      "length": 750000,
+      "sha256": "c73a32beab827d4e98af92a846003c4d89ef4a36b1697f3070275e6d1c497e6b",
+      "sha": "6eec97931b17f8fa51b1f2eb64377cbf012fa606"
+    },
+    {
+      "path": "apk/part28.bin",
+      "length": 750000,
+      "sha256": "260d35444f4d8ecd1eea0bbc42bb81cbc80023f0a59168502c4e7638bb3491b2",
+      "sha": "4cafe2e7c4f7b9b7e59774952e191f54c909078e"
+    },
+    {
+      "path": "apk/part29.bin",
+      "length": 750000,
+      "sha256": "106efcd800e4dd952d506c73b55e8eede37176a3a97683d544b065cd79cb4f4f",
+      "sha": "2228ca0b8281f189de065ef27dce390fcdeca36f"
+    },
+    {
+      "path": "apk/part30.bin",
+      "length": 750000,
+      "sha256": "a75b82724e97b085fc0eba8289467d68a8a90c9df8880068f32b3bcd61df9911",
+      "sha": "9ed120dbf56566965d940f29dc9bb9c7d2be2766"
+    },
+    {
+      "path": "apk/part31.bin",
+      "length": 750000,
+      "sha256": "25d7e755af0bbf03b88e236cc63e99b613d8a0d04497f3e7e04d4f4a40398a23",
+      "sha": "ea2cc1aa58d663c0bc3e75461c886a6983f6b145"
+    },
+    {
+      "path": "apk/part32.bin",
+      "length": 750000,
+      "sha256": "1548ee792c2c5a9c4c678663cc2c8ef97257c3956926891f028225ef11e0b423",
+      "sha": "05d9fe8f338fd18d0d1f6729ac1090eed27e4a49"
+    },
+    {
+      "path": "apk/part33.bin",
+      "length": 750000,
+      "sha256": "89e236ebdf6f03a03b942aa8919830497af96fab8a4eef009b3b8b14f1ad4828",
+      "sha": "017b37e8989d3ce90ff363a740cc6a960bec32fb"
+    },
+    {
+      "path": "apk/part34.bin",
+      "length": 750000,
+      "sha256": "d807426c57fb072cd8873571d87e60f7273017329d7bb54b2625badabc3def11",
+      "sha": "1d46b616f1dbef445d1d7d9aab1cbf89612716de"
+    },
+    {
+      "path": "apk/part35.bin",
+      "length": 750000,
+      "sha256": "604e77806e554f3117882e3dd47088ce374966eb11e743039e0f69458f5deb2f",
+      "sha": "f5a7cd6ed2dac73212ef20fa45f6d880a609a6d6"
+    },
+    {
+      "path": "apk/part36.bin",
+      "length": 750000,
+      "sha256": "b46afdf66863f824bc2795b9d7a600c91c21b5beac708979b76169e50d08153d",
+      "sha": "fbf3930f86590403437a2b8de5e6e36cbd8e0e77"
+    },
+    {
+      "path": "apk/part37.bin",
+      "length": 750000,
+      "sha256": "b583aef5a5e7af152ff21dc8f4adb133ddad0fe9658f0930c43e384ae47cbfd3",
+      "sha": "fa0f4131ced7f0115d04ada85b920f9e4841babb"
+    },
+    {
+      "path": "apk/part38.bin",
+      "length": 750000,
+      "sha256": "1c03622694ebf35d020da24c3f2ca7577a5b4acb24122c43abdc09cce425e03b",
+      "sha": "94986a5870881030ea0e2e2d1e89e89b3352de4a"
+    },
+    {
+      "path": "apk/part39.bin",
+      "length": 750000,
+      "sha256": "b273fb9f4b5e04395e943794d15e66b7d082f9fdc6e165fed890ee4f2a67c34b",
+      "sha": "ae3544535b1393d948fe5f7fa1fe88835eb6a7a2"
+    },
+    {
+      "path": "apk/part40.bin",
+      "length": 750000,
+      "sha256": "5ec74b3a1cff48f66bfb8baf15b53dc26ae4fae38c1d9b9e7ce71a7efddad520",
+      "sha": "9938ce8b6390a5bd75910dd5a09cb136e5f6bc70"
+    },
+    {
+      "path": "apk/part41.bin",
+      "length": 750000,
+      "sha256": "a67ced3115422fae5c9a52d50607c02290aaf5a100eb43b50ed3223a7e5693ff",
+      "sha": "f41812f24aab57b27a8a671a51d7d89641fd9bd3"
+    },
+    {
+      "path": "apk/part42.bin",
+      "length": 750000,
+      "sha256": "f1102d3bb62dab2b6e82104ec943edd04d88db48ae8fa2414ee70625261d34b0",
+      "sha": "6e8211cac465f2f9a75187f7632001afbd885e5c"
+    },
+    {
+      "path": "apk/part43.bin",
+      "length": 750000,
+      "sha256": "1d94b49df64036c919e7aca2d8685f5e13db140feb6e040f4cf57de0feb37b18",
+      "sha": "c8b39a344d9497594c702d4fa86ff02c0730f9b0"
+    },
+    {
+      "path": "apk/part44.bin",
+      "length": 672463,
+      "sha256": "e718e4c8defda24b55f47151fee940fc1a56383b51aa06337ff1d9f1ada907aa",
+      "sha": "a545623dde18d4fb980ee9a2efee0cc9f960964f"
+    },
+    {
+      "path": "kit/part00.bin",
+      "length": 750000,
+      "sha256": "02293376202710e190f5bae377c27c0ae5da3e69e912b24227781918914fa35e",
+      "sha": "2f90785d1ee069f77a7213591a5ee37c0e9c2284"
+    },
+    {
+      "path": "kit/part01.bin",
+      "length": 750000,
+      "sha256": "09c4a6ae20ec589c947e8c2bf1839617cd66a89549174635de1c1096a59e3f02",
+      "sha": "aab7006e82caf9d5a22c96b2950a9593abe0bcf7"
+    },
+    {
+      "path": "kit/part02.bin",
+      "length": 750000,
+      "sha256": "dd71566dfbe557bda9bc7a3ef347b293833ac37276e47443d2e34a89e2c47b95",
+      "sha": "ac612c1933aa23b42f43abf0fe66e33066aa63eb"
+    },
+    {
+      "path": "kit/part03.bin",
+      "length": 750000,
+      "sha256": "36ed8b8a5c1527ee1605532a70845fd14b0b1c3e663affe8db48222bd1d71f91",
+      "sha": "b572685778d9a477bd1cf9a50a8fd96e9eddcf2a"
+    },
+    {
+      "path": "kit/part04.bin",
+      "length": 750000,
+      "sha256": "ab33de7b985752c55cd1ac82e162102b194d29cfc5c88f2523f3171418718edc",
+      "sha": "0a1f40bdbab3e5be27d7db14939e0b89a9fa8691"
+    },
+    {
+      "path": "kit/part05.bin",
+      "length": 750000,
+      "sha256": "614808cf12deffc4830c76de0807ee7e65bf1fadb7b65b68ab840ea3b435be31",
+      "sha": "23c2f795f8ec9031d796e3fe7c360bc747b995ed"
+    },
+    {
+      "path": "kit/part06.bin",
+      "length": 750000,
+      "sha256": "4abf7628add9c7482d3dab583411ed394edd2592a463c206976819f118b09872",
+      "sha": "f776285119ddfdf76db21bb04b0a47667392a4fd"
+    },
+    {
+      "path": "kit/part07.bin",
+      "length": 750000,
+      "sha256": "e51ac915cde3d75ce1d3eccb3f2156b38f66b1445e16e5e0b9a64d30f60c3874",
+      "sha": "6928eef21367fa2f082642303207a4b89cfaa59d"
+    },
+    {
+      "path": "kit/part08.bin",
+      "length": 750000,
+      "sha256": "3dd5a4d7122a871c6a70c3bde0d66af839c90a99d0e579a571b5126d78314fcd",
+      "sha": "fcbd53fea6c1e8df9d8b6f350048e49393d00f78"
+    },
+    {
+      "path": "kit/part09.bin",
+      "length": 750000,
+      "sha256": "db3a0559b02543b50a5beb63420237a6871e7a523e5c89e61d6134899a4268bd",
+      "sha": "bdf11657aada0ae21e8980c37f5143e8bbe9492b"
+    },
+    {
+      "path": "kit/part10.bin",
+      "length": 750000,
+      "sha256": "7bb696b358d6fd6460e7d362f512ac0503aa8ef2967919d522ceeddffd21b955",
+      "sha": "a177ebdf096d1a737b98045a386ab98d2c152c35"
+    },
+    {
+      "path": "kit/part11.bin",
+      "length": 750000,
+      "sha256": "9388f7d57b3e8beb80cb18b380e67c119a101d01bb6d5d09540ca365ca13cc92",
+      "sha": "90408710dc71644b131c8547bc9562536056f10d"
+    },
+    {
+      "path": "kit/part12.bin",
+      "length": 750000,
+      "sha256": "35d300842a9f5d590ffedbc7f678d2d015cbbf8daf0e418f2d5a61a005617105",
+      "sha": "5e5703ee9a7527e57568b4aaf72d1c0128de050c"
+    },
+    {
+      "path": "kit/part13.bin",
+      "length": 750000,
+      "sha256": "6a99c7bca248c41d92aefbb4c735dfc26c56c49461b13853f835f1ca12ec2176",
+      "sha": "26e7dc62372107ed8ff7c4522411613e454aed67"
+    },
+    {
+      "path": "kit/part14.bin",
+      "length": 750000,
+      "sha256": "816271fae75c569609aefb47e97ec64804be19e5b99b58c237852f091d3de430",
+      "sha": "ef44f06e097bd072d3065c4795a75cf0e1e0d7ca"
+    },
+    {
+      "path": "kit/part15.bin",
+      "length": 750000,
+      "sha256": "3d156b736fc4c1a0cd2abd5e710885ad2755c0d67265a56a91c8be8be96bf5d3",
+      "sha": "d2dd38c087dd3921530a21961dbf8641061509c2"
+    },
+    {
+      "path": "kit/part16.bin",
+      "length": 750000,
+      "sha256": "51b59fc57564f2d166e8a4df5d252a7b9dc61527589d472253f6cd2744a22acc",
+      "sha": "38753bce609be27d1f8e4a306bc5ca4d376aab33"
+    },
+    {
+      "path": "kit/part17.bin",
+      "length": 750000,
+      "sha256": "1aca03118b72def13e8a41eb484040e981bdb224628f4d821b86920f9b1c7839",
+      "sha": "d4f9103fced358d11d12e794969049bdcb9265a9"
+    },
+    {
+      "path": "kit/part18.bin",
+      "length": 750000,
+      "sha256": "890022dd2e12f78e4e3e063eb39dda8937fe10bbed8af5446e67ad9258ef3ed3",
+      "sha": "ad7c010c91412b8c1ea8c5e03f0ce03ef3104e02"
+    },
+    {
+      "path": "kit/part19.bin",
+      "length": 750000,
+      "sha256": "6137fb5759b7e3de477d5e21338e2783427d89e56bcdc63e9420eaf879a9153a",
+      "sha": "4bd4ab1f73046f6d6d5a740ccc63f17c2e7af9df"
+    },
+    {
+      "path": "kit/part20.bin",
+      "length": 750000,
+      "sha256": "29cf8c8c8f2bf665a62c5c2c20cd760036daf4be1959e36668bde0bcb845875b",
+      "sha": "479a344828eb5c7a61eb10cd480330e096ebbc1b"
+    },
+    {
+      "path": "kit/part21.bin",
+      "length": 750000,
+      "sha256": "a9cd259734e93f2e3f1dd44ab63d5c97b2ca0559611ac6efe2f04179a0c3ab80",
+      "sha": "0da681dd7adfb3d983c5ccb3647b3e9d887c3892"
+    },
+    {
+      "path": "kit/part22.bin",
+      "length": 750000,
+      "sha256": "767e06b22fed2768836ec02171fa34c2f2aa30d711f4bd5b15da1a5727a8848b",
+      "sha": "97dea5672c7f230fdee42a6e13d7813369f93378"
+    },
+    {
+      "path": "kit/part23.bin",
+      "length": 750000,
+      "sha256": "bb76bf23468d4f3f1617469ff58c6ac39416f9ab552f13de25d963dad20acb1a",
+      "sha": "c62b010402832a69c48d281a1e64bd2cf9667af9"
+    },
+    {
+      "path": "kit/part24.bin",
+      "length": 750000,
+      "sha256": "133a3b68ff8fc888924c2ed4721ccfa595bbb4b63727fd2c41d04d520d5d5c46",
+      "sha": "71a32ff9b92f4c1119414423241fda8eef0d78d4"
+    },
+    {
+      "path": "kit/part25.bin",
+      "length": 750000,
+      "sha256": "4ebde5a07c8b2c2facda7a9d82bb33c383d40e032d6b1aca950c831e5c5ca8a3",
+      "sha": "75df16594cb955178728373fd41b8b7d36ce8a10"
+    },
+    {
+      "path": "kit/part26.bin",
+      "length": 750000,
+      "sha256": "301a9b5d7f8b79662052416d8a8dc87f0f3e711861e10e075569ad6edebb8d34",
+      "sha": "62b511d88968d7e0b1032ff4c45cc336fe821ede"
+    },
+    {
+      "path": "kit/part27.bin",
+      "length": 750000,
+      "sha256": "49fa7e2682334904587e15b8811861f62f70b77a782666db2bac0aed60cd09ff",
+      "sha": "516331f18f1636695d4918c484147f26d129bf1a"
+    },
+    {
+      "path": "kit/part28.bin",
+      "length": 750000,
+      "sha256": "e5a5204461de803f15b554e093a2174a7d7362674acf57bd81aeea658647e5b8",
+      "sha": "4533d91720383192ee0d9620378731e80e5de4be"
+    },
+    {
+      "path": "kit/part29.bin",
+      "length": 699732,
+      "sha256": "7ca9abf42cc3c27218a0370c7fb7f3e1af636da05aa3afebe6467ff07564d386",
+      "sha": "819ed47179d5094102f32601457982006a756a09"
+    }
+  ]
+}
