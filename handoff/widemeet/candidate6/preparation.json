@@ -1,0 +1,97 @@
+{
+  "status": "HOLD",
+  "automatic_dispatch": false,
+  "source_repository": "audreymendomo23-netizen/FAMILLE-NAXA",
+  "branch": "qa/widemeet-native-collaboration-20261221",
+  "source_commit": "160e9c8661e642b1a5460acc09efd9ba1c57c2ba",
+  "input_count": 123,
+  "input_map_sha256": "89dabdb3753c53cc00031498fc75c4847d86d35be1d959c9683df6d7b73f7170",
+  "input_map_file": "sources.json",
+  "build": {
+    "package": "cm.naxa.widemeet",
+    "version_name": "0.1.5",
+    "version_code": 6,
+    "minimum_sdk": 26,
+    "target_sdk": 35,
+    "required_abis": [
+      "arm64-v8a",
+      "armeabi-v7a"
+    ],
+    "debuggable": false,
+    "test_only": false,
+    "gradle_flags": [
+      "-PWM_MEDIA_ENABLED=true",
+      "-PWM_CONNECT_ENABLED=true",
+      "-PWM_PUSH_ENABLED=true",
+      "-PWM_MAIL_ENABLED=true",
+      "-PWM_CHAT_MEDIA_ENABLED=true",
+      "-PWM_SUPPORT_RECOVERY_ENABLED=true",
+      "-PWM_RECOVERY_ENABLED=true",
+      "-PWM_REPORTS_ENABLED=true",
+      "-PWM_EXTERNAL_ENABLED=true",
+      "-PWM_NOTICES_ENABLED=true",
+      "-PWM_PRESENCE_ENABLED=true",
+      "-PWM_RECORDING_STORAGE_ENABLED=true",
+      "-PWM_SERIES_ENABLED=true",
+      "-PWM_MINUTES_ENABLED=true"
+    ],
+    "preflight": {
+      "type": "LAB_UNSIGNED_DESTROYED",
+      "run_id": 52401082226,
+      "job_id": 162089419823,
+      "commit": "d3f46bd32e1790c131c74a4c133f251b750f0a7a",
+      "apk_bytes": 57785866,
+      "unsigned_apk_sha256": "83cb1527d10c9af1193372a7e3222c5007ea916a1e9f7c5cc3ba6346c6de9ea2"
+    }
+  },
+  "protected_build": {
+    "repository": "kenzimayaka-glitch/NAXA",
+    "ref": "refs/heads/main",
+    "environment": "production",
+    "event": "push",
+    "template": {
+      "primary": "065000a25f151a03edee25ae872abe114655eba6",
+      "workflow": ".github/workflows/audrey-famille-widemeet-prod2.yml",
+      "sha256": "e7145fc611f9c583e8dd6b5885c9d63cbc5f3a2052e107b387bab32796f2b980",
+      "commonSha256": "cfa776a67200c37ccc97867241888a1590818b32f8db5ca52f85ed6d5f8b6c9d"
+    },
+    "require_same_run": true,
+    "steps": [
+      "build",
+      "sign",
+      "install"
+    ],
+    "active": false,
+    "one_time_transport_digest": null,
+    "approved_workflow_sha": null,
+    "run_id": null,
+    "review": {
+      "workflow": ".github/workflows/audrey-famille-widemeet-prod6.yml",
+      "commit": "c37cc97ffbe3400293bc171945ae51b3e7e3c91d",
+      "workflow_sha256": "f39089d358e9d44489b5fe5d1463c25a5c80f41a3ba667c9896dde6493412f1e",
+      "static_run_id": 52402049848,
+      "static_job_id": 162092693909,
+      "candidate_provenance_sha256": "a6dd82e00abcd21782b953baa2e3d0ae001a2da6e7a196e764f9c49472819022",
+      "public_transport_metadata_installed": false,
+      "delivery_helper_sha256": "f4f6bc430f0266269044d75c5a2afb2f2af8ed2c4c8f08db15502369ae54231a"
+    },
+    "reference_only_code4": "2c696a5d98f6175f495241795ca9593de587cee0",
+    "candidate_provenance_sha256": "a6dd82e00abcd21782b953baa2e3d0ae001a2da6e7a196e764f9c49472819022",
+    "reference_only_code5": "200a1482ed632258508aaa8b9bdb27179b951c00"
+  },
+  "verification": {
+    "previous_version_code": 3,
+    "previous_apk_sha256": "9c1cff64e49cdf4ec03751530839eb858076f847f5886178a514b24cf64cde7e",
+    "certificate_sha256": "cbdb4125a4d212c9395358eb0254c3692a7fac415b1e261bd5198d62072bd90c",
+    "file_check_sha256": "7b5f98589d7e1f985311ccbc25713bcc74ff41269d0aef4b0b4dc5cc07587e7f",
+    "signed_apk_sha256": null,
+    "signed_apk_bytes": null,
+    "updated_in_place": false,
+    "release_approved": false,
+    "auth_job": 162083645524,
+    "auth_source": "5e1151b44ac40561a01170fd613554d11573b7d8",
+    "notification_job": 162089419823,
+    "accessibility_job": 162091319049,
+    "accessibility_lab": "01ac6f24b72eb9d3001158fcf601878700336153"
+  }
+}
