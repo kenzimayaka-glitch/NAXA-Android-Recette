@@ -1,0 +1,63 @@
+name: Jobly • Kiosko 15 • archive privée hors ligne
+on:
+  push:
+    branches: ['archive/kiosko-15-prive-7557e314']
+    paths: ['.github/workflows/jobly-kiosko15-archive.yml']
+permissions:
+  contents: write
+jobs:
+  archive:
+    if: github.repository == 'kenzimayaka-glitch/NAXA-Android-Recette' && github.event.repository.private && github.event.before == '91c2379fd53071bc2527a8270dc8960339181a9e'
+    runs-on: [self-hosted, Windows, X64, android-physique]
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          path: kiosko15-package
+          fetch-depth: 1
+          persist-credentials: true
+      - name: Assembler et vérifier sans appareil et sans installation
+        working-directory: kiosko15-package
+        shell: powershell
+        run: |
+          $ErrorActionPreference = "Stop"
+          if ((git rev-parse HEAD) -ne $env:GITHUB_SHA) { throw "invalid head" }
+          $dir = 'distribution/kiosko/Kiosko-0.1.14-15-7557e314'
+          $expected = '61354df42885f3b8ef7c3be65fe25138e8a4807b7f13e7593409269e5cbe2969'
+          $exe = "$dir/Kiosko-0.1.14-15.apk"
+          $kit = "$dir/Kiosko-0.1.14-15-kit-inactif.zip"
+          $m = Get-Content -LiteralPath "$dir/payload/manifest.json" -Raw -Encoding UTF8 | ConvertFrom-Json
+          if ($m.source -ne '7557e3144488fdef7e7bc4276a1552245afab524' -or $m.sha256 -ne $expected -or $m.package -ne 'cm.naxa.kiosko' -or $m.versionCode -ne 15 -or $m.certificateSha256 -ne 'ae528795d08e6615fa1f48bf341c75afbcc107f683ada0b66fdbea38a02648de') {throw 'manifest'}
+          if ((git rev-parse "HEAD:$dir/VERIFIER.ps1") -ne 'f51b56fd8db117f8f5247f5d37acf80e1a98c603') {throw 'script'}
+          & "./$dir/VERIFIER.ps1" | Out-Null
+          if ((Get-FileHash -Algorithm SHA256 -LiteralPath $exe).Hash -ne $expected -or (Get-Item $exe).Length -ne 15113904) { throw "APK" }
+          if ((git hash-object $exe) -ne 'e446ad95bd9614072f0ca70739ce0f8875770440') { throw 'object' }
+          Add-Type -AssemblyName System.IO.Compression.FileSystem
+          $tmp = Join-Path $env:RUNNER_TEMP ("kiosko-archive-"+$env:GITHUB_RUN_ID)
+          New-Item -ItemType Directory -Path $tmp -ErrorAction Stop | Out-Null
+          try {
+            Copy-Item "$dir/payload" $tmp -Recurse
+            Copy-Item "$dir/LIRE.txt","$dir/VERIFIER.ps1" $tmp
+            [System.IO.Compression.ZipFile]::CreateFromDirectory($tmp,(Join-Path (Get-Location) $kit))
+          } finally {
+            Remove-Item -LiteralPath $tmp -Recurse -Force
+          }
+          $zip = [System.IO.Compression.ZipFile]::OpenRead((Resolve-Path $kit).Path)
+          try {
+            if ($zip.Entries.Count -ne 32) { throw 'kit count' }
+            foreach ($entry in $zip.Entries) {
+              $target = Join-Path $dir $entry.FullName
+              $hash = [System.Security.Cryptography.SHA256]::Create()
+              $stream = $entry.Open()
+              try { $digest = [BitConverter]::ToString($hash.ComputeHash($stream)).Replace('-','') } finally { $stream.Dispose(); $hash.Dispose() }
+              if ($digest -ne (Get-FileHash -LiteralPath $target -Algorithm SHA256).Hash) {throw 'kit mismatch'}
+            }
+          } finally { $zip.Dispose() }
+          Write-Host "APK_VERIFIED $expected"
+          Write-Host "KIT_VERIFIED $((Get-FileHash $kit -Algorithm SHA256).Hash)"
+          git add -f -- $exe $kit
+          if ($LASTEXITCODE -ne 0) {throw "add"}
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -m "Kiosko 15 - archive privee et kit verifie [skip ci]" -- $exe $kit
+          if ($LASTEXITCODE -ne 0) {throw "commit"}
+          git push origin "HEAD:refs/heads/archive/kiosko-15-prive-7557e314"
+          if ($LASTEXITCODE -ne 0) {throw "push"}
