@@ -1,0 +1,5 @@
+name: Kiosko 15 archive
+description: Private offline packaging only
+runs:
+  using: node20
+  main: index.js
