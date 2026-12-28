@@ -1,0 +1,35 @@
+name: "Banc Android physique - diagnostic initial"
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/diagnostic-android.yml']
+permissions: {}
+concurrency:
+  group: android-physique
+  cancel-in-progress: false
+jobs:
+  diagnostic:
+    if: github.repository == 'kenzimayaka-glitch/NAXA-Android-Recette' && github.ref == 'refs/heads/main'
+    runs-on: [self-hosted, Windows, X64, android-physique]
+    timeout-minutes: 5
+    steps:
+      - name: "Vérifier uniquement ADB et Kiosko"
+        shell: powershell
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $adb = Join-Path $env:USERPROFILE 'NAXA-ADB\platform-tools\adb.exe'
+          if (-not (Test-Path -LiteralPath $adb)) { throw 'ADB absent dans le compte Windows du runner.' }
+          $devices = @(& $adb devices | Where-Object { $_ -match '^\S+\s+device\s*$' })
+          if ($LASTEXITCODE -ne 0 -or $devices.Count -ne 1) { throw 'Un seul appareil ADB autorisé doit être connecté.' }
+          $serial = ($devices[0] -split '\s+')[0]
+          $model = (& $adb -s $serial shell getprop ro.product.model).Trim()
+          $android = (& $adb -s $serial shell getprop ro.build.version.release).Trim()
+          if ($model -ne 'BND-L21') { throw 'Appareil non prévu pour ce diagnostic.' }
+          Write-Host "Téléphone de recette : $model ; Android $android"
+          $info = & $adb -s $serial shell dumpsys package cm.naxa.kiosko
+          if ($LASTEXITCODE -ne 0) { throw 'Lecture Kiosko impossible.' }
+          $version = @($info | Select-String 'versionCode=|versionName=' | Select-Object -First 2)
+          if ($version.Count -eq 0) { Write-Host 'Kiosko non installé.' }
+          else { $version | ForEach-Object { Write-Host $_.Line.Trim() } }
+          Write-Host 'Banc : connexion ADB physique opérationnelle. Aucun APK installé, aucune donnée modifiée.'
