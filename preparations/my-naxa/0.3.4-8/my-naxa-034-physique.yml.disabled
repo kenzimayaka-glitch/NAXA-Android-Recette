@@ -1,0 +1,186 @@
+name: My NAXA - Honor 0.3.4 (8)
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/my-naxa-034-physique.yml']
+permissions:
+  contents: read
+concurrency:
+  group: android-physique
+  cancel-in-progress: false
+jobs:
+  honor:
+    if: false && github.repository == 'kenzimayaka-glitch/NAXA-Android-Recette' && github.repository_id == '1514636164' && github.ref == 'refs/heads/main' && github.event.repository.private && github.event.before == 'c4c4eb09ea57fe0c985c4038f9cf9c0683ae640f' && github.run_attempt == '1'
+    runs-on: [self-hosted, Windows, X64, android-physique]
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: 4951485f0833960e3b6f9d937cfaed1521c99edc
+          path: mn-eight-payload
+          persist-credentials: false
+          fetch-depth: 1
+          submodules: false
+          lfs: false
+      - name: Controle et installation My NAXA - Honor BND-L21
+        shell: cmd
+        env:
+          MN_RUNNER_CLASS: ${{ runner.environment }}
+        run: |
+          @echo off
+          setlocal EnableExtensions DisableDelayedExpansion
+          if not "%RUNNER_OS%"=="Windows" exit /b 1
+          if not "%RUNNER_ARCH%"=="X64" exit /b 1
+          if not "%MN_RUNNER_CLASS%"=="self-hosted" exit /b 1
+          if "%RUNNER_DEBUG%"=="1" exit /b 1
+          if defined ADB_SERVER_SOCKET exit /b 1
+          if defined ANDROID_ADB_SERVER_ADDRESS exit /b 1
+          if defined ANDROID_ADB_SERVER_PORT exit /b 1
+          set "D=%RUNNER_TEMP%\mn-eight-%GITHUB_RUN_ID%"
+          if exist "%D%" exit /b 1
+          mkdir "%D%" || exit /b 1
+          cd /d "%GITHUB_WORKSPACE%\mn-eight-payload\payload" || exit /b 1
+          certutil -hashfile release.json SHA256 | findstr /I /C:"63432dd1c14a6bfe39fc09e58b58a36e2a395e98c933aec1430455362210658b" >nul || exit /b 1
+          certutil -hashfile part00.bin SHA256 | findstr /I /C:"a893e0b457142c1ce36a099da581b8df3eeeeaaf728824a8499c4d5f56981df7" >nul || exit /b 1
+          certutil -hashfile part01.bin SHA256 | findstr /I /C:"d476048a3b6cb2b79736308420f14a9da6a95b1f692208b4a57ec1c52c2217b5" >nul || exit /b 1
+          certutil -hashfile part02.bin SHA256 | findstr /I /C:"764d1b5bc764c93f3c7ce847680f763af9acee7d68b5c71551f2e8e3298fdeef" >nul || exit /b 1
+          certutil -hashfile part03.bin SHA256 | findstr /I /C:"4ca17339c18e011757adf890cc6b51aaa2fbb09b6637823f2e26c1ccdf8740dc" >nul || exit /b 1
+          certutil -hashfile part04.bin SHA256 | findstr /I /C:"df96ceb6de950bc0fd3cb4f154e3f8b9da612f167ddb9a4d2ce4af7347f1e6a1" >nul || exit /b 1
+          certutil -hashfile part05.bin SHA256 | findstr /I /C:"ff90d6c2a35bed60cea0364179eecf7d78efb8b75e10dbe7be76f70f05a1a448" >nul || exit /b 1
+          certutil -hashfile part06.bin SHA256 | findstr /I /C:"041a07d30c3e2a0edbfe854a4f6d3f2559a505eda242ce80cde9edbdc2f06f27" >nul || exit /b 1
+          certutil -hashfile part07.bin SHA256 | findstr /I /C:"0597fcef8435b20682dc4e217eefbdbd7f03f1595b05acc9fbd3f5a1ec384073" >nul || exit /b 1
+          certutil -hashfile part08.bin SHA256 | findstr /I /C:"edc5825c5079aba2e2dff778bf8b7fa19c1f55bc8f4f235871ba9b32a39ad44c" >nul || exit /b 1
+          certutil -hashfile part09.bin SHA256 | findstr /I /C:"a5e18c3af5b17687dd9081a249deb44db22afd11c9a8d95d2ca425f217aa02b4" >nul || exit /b 1
+          certutil -hashfile part10.bin SHA256 | findstr /I /C:"31c2f6682d0eb7ae41a8af23553cc2be8c90d6e7f02cfff06e4d95d96343608e" >nul || exit /b 1
+          certutil -hashfile part11.bin SHA256 | findstr /I /C:"e30dc222d4650ce750f8b36d093e968e9630536a78bbed5c2e7797f1af942c5f" >nul || exit /b 1
+          certutil -hashfile part12.bin SHA256 | findstr /I /C:"cdcdc6e056162bc74bc1fdc85b771df8fc53c3b2385e22d9ef50686de7e8acf8" >nul || exit /b 1
+          certutil -hashfile part13.bin SHA256 | findstr /I /C:"e42ffbd6a18c3f75cdd91ab944d42e03c727e7e1b37b5cfe791673cfe6fec2d1" >nul || exit /b 1
+          certutil -hashfile part14.bin SHA256 | findstr /I /C:"1202430c3e772bc77958c03a9b1a60582c89c880db36a9196d4993c5c5fd3c0e" >nul || exit /b 1
+          certutil -hashfile part15.bin SHA256 | findstr /I /C:"4ef33c65b1d841c41733c276eb3d26dc0b99cf8b5923308982932d6f86945495" >nul || exit /b 1
+          certutil -hashfile part16.bin SHA256 | findstr /I /C:"720d5b06c718aea674623e404266fdd8283bcb757a2538d3442ad3f8e88b60b3" >nul || exit /b 1
+          certutil -hashfile part17.bin SHA256 | findstr /I /C:"ff96b9fc11653be554a7e86c551da4f17b163d51388b735ad45da01f0c4cd099" >nul || exit /b 1
+          certutil -hashfile part18.bin SHA256 | findstr /I /C:"5ff92ea1de8a9238c35e9160d8dd8082f7b551e75f1c7c39080faf1e5c7d83d6" >nul || exit /b 1
+          certutil -hashfile part19.bin SHA256 | findstr /I /C:"c31e6b5f94f11a907c1f8e4953ff2829a14e20829885c562ce47fae4a9a2d984" >nul || exit /b 1
+          certutil -hashfile part20.bin SHA256 | findstr /I /C:"9f48aee2fd76d35645a3d36533e4d24489f03ff98147382a1ec32c450c6cb9b5" >nul || exit /b 1
+          copy /b part00.bin+part01.bin+part02.bin+part03.bin+part04.bin+part05.bin+part06.bin+part07.bin+part08.bin+part09.bin+part10.bin+part11.bin+part12.bin+part13.bin+part14.bin+part15.bin+part16.bin+part17.bin+part18.bin+part19.bin+part20.bin "%D%\release.apk" >nul || exit /b 1
+          for %%I in ("%D%\release.apk") do if not "%%~zI"=="10508091" exit /b 1
+          certutil -hashfile "%D%\release.apk" SHA256 | findstr /I /C:"bc678c194a942c8cf17eee25615a69228cb32bc22716c532b51c7ac419b3ffd9" >nul || exit /b 1
+          echo MN_APK_OK code=8 version=0.3.4 bytes=10508091 sha256=bc678c194a942c8cf17eee25615a69228cb32bc22716c532b51c7ac419b3ffd9
+          echo MN_CI_PROOF 52292685910 signer=efab8f4986bb36824b4f45679ef995bdf01aa7c618e0c0ba4e960213de9206d6 minSdk=26
+          set "ADB=%USERPROFILE%\NAXA-ADB\platform-tools\adb.exe"
+          if not exist "%ADB%" exit /b 1
+          set "PKG=cm.naxa.mynaxa.nativeqa"
+          set "SERIAL="
+          call :device || exit /b 1
+          echo MN_DEVICE_OK BND-L21 API26 user0
+          set "BEFORE="
+          set "BASE="
+          "%ADB%" -s "%SERIAL%" shell pm list packages --user 0 %PKG% > "%D%\present" 2>nul || exit /b 1
+          for %%I in ("%D%\present") do if "%%~zI"=="0" exit /b 1
+          findstr /X /L /C:"package:%PKG%" "%D%\present" >nul || exit /b 1
+          call :pull || exit /b 1
+          certutil -hashfile "%D%\base.apk" SHA256 > "%D%\prior" || exit /b 1
+          findstr /I /C:"7e49832b7ce3dcc01776504f624d1e942bf0c79563937cd83ae88494879ac61c" "%D%\prior" >nul && set "BASE=6"
+          findstr /I /C:"f2ae6ba0ce06f20f827eaac8ee6a8f31704610eb761744d3d6886f1fa28d7944" "%D%\prior" >nul && set "BASE=7"
+          findstr /I /C:"bc678c194a942c8cf17eee25615a69228cb32bc22716c532b51c7ac419b3ffd9" "%D%\prior" >nul && set "BASE=8"
+          if not defined BASE exit /b 1
+          echo MN_KNOWN_BASE=%BASE%
+          call :uid || exit /b 1
+          set "BEFORE=%APPUID%"
+          "%ADB%" -s "%SERIAL%" shell pidof %PKG% >"%D%\active" 2>nul
+          for %%I in ("%D%\active") do if not "%%~zI"=="0" exit /b 1
+          if "%BASE%"=="8" goto installed
+          set "REPLACE=-r"
+          goto install
+          :install
+          call :device || exit /b 1
+          certutil -hashfile "%D%\release.apk" SHA256 | findstr /I /C:"bc678c194a942c8cf17eee25615a69228cb32bc22716c532b51c7ac419b3ffd9" >nul || exit /b 1
+          echo MN_INSTALL_BEGIN
+          "%ADB%" -s "%SERIAL%" install %REPLACE% --user 0 "%D%\release.apk" >"%D%\result" 2>&1 || goto uncertain
+          findstr /X /C:"Success" "%D%\result" >nul || goto uncertain
+          echo MN_INSTALL_SUCCESS
+          :installed
+          call :device || exit /b 1
+          call :pull || exit /b 1
+          certutil -hashfile "%D%\base.apk" SHA256 | findstr /I /C:"bc678c194a942c8cf17eee25615a69228cb32bc22716c532b51c7ac419b3ffd9" >nul || exit /b 1
+          call :uid || exit /b 1
+          if defined BEFORE if not "%BEFORE%"=="%APPUID%" exit /b 1
+          if defined BEFORE echo MN_UID_PRESERVED
+          findstr /L /C:"versionCode=8 " "%D%\state" >nul || exit /b 1
+          findstr /L /C:"versionName=0.3.4" "%D%\state" >nul || exit /b 1
+          echo MN_INSTALLED_EXACT sha256=bc678c194a942c8cf17eee25615a69228cb32bc22716c532b51c7ac419b3ffd9
+          for %%P in (INTERNET ACCESS_COARSE_LOCATION ACCESS_FINE_LOCATION) do call :permission %%P
+          call :device || exit /b 1
+          echo MN_LAUNCH
+          "%ADB%" -s "%SERIAL%" shell am start --user 0 -W -a android.intent.action.MAIN -c android.intent.category.LAUNCHER -n %PKG%/cm.naxa.mynaxa.MainActivity >"%D%\start" 2>&1 || exit /b 1
+          findstr /L /C:"Status: ok" "%D%\start" >nul || exit /b 1
+          findstr /R /C:"^WaitTime: [0-9][0-9]*" /C:"^TotalTime: [0-9][0-9]*" "%D%\start"
+          "%ADB%" -s "%SERIAL%" shell pidof %PKG% >"%D%\pid1" 2>nul || exit /b 1
+          findstr /R /X "[0-9][0-9]*" "%D%\pid1" >nul || exit /b 1
+          ping -n 6 127.0.0.1 >nul
+          call :gfx FIRST
+          ping -n 6 127.0.0.1 >nul
+          call :device || exit /b 1
+          "%ADB%" -s "%SERIAL%" shell pidof %PKG% >"%D%\pid2" 2>nul || exit /b 1
+          fc /b "%D%\pid1" "%D%\pid2" >nul || exit /b 1
+          call :gfx LAST
+          echo MN_PROCESS_STABLE_AT_SAMPLES
+          exit /b 0
+          :device
+          "%ADB%" devices >"%D%\devices" 2>nul || exit /b 1
+          set "COUNT=0"
+          set "SEEN="
+          for /f "usebackq skip=1 tokens=1,2" %%A in ("%D%\devices") do (
+            set /a COUNT+=1 >nul
+            if "%%B"=="device" set "SEEN=%%A"
+          )
+          if not "%COUNT%"=="1" exit /b 1
+          if not defined SEEN exit /b 1
+          findstr /R /B /C:"[A-Za-z0-9][A-Za-z0-9]*[ 	]device" "%D%\devices" >nul || exit /b 1
+          if defined SERIAL if not "%SERIAL%"=="%SEEN%" exit /b 1
+          set "SERIAL=%SEEN%"
+          "%ADB%" -s "%SERIAL%" shell getprop ro.product.model | findstr /X /L /C:"BND-L21" >nul || exit /b 1
+          "%ADB%" -s "%SERIAL%" shell getprop ro.build.version.sdk | findstr /X /L /C:"26" >nul || exit /b 1
+          "%ADB%" -s "%SERIAL%" shell am get-current-user | findstr /X /L /C:"0" >nul || exit /b 1
+          exit /b 0
+          :pull
+          "%ADB%" -s "%SERIAL%" shell pm path %PKG% > "%D%\paths" 2>nul || exit /b 1
+          set "APKPATH="
+          set "NUM=0"
+          for /f "usebackq tokens=1,* delims=:" %%A in ("%D%\paths") do (
+            set /a NUM+=1 >nul
+            if "%%A"=="package" set "APKPATH=%%B"
+          )
+          if not "%NUM%"=="1" exit /b 1
+          if not defined APKPATH exit /b 1
+          findstr /R /X /C:"package:/data/app/cm\.naxa\.mynaxa\.nativeqa-[a-zA-Z0-9_+=-]*/base\.apk" "%D%\paths" >nul || exit /b 1
+          if exist "%D%\base.apk" del "%D%\base.apk"
+          "%ADB%" -s "%SERIAL%" pull "%APKPATH%" "%D%\base.apk" >nul 2>&1 || exit /b 1
+          exit /b 0
+          :uid
+          "%ADB%" -s "%SERIAL%" shell dumpsys package %PKG% >"%D%\state" 2>nul || exit /b 1
+          set "APPUID="
+          for /f "tokens=1,* delims==" %%A in ('findstr /C:"userId=" "%D%\state"') do if not defined APPUID set "APPUID=%%B"
+          if not defined APPUID exit /b 1
+          exit /b 0
+          :permission
+          findstr /L /C:"android.permission.%1: granted=true" "%D%\state" >nul && (echo MN_PERMISSION_%1=true& exit /b 0)
+          findstr /L /C:"android.permission.%1: granted=false" "%D%\state" >nul && (echo MN_PERMISSION_%1=false& exit /b 0)
+          echo MN_PERMISSION_%1=unknown
+          exit /b 0
+          :gfx
+          echo MN_GFX_%1
+          "%ADB%" -s "%SERIAL%" shell dumpsys gfxinfo %PKG% 2>nul | findstr /R /C:"^Total frames rendered: [0-9]" /C:"^Janky frames: [0-9]"
+          exit /b 0
+          :uncertain
+          findstr /R /C:"INSTALL_FAILED_[A-Z_]*" "%D%\result" >nul && echo MN_ANDROID_INSTALL_REJECTED
+          echo MN_INSTALL_UNCERTAIN_CHECK_FIRST
+          exit /b 1
+      - name: Retirer les copies temporaires My NAXA
+        if: always()
+        shell: cmd
+        run: |
+          @echo off
+          if exist "%RUNNER_TEMP%\mn-eight-%GITHUB_RUN_ID%" rmdir /s /q "%RUNNER_TEMP%\mn-eight-%GITHUB_RUN_ID%"
+          if exist "%GITHUB_WORKSPACE%\mn-eight-payload\payload\part??.bin" del /q "%GITHUB_WORKSPACE%\mn-eight-payload\payload\part??.bin"
+          exit /b 0

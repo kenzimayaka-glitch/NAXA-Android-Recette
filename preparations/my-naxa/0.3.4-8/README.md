@@ -1,0 +1,3 @@
+# My NAXA 0.3.4 (8) · kit autonome inactif
+
+Payload privé 4951485f0833960e3b6f9d937cfaed1521c99edc. Recette désactivée hors des workflows. Aucun lancement autorisé par ce document. Exiger créneau central Kiosko, contrôle du parent de main et accord du pilote avant tout lancement. Honor BND-L21 API26 user 0 unique. Refuser une session personnelle ou une base inconnue. Codes 6 et 7 vérifiés par SHA avant mise à jour sans suppression. Code 8 exact déjà installé admis en contrôle seul. Vérifier le SHA après extraction, l’UID, le lancement et le processus. Ne pas modifier les paramètres, comptes, MFA ou permissions. Aucun autre appareil ou produit. Pour le tandem 360, attendre un contrat ouvert sur banc et des ordres synthétiques. Services v1 fermé.
