@@ -1,0 +1,119 @@
+{
+  "version": 1,
+  "source": "db1652e1bdcab1fe5beafa090bcac9e00329c918",
+  "run": 52381092498,
+  "job": 162021556451,
+  "scope": "Offline software emulators and synthetic accounts",
+  "order": [
+    26,
+    35
+  ],
+  "distribution": false,
+  "commercialRightsEvidence": null,
+  "independentVisualReview": false,
+  "measurements": [
+    "JIA_BUDGET 540x379 at=32",
+    "JIA_PRESENT elapsed=3895 consumed=12 submitted=41",
+    "JIA_FRAME ms=1467 submissions=13 changed=3723 palette=597",
+    "JIA_BUDGET 432x303 at=88",
+    "JU_SYNC lang=fr duration=6976.9155 last=6935 samples=112 gap=312 buffers=19 completed=true timestamps=112 maxAudioDeltaMs=120",
+    "JU_SLOT P0_P1 deferred session=true reply=true",
+    "JU_SYNC lang=en duration=8521.587 last=8375 samples=99 gap=456 buffers=16 completed=true timestamps=97 maxAudioDeltaMs=119",
+    "JU_SYNC lang=ar duration=11451.746 last=11447 samples=125 gap=432 buffers=22 completed=true timestamps=125 maxAudioDeltaMs=120",
+    "JU_SLOT P1_P0 session=true",
+    "JIA_SPEECH frames=32",
+    "JU_REDUCED stopped=true",
+    "JU_STOP role=talent revoked=true",
+    "JU_STOP role=recruiter revoked=true",
+    "JIA_BUDGET 540x379 at=54",
+    "JIA_PRESENT elapsed=3605 consumed=5 submitted=13",
+    "JIA_FRAME ms=1906 submissions=16 changed=3305 palette=557",
+    "JIA_BUDGET 432x303 at=92",
+    "JU_SYNC lang=fr duration=6976.9155 last=6935 samples=49 gap=589 buffers=13 completed=true timestamps=49 maxAudioDeltaMs=89",
+    "JU_SLOT P0_P1 deferred session=true reply=true",
+    "JU_SYNC lang=en duration=8521.587 last=8477 samples=76 gap=589 buffers=11 completed=true timestamps=73 maxAudioDeltaMs=90",
+    "JU_SYNC lang=ar duration=11451.746 last=11423 samples=66 gap=657 buffers=17 completed=true timestamps=65 maxAudioDeltaMs=89",
+    "JU_SLOT P1_P0 session=true",
+    "JIA_SPEECH frames=12",
+    "JU_REDUCED stopped=true",
+    "JU_STOP role=talent revoked=true",
+    "JU_STOP role=recruiter revoked=true"
+  ],
+  "glb": [
+    {
+      "lot": "P0",
+      "source": "JU-89b43d215644",
+      "motion": "601df182ed3b4b8c1baa99d7dc59840749d116de34ae12527c9e2b378f2af9b4",
+      "glb": "4803066d24e5af34642537c0448b7042ae6264e9c568c5895e31e9521a046b1c",
+      "bytes": 15658416,
+      "frames": 360,
+      "peaks": [
+        0.26060497712035785,
+        0.4029459821115128
+      ],
+      "rest": 0,
+      "morphs": 13,
+      "rig": "e033a6a75242d4e018d1c22b1bdaf8874f0f182a9920cf23069680c0a0290a3b",
+      "independentReview": false,
+      "releaseReady": false
+    },
+    {
+      "lot": "P1",
+      "source": "JU-5afb67a573fb",
+      "motion": "6e4e23e49cdfb8cfbbaba2ab0b0623913d2ce58867c605d4d46740c7d82bf6b1",
+      "glb": "01d525a13b77607b4f67212b2b66c94a2215bd8f9e1fbdd090890a95166bc2ee",
+      "bytes": 16669904,
+      "frames": 360,
+      "peaks": [
+        0.26060497712035785,
+        0.4029459821115128
+      ],
+      "rest": 0,
+      "morphs": 13,
+      "rig": "e033a6a75242d4e018d1c22b1bdaf8874f0f182a9920cf23069680c0a0290a3b",
+      "independentReview": false,
+      "releaseReady": false
+    }
+  ],
+  "syntheticVoice": [
+    [
+      "fr",
+      "6976.916099773242",
+      "83"
+    ],
+    [
+      "en",
+      "8521.5873015873",
+      "100"
+    ],
+    [
+      "ar",
+      "11451.746031746032",
+      "119"
+    ]
+  ],
+  "checks": [
+    "connected",
+    "employer",
+    "revokeVoice",
+    "connected",
+    "employer",
+    "revokeVoice"
+  ],
+  "ok": 6,
+  "renderEvidence": [
+    "JU_COLLAR LAB_Torso 1.1071 0.105",
+    "JU_COLLAR LAB_Shirt 0.2429 0.105",
+    "JU_ALIGNMENT {\"hair\": [1.3696259234195352, 0.8821712894675837, 1.4901491627357764], \"frames\": [0.6285885983564873, 0.029000000162981432, 0.25421293033218306], \"rims\": 2}",
+    "JIA_RUNTIME_GATE {\"structure\":[],\"visibleMotionQualified\":true,\"privateDraftSha256\":\"d110e26fccb75096553c02715748b71f8f1d620fe92ec9b4d1896fc7ce1d5381\",\"releaseReady\":false}",
+    "JU_MOTION P0 1140 601df182ed3b4b8c1baa99d7dc59840749d116de34ae12527c9e2b378f2af9b4",
+    "JU_MOTION P1 1140 6e4e23e49cdfb8cfbbaba2ab0b0623913d2ce58867c605d4d46740c7d82bf6b1",
+    "JU_REVIEW P0 {\"-15\": {\"smile\": 0.001728, \"turn\": 0.033951}, \"0\": {\"smile\": 0.001975, \"turn\": 0.0, \"gesture\": 0.024115}, \"15\": {\"smile\": 0.001687, \"turn\": 0.033086}}",
+    "JU_REVIEW P1 {\"-15\": {\"smile\": 0.002222, \"turn\": 0.03321}, \"0\": {\"smile\": 0.002305, \"turn\": 0.0, \"gesture\": 0.021646}, \"15\": {\"smile\": 0.002387, \"turn\": 0.031893}}",
+    "JU_LOOK_DELTA 0.101235",
+    "JU_COMPARISON P0 reference True detected 0 of 6 [null, null, null, null, null, null] review=false",
+    "JU_COMPARISON P1 reference True detected 4 of 6 [0.0539, null, 0.0499, null, 0.1031, 0.1076] review=false",
+    "JU_REPORT 627c19eea7659ae14edef6bf655d554994adf674d9d142d3b0594a020f0c15a8"
+  ],
+  "status": "PASS_DEVICE_EMULATION_ONLY"
+}

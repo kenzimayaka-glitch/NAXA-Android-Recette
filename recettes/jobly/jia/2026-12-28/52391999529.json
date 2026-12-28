@@ -1,0 +1,111 @@
+{
+  "version": 1,
+  "source": "e170734d5a1b96ec2a657c88d9a8af817e2cc90e",
+  "run": 52391999529,
+  "job": 162058645896,
+  "scope": "Offline software emulators and synthetic accounts",
+  "order": [
+    26,
+    35
+  ],
+  "distribution": false,
+  "commercialRightsEvidence": null,
+  "independentVisualReview": false,
+  "measurements": [
+    "JU_PSS tag=before_load totalKiB=56099 nativeKiB=12057 javaKiB=16619 graphicsKiB=0",
+    "JU_PSS tag=ready_load totalKiB=117764 nativeKiB=66488 javaKiB=16784 graphicsKiB=0",
+    "JU_MOUNT tag=load ms=6685 peakSampleKiB=168043",
+    "JU_PSS tag=before_load totalKiB=148330 nativeKiB=16148 javaKiB=18923 graphicsKiB=0",
+    "JU_PSS tag=ready_load totalKiB=217675 nativeKiB=68598 javaKiB=34403 graphicsKiB=0",
+    "JU_MOUNT tag=load ms=7186 peakSampleKiB=228729",
+    "JIA_BUDGET 540x345 at=121",
+    "JU_PSS tag=before_change totalKiB=218548 nativeKiB=68637 javaKiB=35107 graphicsKiB=0",
+    "JIA_BUDGET 432x276 at=157",
+    "JIA_BUDGET 432x276 at=0",
+    "JU_RESIZE look=P1 old=1080x690 buffer=432x276",
+    "JU_PSS tag=ready_change totalKiB=204788 nativeKiB=69428 javaKiB=19703 graphicsKiB=0",
+    "JU_MOUNT tag=change ms=5972 peakSampleKiB=231092",
+    "JU_RATE look=P1 ms=3601 submissions=25 timestamps=8",
+    "JU_VIEWPORT look=P1 actual=432x276 target=432x276",
+    "JU_ONSET look=P1 pcmMs=0 driveMs=22 sampleMs=5281..5757 noise=17 delta=125 dimensions=432x276",
+    "JU_PSS tag=after_exit_P1 totalKiB=174891 nativeKiB=21585 javaKiB=34347 graphicsKiB=0",
+    "JU_RELEASE look=P1 detached=true stopped=true"
+  ],
+  "glb": [
+    {
+      "lot": "P0",
+      "source": "JU-89b43d215644",
+      "motion": "0ad1d41053c18513c48623d060f3a8204bc161de0c1f868e0a01c09840cb7529",
+      "glb": "ac4960b55ea060dd1dfa06030d8099f76dc4ee80584151cc3cdcaf8623142b96",
+      "bytes": 15052648,
+      "frames": 360,
+      "peaks": [
+        0.26060497712035785,
+        0.4029459821115128
+      ],
+      "rest": 0,
+      "morphs": 13,
+      "rig": "e033a6a75242d4e018d1c22b1bdaf8874f0f182a9920cf23069680c0a0290a3b",
+      "independentReview": false,
+      "releaseReady": false
+    },
+    {
+      "lot": "P1",
+      "source": "JU-5afb67a573fb",
+      "motion": "e5086dd2f4dae36e540354f177239f3f8f0bd86364c65cc8a35c105075b66297",
+      "glb": "5d188d7057ceff213f22ae883abb3c4cfe1b2356a571947b994a1bfd53048c6d",
+      "bytes": 15666200,
+      "frames": 360,
+      "peaks": [
+        0.26060497712035785,
+        0.4029459821115128
+      ],
+      "rest": 0,
+      "morphs": 13,
+      "rig": "e033a6a75242d4e018d1c22b1bdaf8874f0f182a9920cf23069680c0a0290a3b",
+      "independentReview": false,
+      "releaseReady": false
+    }
+  ],
+  "syntheticVoice": [
+    [
+      "fr",
+      "6976.916099773242",
+      "83"
+    ],
+    [
+      "en",
+      "8521.5873015873",
+      "100"
+    ],
+    [
+      "ar",
+      "8510.249433106575",
+      "89"
+    ]
+  ],
+  "checks": [
+    "p1SurfaceAfterChange",
+    "p1SurfaceAfterChange"
+  ],
+  "ok": 1,
+  "renderEvidence": [
+    "JU_COLLAR LAB_Torso 1.1071 0.105",
+    "JU_COLLAR LAB_Shirt 0.2429 0.105",
+    "JU_ALIGNMENT {\"hair\": [1.3696259234195352, 0.8821712894675837, 1.4901491627357764], \"frames\": [0.6285885983564873, 0.029000000162981432, 0.25421293033218306], \"rims\": 2}",
+    "JIA_RUNTIME_GATE {\"structure\":[],\"visibleMotionQualified\":true,\"privateDraftSha256\":\"6f31f08cc88ea490d66629e734e4eb537b0de96d79d9933e3e73f61ebcde07df\",\"releaseReady\":false}",
+    "JU_MOTION P0 1140 0ad1d41053c18513c48623d060f3a8204bc161de0c1f868e0a01c09840cb7529",
+    "JU_MOTION P1 1140 e5086dd2f4dae36e540354f177239f3f8f0bd86364c65cc8a35c105075b66297",
+    "JU_FIT 0 179086 faceUnchanged=true",
+    "JU_WELD_HOLD 0 originalRestored",
+    "JU_WELD 0 179086 179086 68064 boundsAndFacesStable=true",
+    "JU_TEXTURE 0 [[1024, 1024], [1024, 1024], [2048, 2048]]",
+    "JU_REIMPORT P0 188680 [[1024, 1024], [1024, 1024], [2048, 2048]]",
+    "JU_FIT 1 179086 faceUnchanged=true",
+    "JU_WELD_HOLD 1 originalRestored",
+    "JU_WELD 1 179086 179086 68064 boundsAndFacesStable=true",
+    "JU_TEXTURE 1 [[1024, 1024], [1024, 1024], [2048, 2048]]",
+    "JU_REIMPORT P1 202125 [[1024, 1024], [1024, 1024], [2048, 2048]]"
+  ],
+  "status": "API 35 passed; 26 timed out waiting for automatic reduction from P0; no P1 measure for 26"
+}

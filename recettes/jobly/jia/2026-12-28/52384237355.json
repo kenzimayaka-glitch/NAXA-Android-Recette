@@ -1,0 +1,70 @@
+{
+  "version": 1,
+  "source": "c4d4603b6a733b254beedb8cd95ee692f3caaaa4",
+  "run": 52384237355,
+  "job": 162032281150,
+  "scope": "Offline software emulators and synthetic accounts",
+  "order": [],
+  "distribution": false,
+  "commercialRightsEvidence": null,
+  "independentVisualReview": false,
+  "measurements": [],
+  "glb": [
+    {
+      "lot": "P0",
+      "source": "JU-89b43d215644",
+      "motion": "ba4fc6e4b3708dc5bd7c5d6ff47d9b1b3c9ddc7d2c4fffb99ca84f91671b56e8",
+      "glb": "ad43f73e1da3c73f5a91590a83c9d58c5d1d9d8d8e76eeeb94d250f63256091e",
+      "bytes": 16061760,
+      "frames": 360,
+      "peaks": [
+        0.26060497712035785,
+        0.4029459821115128
+      ],
+      "rest": 0,
+      "morphs": 13,
+      "rig": "e033a6a75242d4e018d1c22b1bdaf8874f0f182a9920cf23069680c0a0290a3b",
+      "independentReview": false,
+      "releaseReady": false
+    },
+    {
+      "lot": "P1",
+      "source": "JU-5afb67a573fb",
+      "motion": "50c843b480d69846d6b16aed43ef3cf1cabb4459acc12745dc632c79e671f33c",
+      "glb": "ddf4e159406838ea321cb8cbbfddf3b3fef3b7ce3af37cadc78a7b3c90eba4a2",
+      "bytes": 16675316,
+      "frames": 360,
+      "peaks": [
+        0.26060497712035785,
+        0.4029459821115128
+      ],
+      "rest": 0,
+      "morphs": 13,
+      "rig": "e033a6a75242d4e018d1c22b1bdaf8874f0f182a9920cf23069680c0a0290a3b",
+      "independentReview": false,
+      "releaseReady": false
+    }
+  ],
+  "syntheticVoice": [],
+  "checks": [],
+  "ok": 0,
+  "renderEvidence": [
+    "JU_COLLAR LAB_Torso 1.1071 0.105",
+    "JU_COLLAR LAB_Shirt 0.2429 0.105",
+    "JU_ALIGNMENT {\"hair\": [1.3696259234195352, 0.8821712894675837, 1.4901491627357764], \"frames\": [0.6285885983564873, 0.029000000162981432, 0.25421293033218306], \"rims\": 2}",
+    "JIA_RUNTIME_GATE {\"structure\":[],\"visibleMotionQualified\":true,\"privateDraftSha256\":\"869562b5e5f35127b47c7789effe7cee79ffe6cb1613f5c1b74ca177dd381297\",\"releaseReady\":false}",
+    "JU_MOTION P0 1140 ba4fc6e4b3708dc5bd7c5d6ff47d9b1b3c9ddc7d2c4fffb99ca84f91671b56e8",
+    "JU_MOTION P1 1140 50c843b480d69846d6b16aed43ef3cf1cabb4459acc12745dc632c79e671f33c",
+    "JU_REVIEW P0 {\"-15\": {\"smile\": 0.002016, \"turn\": 0.034938}, \"0\": {\"smile\": 0.00214, \"turn\": 0.0, \"gesture\": 0.024074}, \"15\": {\"smile\": 0.002099, \"turn\": 0.033745}}",
+    "JU_REVIEW P1 {\"-15\": {\"smile\": 0.00214, \"turn\": 0.033169}, \"0\": {\"smile\": 0.002263, \"turn\": 0.0, \"gesture\": 0.021646}, \"15\": {\"smile\": 0.002305, \"turn\": 0.031975}}",
+    "JU_LOOK_DELTA 0.102305",
+    "JU_COMPARISON P0 reference True detected 3 of 6 [null, null, 0.0621, null, 0.0333, 0.0411] review=false",
+    "JU_COMPARISON P1 reference True detected 4 of 6 [0.0547, null, 0.0492, null, 0.108, 0.1195] review=false",
+    "JU_REPORT 8d5b2ad70f4aeedcacbb6a6cac26055f069fbb629d05f1cc4fad88acc2ee5efd",
+    "JU_FIT 0 179086 faceUnchanged=true",
+    "JU_FIT 1 179086 faceUnchanged=true",
+    "JU_DETAIL P0 [0.0475, 0.0759, 0.0432, 0.0446, 0.051, 0.0165] dark [null, null, null, null, null, null]",
+    "JU_DETAIL P1 [0.0742, 0.0856, 0.091, 0.1175, 0.0947, 0.1052] dark [0.0386, null, 0.0703, 0.0691, 0.0998, 0.1117]"
+  ],
+  "status": "BLENDER_ONLY_NOT_RELEASE_APPROVED"
+}

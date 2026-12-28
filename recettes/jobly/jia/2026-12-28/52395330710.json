@@ -1,0 +1,105 @@
+{
+  "version": 1,
+  "source": "132c8a4df98d3d9e68476ae08a3360f6e67823cc",
+  "run": 52395330710,
+  "job": 162069964438,
+  "scope": "Offline software emulators and synthetic accounts",
+  "order": [
+    26
+  ],
+  "distribution": false,
+  "commercialRightsEvidence": null,
+  "independentVisualReview": false,
+  "measurements": [
+    "JU_PSS tag=before_load totalKiB=56314 nativeKiB=12032 javaKiB=16632 graphicsKiB=0",
+    "JU_PSS tag=ready_load totalKiB=117728 nativeKiB=66483 javaKiB=16720 graphicsKiB=0",
+    "JU_MOUNT tag=load ms=4157 peakSampleKiB=169162",
+    "JIA_BUDGET 432x276 at=55",
+    "JU_PSS tag=before_change totalKiB=118273 nativeKiB=66463 javaKiB=17232 graphicsKiB=0",
+    "JIA_BUDGET 432x276 at=0",
+    "JU_RESIZE look=P1 old=1080x690 buffer=432x276",
+    "JU_PSS tag=ready_change totalKiB=123041 nativeKiB=67566 javaKiB=17201 graphicsKiB=0",
+    "JU_MOUNT tag=change ms=3326 peakSampleKiB=174960",
+    "JU_RATE look=P1 ms=3600 submissions=44 timestamps=19",
+    "JU_VIEWPORT look=P1 actual=432x276 target=432x276",
+    "JU_ONSET look=P1 pcmMs=0 driveMs=47 sampleMs=431..455 noise=11 delta=190 dimensions=432x276",
+    "JU_PSS tag=after_exit_P1 totalKiB=107655 nativeKiB=17204 javaKiB=21599 graphicsKiB=0",
+    "JU_RELEASE look=P1 detached=true stopped=true"
+  ],
+  "glb": [
+    {
+      "lot": "P0",
+      "source": "JU-89b43d215644",
+      "motion": "0e7956a59b00894f9e0ebb4c05b0306e239822327dcfe545636a8b77d4db8e33",
+      "glb": "8043fc4530f9900fcf32b49a075a9f21b15472b8e71471889cc4e5d47bfafd85",
+      "bytes": 15052648,
+      "frames": 360,
+      "peaks": [
+        0.26060497712035785,
+        0.4029459821115128
+      ],
+      "rest": 0,
+      "morphs": 13,
+      "rig": "e033a6a75242d4e018d1c22b1bdaf8874f0f182a9920cf23069680c0a0290a3b",
+      "independentReview": false,
+      "releaseReady": false
+    },
+    {
+      "lot": "P1",
+      "source": "JU-5afb67a573fb",
+      "motion": "e0d132eecfe79fba39f4f0f47ada90e596b7977d40342ad62bb0ef5af1fdc34a",
+      "glb": "8c61791fc91b2b3aa554a04dfe62e07b0f9467c3287a504902bd0464c4cda345",
+      "bytes": 15666204,
+      "frames": 360,
+      "peaks": [
+        0.26060497712035785,
+        0.4029459821115128
+      ],
+      "rest": 0,
+      "morphs": 13,
+      "rig": "e033a6a75242d4e018d1c22b1bdaf8874f0f182a9920cf23069680c0a0290a3b",
+      "independentReview": false,
+      "releaseReady": false
+    }
+  ],
+  "syntheticVoice": [
+    [
+      "fr",
+      "6976.916099773242",
+      "83"
+    ],
+    [
+      "en",
+      "8521.5873015873",
+      "100"
+    ],
+    [
+      "ar",
+      "8510.249433106575",
+      "89"
+    ]
+  ],
+  "checks": [
+    "p1SurfaceAfterChange"
+  ],
+  "ok": 1,
+  "renderEvidence": [
+    "JU_COLLAR LAB_Torso 1.1071 0.105",
+    "JU_COLLAR LAB_Shirt 0.2429 0.105",
+    "JU_ALIGNMENT {\"hair\": [1.3696259234195352, 0.8821712894675837, 1.4901491627357764], \"frames\": [0.6285885983564873, 0.029000000162981432, 0.25421293033218306], \"rims\": 2}",
+    "JIA_RUNTIME_GATE {\"structure\":[],\"visibleMotionQualified\":true,\"privateDraftSha256\":\"682e2676666973239666cd45bbc00d7d0c78ceefa5cc1a1a2a478cfbda61ebeb\",\"releaseReady\":false}",
+    "JU_MOTION P0 1140 0e7956a59b00894f9e0ebb4c05b0306e239822327dcfe545636a8b77d4db8e33",
+    "JU_MOTION P1 1140 e0d132eecfe79fba39f4f0f47ada90e596b7977d40342ad62bb0ef5af1fdc34a",
+    "JU_FIT 0 179086 faceUnchanged=true",
+    "JU_WELD_HOLD 0 originalRestored",
+    "JU_WELD 0 179086 179086 68064 boundsAndFacesStable=true",
+    "JU_TEXTURE 0 [[1024, 1024], [1024, 1024], [2048, 2048]]",
+    "JU_REIMPORT P0 188680 [[1024, 1024], [1024, 1024], [2048, 2048]]",
+    "JU_FIT 1 179086 faceUnchanged=true",
+    "JU_WELD_HOLD 1 originalRestored",
+    "JU_WELD 1 179086 179086 68064 boundsAndFacesStable=true",
+    "JU_TEXTURE 1 [[1024, 1024], [1024, 1024], [2048, 2048]]",
+    "JU_REIMPORT P1 202125 [[1024, 1024], [1024, 1024], [2048, 2048]]"
+  ],
+  "status": "API 26. Redimensionnement transmis explicitement sur banc, mouvement de surface détecté. Latence physique non mesurée."
+}

@@ -1,0 +1,119 @@
+{
+  "version": 1,
+  "source": "20b16e3dd70e05e60c309b1d157aa762477e0222",
+  "run": 52383153580,
+  "job": 162028581544,
+  "scope": "Offline software emulators and synthetic accounts",
+  "order": [
+    26,
+    35
+  ],
+  "distribution": false,
+  "commercialRightsEvidence": null,
+  "independentVisualReview": false,
+  "measurements": [
+    "JIA_PRESENT elapsed=3842 consumed=11 submitted=40",
+    "JIA_FRAME ms=1356 submissions=13 changed=3567 palette=472",
+    "JIA_BUDGET 540x379 at=107",
+    "JIA_BUDGET 432x303 at=123",
+    "JU_SYNC lang=fr duration=6976.9155 last=6959 samples=119 gap=216 buffers=25 completed=true timestamps=119 maxAudioDeltaMs=92",
+    "JIA_BUDGET 432x303 at=0",
+    "JU_BUDGET inherited=432",
+    "JU_SLOT P0_P1 deferred session=true reply=true",
+    "JU_SYNC lang=en duration=8521.587 last=8471 samples=94 gap=312 buffers=25 completed=true timestamps=91 maxAudioDeltaMs=92",
+    "JU_SYNC lang=ar duration=8510.25 last=8399 samples=84 gap=288 buffers=27 completed=true timestamps=83 maxAudioDeltaMs=85",
+    "JIA_BUDGET 432x303 at=0",
+    "JU_SLOT P1_P0 session=true",
+    "JIA_SPEECH frames=26",
+    "JU_REDUCED stopped=true",
+    "JIA_PRESENT elapsed=3673 consumed=7 submitted=20",
+    "JIA_FRAME ms=1609 submissions=8 changed=3266 palette=487",
+    "JIA_BUDGET 540x379 at=63",
+    "JIA_BUDGET 432x303 at=82",
+    "JU_SYNC lang=fr duration=6976.9155 last=6799 samples=67 gap=294 buffers=22 completed=true timestamps=67 maxAudioDeltaMs=90",
+    "JIA_BUDGET 432x303 at=0",
+    "JU_BUDGET inherited=432",
+    "JU_SLOT P0_P1 deferred session=true reply=true",
+    "JU_SYNC lang=en duration=8521.587 last=8250 samples=70 gap=430 buffers=19 completed=true timestamps=68 maxAudioDeltaMs=88",
+    "JU_SYNC lang=ar duration=8510.25 last=8386 samples=55 gap=680 buffers=19 completed=true timestamps=55 maxAudioDeltaMs=89",
+    "JIA_BUDGET 432x303 at=0",
+    "JU_SLOT P1_P0 session=true",
+    "JIA_SPEECH frames=9",
+    "JU_REDUCED stopped=true"
+  ],
+  "glb": [
+    {
+      "lot": "P0",
+      "source": "JU-89b43d215644",
+      "motion": "d2a75321f8bc2f3fdf65239b8d492922bbb5520d58ed515a430ce039a3cae291",
+      "glb": "1b41e7fcace3af2df85de2f8590957efc50ae7ddd81610447a00f3dda1516495",
+      "bytes": 15658316,
+      "frames": 360,
+      "peaks": [
+        0.26060497712035785,
+        0.4029459821115128
+      ],
+      "rest": 0,
+      "morphs": 13,
+      "rig": "e033a6a75242d4e018d1c22b1bdaf8874f0f182a9920cf23069680c0a0290a3b",
+      "independentReview": false,
+      "releaseReady": false
+    },
+    {
+      "lot": "P1",
+      "source": "JU-5afb67a573fb",
+      "motion": "bb3c9aad057e2b0e8b1e62716bd5a22c9a23c4072118bf06f26f1a6ae700924d",
+      "glb": "a17ebe4fe88c351a1d11fbdee09262a1279d36fbc9b2d44e23a739c9606d4e49",
+      "bytes": 16669808,
+      "frames": 360,
+      "peaks": [
+        0.26060497712035785,
+        0.4029459821115128
+      ],
+      "rest": 0,
+      "morphs": 13,
+      "rig": "e033a6a75242d4e018d1c22b1bdaf8874f0f182a9920cf23069680c0a0290a3b",
+      "independentReview": false,
+      "releaseReady": false
+    }
+  ],
+  "syntheticVoice": [
+    [
+      "fr",
+      "6976.916099773242",
+      "83"
+    ],
+    [
+      "en",
+      "8521.5873015873",
+      "100"
+    ],
+    [
+      "ar",
+      "8510.249433106575",
+      "89"
+    ]
+  ],
+  "checks": [
+    "connected",
+    "budgetAndOnset",
+    "connected",
+    "budgetAndOnset"
+  ],
+  "ok": 2,
+  "renderEvidence": [
+    "JU_COLLAR LAB_Torso 1.1071 0.105",
+    "JU_COLLAR LAB_Shirt 0.2429 0.105",
+    "JU_ALIGNMENT {\"hair\": [1.3696259234195352, 0.8821712894675837, 1.4901491627357764], \"frames\": [0.6285885983564873, 0.029000000162981432, 0.25421293033218306], \"rims\": 2}",
+    "JIA_RUNTIME_GATE {\"structure\":[],\"visibleMotionQualified\":true,\"privateDraftSha256\":\"e54295296587ee11503b2c8d0398d8bb3971706f6d75d6f2cadc3f74b178fc9b\",\"releaseReady\":false}",
+    "JU_MOTION P0 1140 d2a75321f8bc2f3fdf65239b8d492922bbb5520d58ed515a430ce039a3cae291",
+    "JU_MOTION P1 1140 bb3c9aad057e2b0e8b1e62716bd5a22c9a23c4072118bf06f26f1a6ae700924d",
+    "JU_REVIEW P0 {\"-15\": {\"smile\": 0.001728, \"turn\": 0.033951}, \"0\": {\"smile\": 0.001975, \"turn\": 0.0, \"gesture\": 0.024115}, \"15\": {\"smile\": 0.001687, \"turn\": 0.033086}}",
+    "JU_REVIEW P1 {\"-15\": {\"smile\": 0.002222, \"turn\": 0.03321}, \"0\": {\"smile\": 0.002305, \"turn\": 0.0, \"gesture\": 0.021646}, \"15\": {\"smile\": 0.002387, \"turn\": 0.031893}}",
+    "JU_LOOK_DELTA 0.101235",
+    "JU_COMPARISON P0 reference True detected 0 of 6 [null, null, null, null, null, null] review=false",
+    "JU_COMPARISON P1 reference True detected 4 of 6 [0.0539, null, 0.0499, null, 0.1031, 0.1076] review=false",
+    "JU_REPORT 61959fcddf1e5288029737f90f10b90c9ac4a77f1ff50ca2ed3ebb66879cb005"
+  ],
+  "status": "FAILED_COMPOSE_TEST_CLOCK_MOUNT_BOTH"
+}

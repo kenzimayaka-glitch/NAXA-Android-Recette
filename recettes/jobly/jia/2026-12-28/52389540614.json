@@ -1,0 +1,102 @@
+{
+  "version": 1,
+  "source": "029c6fc7d66757a81af25a2a1fff3ebde6ad05dd",
+  "run": 52389540614,
+  "job": 162050322722,
+  "scope": "Offline software emulators and synthetic accounts",
+  "order": [
+    35
+  ],
+  "distribution": false,
+  "commercialRightsEvidence": null,
+  "independentVisualReview": false,
+  "measurements": [
+    "JU_PSS tag=before_load totalKiB=142696 nativeKiB=16134 javaKiB=19627 graphicsKiB=0",
+    "JIA_BUDGET 540x345 at=36",
+    "JU_PSS tag=ready_load totalKiB=218203 nativeKiB=68586 javaKiB=35075 graphicsKiB=0",
+    "JU_MOUNT tag=load ms=5724 peakSampleKiB=228350",
+    "JU_PSS tag=before_change totalKiB=218309 nativeKiB=68586 javaKiB=35107 graphicsKiB=0",
+    "JIA_BUDGET 432x276 at=52",
+    "JIA_BUDGET 432x276 at=0",
+    "JU_PSS tag=ready_change totalKiB=204676 nativeKiB=69390 javaKiB=19699 graphicsKiB=0",
+    "JU_MOUNT tag=change ms=4817 peakSampleKiB=231164",
+    "JU_RATE look=P1 ms=3600 submissions=20 timestamps=7",
+    "JU_ONSET look=P1 pcmMs=0 driveMs=453 sampleMs=-1..-1 noise=2 delta=2 dimensions=432x276"
+  ],
+  "glb": [
+    {
+      "lot": "P0",
+      "source": "JU-89b43d215644",
+      "motion": "97af4d7c188c794862185ebb66539391a3f2db08531f174bde6f6de02d773703",
+      "glb": "55f4cb89551c5035f2d4b93f8d8b4aadad51cbfc593b11a18e2301847de97a9c",
+      "bytes": 15052648,
+      "frames": 360,
+      "peaks": [
+        0.26060497712035785,
+        0.4029459821115128
+      ],
+      "rest": 0,
+      "morphs": 13,
+      "rig": "e033a6a75242d4e018d1c22b1bdaf8874f0f182a9920cf23069680c0a0290a3b",
+      "independentReview": false,
+      "releaseReady": false
+    },
+    {
+      "lot": "P1",
+      "source": "JU-5afb67a573fb",
+      "motion": "c5759586818f12b38cb4e656add201123a40de489f290d3a7072c417a3473f49",
+      "glb": "df109d6e6bfb1b55c7fa5c2ffaf181ae7d458cbb69550744cf9ee6c935faae6d",
+      "bytes": 15666204,
+      "frames": 360,
+      "peaks": [
+        0.26060497712035785,
+        0.4029459821115128
+      ],
+      "rest": 0,
+      "morphs": 13,
+      "rig": "e033a6a75242d4e018d1c22b1bdaf8874f0f182a9920cf23069680c0a0290a3b",
+      "independentReview": false,
+      "releaseReady": false
+    }
+  ],
+  "syntheticVoice": [
+    [
+      "fr",
+      "6976.916099773242",
+      "83"
+    ],
+    [
+      "en",
+      "8521.5873015873",
+      "100"
+    ],
+    [
+      "ar",
+      "8510.249433106575",
+      "89"
+    ]
+  ],
+  "checks": [
+    "p1SurfaceAfterChange"
+  ],
+  "ok": 0,
+  "renderEvidence": [
+    "JU_COLLAR LAB_Torso 1.1071 0.105",
+    "JU_COLLAR LAB_Shirt 0.2429 0.105",
+    "JU_ALIGNMENT {\"hair\": [1.3696259234195352, 0.8821712894675837, 1.4901491627357764], \"frames\": [0.6285885983564873, 0.029000000162981432, 0.25421293033218306], \"rims\": 2}",
+    "JIA_RUNTIME_GATE {\"structure\":[],\"visibleMotionQualified\":true,\"privateDraftSha256\":\"90404183132d8ea9581d4599beb111a85c6271028a8244f60b01831fe87ec1ea\",\"releaseReady\":false}",
+    "JU_MOTION P0 1140 97af4d7c188c794862185ebb66539391a3f2db08531f174bde6f6de02d773703",
+    "JU_MOTION P1 1140 c5759586818f12b38cb4e656add201123a40de489f290d3a7072c417a3473f49",
+    "JU_FIT 0 179086 faceUnchanged=true",
+    "JU_WELD_HOLD 0 originalRestored",
+    "JU_WELD 0 179086 179086 68064 boundsAndFacesStable=true",
+    "JU_TEXTURE 0 [[1024, 1024], [1024, 1024], [2048, 2048]]",
+    "JU_REIMPORT P0 188680 [[1024, 1024], [1024, 1024], [2048, 2048]]",
+    "JU_FIT 1 179086 faceUnchanged=true",
+    "JU_WELD_HOLD 1 originalRestored",
+    "JU_WELD 1 179086 179086 68064 boundsAndFacesStable=true",
+    "JU_TEXTURE 1 [[1024, 1024], [1024, 1024], [2048, 2048]]",
+    "JU_REIMPORT P1 202125 [[1024, 1024], [1024, 1024], [2048, 2048]]"
+  ],
+  "status": "FAILED P1 API 35 on 432x276, no measured motion above noise after rotation"
+}
