@@ -1,0 +1,4 @@
+*.bin binary
+*.json text eol=lf
+*.cjs text eol=lf
+*.yml text eol=lf

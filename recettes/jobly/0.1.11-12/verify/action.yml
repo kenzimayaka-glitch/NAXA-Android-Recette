@@ -1,0 +1,5 @@
+name: Jobly 12 offline verification
+description: Local bytes and identity only
+runs:
+  using: node24
+  main: index.cjs
