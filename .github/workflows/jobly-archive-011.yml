@@ -7,7 +7,7 @@ permissions:
   contents: write
 jobs:
   transfer:
-    if: github.repository_id == '1514636164' && github.repository == 'kenzimayaka-glitch/NAXA-Android-Recette' && github.event.repository.private == true && github.event_name == 'push' && github.actor == 'kenzimayaka-glitch' && github.run_attempt == 1 && github.event.before == 'a987c7aa5cdcfe7e60e0f8fbaaff46309fc43ea9'
+    if: github.repository_id == '1514636164' && github.repository == 'kenzimayaka-glitch/NAXA-Android-Recette' && github.event.repository.private == true && github.event_name == 'push' && github.actor == 'kenzimayaka-glitch' && github.run_attempt == 1 && github.event.before == '20694495a05fb0bc76a5998df3061308e24f7f18'
     runs-on: [self-hosted, Windows, X64, android-physique]
     timeout-minutes: 15
     steps:

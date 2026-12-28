@@ -191,10 +191,10 @@ function manifest(bytes) {
     const len=u(i+4);
     requireTrue(len>=8 && i+len<=xml.length);
     if(h(i)===1){
-      const utf8=!!(u(i+16)&256);
+      const pool=i,utf8=!!(u(pool+16)&256);
       str=index=>{
-        requireTrue(index<u(i+8));
-        let q=i+u(i+20)+u(i+h(i+2)+index*4);
+        requireTrue(index<u(pool+8));
+        let q=pool+u(pool+20)+u(pool+h(pool+2)+index*4);
         if(utf8){
           const length=()=>{let a=xml[q++];return a&128?((a&127)<<8)|xml[q++]:a};
           length();const n=length();return xml.toString('utf8',q,q+n);
@@ -249,7 +249,7 @@ async function check() {
     const screen=ready();
     stage='reconstitution hors ligne contrôlée';
     const src=path.join(__dirname,'check.cjs');
-    requireTrue(sha(fs.readFileSync(src))==='add448b1bbe10d241c43c80b489237d6735f5f8a160e64fe6fd68961f1c951e3');
+    requireTrue(sha(fs.readFileSync(src))==='3b96009b223908ccee068fd0bf77ba3482090f2aa137fae80d5dbd2489493645');
     const data=require(src).read();
     stage='vérification du paquet, de la signature et du manifeste';
     verify(data,11);

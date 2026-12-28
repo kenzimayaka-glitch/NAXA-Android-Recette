@@ -86,10 +86,10 @@ function manifest(bytes) {
     const len=u(i+4);
     requireTrue(len>=8 && i+len<=xml.length);
     if(h(i)===1){
-      const utf8=!!(u(i+16)&256);
+      const pool=i,utf8=!!(u(pool+16)&256);
       str=index=>{
-        requireTrue(index<u(i+8));
-        let q=i+u(i+20)+u(i+h(i+2)+index*4);
+        requireTrue(index<u(pool+8));
+        let q=pool+u(pool+20)+u(pool+h(pool+2)+index*4);
         if(utf8){
           const length=()=>{let a=xml[q++];return a&128?((a&127)<<8)|xml[q++]:a};
           length();const n=length();return xml.toString('utf8',q,q+n);
