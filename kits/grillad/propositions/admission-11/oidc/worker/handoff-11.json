@@ -1,0 +1,162 @@
+{
+  "schema": "grillad.handoff.review/1",
+  "activation": false,
+  "commercial": false,
+  "dispatch": false,
+  "lab_kit": "7d615aaf6b39763bc7296eea4fda7c01ce210542",
+  "version_name": "1.0.4",
+  "version_code": 11,
+  "package": "cm.naxa.grillad",
+  "source": {
+    "repository": "audreymendomo23-netizen/FAMILLE-NAXA",
+    "repository_id": 1457255045,
+    "private": false,
+    "head": "07ef9155253043d908ece59845ca51f31da2e33e",
+    "tree": "85b08a3803026f14ea65c77d6ef01b201077060d",
+    "gradle": "ecab1f52e194d3365b9fe6453878a0809355e171",
+    "historical_branch": "work/grillad-foundation-20261127",
+    "historical_contains_candidate": false,
+    "compare": {
+      "base": "cb85d9435aa19f8c6deaa187a69218d04396d390",
+      "head": "07ef9155253043d908ece59845ca51f31da2e33e",
+      "status": "ahead",
+      "ahead": 185,
+      "behind": 0,
+      "merge_base": "cb85d9435aa19f8c6deaa187a69218d04396d390"
+    }
+  },
+  "source_gates": [
+    {
+      "path": ".github/workflows/grillad-android-connected.yml",
+      "blob": "c477af18f109404d67a2684fb28d2245b2f2492e",
+      "jobs": [
+        "native-connected"
+      ]
+    },
+    {
+      "path": ".github/workflows/grillad-android-device.yml",
+      "blob": "3fc5afd96a463e781425bb677f12221463219a62",
+      "jobs": [
+        "emulator"
+      ]
+    },
+    {
+      "path": ".github/workflows/grillad-android-navigation3.yml",
+      "blob": "829226955d91e394bfe980f0c2b6b3b312b979c8",
+      "jobs": [
+        "nav3-native-connected"
+      ]
+    },
+    {
+      "path": ".github/workflows/grillad-firebase.yml",
+      "blob": "5e5715c03ce0972846172ce966b896c059820078",
+      "jobs": [
+        "configured-android"
+      ]
+    },
+    {
+      "path": ".github/workflows/grillad-foundation.yml",
+      "blob": "3cd5150b1fbeb8b315c98eaf33ac25a1b9c726f9",
+      "jobs": [
+        "identity-v2-isolated-sql",
+        "infrastructure",
+        "web/unit-build",
+        "web/demo",
+        "web/connected",
+        "web/business-connected",
+        "android",
+        "server/business",
+        "server/attendance",
+        "server/lifecycle",
+        "server/backup",
+        "server/product-race",
+        "api-contracts",
+        "api-supplement/02",
+        "api-supplement/03",
+        "api-supplement/04"
+      ]
+    },
+    {
+      "path": ".github/workflows/grillad-local-real.yml",
+      "blob": "8bade235d61c37d1193522bd1c330aad53213de6",
+      "jobs": [
+        "local-real/journey",
+        "local-real/identity",
+        "local-real/catalogue",
+        "local-real/cash",
+        "local-real/read-models",
+        "local-real/resilience",
+        "local-real/manager",
+        "local-real/zipple",
+        "local-real/security",
+        "local-real/billing-recovery",
+        "local-real/push",
+        "local-real/device",
+        "local-real/finance-review",
+        "local-real/attendance-review",
+        "local-real/push-worker",
+        "local-real/zipple-mobile",
+        "local-real/central-review",
+        "local-real/transverse",
+        "local-real/signup",
+        "local-real/replay"
+      ]
+    },
+    {
+      "path": ".github/workflows/grillad-naxa-replay.yml",
+      "blob": "c62755c88d8ccba17a25d98bd2e495c48e74f69f",
+      "jobs": [
+        "endpoint-guards",
+        "replay"
+      ]
+    }
+  ],
+  "controller": {
+    "path": ".github/workflows/grillad-commercial-release.yml",
+    "blob": "de7a4eff2a25bb32c6ad4d34a3454d701028be0a",
+    "required": [
+      "hosted-contract",
+      "signing-readiness"
+    ]
+  },
+  "environment": "grillad-signing",
+  "official_suites_verified": 0,
+  "observations": [
+    {
+      "repository": "audreymendomo23-netizen/FAMILLE-NAXA",
+      "query": "actions/runs?head_sha=07ef9155253043d908ece59845ca51f31da2e33e&per_page=100",
+      "total_count": 0
+    },
+    {
+      "repository": "kenzimayaka-glitch/NAXA",
+      "query": "actions/runs?head_sha=07ef9155253043d908ece59845ca51f31da2e33e&per_page=100",
+      "total_count": 0
+    },
+    {
+      "repository": "kenzimayaka-glitch/NAXA-Android-Recette",
+      "query": "actions/runs?head_sha=07ef9155253043d908ece59845ca51f31da2e33e&per_page=100",
+      "total_count": 0
+    }
+  ],
+  "jobly": {
+    "ref": "refs/heads/main",
+    "revision": "d4b48673993056ce23622f90e86e81f0c5db335f",
+    "workflows_tree": "770ab2367a92b6c1bea70e8aa1c8b434b43b0e5f",
+    "shared_signing_blob": "5f8b01e53c69a990e9cadd9ea153b4ad83a576c5",
+    "shared_supports_grillad": false,
+    "owner_workflow_present": false
+  },
+  "cloudflare": {
+    "worker": "grillad-provenance-lab",
+    "database": "grillad-proof-lab",
+    "approved_scope": "free-isolated-only",
+    "plan_verified": false,
+    "free_capacity_verified": false,
+    "private_invocation_verified": false,
+    "remote_created": false,
+    "remote_tests": 0,
+    "remote_cpu_ms": null,
+    "live_receipt": null
+  },
+  "apk": null
+}

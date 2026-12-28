@@ -1,0 +1,24 @@
+# Continuité · Contrôle distant et remise Android 1.0.4 (11)
+
+L’autorisation du 28 décembre vise exclusivement une recette gratuite et isolée. Le kit de départ [7d615aaf](https://github.com/kenzimayaka-glitch/NAXA-Android-Recette/tree/7d615aaf6b39763bc7296eea4fda7c01ce210542/kits/grillad/propositions/admission-11/oidc/worker/) reste désactivé. [Relevé non exécutable](handoff-11.json).
+
+## Point d’arrêt avant création
+
+Le contrôle d’accès du navigateur a refusé l’ouverture de dash.cloudflare.com avant chargement. Le poste ne présente pas de profil Wrangler ni de configuration Cloudflare utilisable. Aucun connecteur Cloudflare disponible. Aucun identifiant ni donnée de facturation lus. La capacité effective du compte Free, l’absence de facturation et la disponibilité d’une invocation privée n’ont donc pas pu être établies.
+
+Zéro appel de qualification dans Cloudflare. Aucun déploiement, création de base, route publique, clé, changement de droit, achat ou ressource distante à supprimer. La mesure de 9,787 ms est exclusivement locale. Elle ne permet pas de conclure sur les 10 ms CPU du service réel. Le plafond nominal et l’état d’un compte sont des informations distinctes.
+
+## Reprise sans répéter le banc local
+
+1. Ouvrir le tableau de bord via une session cloud autorisée par le propriétaire. À défaut, utiliser uniquement un espace de recette Cloudflare déjà authentifié et désigné. Aucun jeton en conversation. Vérifier le plan Workers Free, les quotas globaux restants, les emplacements disponibles pour un Worker et une D1 de 500 Mo au maximum, le stockage global, l’absence de dépassement payant et les droits restreints. Vérifier l’absence de collision des noms et de toute ressource métier.
+2. Confirmer la passerelle de test privée avec liaison de service, l’absence de routes, de previews et de workers.dev. Limiter la charge en amont et désactiver la journalisation. Aucun point d’entrée public provisoire. Si l’une de ces conditions manque, s’arrêter avant création.
+3. Conserver le dossier original inactif. Isoler le service de fixtures synthétiques et les identités éphémères. Le substitut HTTP de Miniflare ne peut pas être déployé en tant que fournisseur GitHub. Toute preuve d’identité réelle doit vérifier l’émetteur GitHub et les API indépendantes prévues. Ne jamais utiliser un jeton de production pour simuler un résultat. Les références de recette et les secrets de reçu n’autorisent aucune signature Android.
+4. Mesurer la consommation CPU sur le service réel par version et étape en séparant les phases, y compris à froid, sous concurrence et sur flux de 1 Mio. Conserver les compteurs sans requêtes brutes. Exiger un seul gagnant, rejets de rejeu, de péremption, de substitution et de chaîne rompue, relecture après redémarrage et vérification hors Worker des reçus suivant la clé publique préalablement épinglée. Rejeter tout dépassement ou mesure manquante. Ne conserver que les preuves nécessaires et retirer les ressources éphémères créées pour le banc.
+
+## Préparation de la signature historique, sans exécution
+
+- Le commit source 07ef9155253043d908ece59845ca51f31da2e33e contient le sommet historique cb85d9435aa19f8c6deaa187a69218d04396d390 et le dépasse de 185 commits. Le sommet historique ne contient pas le candidat. Aucun déplacement de branche. Une intégration contrôlée doit examiner l’ensemble des changements avant toute réconciliation. Aucun transfert implicite de contenu d’autres produits.
+- Les sept blobs de workflow, les 42 jobs de référence, le contrôleur commercial et le fichier Gradle sont épinglés dans le relevé. Aucun run au SHA source exact dans les trois dépôts interrogés. Cette recherche n’invalide pas les essais antérieurs sur d’autres SHA de contrôle. Ils ne remplacent pas les qualifications officielles.
+- Sur Jobly NAXA à d4b48673993056ce23622f90e86e81f0c5db335f, le chemin audrey-grillad-proprietaire.yml exigé par la variante propriétaire est absent. Le workflow android-protected-sign.yml ne propose pas GrillaD. Cette variante n’est pas une procédure d’admission commerciale. Ne sélectionner aucune autre application pour la remplacer.
+- Après preuve distante, la prochaine étape de signature reste la revue du mécanisme Jobly privé sur une origine Audrey privée autorisée et réconciliée. Conserver les sept suites sur les mêmes objets de source, le contrat hosted-contract, le précontrôle signing-readiness, l’environnement grillad-signing et l’approbation indépendante du propriétaire sur le dossier exact. L’autorisation de recette Cloudflare ne couvre pas la création de dépôts, le transfert de clés ou l’activation de cette politique.
+- Après admission uniquement, vérifier le certificat historique, le nom de paquet, la mise à niveau sans perte, l’installation, la taille et le SHA-256 du fichier final. Aucun APK commercial désigné. Le statut Drive 403 n’a pas été modifié.
