@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file: 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>NAXA Edu · Android 0.7.1</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font:1rem/1.55 system-ui,sans-serif;color:#112d30;background:#edf3ef;display:grid;place-content:center;min-height:100vh}
+main{width:min(92vw,38rem);padding:clamp(1.3rem,5vw,3.1rem);border-radius:1.4rem;background:white;box-shadow:0 12px 42px #073b3810}
+h1{font-size:2.45rem;line-height:1.15;margin:.9rem 0 0;letter-spacing:-.04em}header{display:flex;align-items:center;gap:.8rem;font-weight:700;font-size:.83rem;color:#005956}
+header svg{background:#005956;color:#ddffab;padding:8px;border-radius:12px}p{margin:.65rem 0 1.25rem}
+#apk{display:block;text-align:center;background:#005956;color:white;font-weight:660;padding:1.1rem .6rem;border-radius:.9rem;text-decoration:none}
+#apk[hidden]{display:none}#apk:focus-visible{outline:4px solid #b54f00;outline-offset:4px}
+#state{font-weight:650}#state[data-error]{color:#a82212}small{display:block;margin-top:1.35rem;color:#355458}code{display:block;font-size:.86rem;overflow-wrap:anywhere}progress{width:100%;accent-color:#005956}
+</style></head><body><main>
+<header><svg aria-hidden="true" width="47" height="47" viewBox="0 0 32 32"><path d="M3 6Q10 4 16 9Q22 4 29 6V26Q22 24 16 28Q10 24 3 26ZM16 9V28" fill="none" stroke="currentColor" stroke-width="2"/></svg>ANDROID · RECETTE PRIVÉE</header>
+<h1>NAXA Edu</h1>
+<p>Version 0.7.1 · Code 21 · 51 962 511 octets</p>
+<p>APK signé pour les essais internes. La distribution commerciale reste fermée.</p>
+<progress aria-label="Lecture de l’archive" max="73" value="0"></progress>
+<p id="state" role="status">Vérification du fichier en cours…</p>
+<a id="apk" hidden download="NAXA-Edu-0.7.1-21.apk">Enregistrer l’APK signé</a>
+<noscript>Activez JavaScript pour vérifier le fichier hors ligne.</noscript>
+<small>Empreinte SHA-256 attendue</small>
+<code>0cfdd0fd56e4a6644d39a5dd4a2aed833c5274cde8bece1fb1809d07d4e5ca31</code>
+<small>Cette page fonctionne hors ligne. Elle ne lance aucune installation. En cas d’erreur, extrayez toute l’archive puis ouvrez de nouveau ce fichier dans Chrome, Firefox ou Edge.</small>
+</main>
+<script>
+'use strict';
+const chunks=[],state=document.querySelector('#state'),save=document.querySelector('#apk');
+function eduPart(i,encoded){
+ if(i!==chunks.length||i>=73)throw Error('part');
+ const bytes=atob(encoded);
+ if(bytes.length!==(i===72?122511:720000))throw Error('size');
+ const data=new Uint8Array(bytes.length);
+ for(let j=0;j<data.length;j++)data[j]=bytes.charCodeAt(j);
+ chunks.push(data);
+ document.querySelector('progress').value=chunks.length;
+}
+</script>
+<script src="payload/part00.js"></script>
+<script src="payload/part01.js"></script>
+<script src="payload/part02.js"></script>
+<script src="payload/part03.js"></script>
+<script src="payload/part04.js"></script>
+<script src="payload/part05.js"></script>
+<script src="payload/part06.js"></script>
+<script src="payload/part07.js"></script>
+<script src="payload/part08.js"></script>
+<script src="payload/part09.js"></script>
+<script src="payload/part10.js"></script>
+<script src="payload/part11.js"></script>
+<script src="payload/part12.js"></script>
+<script src="payload/part13.js"></script>
+<script src="payload/part14.js"></script>
+<script src="payload/part15.js"></script>
+<script src="payload/part16.js"></script>
+<script src="payload/part17.js"></script>
+<script src="payload/part18.js"></script>
+<script src="payload/part19.js"></script>
+<script src="payload/part20.js"></script>
+<script src="payload/part21.js"></script>
+<script src="payload/part22.js"></script>
+<script src="payload/part23.js"></script>
+<script src="payload/part24.js"></script>
+<script src="payload/part25.js"></script>
+<script src="payload/part26.js"></script>
+<script src="payload/part27.js"></script>
+<script src="payload/part28.js"></script>
+<script src="payload/part29.js"></script>
+<script src="payload/part30.js"></script>
+<script src="payload/part31.js"></script>
+<script src="payload/part32.js"></script>
+<script src="payload/part33.js"></script>
+<script src="payload/part34.js"></script>
+<script src="payload/part35.js"></script>
+<script src="payload/part36.js"></script>
+<script src="payload/part37.js"></script>
+<script src="payload/part38.js"></script>
+<script src="payload/part39.js"></script>
+<script src="payload/part40.js"></script>
+<script src="payload/part41.js"></script>
+<script src="payload/part42.js"></script>
+<script src="payload/part43.js"></script>
+<script src="payload/part44.js"></script>
+<script src="payload/part45.js"></script>
+<script src="payload/part46.js"></script>
+<script src="payload/part47.js"></script>
+<script src="payload/part48.js"></script>
+<script src="payload/part49.js"></script>
+<script src="payload/part50.js"></script>
+<script src="payload/part51.js"></script>
+<script src="payload/part52.js"></script>
+<script src="payload/part53.js"></script>
+<script src="payload/part54.js"></script>
+<script src="payload/part55.js"></script>
+<script src="payload/part56.js"></script>
+<script src="payload/part57.js"></script>
+<script src="payload/part58.js"></script>
+<script src="payload/part59.js"></script>
+<script src="payload/part60.js"></script>
+<script src="payload/part61.js"></script>
+<script src="payload/part62.js"></script>
+<script src="payload/part63.js"></script>
+<script src="payload/part64.js"></script>
+<script src="payload/part65.js"></script>
+<script src="payload/part66.js"></script>
+<script src="payload/part67.js"></script>
+<script src="payload/part68.js"></script>
+<script src="payload/part69.js"></script>
+<script src="payload/part70.js"></script>
+<script src="payload/part71.js"></script>
+<script src="payload/part72.js"></script>
+<script>
+(async()=>{
+ try{
+  if(chunks.length!==73)throw Error('incomplete');
+  const blob=new Blob(chunks,{type:'application/vnd.android.package-archive'});
+  chunks.length=0;
+  if(blob.size!==51962511)throw Error('length');
+  const hash=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',await blob.arrayBuffer())),x=>x.toString(16).padStart(2,'0')).join('');
+  if(hash!=='0cfdd0fd56e4a6644d39a5dd4a2aed833c5274cde8bece1fb1809d07d4e5ca31')throw Error('hash');
+  save.href=URL.createObjectURL(blob); save.hidden=false;
+  state.textContent='Fichier complet et empreinte SHA-256 vérifiée.';
+ }catch(e){
+  state.textContent='Vérification impossible. Aucun APK ne sera proposé.';
+  state.dataset.error='true';
+ }
+})();
+</script></body></html>
