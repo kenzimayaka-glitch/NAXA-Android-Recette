@@ -1,0 +1,39 @@
+name: "Recette physique - Kiosko code13"
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/kiosko-code13-physique.yml']
+permissions:
+  contents: read
+concurrency:
+  group: android-physique
+  cancel-in-progress: false
+jobs:
+  install:
+    if: github.repository == 'kenzimayaka-glitch/NAXA-Android-Recette' && github.ref == 'refs/heads/main'
+    runs-on: [self-hosted, Windows, X64, android-physique]
+    timeout-minutes: 15
+    steps:
+      - name: "Vérifier et exécuter le script de recette autorisé, sans login métier"
+        shell: powershell
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $ErrorActionPreference='Stop'
+          $commit='49a96385b36939bf1fd7b5b517d56022d4944895'
+          $scriptHash='6022417aa5639d7f294d400e61f145e08cbbab4e64c097759d4ed950b833a059'
+          $manifestHash='6a43265adb9b3e8735c18a104dfee3a1b74d94be8b59f4944ba6979446df4132'
+          if($env:GITHUB_REPOSITORY -ne 'kenzimayaka-glitch/NAXA-Android-Recette' -or $env:GITHUB_REF -ne 'refs/heads/main'){throw 'Unauthorized execution context'}
+          $dir=Join-Path $env:RUNNER_TEMP ('kiosko-code13-script-'+$env:GITHUB_RUN_ID+'-'+[Guid]::NewGuid().ToString('N'))
+          New-Item -ItemType Directory -Path $dir | Out-Null
+          try {
+            $path=Join-Path $dir 'recette-code13.ps1'
+            $headers=@{Authorization=('Bearer '+$env:GH_TOKEN);Accept='application/vnd.github.raw+json'}
+            $uri="https://api.github.com/repos/kenzimayaka-glitch/NAXA-Android-Recette/contents/recette/recette-code13.ps1"+"?ref=$commit"
+            Invoke-WebRequest -UseBasicParsing -Uri $uri -Headers $headers -MaximumRedirection 0 -OutFile $path
+            if((Get-FileHash -LiteralPath $path -Algorithm SHA256).Hash.ToLowerInvariant() -ne $scriptHash){throw 'Script SHA256 mismatch'}
+            & powershell.exe -NoProfile -NonInteractive -ExecutionPolicy Bypass -File $path -PayloadCommit $commit -ManifestSha256 $manifestHash
+            if($LASTEXITCODE -ne 0){throw 'Controlled physical test failed'}
+          } finally {Remove-Item -LiteralPath $dir -Recurse -Force -ErrorAction SilentlyContinue}
+
