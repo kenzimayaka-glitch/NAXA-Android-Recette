@@ -65,7 +65,16 @@
     "one_time_transport_digest": null,
     "approved_workflow_sha": null,
     "run_id": null,
-    "review": null,
+    "review": {
+      "workflow": ".github/workflows/audrey-famille-widemeet-prod5.yml",
+      "commit": "200a1482ed632258508aaa8b9bdb27179b951c00",
+      "workflow_sha256": "650e27694f4cc86092202abbd457f3b3fd3547ee5e448017cc3a2d266b45fa6b",
+      "static_run_id": 52392631369,
+      "static_job_id": 162060783544,
+      "candidate_provenance_sha256": "800b46a66bd0224de52b51a33616144735164ceebc186e13043c29c39c252071",
+      "public_transport_metadata_installed": false,
+      "delivery_helper_sha256": "8dd190eb793b4c07ada4f4d75191fe5a1fd6b42fe5efb7db1d9549ec7539d7ac"
+    },
     "reference_only_code4": "2c696a5d98f6175f495241795ca9593de587cee0",
     "candidate_provenance_sha256": "800b46a66bd0224de52b51a33616144735164ceebc186e13043c29c39c252071"
   },
@@ -77,6 +86,7 @@
     "signed_apk_sha256": null,
     "signed_apk_bytes": null,
     "updated_in_place": false,
-    "release_approved": false
+    "release_approved": false,
+    "auth_job": 162055589249
   }
 }
