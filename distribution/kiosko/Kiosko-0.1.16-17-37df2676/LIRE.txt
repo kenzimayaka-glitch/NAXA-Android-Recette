@@ -1,0 +1,6 @@
+KIOSKO • 0.1.16 • code 17 • recette privée inactive
+
+Extraire le ZIP sur un poste hors connexion. VERIFIER.ps1 contrôle chaque segment local, l’ordre, la taille et le SHA-256, puis reconstitue l’APK à côté du script. Il ne télécharge rien, ne lance pas ADB et ne modifie aucun appareil. La version précédente figure dans le manifeste.
+
+Réservé au pilote. Attendre l’admission du condensat exact et utiliser un appareil compatible avant toute recette connectée. Le code I02-KG-PV-KS observé sur Honor reste indépendant de l’interface. Ne pas désinstaller Kiosko, ne pas effacer ses données, ne pas créer de nouveau compte. Ne pas partager de secret, capture de champ ou donnée client.
+Si PowerShell est indisponible, la commande locale node VERIFIER.cjs (Node.js 18 ou ultérieur) reconstitue et vérifie le même APK sans téléchargement. Le binaire signé autonome est aussi disponible séparément. N’altérez pas la politique Windows.
