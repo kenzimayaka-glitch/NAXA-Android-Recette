@@ -1,6 +1,6 @@
 # Agricolte · contrôle privé hors connexion
 
-Version 0.2.4 code 7 · candidat d4f21683f53d5c3bbd225cff1c0b04394b5cb1a2 · recette Jobly 52311366917.
+Version 0.2.4 code 8 · candidat 5778879fbb9aa1cd0f09d97e4d1766e59b9f77f3 · recette Jobly 52362004386.
 
 Ce dossier ne contient ni APK, ni compte, ni clé. Aucun déclencheur et aucune commande de téléphone. Le pilote central conserve l’exclusivité de la recette physique. La présence du kit ne vaut pas autorisation d’installation.
 

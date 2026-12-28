@@ -17,8 +17,8 @@ def require(value):
 
 def provenance(meta):
     require(meta["package"]==PACKAGE and meta["certificate"]==CERT)
-    require(meta["name"]=="0.2.4" and meta["code"]==7)
-    require(meta["source"]=="d4f21683f53d5c3bbd225cff1c0b04394b5cb1a2" and meta["unsigned"]=="c127caf0d0bc55e3d634a93b106a9a6ad122a8069d06479f64c0d2411746373a")
+    require(meta["name"]=="0.2.4" and meta["code"]==8)
+    require(meta["source"]=="5778879fbb9aa1cd0f09d97e4d1766e59b9f77f3" and meta["unsigned"]=="8efa90d0f62f94410a9114291c6756937efdf89dd008bc13907c70a002134328")
     require(meta["physical_activation"] is False)
     digest=meta.get("signed")
     require(isinstance(digest,str) and HEX.fullmatch(digest))
