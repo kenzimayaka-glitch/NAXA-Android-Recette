@@ -1,4 +1,4 @@
-name: "NAXA TV 0.3.19 (22) · Honor BND-L21 · créneau manuel"
+name: "NAXA TV 0.3.19 (22) · Honor BND-L21 · SUSPENDU · ne pas installer"
 on:
   workflow_dispatch:
     inputs:
@@ -21,7 +21,9 @@ concurrency:
   cancel-in-progress: false
 jobs:
   honor:
+    # Retrait du code 22 après constat de la dérive dʼhorloge. Aucun accès au banc.
     if: >-
+      false &&
       github.repository == 'kenzimayaka-glitch/NAXA-Android-Recette' &&
       github.event_name == 'workflow_dispatch' &&
       github.ref == 'refs/heads/main' &&
