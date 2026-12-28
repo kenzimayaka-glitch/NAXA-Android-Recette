@@ -7,14 +7,18 @@ permissions:
   contents: write
 jobs:
   archive:
-    if: github.repository == 'kenzimayaka-glitch/NAXA-Android-Recette' && github.event.repository.private && github.event.before == '0386ac28d09f0e0d11430c65ad3787560aa7f313'
+    if: github.repository == 'kenzimayaka-glitch/NAXA-Android-Recette' && github.event.repository.private && github.event.before == '33ad1ec71c900600ccfb565b375f67e382c31ca8'
     runs-on: [self-hosted, Windows, X64, android-physique]
-    timeout-minutes: 6
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           path: kiosko16-package
           fetch-depth: 1
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /.github/actions/kiosko16-archive/
+            /distribution/kiosko/Kiosko-0.1.15-16-793db31a/
           persist-credentials: true
       - name: Vérifier chaque fragment puis publier les deux objets privés
         uses: ./kiosko16-package/.github/actions/kiosko16-archive
