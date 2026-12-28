@@ -102,10 +102,10 @@ function main(){
   gate();
   stage='assemble';
   const blocks=[];
-  for(let i=0;i<18;i++){
+  for(let i=0;i<19;i++){
     const name=path.join(__dirname,'payload','part'+String(i).padStart(2,'0')+'.bin');
     const stat=fs.lstatSync(name);
-    requireOK(stat.isFile() && stat.size===(i===17?459919:500000));
+    requireOK(stat.isFile() && stat.size===(i===18?9071:500000));
     blocks.push(fs.readFileSync(name));
   }
   const bytes=Buffer.concat(blocks);
