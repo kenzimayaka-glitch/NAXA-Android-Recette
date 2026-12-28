@@ -1,0 +1,145 @@
+{
+  "commercial": false,
+  "authority": false,
+  "prior": "512c0b5e15b7ad22f1228dc8cc23465494a44ee8",
+  "locked": "4f0d42ae96787be1dde2a83a40c5de6e60aac808",
+  "private_failure": 52397052123,
+  "jobly": "kenzimayaka-glitch/NAXA",
+  "branch": "ci/grillad-oidc-qa-20261228",
+  "runs": [
+    {
+      "run": 52397523123,
+      "job": 162077361805,
+      "ci": "84ca40453cc8597aa266e226a18addf5e3d1a327",
+      "path": ".github/workflows/grillad-android-oidctree11.yml",
+      "dest": ".github/ci-audrey/52397523123-grillad-oidctree11.json",
+      "delivery": "172e6cec8f3f4bb751329df4fd6510144d6f96bd",
+      "lines": [
+        "GrillaD 07ef9155253043d908ece59845ca51f31da2e33e",
+        "LAB_TREE ACCD5E464FBAA7959155BEF829E1B2DE756A0C33A57D6FEC3B7C202C208AB068",
+        "LAB_FINISHED"
+      ]
+    },
+    {
+      "run": 52397944834,
+      "job": 162078783601,
+      "ci": "0abcff743f12608494f33421f392e91780557b3f",
+      "path": ".github/workflows/grillad-android-oidcrelay11.yml",
+      "dest": ".github/ci-audrey/52397944834-grillad-oidcrelay11.json",
+      "delivery": "6246485434567000a9f837793d081300c948db8d",
+      "lines": [
+        "GrillaD 07ef9155253043d908ece59845ca51f31da2e33e",
+        "LAB_HTTP 404",
+        "TEST FAILED ['521', '630', '559', '492', '639']",
+        "##[error]Process completed with exit code 1."
+      ]
+    },
+    {
+      "run": 52398117218,
+      "job": 162079367096,
+      "ci": "7c42b8fc907ce5e55400f7cf546a2211421525f1",
+      "path": ".github/workflows/grillad-android-oidcverify11.yml",
+      "dest": ".github/ci-audrey/52398117218-grillad-oidcverify11.json",
+      "delivery": "1a26436d79d3bee0c777fd1e7cccb887e5694e58",
+      "lines": [
+        "GrillaD 07ef9155253043d908ece59845ca51f31da2e33e",
+        "LAB_CURRENT_API",
+        "LAB_AUDREY_TREE_BLOB_RECIPE",
+        "LAB_COMPLETED_RUN 1 6",
+        "LAB_ARCHIVES_API_BYTES 2",
+        "LAB_API_NEGATIVE 11",
+        "LAB_DISCOVERY_JWKS",
+        "LAB_GITHUB_RS256_LIVE_OK",
+        "LAB_IDENTITY_AND_CONTEXT_REFUSALS 39",
+        "LAB_REPLAY_LEDGER_RECEIPT_OK",
+        "LAB_PUBLIC 7B98E78922F4A936A6A0EA0054312DAD896C4AE7EAC89102689C4382EB71E7C8",
+        "LAB_DIGEST 1B8608DB6B98885CDA04F0E30670D70C54A85B66D3B724EB0EF68D9080DF55A4",
+        "LAB_SIGNATURE D65A0C278EDF3B6463A536C97F711DA0D6189598F1F777E61BBA40646ABFC99B987D3EE6FA02249D4CA6D6E5FBEB9137B6EE137CA6AF548E959290B395436C0E",
+        "LAB_REJECTED 47",
+        "LAB_NO_RELEASE_NO_APK",
+        "LAB_FINISHED"
+      ]
+    },
+    {
+      "run": 52398329840,
+      "job": 162080094286,
+      "ci": "225d91156374f918f0e124138dc50b65f587d77e",
+      "path": ".github/workflows/grillad-android-oidcpost11.yml",
+      "dest": ".github/ci-audrey/52398329840-grillad-oidcpost11.json",
+      "delivery": "123ee8903af1dc33f332f40d2e7e152aff83855c",
+      "lines": [
+        "GrillaD 07ef9155253043d908ece59845ca51f31da2e33e",
+        "LAB_BROKER_COMPLETED 1 5",
+        "LAB_BROKER_ARCHIVE 1",
+        "LAB_CONTROL_BYTES_AND_INPUT",
+        "LAB_INDEPENDENT_RECEIPT 4",
+        "LAB_CHECKPOINT 2B44C1C0FBF7FEF2F016F9361D528FE9E1C40DFE97B2BF5FACAB0D3B634A8DDD",
+        "LAB_FINISHED"
+      ]
+    }
+  ],
+  "cleanup": "a2df032915e183113fee1deda77442bb4f0db16d",
+  "summary": {
+    "api": 11,
+    "context": 28,
+    "ledger": 8,
+    "independent": 4,
+    "total": 51,
+    "commercial_suites": 0
+  },
+  "bundle_format": "UTF-8 compact JSON mapping file names to source text in listed order, with literal Unicode",
+  "inputs": [
+    {
+      "bundle": "e715d5f66e7d282955358683e1280049b4892c970d985ac971ecda7ae012eb81",
+      "names": [
+        "source.py",
+        "trees.json",
+        "test.py"
+      ],
+      "substitute": {
+        "test.py": "inclusion.py"
+      }
+    },
+    {
+      "bundle": "abf339ed1998a5a82b5a79349ba1823ba7ec1587ff35788ccd9993f4ba142424",
+      "names": [
+        "source.py",
+        "trees.json",
+        "test.py",
+        "audrey.json",
+        "trust.py",
+        "collector.py",
+        "pin.json",
+        "proof.py",
+        "jwt_lab.py",
+        "book.py",
+        "receipt.py"
+      ],
+      "substitute": {
+        "trust.py": "../preparation/trust.py",
+        "collector.py": "../preparation/collector.py"
+      }
+    },
+    {
+      "bundle": "d55bcd5cca53aea6a9e827b7ce46c8d13a1c67833db8e88687f73835ad649110",
+      "names": [
+        "test.py",
+        "pin.json",
+        "broker.json",
+        "upstream.json",
+        "collector.py",
+        "trust.py",
+        "source.py",
+        "proof.py"
+      ],
+      "substitute": {
+        "test.py": "postflight.py",
+        "pin.json": "broker.json",
+        "upstream.json": "pin.json",
+        "trust.py": "../preparation/trust.py",
+        "collector.py": "../preparation/collector.py"
+      }
+    }
+  ],
+  "checkpoint": "2b44c1c0fbf7fef2f016f9361d528fe9e1c40dfe97b2bf5facab0d3b634a8ddd"
+}
