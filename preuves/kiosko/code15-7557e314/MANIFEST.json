@@ -1,0 +1,121 @@
+{
+  "source": "7557e3144488fdef7e7bc4276a1552245afab524",
+  "jobly": 52290013510,
+  "archiveOriginale": "kiosko-ux-52290013510.zip",
+  "octets": 37262921,
+  "sha256": "b6cff3dcc889ca0d37e74419d8ed7a274fcd95e6238341463b6886d3d111c967",
+  "empreintes": {
+    "captures/26/kiosko-auth-logo-light.png": "c8330d9e8be11894471f8fcb9ecd6739784e13d6127af785badf19779b305b91",
+    "captures/26/kiosko-auth-reference.png": "29689a09c2ee398f3a24c3d1528298702e7fe6d2a77fb016db67af7e7f9f6025",
+    "captures/26/kiosko-auth-logo-dark.png": "e0460895b0d4e7fe1c6af5125e60233e2f29ee19f0cb5d384b9e02a18d8a0145",
+    "captures/35/kiosko-auth-logo-light.png": "2ffe595dc16b175fa939e6fcb5773757fe8ea99d86c0d08f5cebff25ef83715a",
+    "captures/35/kiosko-auth-reference.png": "7930bf8a87716eb85e1319b1766d50837ecf4f4a7b273ad66f70a4bb843f9164",
+    "captures/35/kiosko-auth-logo-dark.png": "91b68c65ba36555833e0cc53a7febf10bba6f2d1550507ffb0886fc7f6f353c0",
+    "captures/35/files/references/R18-en.png": "a62a19f856b02b09076b22d211ed4192b4c3bbced1fff86b957d4fbb233131ad",
+    "captures/35/files/references/R09-fr.png": "c6557ff9b1abd78f1f1131c68e7b5fbf55111fb4ca4591f3d50cc105c0e1a376",
+    "captures/35/files/references/R03-fr.png": "d1029f98eb9d20011ad072d8dcab6c2e8e811bbd4d227b11c66dc26eeb6bc3c3",
+    "captures/35/files/references/R05-en.png": "c172f55147f068b9589b36872251d7b4e6ad13fd93adca316ce8b2ca00eb25ac",
+    "captures/35/files/references/R23-en.png": "89fc5e0bef7cf3c679e83e09b2bb6b8121629945207ee222cd61ca7f94f5efc5",
+    "captures/35/files/references/R04-en.png": "6d881cb6e31034411eb6c345da1a3e0ea1dfb3b46d7957d8b0793d3c5a63b082",
+    "captures/35/files/references/R19-fr.png": "6c35a2b5d85e1faab298e044e325c6c1b609d68b27ae8d9f4894188da33d7c9c",
+    "captures/35/files/references/R03-en.png": "3daf1d8ae5ef921ecd88e8aa0bffdc0199471381d506e6afced705d983582fe6",
+    "captures/35/files/references/R24-en.png": "221fbe533c7c5f114e591604949df15cc53f20fb95bab71cda8bd486f1bb9fa4",
+    "captures/35/files/references/R20-en.png": "239c5f654cc70fa453128a6b11202c9465cb98d36e2525d0205c625d61271e5b",
+    "captures/35/files/references/R22-fr.png": "e550d97189dc8f32a17791fc0e2da1c9e505e9c9bb4624320dead6fb01e116d6",
+    "captures/35/files/references/R09-en.png": "09d3cd7249a3cab70e7ed16da2061543067e39a97906bb4a53c5da3f3b1f7228",
+    "captures/35/files/references/R19-en.png": "70aa35e93603e21e7f6bd962c1bbffbcb70533dc210fc78c8b9174f554630cd9",
+    "captures/35/files/references/R16-fr.png": "6a6302746a7da714f644450841ca79a93bd76d152ae92dcb3d79694b760ba280",
+    "captures/35/files/references/R21-fr.png": "ab9188bd723adc96ede9e729210094aa94c2fdfe5a210620f9a30b619dd8d6ff",
+    "captures/35/files/references/R15-fr.png": "06a20d630b2b90c4e37007a3e0ce01548ad21eefda9525d9db190af091ab6a51",
+    "captures/35/files/references/R04-fr.png": "2e2b3bbe45810073568e70761f14cd935c98c8214c0569802977b6b61d6b639a",
+    "captures/35/files/references/R02-en.png": "56bc1d922e246462af90612323569a196743139a26c94b0c34e073a79b539547",
+    "captures/35/files/references/R11-en.png": "e98f83b60b5438ccf41d20f221550973d7fd1d78114bd8237937d15ab3ef0820",
+    "captures/35/files/references/R07-en.png": "ca5f074cf8c2e423215747d23a40bb8a364a393eb45c4a455091a22f9bad598f",
+    "captures/35/files/references/R07-fr.png": "9437fb8ce47322cf4eded22ffdece4b277d30592c0f81dd4ab554bacf986d7b8",
+    "captures/35/files/references/R17-fr.png": "b82fc97171ae13c34d3e21d7babd62a23b05ea39ec81e0953665b4400ea6ebd0",
+    "captures/35/files/references/R14-en.png": "683b09795ad47ab33ca14576e1317cffa6a60dc2a8b6aca9bbbc7d5a0a53e4b0",
+    "captures/35/files/references/R06-en.png": "fafedd10fc1089ac9ae6327dcdeff37ea3bf007373839b2896805f5551e9acee",
+    "captures/35/files/references/R16-en.png": "ee2b11d01fe52a315b9d1f2671f437642ca56369eedc7d743d3d7c28d371d56f",
+    "captures/35/files/references/R01-en.png": "1d0184452a4aa8b9ac1f3f794d0e84591badd26d24cc2d1c2ba0c1ae9d50a7a5",
+    "captures/35/files/references/R12-en.png": "34a940170839f6ae8403c5897fa098fde36370ab8e5b2a09964ca84747ad5ccb",
+    "captures/35/files/references/R20-fr.png": "21765ea667c83ce05305aa3f2ce3e51740e0ef794e2831e4d9483de8a85a1b18",
+    "captures/35/files/references/R08-en.png": "0077f1759fe57a60e125d5b42aea1eefb0b61f163779fc516666991e6ea4db60",
+    "captures/35/files/references/R10-en.png": "b400c9c142f993f6c30386989aca2739242db90927d30a1a4f97d02eee0e5836",
+    "captures/35/files/references/R24-fr.png": "0930da1f46e721a7ead9fb5885465627c8aa650ee1246f696173de6c2a2951be",
+    "captures/35/files/references/R21-en.png": "1768fc83a10764cfb21034ce2a34cddbb8f0d00b9eb3807ca83556636fdad7f6",
+    "captures/35/files/references/R11-fr.png": "62545a27087ce63aefcb70a9f5c5369f19302cf80d1116560da5c11a3150487b",
+    "captures/35/files/references/R05-fr.png": "18d95a7faecea45c615cf8bfe2fa8deabefdcd00e9980edaaacb4cfbdd958aff",
+    "captures/35/files/references/R01-fr.png": "d8c6567f5bf8a17aa3cd413c15cd1bbf80ad54c57f3522e392ff022d5f2d09aa",
+    "captures/35/files/references/R22-en.png": "b53a326e386fd1621ebdfd18bd491a1194c21e629f665e55b8d1cb550c175183",
+    "captures/35/files/references/R06-fr.png": "96f38d9b4af338b3fec608e202a34317184e77897fa093cea3d0e1511d531f0c",
+    "captures/35/files/references/R14-fr.png": "a0f5aa9aa01b6e39aac0936ece2c6c8610cd5677d9a56cc97c95a263d570bf47",
+    "captures/35/files/references/R15-en.png": "049b8edfce78d7f88189cfe8a5785449dec6860b67c2a262f90f6242bf1f6b4a",
+    "captures/35/files/references/R13-fr.png": "ab00523157015fd6e9d1bf2ffc4e4b415b2b6f81f9f6df231f8791c31292b803",
+    "captures/35/files/references/R02-fr.png": "5b48755c98a0530923c4a372381b61863072c752c235ebd2d0b9dc0ff4139322",
+    "captures/35/files/references/R23-fr.png": "670972295af36a4d6f0d27349a1863a5098c22a7e05c04ed07a71461edaba2be",
+    "captures/35/files/references/R10-fr.png": "ace7c4c40910f7db4abfdfa2aaca45794c22b57b30f66b38dd05dcf1f189db2b",
+    "captures/35/files/references/R13-en.png": "dc76a1232e9eefd22c7428b36fb5d15cd4f3f5300020b66875536e9c8608c092",
+    "captures/35/files/references/R12-fr.png": "7ded65e74484c32775cc62c51ff5acef055376d87ed382908ec91f36575bb07c",
+    "captures/35/files/references/R18-fr.png": "f39398a63531defdee0daf7fb4db8423546aa0e5ec7f205b21fbb7d820eb751a",
+    "captures/35/files/references/R08-fr.png": "3431d78a9ef1b13bcf4f67dd34e0c149de22cdaca01f57625989c11c61c12b14",
+    "captures/35/files/references/R17-en.png": "456af885ffdf20f56ff018dfafa9abbe808ddf7d0fb3d13e7aafc95dbea2fd98",
+    "captures/films/KioskoAppearanceComposeTest.mp4": "eebd4744df52d3ed701367cfae1257b6f0a435985bef39aad11d10a851ea8c47",
+    "captures/films/FulfilmentReferenceTest.mp4": "c49f7d1826672ca13f5631a8835d87d4a267921a09cd533a6bb04515ada27896",
+    "captures/films/OpeningModeComposeTest.mp4": "a798223e0f610823ba7d3c76307499a160854f29a0eda674a9f56ec2358965a9",
+    "captures/films/PilotOwnerParityTest.mp4": "26dc039043cc1f2037d526f13d5b17ca9dcfdad0b234470e1cf0ae89a6129580",
+    "captures/films/Crm360SearchComposeTest.mp4": "04ee23f239981f7854e0888fedc67047abed04f7aec9b8381c73b753e640cce3",
+    "captures/films/KioskoOfferComposeTest.mp4": "c27067c6ff4d7f584638ce722198dd1c25eda5558dea71e410ea42208d70bdd4",
+    "captures/films/CatalogVisualTest.mp4": "242e7df2491ec4d022f6b861e2dc877d38198ed2853f2290faec7cab031b1231",
+    "captures/films/NavigationVisualTest.mp4": "255a5cce13ef0f95b44053594f5a46e266ccfc6401bdb2dc78d89c0a0b507c0e"
+  },
+  "images_decodees": {
+    "captures/films/KioskoAppearanceComposeTest.mp4": [
+      537,
+      31.31,
+      29.52,
+      168.39
+    ],
+    "captures/films/FulfilmentReferenceTest.mp4": [
+      715,
+      20.36,
+      17.02,
+      49.94
+    ],
+    "captures/films/OpeningModeComposeTest.mp4": [
+      231,
+      8.54,
+      18.77,
+      76.39
+    ],
+    "captures/films/PilotOwnerParityTest.mp4": [
+      1326,
+      39.16,
+      17.11,
+      81.9
+    ],
+    "captures/films/Crm360SearchComposeTest.mp4": [
+      202,
+      6.57,
+      17.28,
+      65.48
+    ],
+    "captures/films/KioskoOfferComposeTest.mp4": [
+      513,
+      16.64,
+      19.93,
+      99.74
+    ],
+    "captures/films/CatalogVisualTest.mp4": [
+      916,
+      28.5,
+      16.93,
+      47.99
+    ],
+    "captures/films/NavigationVisualTest.mp4": [
+      924,
+      32.6,
+      17.95,
+      53.8
+    ]
+  }
+}
