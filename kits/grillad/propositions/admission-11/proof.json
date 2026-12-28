@@ -1,0 +1,33 @@
+{
+  "scope": "offline_projections_only",
+  "activation": false,
+  "source_revision": "07ef9155253043d908ece59845ca51f31da2e33e",
+  "review_commit": "e8d21ea871e12459bdbe746ed798923ee1b25fe5",
+  "review_bundle_sha256": "50c54a1e03adefaadae44126f097f45ab9a5ca7371a433d5469840439321fd1c",
+  "files_in_bundle": [
+    "policy.json",
+    "observed.json",
+    "policy_model.py",
+    "test_projection.py"
+  ],
+  "workflow": ".github/workflows/grillad-android-model11.yml",
+  "executor": "kenzimayaka-glitch/NAXA",
+  "branch": "ci/grillad-admission-model-20261228",
+  "run": 52393449764,
+  "job": 162063559417,
+  "workflow_commit": "fa67fde9f7371cb61852abad30f760d9df6613e8",
+  "encrypted_input": "be626122101c50daaecd337b0dc8671d331944dd",
+  "completed": "2026-12-28T21:56:30Z",
+  "conclusion": "success",
+  "log": [
+    "GrillaD 07ef9155253043d908ece59845ca51f31da2e33e",
+    "DORMANT_POLICY_REJECTS_UNBOUND 1 SYNTHETIC_CONTROL_REVIEW_ONLY 1",
+    "SYNTHETIC_REJECTIONS 34 315 132 5 TOTAL 486",
+    "MATRIX 7 SUITES 42 CELLS 2 EXTRA CONTROLS OFFICIAL_RUNS 0 SIGNATURES 0"
+  ],
+  "before": "54512792143d08443aebea170b9fd9c0bebb3a26",
+  "cleanup": "ebc8cab516bf8a33b46a4ea2e7c995521922a464",
+  "tree_delta": 0,
+  "official_run_count": 0,
+  "release_authorized": false
+}
