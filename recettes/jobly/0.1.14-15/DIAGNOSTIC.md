@@ -17,3 +17,15 @@ Observation de production en lecture seule du 28 décembre 2026 vers 16 h 05 UTC
 Au relevé suivant vers 16 h 08 UTC, cinq tentatives password en 24 heures ont donné HTTP 400 côté Auth et les cinq rejets de jeton agrégés portent invalid_credentials. Le compte contrôlé par le pilote est actif et lié. L’agrégat ne prouve ni la provenance ni le contenu d’une tentative. Aucun secret ni aucune identité n’a été consulté ici. Aucun compte modifié. Ne pas multiplier les essais.
 
 Le banc a suivi les routes android-login et /me avec fournisseurs et stockage synthétiques. Avant /me, un refus fournisseur donne le 401 générique. Après un premier succès, un jeton refusé ou une limite d’appareils donne aussi un 401. Un échec de l’enregistrement de session donne un 500. Le client refuse par 403 un rôle incompatible dans un accès restreint. Le choix visuel de profil n’accorde aucun droit. Aucun changement indiqué du contrôle serveur. En cas de nouvelle difficulté sur une tentative autorisée, corréler uniquement l’instant et les statuts des deux routes, sans saisir de secret dans un journal.
+
+## Reprise, déconnexion et nouvel essai
+
+Constat sur le code 13 déclaré par le pilote le 28 décembre 2026, en heure locale. Connexion à 18 h 11, sortie imprévue et refus signalés à 18 h 15, nouvelle connexion Talent confirmée à 18 h 17. Sur la fenêtre agrégée de production de 17 h 07 à 17 h 17 UTC, on observe une réponse de mot de passe 200 à 17 h 10, une déconnexion 204 à 17 h 13, des refus invalid_credentials 400 et un succès 200 à 17 h 16. Ces agrégats ne permettent pas de les attribuer à une personne ni d’identifier le geste à l’origine de la sortie. Ni saisie exacte, ni gestionnaire de mots de passe du téléphone observés.
+
+[CI 52346237719](https://github.com/kenzimayaka-glitch/Jobly/actions/runs/52346237719) vérifie les deux rôles et deux séquences de reconnexion sur banc. Pour le prochain essai physique, distinguer le geste effectué, l’heure, l’écran de départ, le mode de saisie, le choix de persistance et le libellé public. Ne recueillir aucune valeur saisie. En cas de récidive sur une connexion autorisée, corréler les décisions de fermeture de session et les réponses login, me et refresh. Ne pas réinitialiser le compte.
+
+## J’IA · J-021
+
+Au sommet de l’accueil Talent sur téléphone, le troisième onglet est entre Emplois et Candidatures (Suivi en largeur réduite). Autre accès dans la présentation, « Parler à J’IA ». La barre se masque à la descente et revient en remontant de 24 dp ou aux extrémités, hors mode sans mouvement. Les deux accès ouvrent le conseiller et l’historique. Ce parcours ne contient aucun choix d’apparence. Le portrait de bienvenue historique reste distinct de J’IA Ultra. Le fichier de publication Ultra est bloqué, sans modèle approuvé. Ne pas demander au propriétaire de retrouver un personnage absent de cette vue. [Essais J-021](https://github.com/kenzimayaka-glitch/Jobly/actions/runs/52349281256).
+
+Kit inactif à épingler sur `2239d5cb85f8c071e4169f11f323a64f85b01c58`. Cette note ne change aucun octet du kit ni ses autorisations.
