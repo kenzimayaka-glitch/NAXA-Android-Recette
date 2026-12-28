@@ -1,0 +1,52 @@
+{
+  "application": "My NAXA",
+  "distribution": "internal-only",
+  "state": "prepared-no-device-run",
+  "source": {
+    "repository": "audreymendomo23-netizen/FAMILLE-NAXA",
+    "commit": "d20f6f4265b89ead279eb5344f023d29942dc84f",
+    "inventory": "docs/naxa-control/qualification/sources-d20f6f42.json",
+    "continuity_revision": "ced43b0d114b6ce122374d420e53e58413e68c9f",
+    "inventory_revision": "78adb8f4254e47bacc5d12c160be6ba4990db6d1"
+  },
+  "attestation": {
+    "repository": "kenzimayaka-glitch/NAXA",
+    "run": 52257321120,
+    "sign_job": 161605240069,
+    "delivery_job": 161606163283,
+    "signers": 1,
+    "build_job": 161602466462
+  },
+  "artifact": {
+    "name": "My-NAXA-0.3.2-6-d20f6f42.apk",
+    "storage": "my-naxa-distribution",
+    "last_modified_utc": "2026-12-28T08:39:54.091Z",
+    "private_link_expires_utc": "2027-01-04T08:40:08.000Z",
+    "bytes": 8374019,
+    "apk_sha256": "7e49832b7ce3dcc01776504f624d1e942bf0c79563937cd83ae88494879ac61c",
+    "certificate_sha256": "efab8f4986bb36824b4f45679ef995bdf01aa7c618e0c0ba4e960213de9206d6",
+    "package": "cm.naxa.mynaxa.nativeqa",
+    "launcher": "cm.naxa.mynaxa.MainActivity",
+    "versionCode": 6,
+    "versionName": "0.3.2",
+    "minSdk": 26,
+    "targetSdk": 35
+  },
+  "execution": {
+    "pilot": "Kiosko",
+    "reference_run": 52235967421,
+    "private_repository": "kenzimayaka-glitch/NAXA-Android-Recette",
+    "labels": [
+      "self-hosted",
+      "Windows",
+      "X64",
+      "android-physique"
+    ],
+    "concurrency": "android-physique",
+    "model": "BND-L21",
+    "api": 26,
+    "script": "Test-MyNaxa.ps1",
+    "sha256": "7cd50895f6620634825769de486c2a3d7c01a526c12d2b13bfc0b4dd6da4a706",
+    "manual_evidence_required": true
+  }
+}
