@@ -1,0 +1,5 @@
+# Kiosko · preuves de connexion 0.1.17 (18)
+
+Source `367fe5df28f930fdeb01a25c19e3e413c1e9e431`. [Recette Android 8 et 15](https://github.com/kenzimayaka-glitch/NAXA/actions/runs/52349133632/job/161911906710). Les observations viennent d’émulateurs isolés. Les 26 images de transition et les 4 vues des thèmes ont été examinées. La première différence de chaque vague est à la ligne 404. Les retours terminés sont identiques au départ, sur les 2 API. Les positions et les mesures système sont jointes.
+
+L’archive de 24 763 910 octets a été déchiffrée et vérifiée, avec 32 entrées valides. SHA-256 du ZIP `fa83e9e75dc06b385187e9fd73a5d10f08ede556d61d657b2d5a6f4d3400db60`. Le poste étant indisponible, la copie Git du ZIP a été interrompue par le renouvellement de l’environnement d’exécution. Ce dossier conserve les résultats et les empreintes récupérés. Il ne contient pas le ZIP ou une clé. Les fichiers binaires ne sont pas garantis récupérables. Ne pas utiliser cette branche pour une installation ou un envoi client.

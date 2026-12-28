@@ -1,0 +1,77 @@
+TotalTime: 5060
+WaitTime: 5066
+PASS 35 KioskoAppearanceComposeTest 10
+PASS 35 EntryAndCaptureComposeTest 2
+PASS REDUCED LIQUID 35
+WIN edit active True flags true,true,true,true IMElayer False bottom ['391']
+WIN back1 active True flags false,true,false,false IMElayer False bottom ['640']
+PASS IME BACK ACTIVE avd BEFORE
+PASS NORMAL NO SCROLL avd BEFORE
+PASS SECOND BACK EXIT avd BEFORE
+WARM down-avd 53 P50 44.25 P95 137.44 GT32 43
+GFX down-avd Total frames rendered: 53
+GFX down-avd Janky frames: 49 (92.45%)
+GFX down-avd 95th percentile: 113ms
+GFX down-avd Total frames rendered: 56
+GFX down-avd Janky frames: 51 (91.07%)
+GFX down-avd 95th percentile: 150ms
+OBS avd END IME False SCROLL [(0, 129, 320, 640)] KNOWN [(0, (180, 34, 258, 82)), (3, (162, 129, 306, 213)), (4, (83, 344, 237, 382)), (5, (12, 238, 308, 334)), (6, (162, 394, 306, 470)), (7, (14, 394, 158, 470)), (8, (74, 479, 246, 517)), (9, (126, 34, 174, 82)), (9, (98, 522, 222, 570)), (9, (106, 527, 214, 565)), (10, (12, 570, 308, 634)), (11, (12, 570, 308, 634)), (12, (8, 30, 94, 106))]
+CONTROL avd footer (160, 546)
+OBS avd RESTORED-footer IME False SCROLL [(0, 129, 320, 640)] KNOWN [(0, (180, 34, 258, 82)), (3, (162, 129, 306, 213)), (4, (83, 344, 237, 382)), (5, (12, 238, 308, 334)), (6, (162, 394, 306, 470)), (7, (14, 394, 158, 470)), (8, (74, 479, 246, 517)), (9, (126, 34, 174, 82)), (9, (98, 522, 222, 570)), (9, (106, 527, 214, 565)), (10, (12, 570, 308, 634)), (11, (12, 570, 308, 634)), (12, (8, 30, 94, 106))]
+RESTORE_OK avd footer
+CONTROL avd header (150, 58)
+OBS avd RESTORED-header IME False SCROLL [(0, 129, 320, 640)] KNOWN [(0, (180, 34, 258, 82)), (3, (162, 129, 306, 213)), (4, (83, 344, 237, 382)), (5, (12, 238, 308, 334)), (6, (162, 394, 306, 470)), (7, (14, 394, 158, 470)), (8, (74, 479, 246, 517)), (9, (126, 34, 174, 82)), (9, (98, 522, 222, 570)), (9, (106, 527, 214, 565)), (10, (12, 570, 308, 634)), (11, (12, 570, 308, 634)), (12, (8, 30, 94, 106))]
+RESTORE_OK avd header
+WARM up-avd 71 P50 27.5 P95 31.52 GT32 1
+GFX up-avd Total frames rendered: 71
+GFX up-avd Janky frames: 54 (76.06%)
+GFX up-avd 95th percentile: 25ms
+GFX up-avd Total frames rendered: 197
+GFX up-avd Janky frames: 170 (86.29%)
+GFX up-avd 95th percentile: 101ms
+PASS READER DEBUG 200 avd 1 1 TALKBACK VERSION DIALOG BACK UNCHANGED
+WIN edit active True flags true,true,true,true IMElayer False bottom ['391']
+WIN back1 active True flags false,true,false,false IMElayer False bottom ['640']
+PASS IME BACK ACTIVE avd AFTER
+PASS NORMAL NO SCROLL avd AFTER
+PASS SECOND BACK EXIT avd AFTER
+WIN edit active True flags true,true,true,true IMElayer False bottom ['782']
+WIN back1 active True flags false,true,false,false IMElayer False bottom ['1280']
+PASS IME BACK ACTIVE dense BEFORE
+PASS NORMAL NO SCROLL dense BEFORE
+PASS SECOND BACK EXIT dense BEFORE
+WARM down-dense 57 P50 50.89 P95 98.3 GT32 52
+GFX down-dense Total frames rendered: 57
+GFX down-dense Janky frames: 57 (100.00%)
+GFX down-dense 95th percentile: 46ms
+GFX down-dense Total frames rendered: 61
+GFX down-dense Janky frames: 60 (98.36%)
+GFX down-dense 95th percentile: 101ms
+OBS dense END IME False SCROLL [(0, 258, 640, 1280)] KNOWN [(0, (360, 68, 516, 164)), (3, (324, 258, 612, 428)), (4, (167, 691, 473, 766)), (5, (24, 479, 616, 671)), (6, (324, 790, 612, 940)), (7, (28, 790, 316, 940)), (8, (151, 959, 490, 1034)), (9, (252, 68, 348, 164)), (9, (198, 1044, 442, 1140)), (9, (214, 1055, 426, 1130)), (10, (24, 1140, 616, 1268)), (11, (24, 1140, 616, 1268)), (12, (16, 60, 188, 212))]
+CONTROL dense footer (320, 1092)
+OBS dense RESTORED-footer IME False SCROLL [(0, 258, 640, 1280)] KNOWN [(0, (360, 68, 516, 164)), (3, (324, 258, 612, 428)), (4, (167, 691, 473, 766)), (5, (24, 479, 616, 671)), (6, (324, 790, 612, 940)), (7, (28, 790, 316, 940)), (8, (151, 959, 490, 1034)), (9, (252, 68, 348, 164)), (9, (198, 1044, 442, 1140)), (9, (214, 1055, 426, 1130)), (10, (24, 1140, 616, 1268)), (11, (24, 1140, 616, 1268)), (12, (16, 60, 188, 212))]
+RESTORE_OK dense footer
+CONTROL dense header (300, 116)
+OBS dense RESTORED-header IME False SCROLL [(0, 258, 640, 1280)] KNOWN [(0, (360, 68, 516, 164)), (3, (324, 258, 612, 428)), (4, (167, 691, 473, 766)), (5, (24, 479, 616, 671)), (6, (324, 790, 612, 940)), (7, (28, 790, 316, 940)), (8, (151, 959, 490, 1034)), (9, (252, 68, 348, 164)), (9, (198, 1044, 442, 1140)), (9, (214, 1055, 426, 1130)), (10, (24, 1140, 616, 1268)), (11, (24, 1140, 616, 1268)), (12, (16, 60, 188, 212))]
+RESTORE_OK dense header
+WARM up-dense 65 P50 47.08 P95 59.65 GT32 58
+GFX up-dense Total frames rendered: 65
+GFX up-dense Janky frames: 62 (95.38%)
+GFX up-dense 95th percentile: 42ms
+GFX up-dense Total frames rendered: 190
+GFX up-dense Janky frames: 183 (96.32%)
+GFX up-dense 95th percentile: 81ms
+PASS READER DEBUG 200 dense 1 1 TALKBACK VERSION DIALOG BACK UNCHANGED
+WIN edit active True flags true,true,true,true IMElayer False bottom ['782']
+WIN back1 active True flags false,true,false,false IMElayer False bottom ['1280']
+PASS IME BACK ACTIVE dense AFTER
+PASS NORMAL NO SCROLL dense AFTER
+PASS SECOND BACK EXIT dense AFTER
+PASS APK API26 WINDOW IME BACK 1 2 TALKBACK
+PASS_WINDOW_CONTRACT
+TotalTime: 1517
+WaitTime: 1527
+PASS 26 KioskoAppearanceComposeTest 10
+PASS 26 EntryAndCaptureComposeTest 2
+PASS REDUCED LIQUID 26
+SYNTHETIC ZIP 32 fa83e9e75dc06b385187e9fd73a5d10f08ede556d61d657b2d5a6f4d3400db60
