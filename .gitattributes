@@ -1,0 +1,4 @@
+*.ps1 text eol=lf
+*.bin binary
+*.json text eol=lf
+*.md text eol=lf
