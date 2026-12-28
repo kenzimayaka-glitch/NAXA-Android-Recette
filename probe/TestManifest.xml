@@ -1,0 +1,5 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="cm.naxa.qa.keystoreprobe.test">
+    <uses-sdk android:minSdkVersion="26" android:targetSdkVersion="35"/>
+    <application android:label="QA probe instrumentation" android:allowBackup="false" android:debuggable="false"/>
+    <instrumentation android:name=".ProbeInstrumentation" android:targetPackage="cm.naxa.qa.keystoreprobe" android:label="QA isolated probe" />
+</manifest>
