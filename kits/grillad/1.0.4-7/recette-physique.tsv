@@ -1,0 +1,22 @@
+ID	Contrôle	Prérequis ou geste	Résultat attendu	État	Preuve privée	Écart constaté
+P01	Provenance	Attestations du lot et valeurs indépendantes présentes	SHA source, signature, taille, version, empreintes et architectures concordent	NON_EXECUTE		
+P02	Admission	Créneau confirmé et appareil unique	Profil de test et architecture admis par le pilote	NON_EXECUTE		
+P03	Installation	État antérieur contrôlé	Identité relue et conservation des données lors de la mise à niveau	NON_EXECUTE		
+P04	Lancement	Ouverture à froid puis retour au premier plan	Aucun plantage, écran noir ou fuite de session	NON_EXECUTE		
+P05	Accès	Compte isolé autorisé, refus puis acceptation du verrou Android	Aucune donnée métier avant confirmation du système	NON_EXECUTE		
+P06	Délais	Observation sans modification d’heure, veille avec session de banc	Échéances conformes, refus après expiration, aucune extension locale	NON_EXECUTE		
+P07	Hors ligne	Profil de banc déjà hors ligne avec catalogue autorisé	Isolation du brouillon et refus si la fraîcheur ne peut être établie	NON_EXECUTE		
+P08	Courbe	Deux échauffements puis six gestes sans vidéo	Mesure des délais, date et montant conformes au journal	NON_EXECUTE		
+P09	Accessibilité	TalkBack et progression sur les sept jours	Date et montant cohérents avec le point actif, retour sans perte de sélection	NON_EXECUTE		
+P10	Langues	Rapports et prévisions FR, EN, ff-CM à 200 %	Choix de période, famille et mois, valeurs zéro et absentes distinctes	NON_EXECUTE		
+P11	Présentation	Clair et sombre puis animations réduites sur le profil autorisé	Aucun texte masqué, action inaccessible ou changement des valeurs	NON_EXECUTE		
+P12	Périmètre	Profils de banc propriétaire, responsable et vendeur	Masquage des données non autorisées et révocation après changement de point	NON_EXECUTE		
+P13	Drive	Observer uniquement l’état sans ouvrir de consentement	Aucune programmation active après erreur ou statut inconnu	NON_EXECUTE		
+P14	Fin	Revue anonymisée et restitution du poste	Dossier de preuve enregistré sans données privées, verrou libéré	NON_EXECUTE		
+P15	Connexion	Refus anonyme immédiat puis retardé sur banc autorisé, retour et correction	Saisie masquée durant l’attente, corrigeable après refus et effacée au changement de parcours. Aucune session ouverte	NON_EXECUTE		
+P16	Visibilité	Parcours autorisés uniquement, invitation et activation conditionnelle	Chaque œil a un nom distinct, une cible de 48 dp et un état indépendant. Masquage à l’envoi et à la perte de focus de la fenêtre	NON_EXECUTE		
+P17	Annonce	TalkBack, texte 200 %, FR, EN et ff-CM	Ordre vocal cohérent, alerte lisible annoncée et aucune lecture du secret masqué. Pas de chevauchement, bouton accessible avec clavier	NON_EXECUTE		
+P18	Barres et identité	Thème forcé contraire au système puis mode système. Navigation disponible sur le poste	Pictogrammes lisibles sur les deux barres, fond continu, contrôles dégagés. Marque entière dans le lanceur	NON_EXECUTE		
+P19	Préférences	Changer langue et thème dans Paramètres puis relancer	Préférences relues en l’absence de réseau, sélecteurs accessibles et aucun secret restauré à l’écran	NON_EXECUTE		
+P20	Révocation	Utiliser une session de recette déjà invalidée, sans modifier de compte	Aucun accès résiduel au catalogue ou aux actions du membre. La conservation de saisie se limite aux refus anonymes	NON_EXECUTE		
+P21	Clavier du constructeur	Connexion, activation, invitation et récupération disponibles, saisie puis collage, clair et sombre	Clavier visible, champ dégagé, premier Retour ferme le clavier sans perte, second Retour normal	NON_EXECUTE		

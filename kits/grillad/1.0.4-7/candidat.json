@@ -1,0 +1,26 @@
+{
+  "active": false,
+  "installation_authorized": false,
+  "device_access": false,
+  "distribution_authorized": false,
+  "source_repository": "audreymendomo23-netizen/FAMILLE-NAXA",
+  "candidate_source": "38804562cbb2a30973be1a2251cd7c365a129d0c",
+  "version_name": "1.0.4",
+  "version_code": 7,
+  "previous_code": 6,
+  "package": "cm.naxa.grillad",
+  "expected_sdk": {
+    "min": 26,
+    "target": 35
+  },
+  "required_files": [
+    "GRILLAD-commercial.apk",
+    "RELEASE-PROOF.txt",
+    "SHA256SUMS.txt"
+  ],
+  "apk_sha256": null,
+  "certificate_sha256": null,
+  "bytes": null,
+  "verifier_sha256": "4f97234866f57418af320f648f98484a947ae9eef5473d763cfefd88f11e10c3",
+  "qualification_jobly": 52301257430
+}
