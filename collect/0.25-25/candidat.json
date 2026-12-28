@@ -1,0 +1,87 @@
+{
+  "status": "INACTIF",
+  "activation": false,
+  "product": "NAXA Collect",
+  "candidate": {
+    "repo": "audreymendomo23-netizen/FAMILLE-NAXA",
+    "commit": "e04bbb8731548c39ee860e3a11170ad7b8c30cf4",
+    "root": "apps/android/naxa-collect/",
+    "tree": "f313d57a9862b96614fc200d84b67ba655a77a8b",
+    "git_objects": {
+      "app/build.gradle.kts": "d9079d7c353b5e931873564db84a3b56bbebc45d",
+      "app/src/main": "bf07805f51612416ebb95c73d94a6c7cdf393651",
+      "app/src/main/AndroidManifest.xml": "87885684756fc91fe9792ee4cd328117074d4c44",
+      "app/src/main/java/InstallationPanel.kt": "c20a82def4f8a4e0cb3371523e73fc406236bbd9",
+      "app/src/main/res/drawable-nodpi/brand.png": "0e6b3e94f90c1ce5a0031f0b1e1541f12964428d",
+      "scripts/qualification-naxa-six/release.sh": "43d1cb686a407a8da8fa74b30b716f0dc86664de",
+      "scripts/qualification-naxa-six/sources.tsv": "89632b199b04e5bec6346cafd18aeb716b46c2f8",
+      "tests/check_distribution.py": "349b56147d3937b6b7e29acc605e5da1b335fa74"
+    }
+  },
+  "identity": {
+    "package": "cm.naxa.collect",
+    "versionName": "0.25",
+    "versionCode": 25,
+    "minSdk": 26,
+    "targetSdk": 36,
+    "expected_signer_sha256_from_app": "edd24d6f2d638d471cfee2d303810985ee42581c2c7996307940a766850a1f9b",
+    "verified_signed_apk_sha256": null,
+    "verified_der_sha256": null
+  },
+  "protected_source_read_only": {
+    "repo": "kenzimayaka-glitch/NAXA",
+    "main": "ceb4e7a9352a61366652feab5cea097d62f3c4b0",
+    "workflow": "audrey-six-qualification.yml",
+    "workflow_blob": "a93d128aeb47f65abdfd1092b6e6c245032e3cc5",
+    "source": "2825ba4223083b64132edc445f8254c8ab53622e",
+    "app": "naxa-collect",
+    "base": "657ba118a6b98a085bb47dcd1940ae8ea878021c",
+    "digest": "073f55760ab3aa221ef52c0ab18230c475839626561975fd1218d279b40ced3d",
+    "gradle": "8.14.3",
+    "compatible": false,
+    "rechecked_main_same_blobs": "17fd693c405599f3fe0076b5efed6de7f5f81092"
+  },
+  "historical_not_for_use": {
+    "workflow": "android-protected-sign.yml",
+    "workflow_blob": "5f8b01e53c69a990e9cadd9ea153b4ad83a576c5",
+    "run": 51755308940,
+    "commit": "6935fa6985cf01aab59354501e4c8d006256a41c"
+  },
+  "required_evidence": {
+    "protected_approval": null,
+    "approved_qualification_job": null,
+    "approved_mobile_profile": null,
+    "approved_bundle_sha256": null,
+    "release_manifest": null,
+    "signature_job": null,
+    "previous_release": null,
+    "fresh_install": null,
+    "in_place_upgrade": null,
+    "after_download_sha256": null,
+    "release_url": null
+  },
+  "offline_proposal": {
+    "only_for_comparison": true,
+    "includes_approved_profile": false,
+    "transfer_permitted_by_kit": false,
+    "files": 339,
+    "sha256_without_profile": "99f8cfe7605f8dd491bac80cd61d18c77bd1d3e34a7dada853f967ba6d66fc71"
+  },
+  "targeted_receipt": {
+    "id": 52300555996,
+    "sha": "e04bbb8731548c39ee860e3a11170ad7b8c30cf4",
+    "tree": "f313d57a9862b96614fc200d84b67ba655a77a8b",
+    "wc": "64a4133008e0640e18d73a8f1d54b6584d58f944",
+    "job": 161746101348,
+    "result": "success",
+    "del": "7ef31b67bca384a30f7df39328f768b9c6749e08",
+    "url": "https://github.com/kenzimayaka-glitch/NAXA/actions/runs/52300555996/job/161746101348"
+  },
+  "runner": {
+    "state": "INACTIF",
+    "dispatch": false,
+    "device_access": false,
+    "attachment": null,
+    "installation_authorized": false
+  }
+}
