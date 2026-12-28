@@ -15,26 +15,33 @@ jobs:
     runs-on: [self-hosted, Windows, X64, android-physique]
     timeout-minutes: 12
     steps:
-      - name: "Télécharger uniquement l’APK officiel et vérifier son SHA256"
+      - name: "Récupérer le dépôt de charge utile privé à son SHA exact"
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: 0c1575f03733650cabede223d51d5ab110479982
+          path: kiosko-test-payload
+          persist-credentials: false
+          fetch-depth: 1
+          submodules: false
+          lfs: false
+      - name: "Assembler uniquement l’APK officiel et vérifier son SHA256"
         shell: cmd
-        env:
-          GH_TOKEN: ${{ github.token }}
         run: |
           @echo off
-          setlocal EnableExtensions EnableDelayedExpansion
+          setlocal EnableExtensions DisableDelayedExpansion
           set "DIR=%RUNNER_TEMP%\kiosko-code12-%GITHUB_RUN_ID%"
-          if exist "%DIR%" exit /b 1
+          if exist "%DIR%" rmdir /s /q "%DIR%"
           mkdir "%DIR%" || exit /b 1
-          pushd "%DIR%" || exit /b 1
-          for /l %%i in (0,1,27) do (
-            set "PART=0%%i"
-            set "PART=!PART:~-2!"
-            curl.exe --fail --silent --show-error --proto "=https" --tlsv1.2 -H "Authorization: Bearer %GH_TOKEN%" -H "Accept: application/vnd.github.raw+json" "https://api.github.com/repos/kenzimayaka-glitch/NAXA-Android-Recette/contents/payload/part!PART!.bin?ref=0c1575f03733650cabede223d51d5ab110479982" -o "part!PART!.bin"
-            if errorlevel 1 exit /b 1
+          pushd "%GITHUB_WORKSPACE%\kiosko-test-payload\payload" || exit /b 1
+          copy /b part00.bin+part01.bin+part02.bin+part03.bin+part04.bin+part05.bin+part06.bin+part07.bin+part08.bin+part09.bin+part10.bin+part11.bin+part12.bin+part13.bin+part14.bin+part15.bin+part16.bin+part17.bin+part18.bin+part19.bin+part20.bin+part21.bin+part22.bin+part23.bin+part24.bin+part25.bin+part26.bin+part27.bin "%DIR%\kiosko.apk" >nul || exit /b 1
+          for %%I in ("%DIR%\kiosko.apk") do if not "%%~zI"=="14515719" (
+            echo Taille APK inattendue.
+            exit /b 1
           )
-          copy /b part00.bin+part01.bin+part02.bin+part03.bin+part04.bin+part05.bin+part06.bin+part07.bin+part08.bin+part09.bin+part10.bin+part11.bin+part12.bin+part13.bin+part14.bin+part15.bin+part16.bin+part17.bin+part18.bin+part19.bin+part20.bin+part21.bin+part22.bin+part23.bin+part24.bin+part25.bin+part26.bin+part27.bin kiosko.apk >nul || exit /b 1
-          for %%I in (kiosko.apk) do if not "%%~zI"=="14515719" exit /b 1
-          certutil -hashfile kiosko.apk SHA256 | findstr /I /C:"40def4e7c38472ee16ff1352f58733ff766af8dca6ae038dc5fd4105f05a6f7c" >nul || exit /b 1
+          certutil -hashfile "%DIR%\kiosko.apk" SHA256 | findstr /I /C:"40def4e7c38472ee16ff1352f58733ff766af8dca6ae038dc5fd4105f05a6f7c" >nul || (
+            echo SHA256 APK non conforme.
+            exit /b 1
+          )
           echo APK code12 SHA256 et taille verifies.
           del part??.bin
           popd
