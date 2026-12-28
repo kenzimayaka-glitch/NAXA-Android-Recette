@@ -138,7 +138,20 @@ def replay():
         blocked('expired',lambda:reserve_once(db,dict(lock,expires=time.time()-1),'c'*64))
         blocked('downgrade',lambda:reserve_once(db,dict(lock,code=11),'c'*64))
         print('REGISTRY_CONCURRENT 16 WINNERS 1 REPLAY_DENIED 3 STALE_DENIED 2')
-controls()
-replay()
-attest()
+def scoped_run():
+    live=parse(Path('own-run.json').read_bytes())
+    need(live['event']=='push' and live['repository']['id']==1403444880,'physical-boundary')
+    blocked('run',lambda:check_run(live,dict(executor={'id':1403444880},J=live['head_sha'],dispatcher=live['actor']['id']),
+            dict(run=live['id'],workflow_id=live['workflow_id'],path=live['path'])))
+    print('JOBLY_LIVE_PUSH_DENIED 1')
+
+import sys
+if 'attestation' in sys.argv:
+    scoped_run()
+    attest()
+else:
+    controls()
+    replay()
+    scoped_run()
+    attest()
 print('NO_RELEASE NO_SIGNING NO_DEPLOYMENT')

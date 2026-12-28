@@ -62,9 +62,9 @@ def verify_bundle(cli,cli_sha,root,root_sha,artifact,bundle,context):
     with tempfile.TemporaryDirectory() as td:
         d=Path(td)
         (d/'input').write_bytes(artifact)
-        (d/'bundle').write_bytes(canonical(bundle)+b'\n')
-        (d/'trust').write_bytes(b''.join(canonical(parse(line))+b'\n' for line in root.splitlines() if line.strip()))
-        args=[str(binary),'attestation','verify','input','--bundle','bundle','--custom-trusted-root','trust',
+        (d/'bundle.json').write_bytes(canonical(bundle)+b'\n')
+        (d/'trust.jsonl').write_bytes(b''.join(canonical(parse(line))+b'\n' for line in root.splitlines() if line.strip()))
+        args=[str(binary),'attestation','verify','input','--bundle','bundle.json','--custom-trusted-root','trust.jsonl',
               '--repo',context['repo'],'--cert-identity',context['san'],'--cert-oidc-issuer','https://token.actions.githubusercontent.com',
               '--predicate-type',context['type'],'--deny-self-hosted-runners','--source-ref','refs/heads/main',
               '--source-digest',context['control'],'--signer-digest',context['signer'],'--format','json']
@@ -72,6 +72,10 @@ def verify_bundle(cli,cli_sha,root,root_sha,artifact,bundle,context):
             args.append('--no-public-good')
         proc=subprocess.run(args,cwd=td,env={'HOME':td,'GH_CONFIG_DIR':td,'GH_NO_UPDATE_NOTIFIER':'1',
                             'GH_PROMPT_DISABLED':'1','PATH':'/usr/bin:/bin'},capture_output=True,timeout=30)
+        if proc.returncode and context['visibility']=='public':
+            msg=proc.stderr.lower()
+            for term in ('unknown flag','unrecognized','no attestations','root','identity','signer','certificate','policy','issuer','bundle','digest','timestamp','transparency','unsupported'):
+                if term.encode() in msg: print("VERIFY_DIAG "+term.upper())
         need(proc.returncode==0,'sigstore')
         result=parse(proc.stdout)
         need(type(result) is list and len(result)==1,'ambiguous')
