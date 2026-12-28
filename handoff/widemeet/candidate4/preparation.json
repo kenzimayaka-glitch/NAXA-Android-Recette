@@ -1,0 +1,80 @@
+{
+  "status": "HOLD",
+  "automatic_dispatch": false,
+  "source_repository": "audreymendomo23-netizen/FAMILLE-NAXA",
+  "branch": "qa/widemeet-native-collaboration-20261221",
+  "source_commit": "233f7694a4c05e25c769c5584727e50a3ba9ca67",
+  "input_count": 119,
+  "input_map_sha256": "f42ac605c704e7e21e3e904dc0042813132d8ada88da1016a0476164f85fac7a",
+  "input_map_file": "sources.json",
+  "build": {
+    "package": "cm.naxa.widemeet",
+    "version_name": "0.1.3",
+    "version_code": 4,
+    "minimum_sdk": 26,
+    "target_sdk": 35,
+    "required_abis": [
+      "arm64-v8a",
+      "armeabi-v7a"
+    ],
+    "debuggable": false,
+    "test_only": false,
+    "gradle_flags": [
+      "-PWM_MEDIA_ENABLED=true",
+      "-PWM_CONNECT_ENABLED=true",
+      "-PWM_PUSH_ENABLED=true",
+      "-PWM_MAIL_ENABLED=true",
+      "-PWM_CHAT_MEDIA_ENABLED=true",
+      "-PWM_SUPPORT_RECOVERY_ENABLED=true",
+      "-PWM_RECOVERY_ENABLED=true",
+      "-PWM_REPORTS_ENABLED=true",
+      "-PWM_EXTERNAL_ENABLED=true",
+      "-PWM_NOTICES_ENABLED=true",
+      "-PWM_PRESENCE_ENABLED=true",
+      "-PWM_RECORDING_STORAGE_ENABLED=true",
+      "-PWM_SERIES_ENABLED=true",
+      "-PWM_MINUTES_ENABLED=true"
+    ],
+    "preflight": {
+      "type": "LAB_UNSIGNED_DESTROYED",
+      "run_id": 52257689925,
+      "job_id": 161603678207,
+      "commit": "417bb8bf41535f03d3daf48b2dce9805b4976701",
+      "apk_bytes": 57753102,
+      "unsigned_apk_sha256": "14464842cf31f027b4c3ea2f49bd9affc4006a431313d4a60a27e911300023d4"
+    }
+  },
+  "protected_build": {
+    "repository": "kenzimayaka-glitch/NAXA",
+    "ref": "refs/heads/main",
+    "environment": "production",
+    "event": "push",
+    "template": {
+      "primary": "065000a25f151a03edee25ae872abe114655eba6",
+      "workflow": ".github/workflows/audrey-famille-widemeet-prod2.yml",
+      "sha256": "e7145fc611f9c583e8dd6b5885c9d63cbc5f3a2052e107b387bab32796f2b980",
+      "currentReference": "a723c06be0983787f973b82a954d3aeb53d5f9a4",
+      "commonSha256": "cfa776a67200c37ccc97867241888a1590818b32f8db5ca52f85ed6d5f8b6c9d"
+    },
+    "require_same_run": true,
+    "steps": [
+      "build",
+      "sign",
+      "install"
+    ],
+    "active": false,
+    "one_time_transport_digest": null,
+    "approved_workflow_sha": null,
+    "run_id": null
+  },
+  "verification": {
+    "previous_version_code": 3,
+    "previous_apk_sha256": "9c1cff64e49cdf4ec03751530839eb858076f847f5886178a514b24cf64cde7e",
+    "certificate_sha256": "cbdb4125a4d212c9395358eb0254c3692a7fac415b1e261bd5198d62072bd90c",
+    "file_check_sha256": "cdd877d16d1f65d3c2765b116c10b306546ff6a1608c8f1e138a671d62b38a84",
+    "signed_apk_sha256": null,
+    "signed_apk_bytes": null,
+    "updated_in_place": false,
+    "release_approved": false
+  }
+}
