@@ -1,0 +1,33 @@
+{
+  "status": "awaiting_operational_approval",
+  "activation": false,
+  "release_authorized": false,
+  "source_anchor": {
+    "name": "audreymendomo23-netizen/FAMILLE-NAXA",
+    "id": 1457255045,
+    "owner": 337470304,
+    "ref": "refs/heads/work/grillad-foundation-20261127",
+    "tip": "cb85d9435aa19f8c6deaa187a69218d04396d390",
+    "commit": "07ef9155253043d908ece59845ca51f31da2e33e",
+    "tree": "85b08a3803026f14ea65c77d6ef01b201077060d"
+  },
+  "private_audrey_successor": {
+    "owner": 337470304,
+    "name": null,
+    "id": null,
+    "verified_full_history": false,
+    "approved": false
+  },
+  "private_jobly_executor": {
+    "sponsor": 287622093,
+    "organization": null,
+    "organization_id": null,
+    "name": null,
+    "id": null,
+    "verified_private_attestation_entitlement": false,
+    "no_new_cost_verified": false,
+    "approved": false
+  },
+  "historical_key_transferred": false,
+  "activation_approval_received": false
+}
