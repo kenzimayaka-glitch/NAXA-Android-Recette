@@ -6,12 +6,12 @@ $ErrorActionPreference = 'Stop'
 $ProgressPreference = 'SilentlyContinue'
 $pkg = 'cm.naxa.campus237'
 $component = 'cm.naxa.campus237/.MainActivity'
+$hash20 = 'ffefa2a6be277370ae8d46657a4b495379ed4ca7b42f0580cbeb2788143ea93f'
 $hash19 = '37a2a88d7945a678eff89d25f86b3999b5a37cbd823fb5fb6b71e5effcbdaca1'
-$hash18 = '815f1ba0872426af568c05df18f3df3ab6312aef285ca760e9fc058c769d01b4'
-# Both allowlisted byte strings were verified with apksigner on Jobly, job 161657691167.
+# Both allowlisted byte strings were verified with apksigner on Jobly, job 161686106495.
 $cert = 'd3b48bd40262a915c23bd0a2e98df481a1b048000bdb16fae4a733602221dded'
 function Require-Edu([bool]$valid,[string]$reason) {
-    if (!$valid) { throw ('EDU19_STOP_' + $reason) }
+    if (!$valid) { throw ('EDU20_STOP_' + $reason) }
 }
 function Get-EduHash([string]$file) {
     return (Get-FileHash -LiteralPath $file -Algorithm SHA256).Hash.ToLowerInvariant()
@@ -22,16 +22,16 @@ if ($Mode -eq 'InstallAndObserve') {
     Require-Edu ($env:RUNNER_OS -ceq 'Windows' -and $env:RUNNER_ARCH -ceq 'X64' -and $env:RUNNER_ENVIRONMENT -ceq 'self-hosted') 'RUNNER'
     Require-Edu ($env:GITHUB_RUN_ID -match '^[1-9][0-9]+$' -and $env:GITHUB_RUN_ATTEMPT -ceq '1') 'FRESH_RUN'
     # An interlock, not authorization. Only the pilot grants the slot and takes the global lock.
-    Require-Edu ($env:EDU_PILOT_SLOT -ceq ('edu19:' + $env:GITHUB_RUN_ID)) 'PILOT_SLOT'
+    Require-Edu ($env:EDU_PILOT_SLOT -ceq ('edu20:' + $env:GITHUB_RUN_ID)) 'PILOT_SLOT'
     Require-Edu (![string]::IsNullOrEmpty($env:RUNNER_TEMP)) 'TEMP'
     foreach ($key in @('ADB_SERVER_SOCKET','ANDROID_ADB_SERVER_ADDRESS','ANDROID_ADB_SERVER_PORT','ANDROID_SERIAL','ADB_VENDOR_KEYS')) {
         Require-Edu ([string]::IsNullOrEmpty([Environment]::GetEnvironmentVariable($key))) 'ADB_OVERRIDE'
     }
 }
 $tmpRoot = if ($Mode -eq 'Check') { [IO.Path]::GetTempPath() } else { $env:RUNNER_TEMP }
-$work = Join-Path $tmpRoot ('edu19-' + [Guid]::NewGuid().ToString('N'))
+$work = Join-Path $tmpRoot ('edu20-' + [Guid]::NewGuid().ToString('N'))
 $null = New-Item -Path $work -ItemType Directory -ErrorAction Stop
-$apk = Join-Path $work 'edu19.apk'
+$apk = Join-Path $work 'edu20.apk'
 $readback = Join-Path $work 'readback.apk'
 try {
     $payload = Join-Path $PSScriptRoot 'payload'
@@ -40,15 +40,15 @@ try {
         for ($i=0; $i -lt 72; $i++) {
             $piece = Join-Path $payload ('part{0:D2}.bin' -f $i)
             $info = Get-Item -LiteralPath $piece
-            $expected = if ($i -lt 71) {720000} else {608982}
+            $expected = if ($i -lt 71) {720000} else {633558}
             Require-Edu ($info.Length -eq $expected -and !($info.Attributes -band [IO.FileAttributes]::ReparsePoint)) 'PART'
             $chunk = [IO.File]::ReadAllBytes($piece)
             $stream.Write($chunk,0,$chunk.Length)
         }
     } finally { $stream.Dispose() }
-    Require-Edu (((Get-Item -LiteralPath $apk).Length -eq 51728982) -and (Get-EduHash $apk) -ceq $hash19) 'INTEGRITY'
-    Write-Output "EDU19_PAYLOAD package=$pkg code=19 name=0.6.9 min=26 bytes=51728982 sha256=$hash19 pinned_cert=$cert"
-    if ($Mode -eq 'Check') { Write-Output 'EDU19_OFFLINE_ONLY'; return }
+    Require-Edu (((Get-Item -LiteralPath $apk).Length -eq 51753558) -and (Get-EduHash $apk) -ceq $hash20) 'INTEGRITY'
+    Write-Output "EDU20_PAYLOAD package=$pkg code=20 name=0.7.0 min=26 bytes=51753558 sha256=$hash20 pinned_cert=$cert"
+    if ($Mode -eq 'Check') { Write-Output 'EDU20_OFFLINE_ONLY'; return }
 
     $adbExe = Join-Path $env:USERPROFILE 'NAXA-ADB\platform-tools\adb.exe'
     Require-Edu (Test-Path -LiteralPath $adbExe -PathType Leaf) 'NO_EXISTING_ADB'
@@ -90,10 +90,10 @@ try {
         $null = Invoke-EduBridge @('pull',$remote,$readback)
         $digest = Get-EduHash $readback
         Remove-Item -LiteralPath $readback -Force
-        $code = if ($digest -ceq $hash18) { 18 } elseif ($digest -ceq $hash19) { 19 } else { throw 'EDU19_STOP_UNKNOWN_SIGNED_BYTES' }
+        $code = if ($digest -ceq $hash19) { 19 } elseif ($digest -ceq $hash20) { 20 } else { throw 'EDU20_STOP_UNKNOWN_SIGNED_BYTES' }
         $own = Invoke-EduBridge @('shell','dumpsys','package',$pkg)
         Require-Edu ($own -match 'Package \[cm\.naxa\.campus237\]' -and $own -match ('\bversionCode=' + $code + '\b')) 'INSTALLED_ID'
-        if ($code -eq 19) {
+        if ($code -eq 20) {
             Require-Edu ($own -match '\bversionName=0\.6\.9\b' -and $own -match '\bminSdk=26\b') 'INSTALLED_VERSION'
             Require-Edu ($own -match 'android\.permission\.INTERNET:\s*granted=true') 'INTERNET_PERMISSION'
             Require-Edu ($own -notmatch 'android\.permission\.(CAMERA|RECORD_AUDIO|READ_CONTACTS|READ_SMS|SEND_SMS|READ_EXTERNAL_STORAGE|WRITE_EXTERNAL_STORAGE):\s*granted=true') 'UNEXPECTED_GRANT'
@@ -103,26 +103,26 @@ try {
     Assert-EduTarget
     $before = Get-EduInstalled
     Assert-EduTarget
-    Require-Edu ((Get-EduHash $apk) -ceq $hash19) 'PRE_INSTALL_HASH'
+    Require-Edu ((Get-EduHash $apk) -ceq $hash20) 'PRE_INSTALL_HASH'
     if ($before -eq 0) {
         $answer = Invoke-EduBridge @('install',$apk)
         Require-Edu ($answer -match '(?m)^Success\s*$') 'INITIAL'
-    } elseif ($before -eq 18) {
+    } elseif ($before -eq 19) {
         $answer = Invoke-EduBridge @('install','-r',$apk)
         Require-Edu ($answer -match '(?m)^Success\s*$') 'UPGRADE'
     } else {
-        Require-Edu ($before -eq 19) 'UNRECOGNIZED'
+        Require-Edu ($before -eq 20) 'UNRECOGNIZED'
     }
     Assert-EduTarget
-    Require-Edu ((Get-EduInstalled) -eq 19) 'READBACK'
-    Write-Output "EDU19_INSTALLED prior=$before final=19 verified_bytes=true internet_granted=true"
+    Require-Edu ((Get-EduInstalled) -eq 20) 'READBACK'
+    Write-Output "EDU20_INSTALLED prior=$before final=20 verified_bytes=true internet_granted=true"
     function Start-EduActivity([string]$stage) {
         Assert-EduTarget
         $launch = Invoke-EduBridge @('shell','am','start','-W','--user','0','-a','android.intent.action.MAIN','-c','android.intent.category.LAUNCHER','-f','0x20000000','-n',$component)
         Require-Edu ($launch -match '(?im)^\s*Status:\s*ok\s*$' -and $launch -notmatch '(?im)^\s*(Error|Exception|SecurityException)') 'LAUNCH'
         $elapsed = 'NA'
         if ($launch -match '(?im)^\s*TotalTime:\s*(\d+)\s*$') { $elapsed = $Matches[1] }
-        Write-Output "EDU19_LAUNCH stage=$stage total_ms=$elapsed"
+        Write-Output "EDU20_LAUNCH stage=$stage total_ms=$elapsed"
         Start-Sleep -Seconds 4
         $proc = Invoke-EduBridge @('shell','pidof',$pkg)
         Require-Edu ($proc -match '^\d+$') 'PROCESS'
@@ -138,12 +138,12 @@ try {
         Require-Edu ($total -gt 0) 'NO_FRAME'
         $jank = 'NA'
         if ($frames -match '(?im)^\s*Janky frames:\s*(\d+)') { $jank = $Matches[1] }
-        Write-Output "EDU19_GFX cumulative_frames=$total cumulative_janky=$jank"
-    } else { Write-Output 'EDU19_GFX unavailable' }
-    Write-Output 'EDU19_AUTOMATED_END warm_same_process=true physical_journeys=unassessed'
+        Write-Output "EDU20_GFX cumulative_frames=$total cumulative_janky=$jank"
+    } else { Write-Output 'EDU20_GFX unavailable' }
+    Write-Output 'EDU20_AUTOMATED_END warm_same_process=true physical_journeys=unassessed'
 } catch {
-    if ($_.Exception.Message -cmatch '^EDU19_STOP_[A-Z0-9_]+$') { throw $_.Exception.Message }
-    throw 'EDU19_STOP_LOCAL_OR_ADB_FAILURE_VERIFY_STATE_BEFORE_RETRY'
+    if ($_.Exception.Message -cmatch '^EDU20_STOP_[A-Z0-9_]+$') { throw $_.Exception.Message }
+    throw 'EDU20_STOP_LOCAL_OR_ADB_FAILURE_VERIFY_STATE_BEFORE_RETRY'
 } finally {
     foreach ($item in @($apk,$readback)) {
         if (Test-Path -LiteralPath $item -PathType Leaf) { Remove-Item -LiteralPath $item -Force }
