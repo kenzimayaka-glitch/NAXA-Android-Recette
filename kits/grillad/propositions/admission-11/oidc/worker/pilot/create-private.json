@@ -1,0 +1,11 @@
+{
+  "name": "grillad-provenance-lab",
+  "subdomain": {
+    "enabled": false,
+    "previews_enabled": false
+  },
+  "logpush": false,
+  "observability": {
+    "enabled": false
+  }
+}

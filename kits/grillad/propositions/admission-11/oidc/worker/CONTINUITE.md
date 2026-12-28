@@ -2,7 +2,11 @@
 
 L’autorisation du 28 décembre vise exclusivement une recette gratuite et isolée. Le kit de départ [7d615aaf](https://github.com/kenzimayaka-glitch/NAXA-Android-Recette/tree/7d615aaf6b39763bc7296eea4fda7c01ce210542/kits/grillad/propositions/admission-11/oidc/worker/) reste désactivé. [Relevé non exécutable](handoff-11.json).
 
-## Point d’arrêt avant création
+## Mise à jour du pilote · Capacité Free confirmée
+
+Le pilote confirme la session Cloudflare et les quotas Free. La difficulté d’accès au compte est levée de son côté. L’inventaire des secrets GitHub demeure inaccessible au connecteur. Sur les circuits examinés, aucun droit Workers adapté n’a pu être vérifié. Le [kit opérateur privé](pilot/README.md) fournit le script de préparation hors connexion, le corps de création sans sous-domaine ni URL de version, la vérification SQL et la sonde de refus interne. Prochaine décision opérationnelle à partir de la session existante du pilote, sans nouveau login. Confirmer un contrôleur de recette privé habilité et un opérateur API restreint avant toute création. Aucun déploiement effectué. Aucun succès commercial ajouté.
+
+## Historique du premier contrôle avant création
 
 Le contrôle d’accès du navigateur a refusé l’ouverture de dash.cloudflare.com avant chargement. Le poste ne présente pas de profil Wrangler ni de configuration Cloudflare utilisable. Aucun connecteur Cloudflare disponible. Aucun identifiant ni donnée de facturation lus. La capacité effective du compte Free, l’absence de facturation et la disponibilité d’une invocation privée n’ont donc pas pu être établies.
 

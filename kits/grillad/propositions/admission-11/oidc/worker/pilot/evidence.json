@@ -1,0 +1,53 @@
+{
+  "base": "7d615aaf6b39763bc7296eea4fda7c01ce210542",
+  "hashes": {
+    "worker.mjs": "9ab0e11419b0ada206ac75b1790bda26d6d622dd0d900b1436bab5bd5d36b200",
+    "policy.mjs": "4cd1d0ee8950adfb24b93cf8d5ad77cb3da8e58da1adaa7ec7b7e95cb641b1ca",
+    "wrangler.json": "c56ca2566bcde0e9f9aa49ceebcfaaed30f2798c6103ccca92950b2834ad02cc",
+    "schema.sql": "797c21ff1d9abdc65c1a2b5ebe0bdeef4ee95a447c3145bed02369b08e9b73be"
+  },
+  "jobly_workflow_review": {
+    "grillad_branches": [
+      {
+        "branch": "bulk/six-grillad-delta-2512",
+        "sha": "83e0f5cebbf14ae40772944c42a8ca35b0d76a28"
+      },
+      {
+        "branch": "ci/grillad-admission-model-20261228",
+        "sha": "ebc8cab516bf8a33b46a4ea2e7c995521922a464"
+      },
+      {
+        "branch": "ci/grillad-connect-11-20261228",
+        "sha": "54512792143d08443aebea170b9fd9c0bebb3a26"
+      },
+      {
+        "branch": "ci/grillad-miniflare-11-20261228",
+        "sha": "555187269e1dc6d5b6031da1631bb5dcdb31fa1a"
+      },
+      {
+        "branch": "ci/grillad-oidc-qa-20261228",
+        "sha": "a2df032915e183113fee1deda77442bb4f0db16d"
+      },
+      {
+        "branch": "ci/grillad-verification-11-20261228",
+        "sha": "3c2f5232b3a0a2f22da1009ea04c20ad485b3220"
+      },
+      {
+        "branch": "qa/jobly-grillad-sessions-20261225",
+        "sha": "7759cab40a0af1356e94c3c3a53320a611b04dca"
+      }
+    ],
+    "distinct_reviewed": 33,
+    "names_api_available": false,
+    "appropriate_scope_proven": false
+  },
+  "remote_execution": false,
+  "activation": false,
+  "recipes": {
+    "initial": 52402370951,
+    "verified": 52402483671,
+    "ci": "a8f1185137898475badff26b1ced22ef5d28de94",
+    "sha256": "42dda80e05ceb17a2f2a6cb5d8f38b138b301b40901bfed3710cfa6944f8f51b",
+    "cleanup": "a7104d97428a35d5c3d6f1bd31fbedb9c3007add"
+  }
+}
