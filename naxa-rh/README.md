@@ -4,7 +4,7 @@
 
 ## Paquet
 
-Le manifeste décrit le binaire officiel Android `cm.naxa.rh` 0.9.6 (15), son origine et ses 19 fragments binaires privés à lire dans l’ordre. Le manifeste binaire de l’APK indique minSdk 26 et targetSdk 35. Les ABI ARM 32 et 64 bits sont présentes. Les empreintes APK et certificat sont également fixées dans `verify.cjs`. Aucun téléchargement, aucune dépendance npm, aucune clé de signature ou identifiant de compte. Le contrôle local de signature vérifie le signataire v2 unique, la clef publique, la signature RSA SHA-256 et le contenu signé. Android 8 utilise v2. Un profil de signature inconnu est refusé.
+Le manifeste décrit le binaire officiel Android `cm.naxa.rh` 0.9.7 (16), son origine et ses 19 fragments binaires privés à lire dans l’ordre. Le manifeste binaire de l’APK indique minSdk 26 et targetSdk 35. Les ABI ARM 32 et 64 bits sont présentes. Les empreintes APK et certificat sont également fixées dans `verify.cjs`. Aucun téléchargement, aucune dépendance npm, aucune clé de signature ou identifiant de compte. Le contrôle local de signature vérifie le signataire v2 unique, la clef publique, la signature RSA SHA-256 et le contenu signé. Android 8 utilise v2. Un profil de signature inconnu est refusé.
 
 ## Contrat du pilote
 
@@ -48,8 +48,8 @@ La phase observe est un passage distinct sous verrou du pilote, sans installatio
 À remettre au pilote après passage effectif uniquement : SHA du kit, SHA du workflow contrôleur, run/job, mode d’installation, intégrité et préservation UID, temps et mesures disponibles, verdict H01 à H07 et limites. Mettre alors à jour la continuité RH. Ne jamais confondre préparation, passage technique et qualification commerciale.
 
 
-## Passage au code 15
+## Passage au code 16
 
-La version 14 reste disponible sur sa branche privée. Vérifier les transitions du panneau de connexion, l’activation et le retour sans perte de saisie, avec animations réduites, clavier et lecteur d’écran. Ne générer aucun message ou compte réel. Le signataire et les empreintes sont indiqués dans le manifeste. La migration 56 est active en production. Ne pas modifier de donnée métier. Une recette physique exige le créneau et le verrou du pilote.
+La version 15 reste disponible sur sa branche privée. Vérifier avec des données synthétiques le retour dans l’annuaire, le changement de site et la révocation. Conserver les consignes du code 15 pour les transitions du panneau de connexion, l’activation et le retour sans perte de saisie, avec animations réduites, clavier et lecteur d’écran. Ne générer aucun message ni compte réel. Ne pas modifier de donnée métier. Le pilote conserve le verrou physique. Aucun lancement.
 
-Origine de la signature et contrôles serveur dans la [continuité](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/blob/6bafc3ef31045b7411b353d143fde6ef7f545fb6/docs/naxa-rh/NAXA_RH_CONTINUITE.md). Le présent kit reste privé et inactif.
+[Preuve de signature](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/blob/8833ed08135ae11a59356c1dfe98518e0b9bc5aa/docs/naxa-rh/DISTRIBUTION_PRIVEE_16.md)

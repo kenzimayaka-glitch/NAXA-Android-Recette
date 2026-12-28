@@ -4,8 +4,8 @@ const {createHash, X509Certificate, verify, constants} = require('node:crypto');
 const digest = b => createHash('sha256').update(b).digest();
 const hash = b => digest(b).toString('hex');
 const release = Object.freeze({
-  package: 'cm.naxa.rh', code: 15, name: '0.9.6', bytes: 9205736, min: 26, target: 35,
-  sha: '4994cde4b8ddae88e16aa469178611b23d0e6ea30115e07d14ce2532cfed70b8',
+  package: 'cm.naxa.rh', code: 16, name: '0.9.7', bytes: 9205736, min: 26, target: 35,
+  sha: 'eeac0d5744884142d301c3dd1e1f772f1cf86cc4c8e823d0ed57a783bf4f100d',
   cert: 'bee82674983e2b0e35aec0e86353cb5bb927602cf84f34bae5b303f1aaab0b51'
 });
 function must(ok) { if (!ok) throw Error('integrity'); }
