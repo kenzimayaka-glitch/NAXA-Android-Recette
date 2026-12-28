@@ -7,3 +7,9 @@ Preuve [Jobly privé 52326641621 / 161834747067](https://github.com/kenzimayaka-
 - Activité Jobly démarrée en 1430 ms, focus et processus stables 12 secondes. Nettoyage du checkout privé réussi. Workflow unique retiré du main par `725298f7a2dbbc6120d72817d09fd518de51b9c1`.
 
 La recette confirme l’installation, l’intégrité et le lancement. Elle ne valide pas l’appréciation visuelle, la connexion Google réelle, les parcours authentifiés, la conformité juridique J-075 ni les conditions de déploiement commercial Vercel. Aucun compte réel, capture protégée, paiement, SMS, ou donnée personnelle n’a été utilisé.
+
+## Reprises en premier plan, 15 h 47 UTC
+
+Le propriétaire a confirmé être connecté à Jobly avant le test ; la méthode d’authentification n’est pas renseignée. [Job 161844410794](https://github.com/kenzimayaka-glitch/NAXA-Android-Recette/actions/runs/52329450197/job/161844410794) : trois sorties HOME puis reprises de l’activité, même processus, 148 / 156 / 161 ms. Stabilité après les reprises 12 s. Mesure `gfxinfo` limitée aux transitions : 533 images, 67 saccadées (12,57 %). Ne pas extrapoler aux autres écrans ni au scroll. Le test n’a pas interrogé la session ou le contenu du compte ; absence de déconnexion à confirmer visuellement par le propriétaire. Aucun effacement, saisie ou changement de compte, aucune capture. Workflow retiré par `3f9166ff90543080058d45e8314d746ee02dc5e3`.
+
+Le propriétaire a apprécié le rendu et signale un dernier détail à corriger ; précision attendue, aucun verdict de refonte intégrale supplémentaire déduit.
