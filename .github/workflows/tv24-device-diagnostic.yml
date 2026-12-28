@@ -1,0 +1,21 @@
+name: "NAXA TV - diagnostic USB et ABI lecture seule"
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/tv24-device-diagnostic.yml']
+permissions:
+  contents: read
+concurrency:
+  group: android-physique
+  cancel-in-progress: false
+jobs:
+  diagnostic:
+    if: github.repository == 'kenzimayaka-glitch/NAXA-Android-Recette' && github.repository_id == '1514636164' && github.event.repository.private == true && github.ref == 'refs/heads/main' && github.event_name == 'push' && github.run_attempt == 1 && github.actor == 'kenzimayaka-glitch' && github.event.before == 'f9abc263a53b4f9203e1f88ac367daa0a1004b44'
+    runs-on: [self-hosted, Windows, X64, android-physique]
+    timeout-minutes: 5
+    steps:
+      - name: "Contrôle agrégé du seul terminal USB, aucune mutation"
+        shell: cmd
+        run: |
+          @echo off
+          node -e "const p=require('path'),f=require('fs'),cp=require('child_process'),e=process.env,adb=p.join(e.USERPROFILE,'NAXA-ADB','platform-tools','adb.exe');function r(args){let q=cp.spawnSync(adb,args,{encoding:'utf8',windowsHide:true,timeout:15000});return{ok:q.status===0,o:(q.stdout||'').trim()}}if(!f.existsSync(adb)||e.ADB_SERVER_SOCKET||e.ANDROID_ADB_SERVER_PORT||e.ANDROID_ADB_SERVER_ADDRESS){console.log('LOCAL_ADB_GUARD_FAILED');process.exit(1)}let d=r(['devices']);if(!d.ok){console.log('ADB_UNAVAILABLE');process.exit(1)}let lines=d.o.split(/\r?\n/).slice(1).filter(x=>x.trim());let states=lines.map(x=>x.trim().split(/\s+/).at(-1));console.log('DEVICE_COUNT='+lines.length+' STATES='+states.filter(x=>['device','offline','unauthorized'].includes(x)).join(','));if(lines.length!==1||states[0]!=='device'){process.exit(0)}let id=lines[0].split(/\s+/)[0];if(!/^[A-Za-z0-9_-]+$/.test(id)||id.startsWith('emulator-')||r(['-d','get-serialno']).o!==id){console.log('USB_GUARD_FAILED');process.exit(0)}function a(args){return r(['-s',id,...args])}let model=a(['shell','getprop','ro.product.model']),api=a(['shell','getprop','ro.build.version.sdk']),os=a(['shell','getprop','ro.build.version.release']),usr=a(['shell','am','get-current-user']),abi=a(['shell','getprop','ro.product.cpu.abilist']);console.log('MODEL_MATCH='+(model.ok&&model.o==='BND-L21')+' API26='+(api.ok&&api.o==='26')+' ANDROID8='+(os.ok&&/^8\.0(\.0)?$/.test(os.o))+' PRIMARY_USER='+(usr.ok&&usr.o==='0')+' ARM64='+abi.o.split(',').includes('arm64-v8a')+' ARMV7='+abi.o.split(',').includes('armeabi-v7a'));"
