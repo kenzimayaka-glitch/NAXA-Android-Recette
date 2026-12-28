@@ -1,0 +1,10 @@
+{
+  "state": "awaiting-signature",
+  "source": "4860e2fad71e8beee112f91a4d8fa34ba2b255cb",
+  "joblyRun": null,
+  "sha256": null,
+  "bytes": null,
+  "certificate": "364970e2214382222f03dd71d32ecb86fdb104c836b31b35554edce9235a0f6c",
+  "versionCode": 3,
+  "versionName": "0.1.2"
+}
