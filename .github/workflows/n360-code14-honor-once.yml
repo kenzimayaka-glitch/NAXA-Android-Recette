@@ -1,0 +1,39 @@
+name: "NAXA 360 code14 - recette physique privée unique"
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/n360-code14-honor-once.yml']
+permissions:
+  contents: read
+concurrency:
+  group: android-physique
+  cancel-in-progress: false
+jobs:
+  n360:
+    if: github.repository == 'kenzimayaka-glitch/NAXA-Android-Recette' && github.repository_id == '1514636164' && github.event.repository.private == true && github.ref == 'refs/heads/main' && github.event_name == 'push' && github.run_attempt == 1 && github.actor == 'kenzimayaka-glitch' && contains(github.event.head_commit.added, '.github/workflows/n360-code14-honor-once.yml')
+    runs-on: [self-hosted, Windows, X64, android-physique]
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: '773221d7205706cf45279e4c46ab2340481eabbf'
+          path: n36014-${{ github.run_id }}
+          fetch-depth: 1
+          persist-credentials: false
+          submodules: false
+          lfs: false
+      - name: "Vérification du kit figé et unique mise à jour"
+        shell: cmd
+        working-directory: n36014-${{ github.run_id }}
+        run: |
+          @echo off
+          node -e "const fs=require('fs'),crypto=require('crypto'),cp=require('child_process'); if(crypto.createHash('sha256').update(fs.readFileSync('Naxa360.ps1')).digest('hex')!=='03b4dedae73856d9deba1763d568fe5e558950dd3d3c8cfed53e61183d60a224') {console.log('STOP SCRIPT_HASH');process.exit(1)};const e=process.env;e.N360_CENTRAL_SLOT='NAXA360/'+e.GITHUB_RUN_ID+'/'+e.GITHUB_SHA+'/Install';e.N360_EXPIRES_UTC=String(Math.floor(Date.now()/1000)+600);const r=cp.spawnSync('powershell.exe',['-NoLogo','-NoProfile','-NonInteractive','-File','.\\Naxa360.ps1','-Phase','Install'],{env:e,stdio:'inherit'});process.exit(r.status===0?0:1)"
+      - name: "Suppression du seul checkout de recette"
+        if: always()
+        shell: cmd
+        run: |
+          @echo off
+          set "DIR=%GITHUB_WORKSPACE%\n36014-%GITHUB_RUN_ID%"
+          if exist "%DIR%" rmdir /s /q "%DIR%"
+          if exist "%DIR%" exit /b 1
+          exit /b 0
