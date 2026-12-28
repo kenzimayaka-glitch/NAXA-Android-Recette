@@ -1,0 +1,38 @@
+name: Audrey · loyable-bulk10 · Loyable · controle-honor-80
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/loyable-android-controle-honor-80.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  verifier_fichier_sans_adb:
+    if: github.repository == 'kenzimayaka-glitch/NAXA-Android-Recette' && github.ref == 'refs/heads/main' && github.run_attempt == 1 && github.event_name == 'push'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    env:
+      API: '26'
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          name: Loyable-0.1.4-5-Android.apk
+          github-token: ${{ github.token }}
+          repository: kenzimayaka-glitch/NAXA
+          run-id: 52241517971
+          skip-decompress: true
+          digest-mismatch: error
+      - name: Contrôler le fichier téléchargé
+        run: |
+          set -eu
+          if [ ! -f Loyable-0.1.4-5-Android.apk ] && [ -f Loyable-0.1.4-5-Android.apk.zip ]; then mv Loyable-0.1.4-5-Android.apk.zip Loyable-0.1.4-5-Android.apk; fi
+          echo '0276ea214883a88f242a0e3ce81f1fbd3c218e6037dd76be56e3c17ea0df5615  Loyable-0.1.4-5-Android.apk' | sha256sum -c
+          "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify --print-certs Loyable-0.1.4-5-Android.apk | grep -Fx 'Signer #1 certificate SHA-256 digest: ee4ae58ceed87fdd9576f037f2bd3b2deadc0135051a2258000c31b77b86f493'
+          file=Loyable-0.1.4-5-Android.apk
+          test "$(stat -c %s "$file")" = 63253842
+          "$ANDROID_HOME/build-tools/35.0.0/aapt" dump badging "$file" > meta
+          grep -F "package: name='cm.naxa.loyable' versionCode='5' versionName='0.1.4'" meta
+          grep -Fx "sdkVersion:'26'" meta
+          grep -F "launchable-activity: name='cm.naxa.loyable.MainActivity'" meta
+          sha256sum "$file"
+          echo HONOR_METADATA_OK
