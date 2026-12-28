@@ -120,3 +120,7 @@ Références privées : [GrillaD original](https://chatgpt.com/c/6b20ec71-f404-8
 ## Avenant Agricolte — 29 décembre
 [Prompt Agricolte actualisé](applications/AGRICOLTE.md) · [CDC complet avec avenant](agricolte/CAHIER_DES_CHARGES_360.md) · [Avenant spécifique](agricolte/AVENANT_IMAGES_IMMERSION_20261229.md) · [Référence 1](assets/agricolte/AGRI-REF-01-plant-care.jpg) · [Référence 2](assets/agricolte/AGRI-REF-02-landscape-plan.jpg).
 Conservation de la version précédente des textes ; pour la version enrichie actuelle, relire le blob de chaque fichier. Le tableau ci-dessus conserve les identifiants de la consolidation initiale.
+
+
+## Avenant RET-360 — 29 décembre
+[Cahier moteur de rétention et développement commercial 360°](retention/CAHIER_MOTEUR_FIDELITE_360.md). Mandat pour les quatre produits [ZippLe](applications/ZIPPLE.md), [Services](applications/NAXA-SERVICES.md), [GrillaD](applications/GRILLAD.md), [BootiK](applications/BOOTIK.md). Annexe normative intégrale ajoutée à chaque prompt consolidé, bases précédentes intactes.
