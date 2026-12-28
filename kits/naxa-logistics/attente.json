@@ -1,0 +1,32 @@
+{
+  "product": "NAXA Logistics",
+  "enabled": false,
+  "installAllowed": false,
+  "deviceReserved": false,
+  "distributionAllowed": false,
+  "status": "BLOQUE_AVANT_SIGNATURE",
+  "packageName": "cm.naxa.logistics",
+  "versionName": "0.26",
+  "versionCode": 26,
+  "minSdk": 26,
+  "targetSdk": 36,
+  "source": {
+    "repository": "audreymendomo23-netizen/FAMILLE-NAXA",
+    "revision": "5a3e3baf538e7d05d23c73e5794448cc9dc58554",
+    "tree": "180a6446fe884a793e0418ff1ca16609ba79365a",
+    "path": "apps/android/naxa-logistics/"
+  },
+  "expectedSignerSha256": "0d0d2690f1d3f7ec393eaf0aa24cb35927aec8a84c99de9a8c41e648d7272384",
+  "historicalApk": {
+    "code": 21,
+    "expectedSha256": "3a7071c8febda75a435444a1ef7d5bdcb06ca9eb2c73391b38c55c50c1da59a5"
+  },
+  "officialBuild": null,
+  "protectedApproval": null,
+  "signingRun": null,
+  "signedApk": null,
+  "signedApkSha256": null,
+  "signedSize": null,
+  "upgradeEvidence": null,
+  "deviceApproval": null
+}
