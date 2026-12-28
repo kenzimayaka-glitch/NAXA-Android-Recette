@@ -1,0 +1,5 @@
+name: Jobly Public 9 sur Honor
+description: Contrôles locaux réservés au pilote central du banc privé
+runs:
+  using: node24
+  main: honor.cjs
