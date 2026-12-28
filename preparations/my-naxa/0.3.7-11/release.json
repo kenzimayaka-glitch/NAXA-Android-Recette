@@ -1,0 +1,189 @@
+{
+  "application": "My NAXA",
+  "distribution": "internal-only",
+  "state": "signed_internal_inactive",
+  "source": {
+    "repository": "audreymendomo23-netizen/FAMILLE-NAXA",
+    "commit": "529bfb52b1bc42fdee83a70414f6591bd775ffc3",
+    "inventory": "docs/naxa-control/qualification/sources-529bfb52.json",
+    "inventory_revision": "82a13cd53710da335d34b4bdb588f6a78cda88e4",
+    "handover_qa": 52394231288,
+    "prior": "2dd005a82e65ffc4e6ea92a35b15f29929121f43"
+  },
+  "attestation": {
+    "repository": "kenzimayaka-glitch/NAXA",
+    "run": 52399026149,
+    "build_job": 162082437522,
+    "sign_job": 162084789469,
+    "delivery_job": 162084902810,
+    "signers": 1,
+    "signing_scheme": "v2"
+  },
+  "artifact": {
+    "name": "My-NAXA-0.3.7-11-529bfb52.apk",
+    "storage": "payload/",
+    "bytes": 10573627,
+    "apk_sha256": "b4a038fc51faa2b1d6513158223bb3d05d650f7f6274d7028204ba5eaa88b5a9",
+    "certificate_sha256": "efab8f4986bb36824b4f45679ef995bdf01aa7c618e0c0ba4e960213de9206d6",
+    "package": "cm.naxa.mynaxa.nativeqa",
+    "launcher": "cm.naxa.mynaxa.MainActivity",
+    "versionCode": 11,
+    "versionName": "0.3.7",
+    "minSdk": 26,
+    "targetSdk": 35
+  },
+  "execution": {
+    "pilot": "Kiosko",
+    "state": "disabled",
+    "private_repository": "kenzimayaka-glitch/NAXA-Android-Recette",
+    "labels": [
+      "self-hosted",
+      "Windows",
+      "X64",
+      "android-physique"
+    ],
+    "concurrency": "android-physique",
+    "model": "BND-L21",
+    "api": 26,
+    "reference_run": 52309065309,
+    "no_personal_session": true,
+    "allowed_bases": [
+      {
+        "code": 9,
+        "sha256": "35ff845bf3f1bf610de31e4150909e28d696e62d9f06286cfe5dec51eec663ec"
+      },
+      {
+        "code": 10,
+        "sha256": "fcf0bd082400b3c80b1c42847f9c5dec5b6e1ce71dd097f4b0823e105a7689a2"
+      }
+    ]
+  },
+  "parts": [
+    {
+      "n": 516096,
+      "sha": "95f72207a37ba93d02e4a7eac411b66ab767962c7870e7fdf320481d74ff3279",
+      "blob": "6ce05f7c51b9d03589d16bd2077885c7f0bb9522",
+      "path": "payload/part00.bin"
+    },
+    {
+      "n": 516096,
+      "sha": "c0399eb061cae64f569cee527be9a82d21b3408adc583ec06b613a06af6e6450",
+      "blob": "a3bbad3514b6773a9fd6ddb6e3457df6ae16709b",
+      "path": "payload/part01.bin"
+    },
+    {
+      "n": 516096,
+      "sha": "0ed746c8b0a847c81afd7d7af53877df03a47f9eb73af25a58fef7158ca77908",
+      "blob": "e6e380805b765d7286c1b1555d5a107c5b2a6c66",
+      "path": "payload/part02.bin"
+    },
+    {
+      "n": 516096,
+      "sha": "f6a385c44ebf3a6fade37d0e0b29f2e547927ffb384e1b7439ce22ceb6964aa5",
+      "blob": "92fe91bc119bb18b66a33056d1b1ebe953606701",
+      "path": "payload/part03.bin"
+    },
+    {
+      "n": 516096,
+      "sha": "5c1c4a160179294c2b43c8c0a8b7ce7b1e6f96ba18165795e9c6398ec1070544",
+      "blob": "95836783d8e38a329282be5f9a9a4856472d254b",
+      "path": "payload/part04.bin"
+    },
+    {
+      "n": 516096,
+      "sha": "80f64e919eaceb212b57c53837f8a205ffad22945fe124238163bed719f9178c",
+      "blob": "a2297fa45ae7736108c1371912f49811e39381d1",
+      "path": "payload/part05.bin"
+    },
+    {
+      "n": 516096,
+      "sha": "7d311a0911eafa3985d0b781df66f049605c27680705ed26ac4142d6595db9fb",
+      "blob": "953e716e17c48ae4dcb79c618ff2eb2bab0684bd",
+      "path": "payload/part06.bin"
+    },
+    {
+      "n": 516096,
+      "sha": "07eb0275b42db4b19b7a116081c42d859485b79b94c396ce15a3033a92a116d7",
+      "blob": "c71e33764c7902ac36f34c8275b8709d6bbd3199",
+      "path": "payload/part07.bin"
+    },
+    {
+      "n": 516096,
+      "sha": "6765c9f502582f4f8a44e98e269211764057d849ae8db43de7f95961967d35d8",
+      "blob": "59a12d9c81817f6fa02fc453a7b0df1da963479f",
+      "path": "payload/part08.bin"
+    },
+    {
+      "n": 516096,
+      "sha": "9428332cc489d528bd6a239c5808235b955846c196eaa1eee8a949f531eb7e6b",
+      "blob": "8faa640ad2036d895a5611550bab4f508d402618",
+      "path": "payload/part09.bin"
+    },
+    {
+      "n": 516096,
+      "sha": "6203c5c5658e18175bd70f28df4235c19705a79a609fcffef941ecfc32e70c54",
+      "blob": "5685d1cf20fec1a3bd1f6cafc456dedaaf2625a5",
+      "path": "payload/part10.bin"
+    },
+    {
+      "n": 516096,
+      "sha": "0c976f417d77eb1f5dd0ce129dd1a6a0d943ad56610847f2463dcca3f61ecf03",
+      "blob": "8e1ee690a5e9fe7f56304cc28d170e57f0b97c54",
+      "path": "payload/part11.bin"
+    },
+    {
+      "n": 516096,
+      "sha": "5e33d05d80c10eaca75e550c846cd885d0a6415ee36d416716df18d5ae4d377c",
+      "blob": "31ec51dfca076b08fe2f1ed0b842be088b7704b1",
+      "path": "payload/part12.bin"
+    },
+    {
+      "n": 516096,
+      "sha": "cde3c690d10eef37c93dd00c092ec8a90d3f6dd2ff8d1665b54df6655fb1b6c6",
+      "blob": "873e5e5f9072ad9946a0243972a0c98b58481e36",
+      "path": "payload/part13.bin"
+    },
+    {
+      "n": 516096,
+      "sha": "9698f4ba4ec3adf1e09cd748b9d71ca459d6d5809c296a6961fc13affc030d10",
+      "blob": "31a4f69ad69a48a12b7fdaa3d4cc117f859e068c",
+      "path": "payload/part14.bin"
+    },
+    {
+      "n": 516096,
+      "sha": "bf0ca6a63f204499cb8ee7820a3d2762369b55c6634d8b90fb6106d66ce99f47",
+      "blob": "b40ba075c0fedd0d2ca12bc6ebd376ef4e885e9b",
+      "path": "payload/part15.bin"
+    },
+    {
+      "n": 516096,
+      "sha": "5a27a95b55bc285b5140ef95ff15cbbf8dc6023558ccdaec931a40f58992b5e4",
+      "blob": "ada8d42fde637f88fa08297aa146e9f1671c4678",
+      "path": "payload/part16.bin"
+    },
+    {
+      "n": 516096,
+      "sha": "2325da5fe0f20a56970f285cf3ee3e5dff11deb088139f291549ab666868297b",
+      "blob": "633753ac48c6759d19f5560993da5ebb793b41a9",
+      "path": "payload/part17.bin"
+    },
+    {
+      "n": 516096,
+      "sha": "4e35296531bc13a1bc8ad3d6385be54ad2281951f82443923de3c27d23777b5f",
+      "blob": "c7ae2ecb526417453f8926518ac82360a53ddd78",
+      "path": "payload/part18.bin"
+    },
+    {
+      "n": 516096,
+      "sha": "5b4084fd8e24183a244603015e93bb32a8eeebc4572d72934115125e3478394e",
+      "blob": "d6a172f6459bd0642a6dba7dd7bc025f3cb4df29",
+      "path": "payload/part19.bin"
+    },
+    {
+      "n": 251707,
+      "sha": "7afafaf832240358cf57e670453e555d0ef59309fdaff97f6ce56b75af8d0b3c",
+      "blob": "bb37827d70c8a949a56fe37a4a42cbff955b8a3e",
+      "path": "payload/part20.bin"
+    }
+  ]
+}
