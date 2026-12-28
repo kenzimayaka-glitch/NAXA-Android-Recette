@@ -4,7 +4,7 @@
 
 ## Paquet
 
-Le manifeste décrit le binaire officiel Android `cm.naxa.rh` 0.9.0 (9), son origine et ses 18 fragments binaires privés à lire dans l’ordre. Le manifeste binaire de l’APK indique minSdk 26 et targetSdk 35. Les ABI ARM 32 et 64 bits sont présentes. Les empreintes APK et certificat sont également fixées dans `verify.cjs`. Aucun téléchargement, aucune dépendance npm, aucune clé de signature ou identifiant de compte. Le contrôle local de signature vérifie le signataire v2 unique, la clef publique, la signature RSA SHA-256 et le contenu signé. Android 8 utilise v2. Un profil de signature inconnu est refusé.
+Le manifeste décrit le binaire officiel Android `cm.naxa.rh` 0.9.2 (11), son origine et ses 18 fragments binaires privés à lire dans l’ordre. Le manifeste binaire de l’APK indique minSdk 26 et targetSdk 35. Les ABI ARM 32 et 64 bits sont présentes. Les empreintes APK et certificat sont également fixées dans `verify.cjs`. Aucun téléchargement, aucune dépendance npm, aucune clé de signature ou identifiant de compte. Le contrôle local de signature vérifie le signataire v2 unique, la clef publique, la signature RSA SHA-256 et le contenu signé. Android 8 utilise v2. Un profil de signature inconnu est refusé.
 
 ## Contrat du pilote
 
@@ -46,3 +46,8 @@ Le pilote note pour chaque ligne le statut **observé**, **échec**, **indisponi
 La phase observe est un passage distinct sous verrou du pilote, sans installation, lancement ni saisie. Elle requiert l’APK exact et le processus RH déjà ouvert. Les compteurs de gfxinfo ne sont jamais remis à zéro. La fenêtre commence au marqueur `window-open`. La preuve automatique ne valide aucun geste humain, consentement, livraison externe ou scénario métier. Une absence de mesure doit être consignée. Aucun logcat, capture, lecture d’écran, exploration de fichiers personnels, envoi, paiement, SMS, paie, affectation, validation, nettoyage de données, désinstallation ou modification de permission.
 
 À remettre au pilote après passage effectif uniquement : SHA du kit, SHA du workflow contrôleur, run/job, mode d’installation, intégrité et préservation UID, temps et mesures disponibles, verdict H01 à H07 et limites. Mettre alors à jour la continuité RH. Ne jamais confondre préparation, passage technique et qualification commerciale.
+
+
+## Passage au code 11
+
+Le code 9 reste archivé séparément. Vérifier la mise à niveau sur ce binaire dans le seul créneau attribué par le pilote. Avec les seuls comptes synthétiques autorisés, contrôler la lisibilité de la simulation, l’annulation du dialogue et la disparition des montants à la déconnexion. Ne donner aucun visa. Examiner le quota sans activer de formule. Ne pas modifier l’heure. Observer la reconnexion, la reprise après veille et le rejet d’un défi expiré selon le serveur. Les cas indisponibles restent non exécutés.
