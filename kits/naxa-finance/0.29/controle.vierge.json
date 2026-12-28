@@ -1,0 +1,79 @@
+{
+  "status": "NON_EXÉCUTÉ",
+  "run": null,
+  "api": null,
+  "commit": "231184e51a7589661f61c9a32395ac5cb189e47e",
+  "apkSha256": null,
+  "checks": [
+    {
+      "id": "approbation_provenance",
+      "verdict": null,
+      "evidence": null
+    },
+    {
+      "id": "signature_manifest_et_apk",
+      "verdict": null,
+      "evidence": null
+    },
+    {
+      "id": "package_version_taille_empreinte",
+      "verdict": null,
+      "evidence": null
+    },
+    {
+      "id": "données_fictives_avant",
+      "verdict": null,
+      "evidence": null
+    },
+    {
+      "id": "refus_puis_report",
+      "verdict": null,
+      "evidence": null
+    },
+    {
+      "id": "interruption_et_reprise",
+      "verdict": null,
+      "evidence": null
+    },
+    {
+      "id": "mise_a_niveau_sans_desinstallation",
+      "verdict": null,
+      "evidence": null
+    },
+    {
+      "id": "version_relue",
+      "verdict": null,
+      "evidence": null
+    },
+    {
+      "id": "journal_pieces_et_partitions_apres",
+      "verdict": null,
+      "evidence": null
+    },
+    {
+      "id": "isolation_sites_et_mandats",
+      "verdict": null,
+      "evidence": null
+    },
+    {
+      "id": "clavier_retour_et_insets",
+      "verdict": null,
+      "evidence": null
+    },
+    {
+      "id": "langue_theme_agrandissement_talkback",
+      "verdict": null,
+      "evidence": null
+    },
+    {
+      "id": "consentement_et_revocation",
+      "verdict": null,
+      "evidence": null
+    },
+    {
+      "id": "installation_propre_sur_emulateur_distinct",
+      "verdict": null,
+      "evidence": null
+    }
+  ]
+}

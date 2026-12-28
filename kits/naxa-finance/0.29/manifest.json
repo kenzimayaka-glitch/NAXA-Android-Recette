@@ -1,0 +1,48 @@
+{
+  "schema": 1,
+  "applicationId": "cm.naxa.finance",
+  "versionName": "0.29",
+  "versionCode": 29,
+  "minSdk": 26,
+  "targetSdk": 36,
+  "source": {
+    "repository": "audreymendomo23-netizen/FAMILLE-NAXA",
+    "commit": "231184e51a7589661f61c9a32395ac5cb189e47e",
+    "financeTree": "ccce870d917592b268929239690a90cb864f2813"
+  },
+  "status": "HOLD",
+  "activation": false,
+  "adb": false,
+  "published": false,
+  "apk": null,
+  "signature": null,
+  "sha256": null,
+  "bytes": null,
+  "expectedSignerSha256": "bf466e564929e349de80e889dc774a18ca724d6b2da1866d16f2acf8d6ed0559",
+  "previous": {
+    "name": "NAXA-Finance-0.21-21-Audrey.apk",
+    "versionCode": 21,
+    "bytes": 9121128,
+    "documentedSha256": "a696db2744c578660bf6d13264557f787863c642c13fb53cb30ab51aba182237",
+    "signingRun": 51819060736,
+    "verifiedHere": false
+  },
+  "prequalification": {
+    "run": 52405975209,
+    "unsignedBytes": 54772928,
+    "unsignedSha256": "c3c18601efd17d8482be2bb59d8cf3891282d1f4cabfbcf2a37758ce82216cf7",
+    "removed": true
+  },
+  "approval": {
+    "status": "NOT_ACTIVATED",
+    "path": ".github/workflows/finance-qualification-officielle.yml",
+    "candidateTextSha256": "e8522a3ad7192f272cf9320ecf0dbea220e17498d882ea8f7572f3835863e037",
+    "officialTemplateBlob": "a93d128aeb47f65abdfd1092b6e6c245032e3cc5",
+    "sourceRegistry": "7af1e02d34bd4f46fcef6dbb5d2a05e8582623a5",
+    "releaseScript": "25df8dea1f4c471fc841569c6d37c0f9914fe631",
+    "transferSha256": "bef281b251cfb44fc6746572901a536eba5b0235ef27e5f4aae558094a4a9f12",
+    "baseJobly": "b7bdfe55ed82aad7d5a1c9738dc272732bb1a39d",
+    "validationEnvelopeSha256": "a70fa5dce7c987689fed053ab0671c15539e1b2df7579ccb088d8b663e216435",
+    "transferredFiles": 487
+  }
+}
