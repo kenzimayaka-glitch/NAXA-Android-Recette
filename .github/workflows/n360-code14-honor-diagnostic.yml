@@ -1,0 +1,21 @@
+name: "NAXA 360 code14 - diagnostic de premier plan"
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/n360-code14-honor-diagnostic.yml']
+permissions:
+  contents: read
+concurrency:
+  group: android-physique
+  cancel-in-progress: false
+jobs:
+  diagnose:
+    if: github.repository == 'kenzimayaka-glitch/NAXA-Android-Recette' && github.repository_id == '1514636164' && github.event.repository.private == true && github.ref == 'refs/heads/main' && github.event_name == 'push' && github.run_attempt == 1 && github.actor == 'kenzimayaka-glitch' && github.event.before == 'c1ab4d433e5dc1c4ce33b8a889d31ef415837e71'
+    runs-on: [self-hosted, Windows, X64, android-physique]
+    timeout-minutes: 5
+    steps:
+      - name: "Diagnostic agrégé du seul paquet NAXA 360, sans entrée utilisateur"
+        shell: cmd
+        run: |
+          @echo off
+          node -e "const p=require('path'),cp=require('child_process'),e=process.env,k='cm.naxa.naxa360.nativeqa',adb=p.join(e.USERPROFILE,'NAXA-ADB','platform-tools','adb.exe');let serial;function r(args,missing=false){let t=cp.spawnSync(adb,args,{encoding:'utf8',windowsHide:true,maxBuffer:4*1024*1024,timeout:60000}),o=(t.stdout||'').trim();if(missing&&t.status===1&&!o)return '';if(t.status!==0)throw Error('stop');return o}function a(args,m=false){return r(['-s',serial,...args],m)}if(e.GITHUB_ACTIONS!=='true'||e.GITHUB_REPOSITORY!=='kenzimayaka-glitch/NAXA-Android-Recette'||e.GITHUB_RUN_ATTEMPT!=='1'||e.RUNNER_OS!=='Windows'||e.ADB_SERVER_SOCKET||e.ANDROID_ADB_SERVER_PORT||e.ANDROID_ADB_SERVER_ADDRESS)process.exit(1);try{let m=r(['devices']).match(/^List of devices attached\s*\r?\n([A-Za-z0-9_-]+)\s+device$/);if(!m||m[1].startsWith('emulator-')||m[1]!==r(['-d','get-serialno']))throw Error('device');serial=m[1];if(a(['shell','getprop','ro.product.model'])!=='BND-L21'||a(['shell','getprop','ro.build.version.sdk'])!=='26'||a(['shell','am','get-current-user'])!=='0')throw Error('device');let d=a(['shell','dumpsys','package',k]);if(!/versionCode=14\s+minSdk=26\s+targetSdk=35/.test(d))throw Error('package');function sample(){let pid=a(['shell','pidof',k],true),w=a(['shell','dumpsys','window','windows']),v=a(['shell','dumpsys','activity','activities']);let focus=w.split(/\r?\n/).filter(x=>/mCurrentFocus|mFocusedApp/.test(x)),resume=v.split(/\r?\n/).filter(x=>/ResumedActivity|resumedActivity/.test(x));return {active:/^\d+(?:\s+\d+)*$/.test(pid),window:focus.some(x=>x.includes(k+'/')),resumed:resume.some(x=>x.includes(k+'/')),focusAvailable:focus.length>0,resumeAvailable:resume.length>0,pid}}let x=sample();console.log('STATE_ACTIVE='+x.active+' WINDOW_TARGET='+x.window+' RESUMED_TARGET='+x.resumed+' WINDOW_OBSERVABLE='+x.focusAvailable+' RESUME_OBSERVABLE='+x.resumeAvailable);Atomics.wait(new Int32Array(new SharedArrayBuffer(4)),0,0,12000);let y=sample();console.log('STATE_AFTER12_ACTIVE='+y.active+' WINDOW_TARGET='+y.window+' RESUMED_TARGET='+y.resumed+' SAME_PROCESS='+(x.active&&y.active&&x.pid===y.pid));let cr=a(['logcat','-d','-b','crash','-t','200'],true),groups=cr.split(/(?=FATAL EXCEPTION:)/);let app=groups.filter(g=>g.includes('Process: '+k+',')||g.includes('Process: '+k+' '));let types=['java.lang.RuntimeException','java.lang.IllegalStateException','java.lang.NullPointerException','java.lang.NoClassDefFoundError','java.lang.SecurityException','android.content.res.Resources$NotFoundException','java.lang.UnsatisfiedLinkError','java.lang.VerifyError'];console.log('APP_CRASH_RECORD_COUNT='+app.length+' EXCEPTION_CATEGORIES='+types.filter(t=>app.some(g=>g.includes(t))).join(','));}catch{console.log('DIAGNOSTIC_UNAVAILABLE');process.exitCode=1}"
