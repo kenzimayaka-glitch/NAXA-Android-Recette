@@ -115,3 +115,8 @@ Références privées : [GrillaD original](https://chatgpt.com/c/6b20ec71-f404-8
 
 ### NAXA-INSTITUTIONNEL
 - https://chatgpt.com/c/6b1d32c5-53e0-83ea-a4fd-01fea4c0dfe0?messageId=b1816085-1001-4c66-9737-21a0deb0e06a
+
+
+## Avenant Agricolte — 29 décembre
+[Prompt Agricolte actualisé](applications/AGRICOLTE.md) · [CDC complet avec avenant](agricolte/CAHIER_DES_CHARGES_360.md) · [Avenant spécifique](agricolte/AVENANT_IMAGES_IMMERSION_20261229.md) · [Référence 1](assets/agricolte/AGRI-REF-01-plant-care.jpg) · [Référence 2](assets/agricolte/AGRI-REF-02-landscape-plan.jpg).
+Conservation de la version précédente des textes ; pour la version enrichie actuelle, relire le blob de chaque fichier. Le tableau ci-dessus conserve les identifiants de la consolidation initiale.
