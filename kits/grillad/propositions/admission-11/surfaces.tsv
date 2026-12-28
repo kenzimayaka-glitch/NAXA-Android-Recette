@@ -1,0 +1,17 @@
+fichier	blob_base	lignes_concernees	portee	invariant
+apps/android/grillad/build.gradle.kts	ecab1f52e194d3365b9fe6453878a0809355e171	5,24	Recette locale et distribution commerciale	Conserver les conditions fonctionnelles, la signature obligatoire et les autres modes inchangés
+scripts/grillad/android-connected-recipe.sh	14d4b52c337e647c8a446906f8c7ce6658e19e9d	3	fixture-only	Vérifier la preuve de délégation à la suite exacte et préserver chaque autre garde
+scripts/grillad/android-device-smoke.sh	3a104f92db374d2246a1131268aab3dcd511538b	5	fixture-only	Vérifier la preuve de délégation à la suite exacte et préserver chaque autre garde
+scripts/grillad/android-distribution-smoke.sh	1ff1bd4fd766d6f90321d2c7e4047916237ac040	3	fixture-only	Vérifier la preuve de délégation à la suite exacte et préserver chaque autre garde
+scripts/grillad/cloudflare-pages-build.mjs	ac6f09a09310e15302bb5c7b1c5aa3b1e6877cf7	15	replay-only	Vérifier la preuve de délégation à la suite exacte et préserver chaque autre garde
+scripts/grillad/firebase-gradle-ci.sh	b7d4124967c6c5e9e46647446a1ac49d76bb74a5	4	fixture-only	Vérifier la preuve de délégation à la suite exacte et préserver chaque autre garde
+scripts/grillad/gradle-ci.sh	1d204200937ef15db4659bec8538c967fd157c9f	4	fixture-only	Vérifier la preuve de délégation à la suite exacte et préserver chaque autre garde
+scripts/grillad/local-real-setup.sh	b298e95a46b96ac7e1998416f48d767cbb9df611	3	fixture-only	Vérifier la preuve de délégation à la suite exacte et préserver chaque autre garde
+.github/workflows/grillad-android-connected.yml	c477af18f109404d67a2684fb28d2245b2f2492e	jobs	1 cas	Source Audrey privée et contrôle Jobly distinct, conserver tous les cas et assertions
+.github/workflows/grillad-android-device.yml	3fc5afd96a463e781425bb677f12221463219a62	jobs	1 cas	Source Audrey privée et contrôle Jobly distinct, conserver tous les cas et assertions
+.github/workflows/grillad-android-navigation3.yml	829226955d91e394bfe980f0c2b6b3b312b979c8	jobs	1 cas	Source Audrey privée et contrôle Jobly distinct, conserver tous les cas et assertions
+.github/workflows/grillad-firebase.yml	5e5715c03ce0972846172ce966b896c059820078	jobs	1 cas	Source Audrey privée et contrôle Jobly distinct, conserver tous les cas et assertions
+.github/workflows/grillad-foundation.yml	3cd5150b1fbeb8b315c98eaf33ac25a1b9c726f9	jobs	16 cas	Source Audrey privée et contrôle Jobly distinct, conserver tous les cas et assertions
+.github/workflows/grillad-local-real.yml	8bade235d61c37d1193522bd1c330aad53213de6	jobs	20 cas	Source Audrey privée et contrôle Jobly distinct, conserver tous les cas et assertions
+.github/workflows/grillad-naxa-replay.yml	c62755c88d8ccba17a25d98bd2e495c48e74f69f	jobs	2 cas	Source Audrey privée et contrôle Jobly distinct, conserver tous les cas et assertions
+.github/workflows/grillad-commercial-release.yml	de7a4eff2a25bb32c6ad4d34a3454d701028be0a	hosted-contract, signing-readiness, release	Décision et distribution	Contrôles à deux origines, approbation par le propriétaire, environnement grillad-signing
