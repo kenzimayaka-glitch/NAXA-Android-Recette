@@ -1,0 +1,14 @@
+{
+  "package": "cm.naxa.kultiva",
+  "name": "0.2.4",
+  "code": 7,
+  "source": "d4f21683f53d5c3bbd225cff1c0b04394b5cb1a2",
+  "unsigned": "c127caf0d0bc55e3d634a93b106a9a6ad122a8069d06479f64c0d2411746373a",
+  "unsigned_bytes": 16851232,
+  "qualification_run": 52311366917,
+  "certificate": "294d42e850badb2e6c3bac77daafe6ff12ab4999d5e75eb9ee50b0e05e852ce7",
+  "signed": null,
+  "bytes": null,
+  "jobly_run": null,
+  "physical_activation": false
+}
