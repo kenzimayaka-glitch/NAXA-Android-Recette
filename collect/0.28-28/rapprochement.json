@@ -1,0 +1,18 @@
+{
+  "purpose": "documentation_only",
+  "trigger": false,
+  "consolidated": {
+    "repository": "kenzimayaka-glitch/NAXA-Android-Recette",
+    "commit": "57aa4d12fce0978a854245e4705162900a2f815d",
+    "path": "prompts-maitres/refonte-20261228/applications/NAXA-COLLECT.md",
+    "blob": "21f74a6e6939f0a559fa348347bcf35b4b49ad57"
+  },
+  "canonical": {
+    "repository": "audreymendomo23-netizen/FAMILLE-NAXA",
+    "commit": "c59ea27b554558e048f869031618d9f7c36cb30e",
+    "blob": "a052406ed60faea29ec5ba00cab2f50c13d3b4e3",
+    "path": "docs/apps/naxa-collect/PROMPT_MAITRE_UI_UX_ANDROID_NAXA_COLLECT.md",
+    "retained_prefix_blob": "64e3d284c587ee7d0ca7984ddb7e2b196e5bee0c",
+    "original_is_exact_prefix": true
+  }
+}
