@@ -1,0 +1,114 @@
+{
+  "source": "https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/tree/954e376c4a380b8079a5fb6479954a069b95f445/apps/android/naxa-rh",
+  "srcMainTree": "989785f9fe5edf04d87c4c9d0a926280f7e4f86e",
+  "continuity": "adf13b3dbd54b7a31ea0698cb8d0a5bc99893d8a",
+  "signing": "https://github.com/kenzimayaka-glitch/NAXA/actions/runs/52136153599/job/161215831254",
+  "verification": "https://github.com/kenzimayaka-glitch/NAXA/actions/runs/52240956294/job/161550066012",
+  "apk": "NAXA-RH-0.9.0-9-954e376c.apk",
+  "length": 8943535,
+  "sha256": "cf6fd403d1e2369fb5045169eb8b588f022adf99903e71e2a7c88d9864c5efa7",
+  "cert": "bee82674983e2b0e35aec0e86353cb5bb927602cf84f34bae5b303f1aaab0b51",
+  "v2": true,
+  "manifest": {
+    "versionCode": 9,
+    "versionName": "0.9.0",
+    "package": "cm.naxa.rh",
+    "minSdkVersion": 26,
+    "targetSdkVersion": 35,
+    "allowBackup": 0,
+    "usesCleartextTraffic": 0,
+    "activities": [
+      "cm.naxa.rh.MainActivity",
+      "com.journeyapps.barcodescanner.CaptureActivity"
+    ]
+  },
+  "permissions": [
+    "android.permission.INTERNET",
+    "android.permission.CAMERA",
+    "android.permission.NFC",
+    "android.permission.ACCESS_COARSE_LOCATION",
+    "cm.naxa.rh.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
+  ],
+  "abi": [
+    "arm64-v8a",
+    "armeabi-v7a",
+    "x86",
+    "x86_64"
+  ],
+  "requiredModel": "BND-L21",
+  "requiredSdk": 26,
+  "parts": [
+    {
+      "path": "payload/part00.bin",
+      "sha256": "1267d6bf5a0fc1afd5469a20a4a0d9b2759a40e4f16594d0afd9b7b8fb00e6a1"
+    },
+    {
+      "path": "payload/part01.bin",
+      "sha256": "83adaecae431be878c3604aa16ce6c62ea504c645b502d58a3e8423bafc5c17e"
+    },
+    {
+      "path": "payload/part02.bin",
+      "sha256": "0090c7bd9d670e9b58163657f3ab02b10c34a2cd781b0d8e9b9cd7b75acd300d"
+    },
+    {
+      "path": "payload/part03.bin",
+      "sha256": "b371aea235064c08628318d17d42e183cba2187a23c25ce89ae19231790ca800"
+    },
+    {
+      "path": "payload/part04.bin",
+      "sha256": "dc6ed3b4f971a7f2600142a25eaa080ba035e5e80604cde2c1cefb25cfc9f41b"
+    },
+    {
+      "path": "payload/part05.bin",
+      "sha256": "9e3b811b4096a051c92f31fad59c3d57cda5ffb0966d5835e3a7e61bb2872699"
+    },
+    {
+      "path": "payload/part06.bin",
+      "sha256": "4e6e8ed6a5356b9f737e0a720ed88907e2f5456ae332289db1066cf47973f0dd"
+    },
+    {
+      "path": "payload/part07.bin",
+      "sha256": "363bd352f527a1a31783c7620a284308eea4aa70aa84270067e95911cdad78fa"
+    },
+    {
+      "path": "payload/part08.bin",
+      "sha256": "759009d83693a53d810889c48b2f57d05ce72f69ce0c1182a874c8250c8fae9f"
+    },
+    {
+      "path": "payload/part09.bin",
+      "sha256": "9cc5e7bcafa762adf0397a551f319d25cfaf8086f07c8cf256968ece2b8ec308"
+    },
+    {
+      "path": "payload/part10.bin",
+      "sha256": "cd4d4de42cac2eeb6fa3d9ce4fe52230f7835cc2548026bb7fc782ffb1bf2951"
+    },
+    {
+      "path": "payload/part11.bin",
+      "sha256": "4095007bbd7e5587738868939f19218e4bb1a9cd8fdcabaac26cf9cb6fd90642"
+    },
+    {
+      "path": "payload/part12.bin",
+      "sha256": "9d123be90fe0357cbd18ec2ecc855a2d2c89e09b4a2385db1774d3d60cd01f8c"
+    },
+    {
+      "path": "payload/part13.bin",
+      "sha256": "1f4ecc6be9ee4bf8bbaa320224376c6dfd7d5e6c65c23c0b4f670eab1285eda2"
+    },
+    {
+      "path": "payload/part14.bin",
+      "sha256": "49f15825a083265f39d00d7654ba70f38c6329c9259a79aa24ceafaada4f9f2d"
+    },
+    {
+      "path": "payload/part15.bin",
+      "sha256": "f887872239d41bd75ce2c92baec73dcea9f502100204a591aad0a7cd3a43a4ff"
+    },
+    {
+      "path": "payload/part16.bin",
+      "sha256": "10c6463b2ad1aee14a2fc9707e494426188f595eb26b8ffb8b970948e856911c"
+    },
+    {
+      "path": "payload/part17.bin",
+      "sha256": "7fa90c9a635c80faee65a280063b0728b1341c6c3db60dbb7e61011a707e88e4"
+    }
+  ]
+}

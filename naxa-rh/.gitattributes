@@ -1,0 +1,4 @@
+payload/*.bin -text -diff -merge
+*.cjs text eol=lf
+*.yml text eol=lf
+*.json text eol=lf

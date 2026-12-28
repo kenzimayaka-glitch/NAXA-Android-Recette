@@ -1,0 +1,5 @@
+name: NAXA RH Honor BND-L21
+description: Controlled RH-only review under the private Windows scheduler
+runs:
+  using: node20
+  main: review.cjs
