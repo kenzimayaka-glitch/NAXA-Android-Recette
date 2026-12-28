@@ -1,0 +1,97 @@
+name: Services 0.3.4 - Honor - revue centrale obligatoire
+on:
+  workflow_dispatch:
+    inputs:
+      confirm:
+        required: true
+        type: string
+permissions:
+  contents: read
+concurrency:
+  group: REPLACE_WITH_CENTRAL_LOCK
+  cancel-in-progress: false
+jobs:
+  honor:
+    if: ${{ false && github.repository_id == '1514636164' && github.ref == 'refs/heads/main' && inputs.confirm == 'services-9-18167489ae890ffba35c5c3f2732b404ea01ef49' }}
+    runs-on: [self-hosted, Windows, X64, android-physique]
+    timeout-minutes: 6
+    defaults:
+      run:
+        shell: cmd
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: kenzimayaka-glitch/NAXA-Android-Recette
+          ref: 18167489ae890ffba35c5c3f2732b404ea01ef49
+          persist-credentials: false
+          path: services9
+          sparse-checkout: |
+            apk
+      - name: Contrôler et assembler le seul APK
+        working-directory: services9
+        run: |
+          @echo off
+          setlocal EnableExtensions DisableDelayedExpansion
+          set "D=%RUNNER_TEMP%\ns9-%GITHUB_RUN_ID%-%GITHUB_RUN_ATTEMPT%"
+          mkdir "%D%" || exit /b 1
+          cd /d apk || exit /b 1
+          copy /b part00.bin+part01.bin+part02.bin+part03.bin+part04.bin+part05.bin+part06.bin+part07.bin+part08.bin+part09.bin+part10.bin+part11.bin+part12.bin+part13.bin+part14.bin+part15.bin+part16.bin+part17.bin+part18.bin+part19.bin+part20.bin+part21.bin+part22.bin+part23.bin+part24.bin+part25.bin+part26.bin+part27.bin+part28.bin+part29.bin+part30.bin+part31.bin+part32.bin+part33.bin+part34.bin+part35.bin+part36.bin+part37.bin+part38.bin+part39.bin+part40.bin+part41.bin+part42.bin+part43.bin+part44.bin "%D%\services.apk" >nul || exit /b 1
+          for %%F in ("%D%\services.apk") do if not "%%~zF"=="33672463" exit /b 1
+          certutil -hashfile "%D%\services.apk" SHA256 | findstr /i /x /c:"f351dd75d8af66e9d93933e8a186bbd225843b140d7d6dada3ac19ee96a6b332" >nul || exit /b 1
+      - name: Honor exclusif - installation après accord du pilote
+        run: |
+          @echo off
+          setlocal EnableExtensions DisableDelayedExpansion
+          set "D=%RUNNER_TEMP%\ns9-%GITHUB_RUN_ID%-%GITHUB_RUN_ATTEMPT%"
+          set "ADB=%USERPROFILE%\NAXA-ADB\platform-tools\adb.exe"
+          if not exist "%ADB%" exit /b 1
+          if not defined NAXA_HONOR_SERIAL exit /b 1
+          set NAXA_HONOR_SERIAL | findstr /r /x "NAXA_HONOR_SERIAL=[A-Za-z0-9_-][A-Za-z0-9_-]*" >nul || exit /b 1
+          "%ADB%" devices >"%D%\devices.txt" || exit /b 1
+          set /a COUNT=0 >nul
+          for /f "usebackq skip=1 tokens=1,2" %%A in ("%D%\devices.txt") do (
+            if not "%%A"=="%NAXA_HONOR_SERIAL%" exit /b 1
+            if not "%%B"=="device" exit /b 1
+            set /a COUNT+=1 >nul
+          )
+          if not "%COUNT%"=="1" exit /b 1
+          "%ADB%" -s "%NAXA_HONOR_SERIAL%" shell getprop ro.product.model | findstr /x /c:"BND-L21" >nul || exit /b 1
+          "%ADB%" -s "%NAXA_HONOR_SERIAL%" shell getprop ro.build.version.sdk | findstr /x /c:"26" >nul || exit /b 1
+          "%ADB%" -s "%NAXA_HONOR_SERIAL%" shell am get-current-user | findstr /x /c:"0" >nul || exit /b 1
+          set "PKG=cm.naxa.naxaservices"
+          "%ADB%" -s "%NAXA_HONOR_SERIAL%" shell dumpsys package %PKG% >"%D%\before.txt" || exit /b 1
+          findstr /x /c:"Unable to find package: cm.naxa.naxaservices" "%D%\before.txt" >nul && goto fresh
+          findstr /l /c:"Package [cm.naxa.naxaservices]" "%D%\before.txt" >nul || exit /b 1
+          call :digest || exit /b 1
+          findstr /i /b /l /c:"f351dd75d8af66e9d93933e8a186bbd225843b140d7d6dada3ac19ee96a6b332 " "%D%\digest.txt" >nul && goto verify
+          findstr /i /b /l /c:"666b21e7de0a6d54b8fd4aa7b51d500cb0f9f6323e700b3e493c37bbda7c0f2b " /c:"c92544a16b06da34f27a5978acc5139d6db6424c33031dd03b71a0b950a61d47 " "%D%\digest.txt" >nul || exit /b 1
+          "%ADB%" -s "%NAXA_HONOR_SERIAL%" install -r "%D%\services.apk" >"%D%\install.txt" || exit /b 1
+          goto result
+          :fresh
+          "%ADB%" -s "%NAXA_HONOR_SERIAL%" install "%D%\services.apk" >"%D%\install.txt" || exit /b 1
+          :result
+          findstr /x /c:"Success" "%D%\install.txt" >nul || exit /b 1
+          :verify
+          call :digest || exit /b 1
+          findstr /i /b /l /c:"f351dd75d8af66e9d93933e8a186bbd225843b140d7d6dada3ac19ee96a6b332 " "%D%\digest.txt" >nul || exit /b 1
+          "%ADB%" -s "%NAXA_HONOR_SERIAL%" shell dumpsys package %PKG% | findstr /l /c:"versionCode=9 " >nul || exit /b 1
+          echo Services code 9 confirmed
+          exit /b 0
+          :digest
+          "%ADB%" -s "%NAXA_HONOR_SERIAL%" shell pm path %PKG% >"%D%\path.txt" || exit /b 1
+          set "BASE="
+          for /f "usebackq tokens=1,* delims=:" %%A in ("%D%\path.txt") do (
+            if defined BASE exit /b 1
+            if not "%%A"=="package" exit /b 1
+            set "BASE=%%B"
+          )
+          if not defined BASE exit /b 1
+          set BASE | findstr /r /x "BASE=/data/app/cm\.naxa\.naxaservices-[a-zA-Z0-9_=-][a-zA-Z0-9_=-]*/base\.apk" >nul || exit /b 1
+          "%ADB%" -s "%NAXA_HONOR_SERIAL%" shell sha256sum "%BASE%" >"%D%\digest.txt" || exit /b 1
+          exit /b 0
+      - name: Retirer uniquement le dossier de travail de ce passage
+        if: always()
+        run: |
+          @echo off
+          set "D=%RUNNER_TEMP%\ns9-%GITHUB_RUN_ID%-%GITHUB_RUN_ATTEMPT%"
+          if exist "%D%" rmdir /s /q "%D%"
