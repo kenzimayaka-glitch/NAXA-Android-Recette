@@ -4,31 +4,31 @@
   "state": "signed_internal_inactive",
   "source": {
     "repository": "audreymendomo23-netizen/FAMILLE-NAXA",
-    "commit": "2dd005a82e65ffc4e6ea92a35b15f29929121f43",
-    "inventory": "docs/naxa-control/qualification/sources-2dd005a8.json",
-    "inventory_revision": "fecfd6a335b52c802c611fa6a2d70f57dfe44fb7",
-    "handover_qa": 52316480186,
-    "prior": "e1c22df52a96d3f508413d3aefe8e720f7803363"
+    "commit": "529bfb52b1bc42fdee83a70414f6591bd775ffc3",
+    "inventory": "docs/naxa-control/qualification/sources-529bfb52.json",
+    "inventory_revision": "82a13cd53710da335d34b4bdb588f6a78cda88e4",
+    "handover_qa": 52394231288,
+    "prior": "2dd005a82e65ffc4e6ea92a35b15f29929121f43"
   },
   "attestation": {
     "repository": "kenzimayaka-glitch/NAXA",
-    "run": 52317184822,
-    "build_job": 161802365683,
-    "sign_job": 161804908334,
-    "delivery_job": 161805099638,
+    "run": 52399026149,
+    "build_job": 162082437522,
+    "sign_job": 162084789469,
+    "delivery_job": 162084902810,
     "signers": 1,
     "signing_scheme": "v2"
   },
   "artifact": {
-    "name": "My-NAXA-0.3.6-10-2dd005a8.apk",
+    "name": "My-NAXA-0.3.7-11-529bfb52.apk",
     "storage": "payload/",
     "bytes": 10573627,
-    "apk_sha256": "fcf0bd082400b3c80b1c42847f9c5dec5b6e1ce71dd097f4b0823e105a7689a2",
+    "apk_sha256": "b4a038fc51faa2b1d6513158223bb3d05d650f7f6274d7028204ba5eaa88b5a9",
     "certificate_sha256": "efab8f4986bb36824b4f45679ef995bdf01aa7c618e0c0ba4e960213de9206d6",
     "package": "cm.naxa.mynaxa.nativeqa",
     "launcher": "cm.naxa.mynaxa.MainActivity",
-    "versionCode": 10,
-    "versionName": "0.3.6",
+    "versionCode": 11,
+    "versionName": "0.3.7",
     "minSdk": 26,
     "targetSdk": 35
   },
@@ -51,104 +51,108 @@
       {
         "code": 9,
         "sha256": "35ff845bf3f1bf610de31e4150909e28d696e62d9f06286cfe5dec51eec663ec"
+      },
+      {
+        "code": 10,
+        "sha256": "fcf0bd082400b3c80b1c42847f9c5dec5b6e1ce71dd097f4b0823e105a7689a2"
       }
     ]
   },
   "parts": [
     {
       "n": 516096,
-      "sha": "08d95946f52821bb8bc190bc4e32d7b1e9b48764aae1894e5bfcbd5af0e7e10f",
-      "blob": "b599666975cb9dde033d97823d68365f262e1d6c",
+      "sha": "95f72207a37ba93d02e4a7eac411b66ab767962c7870e7fdf320481d74ff3279",
+      "blob": "6ce05f7c51b9d03589d16bd2077885c7f0bb9522",
       "path": "payload/part00.bin"
     },
     {
       "n": 516096,
-      "sha": "64824cb3a53513480fc16d17e7296134cd3b564330743653604cce91614e43b5",
-      "blob": "ef6a00165efcaf9343114b81f769fe38972f9421",
+      "sha": "c0399eb061cae64f569cee527be9a82d21b3408adc583ec06b613a06af6e6450",
+      "blob": "a3bbad3514b6773a9fd6ddb6e3457df6ae16709b",
       "path": "payload/part01.bin"
     },
     {
       "n": 516096,
-      "sha": "ec6309be206f1bc346625ebc38f22c6a4ee04d1f4332d620f8299b0d0e502206",
-      "blob": "fcfefaf83b50094534598a93b769aa500c26febe",
+      "sha": "0ed746c8b0a847c81afd7d7af53877df03a47f9eb73af25a58fef7158ca77908",
+      "blob": "e6e380805b765d7286c1b1555d5a107c5b2a6c66",
       "path": "payload/part02.bin"
     },
     {
       "n": 516096,
-      "sha": "6167362c5d0a4354a03fcd3f5f69ff19fac26b03b33ae8a1bf6681278768625c",
-      "blob": "f9fb5079fea1c91c4b317a2e5e196e4a0202b6a3",
+      "sha": "f6a385c44ebf3a6fade37d0e0b29f2e547927ffb384e1b7439ce22ceb6964aa5",
+      "blob": "92fe91bc119bb18b66a33056d1b1ebe953606701",
       "path": "payload/part03.bin"
     },
     {
       "n": 516096,
-      "sha": "7f13fc9ad1fa52c4e62448e363d013d9152e7509d344d944390d3240599870d7",
-      "blob": "e950dde8117055afa7a48cd641f3e96dbf6c85ba",
+      "sha": "5c1c4a160179294c2b43c8c0a8b7ce7b1e6f96ba18165795e9c6398ec1070544",
+      "blob": "95836783d8e38a329282be5f9a9a4856472d254b",
       "path": "payload/part04.bin"
     },
     {
       "n": 516096,
-      "sha": "147c3bbbecd8e637fca0bb6f4d00230f95bdb4fa01345024bcbb933ba4a930bb",
-      "blob": "deccea60dbb8c54c782a6b5af000e40081283ce7",
+      "sha": "80f64e919eaceb212b57c53837f8a205ffad22945fe124238163bed719f9178c",
+      "blob": "a2297fa45ae7736108c1371912f49811e39381d1",
       "path": "payload/part05.bin"
     },
     {
       "n": 516096,
-      "sha": "272020824682e959716569e1ef24e096f42f9d5a0bbbdeb3d8659bc421879ecb",
-      "blob": "d809b5d767a2535d74f2a1834c07eeb8b52f59aa",
+      "sha": "7d311a0911eafa3985d0b781df66f049605c27680705ed26ac4142d6595db9fb",
+      "blob": "953e716e17c48ae4dcb79c618ff2eb2bab0684bd",
       "path": "payload/part06.bin"
     },
     {
       "n": 516096,
-      "sha": "d15e787bdd0cb1d8d12243259a4f36dea0f4fb06bc1916382adea332fb57738f",
-      "blob": "6d31edc5bd2d90ee3961d401a78d7409fc11c1f9",
+      "sha": "07eb0275b42db4b19b7a116081c42d859485b79b94c396ce15a3033a92a116d7",
+      "blob": "c71e33764c7902ac36f34c8275b8709d6bbd3199",
       "path": "payload/part07.bin"
     },
     {
       "n": 516096,
-      "sha": "e1c322acc06f4dcd5d47f18bc6e3deff3abc6a572fca56257ca78ed694d417f6",
-      "blob": "fe0d6b7e9fc2f847fa0ef556f64cc94af06af58d",
+      "sha": "6765c9f502582f4f8a44e98e269211764057d849ae8db43de7f95961967d35d8",
+      "blob": "59a12d9c81817f6fa02fc453a7b0df1da963479f",
       "path": "payload/part08.bin"
     },
     {
       "n": 516096,
-      "sha": "3b0699090cd37ec939e94f740eddb00400480e2f19cc93ad7f2448921586c20b",
-      "blob": "7c1c9d0a472f5459c5e7b8b137ce1d09b85dbf7b",
+      "sha": "9428332cc489d528bd6a239c5808235b955846c196eaa1eee8a949f531eb7e6b",
+      "blob": "8faa640ad2036d895a5611550bab4f508d402618",
       "path": "payload/part09.bin"
     },
     {
       "n": 516096,
-      "sha": "49a2cdb00ee28c35e2ebb98079049c75aa29a68deac91ac0f077d5653addb340",
-      "blob": "23ec4fbd696eb2f061e66744c043340360a31485",
+      "sha": "6203c5c5658e18175bd70f28df4235c19705a79a609fcffef941ecfc32e70c54",
+      "blob": "5685d1cf20fec1a3bd1f6cafc456dedaaf2625a5",
       "path": "payload/part10.bin"
     },
     {
       "n": 516096,
-      "sha": "c4896c99e33985c6eb453332f3d275d8336a7d566bb28e2cc1cecaebb3cf1cb1",
-      "blob": "5218d34c25674ca7fbe621cc79f9f4b3993880e5",
+      "sha": "0c976f417d77eb1f5dd0ce129dd1a6a0d943ad56610847f2463dcca3f61ecf03",
+      "blob": "8e1ee690a5e9fe7f56304cc28d170e57f0b97c54",
       "path": "payload/part11.bin"
     },
     {
       "n": 516096,
-      "sha": "46c17855b7bc1d31f33b5b168519fa919736d045299154a3d25f87642c1e9c18",
-      "blob": "c648090920379243a699976f02a1c6acbdb0dc98",
+      "sha": "5e33d05d80c10eaca75e550c846cd885d0a6415ee36d416716df18d5ae4d377c",
+      "blob": "31ec51dfca076b08fe2f1ed0b842be088b7704b1",
       "path": "payload/part12.bin"
     },
     {
       "n": 516096,
-      "sha": "cee7efdbbc664df9eacea0ce2f8fad75d3e21f9a9ac0889463b83890eea68fb9",
-      "blob": "5838dd82ef3fef852da7798b58d73dba0f0c2cbb",
+      "sha": "cde3c690d10eef37c93dd00c092ec8a90d3f6dd2ff8d1665b54df6655fb1b6c6",
+      "blob": "873e5e5f9072ad9946a0243972a0c98b58481e36",
       "path": "payload/part13.bin"
     },
     {
       "n": 516096,
-      "sha": "2d83546f6928c2f94f11b69970d58d5fcd1116c1e97f6290bf9b32872d6f30ae",
-      "blob": "402b2d1d23fff5d2a270266beb7bc66e1e45bd80",
+      "sha": "9698f4ba4ec3adf1e09cd748b9d71ca459d6d5809c296a6961fc13affc030d10",
+      "blob": "31a4f69ad69a48a12b7fdaa3d4cc117f859e068c",
       "path": "payload/part14.bin"
     },
     {
       "n": 516096,
-      "sha": "54eddfd4c73e4d77d5b1f733af1c97c15acd255fe0d01a9bea37152cd238ea9f",
-      "blob": "9bcf98f6ff3ef8d20bbce3147f32739860799bdb",
+      "sha": "bf0ca6a63f204499cb8ee7820a3d2762369b55c6634d8b90fb6106d66ce99f47",
+      "blob": "b40ba075c0fedd0d2ca12bc6ebd376ef4e885e9b",
       "path": "payload/part15.bin"
     },
     {
@@ -177,8 +181,8 @@
     },
     {
       "n": 251707,
-      "sha": "309ce1fe5a1bfc515ecc188edca660dde0084b005e2ad665d4496c883f2596f1",
-      "blob": "817cf9e2292d1aa7597bbd9e2dca06f5f53b1190",
+      "sha": "7afafaf832240358cf57e670453e555d0ef59309fdaff97f6ce56b75af8d0b3c",
+      "blob": "bb37827d70c8a949a56fe37a4a42cbff955b8a3e",
       "path": "payload/part20.bin"
     }
   ]
