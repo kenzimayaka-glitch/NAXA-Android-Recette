@@ -1,0 +1,27 @@
+Exécution Jobly	Source Audrey	API	Épreuve	Surfaces apparentées	Langue	Observation et limite
+52491494163	1dbc5f238d86a7c4538cb021949a4292ecaea6b9	35	memberCannotManage	S010 S188 S190	EN	Deux sites, consentement renouvelé, profil exploitation sans droit responsable, départ annulé.
+52491494163	1dbc5f238d86a7c4538cb021949a4292ecaea6b9	35	ownerAndForeignSite	S010 S185 S188	EN	Site étranger refusé, identifiant du responsable refusé comme invité, invitation annulée malgré le profil client.
+52491494163	1dbc5f238d86a7c4538cb021949a4292ecaea6b9	35	pendingArabic	S010 S014	AR 200 %	Identifiant invalide, appareil en attente, référence isolée en texte bidirectionnel, aucune ouverture.
+52491494163	1dbc5f238d86a7c4538cb021949a4292ecaea6b9	35	revokedAfterBinding	S014	EN	Accès refusé par un booléen faux après liaison, aucun espace présenté.
+52491494163	1dbc5f238d86a7c4538cb021949a4292ecaea6b9	35	foreignReceiptRejected	S010 S014	EN	Reçu émis pour un autre site refusé avant liaison.
+52491494163	1dbc5f238d86a7c4538cb021949a4292ecaea6b9	35	noGrantRecoveryReturn	S010 S012	FR	Aucun droit, adresse conservée au retour de la récupération sans envoi de code.
+52491494163	1dbc5f238d86a7c4538cb021949a4292ecaea6b9	35	staleSelectionCleared	S010 S188	AR 200 %	La bascule vers un espace privé oublie la sélection et le consentement. Aucune demande de création.
+52491494163	1dbc5f238d86a7c4538cb021949a4292ecaea6b9	26	memberCannotManage	S010 S188 S190	EN	Deux sites, consentement renouvelé, profil exploitation sans droit responsable, départ annulé.
+52491494163	1dbc5f238d86a7c4538cb021949a4292ecaea6b9	26	ownerAndForeignSite	S010 S185 S188	EN	Site étranger refusé, identifiant du responsable refusé comme invité, invitation annulée malgré le profil client.
+52491494163	1dbc5f238d86a7c4538cb021949a4292ecaea6b9	26	pendingArabic	S010 S014	AR 200 %	Identifiant invalide, appareil en attente, référence isolée en texte bidirectionnel, aucune ouverture.
+52491494163	1dbc5f238d86a7c4538cb021949a4292ecaea6b9	26	revokedAfterBinding	S014	EN	Accès refusé par un booléen faux après liaison, aucun espace présenté.
+52491494163	1dbc5f238d86a7c4538cb021949a4292ecaea6b9	26	foreignReceiptRejected	S010 S014	EN	Reçu émis pour un autre site refusé avant liaison.
+52491494163	1dbc5f238d86a7c4538cb021949a4292ecaea6b9	26	noGrantRecoveryReturn	S010 S012	FR	Aucun droit, adresse conservée au retour de la récupération sans envoi de code.
+52491494163	1dbc5f238d86a7c4538cb021949a4292ecaea6b9	26	staleSelectionCleared	S010 S188	AR 200 %	La bascule vers un espace privé oublie la sélection et le consentement. Aucune demande de création.
+52495149954	0f189922191579b1cddc80df5b538a663706da3b	35	companyCannotInvite	S190	AR 200 %	Organisation gestionnaire, aucune commande d’invitation ni d’adhésion malgré le profil exploitation.
+52495149954	0f189922191579b1cddc80df5b538a663706da3b	35	privateInvalidInvitation	S185 S190	AR 200 %	Espace personnel, annulation du refus puis invitation rejetée par HTTP 403, maintien de la session personnelle.
+52495149954	0f189922191579b1cddc80df5b538a663706da3b	35	ownerArabicCancel	S185	AR	Invitation préparée et annulée en arabe. Aucun octroi.
+52495149954	0f189922191579b1cddc80df5b538a663706da3b	35	memberArabicCancel	S190	AR	Départ de l’équipe annulé, aucune commande de gestion.
+52495149954	0f189922191579b1cddc80df5b538a663706da3b	35	termsConflict	S014	FR	Édition refusée par HTTP 409 avant liaison.
+52495149954	0f189922191579b1cddc80df5b538a663706da3b	35	invalidPasswordThenCorrected	S010	EN	Refus GoTrue, secret modifiable et consultable via le bouton dédié, correction puis refus métier en l’absence de site.
+52495149954	0f189922191579b1cddc80df5b538a663706da3b	26	privateInvalidInvitation	S185 S190	AR 200 %	Espace personnel, annulation du refus puis invitation rejetée par HTTP 403, maintien de la session personnelle.
+52495149954	0f189922191579b1cddc80df5b538a663706da3b	26	ownerArabicCancel	S185	AR	Invitation préparée et annulée en arabe. Aucun octroi.
+52495149954	0f189922191579b1cddc80df5b538a663706da3b	26	memberArabicCancel	S190	AR	Départ de l’équipe annulé, aucune commande de gestion.
+52495149954	0f189922191579b1cddc80df5b538a663706da3b	26	termsConflict	S014	FR	Édition refusée par HTTP 409 avant liaison.
+52495149954	0f189922191579b1cddc80df5b538a663706da3b	26	invalidPasswordThenCorrected	S010	EN	Refus GoTrue, secret modifiable et consultable via le bouton dédié, correction puis refus métier en l’absence de site.
+52499657349	0f189922191579b1cddc80df5b538a663706da3b	26	companyCannotInvite	S190	AR 200 %	Organisation gestionnaire, aucune commande d’invitation ni d’adhésion malgré le profil exploitation.

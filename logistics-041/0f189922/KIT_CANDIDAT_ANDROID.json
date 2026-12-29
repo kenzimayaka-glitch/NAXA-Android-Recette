@@ -1,0 +1,1564 @@
+{
+  "product": "NAXA Logistics",
+  "state": "HOLD_UNSIGNED_SYNTHETIC_ONLY",
+  "workflow_dispatch": false,
+  "production_approval": false,
+  "physical_runner": false,
+  "distribution_allowed": false,
+  "applicationId": "cm.naxa.logistics",
+  "versionName": "0.41",
+  "versionCode": 41,
+  "variant": "release",
+  "minSdk": 26,
+  "targetSdk": 36,
+  "expected_certificate_sha256": "0d0d2690f1d3f7ec393eaf0aa24cb35927aec8a84c99de9a8c41e648d7272384",
+  "reference_apk_21_sha256": "3a7071c8febda75a435444a1ef7d5bdcb06ca9eb2c73391b38c55c50c1da59a5",
+  "reference_21": {
+    "manifest_verified": true,
+    "versionName": "0.21",
+    "versionCode": 21,
+    "applicationId": "cm.naxa.logistics",
+    "size_bytes": 9305448,
+    "sha256": "3a7071c8febda75a435444a1ef7d5bdcb06ca9eb2c73391b38c55c50c1da59a5",
+    "certificate_sha256": "0d0d2690f1d3f7ec393eaf0aa24cb35927aec8a84c99de9a8c41e648d7272384",
+    "certificate_matches": [
+      "v1",
+      "v2",
+      "v3"
+    ],
+    "signed_data_verified": [
+      "v2",
+      "v3"
+    ],
+    "upgrade_test_performed": false
+  },
+  "repository": "audreymendomo23-netizen/FAMILLE-NAXA",
+  "branch": "qa/logistics-isolation-041",
+  "directory": "apps/android/naxa-logistics/",
+  "official_build_run": null,
+  "official_apk": null,
+  "source_manifest_format": "SHA-256 of each file, then SHA-256 of sorted UTF-8 lines of the form <hex>  <relative path> followed by LF",
+  "release_inputs_rule": "app/src/main/**, app/src/release/**, app/build.gradle.kts, gradle.properties, settings.gradle.kts",
+  "tree": "f84370695359d80f11645e8de53b8f6fcaf0c3b9",
+  "source": "0f189922191579b1cddc80df5b538a663706da3b",
+  "files": [
+    {
+      "path": "REFERENCES.md",
+      "sha256": "6100d7cdcb8a218340ad7edefdf1f29f2ff617dac35c9f18951e3186eceeb6f7",
+      "size": 2763
+    },
+    {
+      "path": "app/build.gradle.kts",
+      "sha256": "11bb44a3b0aa54282dcfbf392ccf734ac6dff41bf75207fc5d4227f28211b6ba",
+      "size": 6958
+    },
+    {
+      "path": "app/src/androidTest/java/AccessQueueDeviceTest.kt",
+      "sha256": "cc5ff69f317ab47b86ca73b8d035a36cbeff1e521d996861ac4d2d253284cbe8",
+      "size": 6439
+    },
+    {
+      "path": "app/src/androidTest/java/AccountTest.kt",
+      "sha256": "1abbb24887021c5f129739e532cd32e7a991124165c4eee5340effabcfee09ac",
+      "size": 4767
+    },
+    {
+      "path": "app/src/androidTest/java/BusinessDeviceTest.kt",
+      "sha256": "68bcdb28a5c5d2a7e0a5ac5382a12ef40a3df03c7afce5452fcdd4a2e313678c",
+      "size": 1436
+    },
+    {
+      "path": "app/src/androidTest/java/CaseDeviceTest.kt",
+      "sha256": "7c22ea0209730f02f07de5540a5eb416583a55be76a952e4b79d943faadc3767",
+      "size": 9465
+    },
+    {
+      "path": "app/src/androidTest/java/ChannelDeviceTest.kt",
+      "sha256": "e2a104f55ca0ee8c107b8a3580cf96019ad96815ace681f13c846c4f268874ce",
+      "size": 31669
+    },
+    {
+      "path": "app/src/androidTest/java/DispatchDeviceTest.kt",
+      "sha256": "44c7044488e4ecc52d8cc7639f49ab70b8b27bf2184ff2da01ad63940810507a",
+      "size": 4075
+    },
+    {
+      "path": "app/src/androidTest/java/DisplayDeviceTest.kt",
+      "sha256": "a2e22b68fcf0b297919266d3ffd2d8d7dcc1f405cd9d025ab11938dee03b8aa3",
+      "size": 12055
+    },
+    {
+      "path": "app/src/androidTest/java/FieldDeskDeviceTest.kt",
+      "sha256": "36e0685d42dc850d5b4e40e22f701762a28a9714b6727482791bf0fca28b34a5",
+      "size": 5636
+    },
+    {
+      "path": "app/src/androidTest/java/GateOutboxDeviceTest.kt",
+      "sha256": "8279a42b04f34c194739a58fb5e8ee235583dbb852b280954d59e8c47b0ad17a",
+      "size": 2839
+    },
+    {
+      "path": "app/src/androidTest/java/IntakeDeviceTest.kt",
+      "sha256": "5e0754ca58a30d47cf5101bece027391ce69fa3e8d9a44be9a2b31dff9e15de6",
+      "size": 11193
+    },
+    {
+      "path": "app/src/androidTest/java/JournalEntryTest.kt",
+      "sha256": "1a701ea939c0e534d6ea2eff5f995b262fe4b4d5002fd7c1c9d471dafb68c242",
+      "size": 3748
+    },
+    {
+      "path": "app/src/androidTest/java/JournalSyncTest.kt",
+      "sha256": "7f9f2fbb310fc58c80b0903c516513ef952cb185e884b8da2bec3b2b9f46e851",
+      "size": 3785
+    },
+    {
+      "path": "app/src/androidTest/java/JourneySearchDeviceTest.kt",
+      "sha256": "d92d19f3e59e6cb18e41d5a6e7ef1fbe896079769c5f95c172b282108b7fce78",
+      "size": 4567
+    },
+    {
+      "path": "app/src/androidTest/java/LaunchLocaleDeviceTest.kt",
+      "sha256": "2dd58f3ef354b1ad0f36d3898d67d6692000e26a0a32362f5564ee90b4466e30",
+      "size": 4746
+    },
+    {
+      "path": "app/src/androidTest/java/LogisticsNavigationTest.kt",
+      "sha256": "e34a09eec6b1229487194474340ee612ce6808847f9f7ff501c52ab0e9c51b63",
+      "size": 1027
+    },
+    {
+      "path": "app/src/androidTest/java/MissionEntry.kt",
+      "sha256": "5c749163d61a92df8a544e17885f60f003bbcd4d813770157826a2d2ec3939b0",
+      "size": 1216
+    },
+    {
+      "path": "app/src/androidTest/java/MissionIncidentDeviceTest.kt",
+      "sha256": "653fee37cbd76fe61d4aaafe38ed015b43969418f3cb8214adde0521efe1a1fc",
+      "size": 9815
+    },
+    {
+      "path": "app/src/androidTest/java/NavigationVisualDeviceTest.kt",
+      "sha256": "00c2afd99444b567d2f4eb52189cec6cee75292e98fd80755a870566508165ce",
+      "size": 18324
+    },
+    {
+      "path": "app/src/androidTest/java/OfflineFareDeviceTest.kt",
+      "sha256": "3f14fa12affbdf141d4a179c789778769b3846991593cec38a3ae0abf1a2b5a3",
+      "size": 5824
+    },
+    {
+      "path": "app/src/androidTest/java/OperationalDisplayDeviceTest.kt",
+      "sha256": "88f2bd3e4157ae391c393a1d6ead4c1e36fd02f95cac26c575de526818c5f2f3",
+      "size": 4174
+    },
+    {
+      "path": "app/src/androidTest/java/OpsKitDeviceTest.kt",
+      "sha256": "eebaa36948a7d37179b983581e6324ed9adc1238a32a643fa163789d94d407ff",
+      "size": 3653
+    },
+    {
+      "path": "app/src/androidTest/java/ParcelChannelDeviceTest.kt",
+      "sha256": "3595fc1152b14a11df743a6ac0d2e5695903bfa1fb4b0a0827ddd9baa7ec7ab1",
+      "size": 86972
+    },
+    {
+      "path": "app/src/androidTest/java/PassengerChannelDeviceTest.kt",
+      "sha256": "4b2fdc3d7fbf3fe4f5fc4d3cf22c62ae42cd860e8174af844827f2541b722ae1",
+      "size": 82942
+    },
+    {
+      "path": "app/src/androidTest/java/QualificationField.kt",
+      "sha256": "87785d1969ed6fc8acf0966a32b26de0636c4d6d492fc49043574b29443a2c8e",
+      "size": 1049
+    },
+    {
+      "path": "app/src/androidTest/java/RecoveryTest.kt",
+      "sha256": "da8b1d137aa3b64dfaee36621334472186377bb394f669d19795cbef46c226cc",
+      "size": 3719
+    },
+    {
+      "path": "app/src/androidTest/java/RouteSupplyDeviceTest.kt",
+      "sha256": "2f375d6e6cfbac56256a055a46d3079992d1e7c6b394c83aee38a7117b6dcc66",
+      "size": 11919
+    },
+    {
+      "path": "app/src/androidTest/java/SiteBoundaryDeviceTest.kt",
+      "sha256": "4cc18cbea657cf9c8a80eac3cf9ced1e26bb88aa736558e867410c2b2b30e6d8",
+      "size": 4268
+    },
+    {
+      "path": "app/src/androidTest/java/SiteChannelDeviceTest.kt",
+      "sha256": "ca6cd769632f845f6d338489ec142164ae19871ecb8e80b7ba510bb9cd19998c",
+      "size": 43951
+    },
+    {
+      "path": "app/src/androidTest/java/SiteGateDeviceTest.kt",
+      "sha256": "1c09b931a58468a84106dc9f6f8f92cb2719c4b3a10485d3b392ba406e857805",
+      "size": 36519
+    },
+    {
+      "path": "app/src/androidTest/java/SiteLedgerDeviceTest.kt",
+      "sha256": "c69ac7c88ced8b1a6eaffffb39c53eaba14cf3069ed615b1c5f215b0671728e0",
+      "size": 2631
+    },
+    {
+      "path": "app/src/androidTest/java/SurfaceCampaignDeviceTest.kt",
+      "sha256": "6ffac2c8ce4635474b278e31e9cb25c1ef78c1059007b960b0c0bc1d6d3d6156",
+      "size": 6187
+    },
+    {
+      "path": "app/src/androidTest/java/SyncTest.kt",
+      "sha256": "467f022326bfbb6a6f355cfb7a27ab59a690c136da9ce9eca9b45e478377e6c3",
+      "size": 5262
+    },
+    {
+      "path": "app/src/androidTest/java/TeamMissionDeviceTest.kt",
+      "sha256": "395497760130c8a33e6cccf0956362f59be8e82105993b62d0e03d0ad5234e7a",
+      "size": 37359
+    },
+    {
+      "path": "app/src/androidTest/java/TermsDeviceTest.kt",
+      "sha256": "8d50a40c168579cf18cbe0c7e679e7313462bf652dbe9440cbabfddd9d523696",
+      "size": 1050
+    },
+    {
+      "path": "app/src/androidTest/java/TicketSyncTest.kt",
+      "sha256": "4fa2fe3bb61f8e032163032c962a46da1b83635ea912744e8291dbba38587daf",
+      "size": 8155
+    },
+    {
+      "path": "app/src/androidTest/java/TransitStockDeviceTest.kt",
+      "sha256": "b8351bd1b68b473977abbf939bacbc06871c8331a64694ca6af9a1bc53284142",
+      "size": 2596
+    },
+    {
+      "path": "app/src/androidTest/java/UpdateDeviceTest.kt",
+      "sha256": "14d1ac9e1bcc4a16879b499e1be6ee64b2d4da4ba44a8c424b5c3a38e85728ba",
+      "size": 939
+    },
+    {
+      "path": "app/src/debug/AndroidManifest.xml",
+      "sha256": "ce5378efe5e9039d58f8e435f19093069dfc76315a1cd183e76b01697447bc4a",
+      "size": 203
+    },
+    {
+      "path": "app/src/debug/java/EndpointConfig.kt",
+      "sha256": "ba830110e47b60e496fc231b5aea7773ad89df4f2a66cc363be1bb92477f7b24",
+      "size": 935
+    },
+    {
+      "path": "app/src/debug/res/xml/ci_network.xml",
+      "sha256": "73f54c8c8645f9f84a0ed7d22101ce79c099097d26bc9ddb932fc5b1673063ff",
+      "size": 280
+    },
+    {
+      "path": "app/src/lab/AndroidManifest.xml",
+      "sha256": "8d58926de4179c53e1cdb93263dad26006c0320ebdb418c1c28246223b3f6c78",
+      "size": 315
+    },
+    {
+      "path": "app/src/lab/java/LaunchStageActivity.kt",
+      "sha256": "9c7d3c43a0828ce41e51f770bc2f038f95a3d713ae46104a542d03af664e5f7e",
+      "size": 430
+    },
+    {
+      "path": "app/src/main/AndroidManifest.xml",
+      "sha256": "e66842196f1f381a7067a5f6a75083c8c5bfcc72b388a01b65ef92353495dbc0",
+      "size": 974
+    },
+    {
+      "path": "app/src/main/java/AccessShell.kt",
+      "sha256": "d0e0032b6ee0e05df61a439d7f79b392486b4349b8ba62d6dfbc3d1763987ecb",
+      "size": 9588
+    },
+    {
+      "path": "app/src/main/java/AccountKit.kt",
+      "sha256": "b61c6328f2f8b61290310a3cb86b89d1c1dfba576dae97ad04a22aa337f8c248",
+      "size": 23569
+    },
+    {
+      "path": "app/src/main/java/ArabicLabels.kt",
+      "sha256": "a8093f285ccfa34101b9f32316c181d851e25281098ae7b9ddd3fb247036b82e",
+      "size": 23804
+    },
+    {
+      "path": "app/src/main/java/BookRestore.kt",
+      "sha256": "785d21df4948e6a3c1beeed84802a6a9e7314fb861b865c21007f66abda3964a",
+      "size": 3973
+    },
+    {
+      "path": "app/src/main/java/BorderKit.kt",
+      "sha256": "7eddf18437acad37c137e04d6b457d9d95a5a30cd304b5d6544de26789b5003c",
+      "size": 25195
+    },
+    {
+      "path": "app/src/main/java/Business.kt",
+      "sha256": "c9af76648c236efc0722e925a18d57807a6c5101a198717a19730ff8a3e4241c",
+      "size": 6519
+    },
+    {
+      "path": "app/src/main/java/BusinessPage.kt",
+      "sha256": "e7ff53b098851f05e9bc3d036f5dcec449bd0bc0ae4534b82a69484ca9337ac7",
+      "size": 22416
+    },
+    {
+      "path": "app/src/main/java/CargoKit.kt",
+      "sha256": "649fa6d93f30d7a0a1512e695d1fa9c36805233a37dcd23f14781b8fe322cb1f",
+      "size": 22626
+    },
+    {
+      "path": "app/src/main/java/CarrierDocuments.kt",
+      "sha256": "8f18c0ef6edeb63f0a0a5352e4dd788cf02e3f6588a0dcbb7172b21a0b6021d5",
+      "size": 10543
+    },
+    {
+      "path": "app/src/main/java/CaseBook.kt",
+      "sha256": "ac036e2022348fc574141e5f7a17a157d5eb0fc703be964977ac07caa34194e6",
+      "size": 5540
+    },
+    {
+      "path": "app/src/main/java/CaseCatalog.kt",
+      "sha256": "aae7204f2392c36bc3e5552b9d3d84d82da34e0d9ff0429e5bde141f96257d04",
+      "size": 94481
+    },
+    {
+      "path": "app/src/main/java/CaseDesk.kt",
+      "sha256": "d37713e3fac73b66fb1509dd53fd70e1a780cba7ee2a13a2923e89929c47a485",
+      "size": 26215
+    },
+    {
+      "path": "app/src/main/java/CaseLabels.kt",
+      "sha256": "3f17e2970d1b5fab751b9be6a488ac80f5cfbb9a2e1b01a38b1fb00e39824026",
+      "size": 18014
+    },
+    {
+      "path": "app/src/main/java/ChannelHome.kt",
+      "sha256": "4fab47dfb838d125a3f87ab612878779d08e6336ee92041bf9ee01af3255f87a",
+      "size": 22035
+    },
+    {
+      "path": "app/src/main/java/CoachPeriod.kt",
+      "sha256": "2555b4de0498b0705d130942b84d869b6f6aac8eb1263cf223fa76caad77bdab",
+      "size": 14426
+    },
+    {
+      "path": "app/src/main/java/CoachReview.kt",
+      "sha256": "23ef043a8e7c68b4baf2791f53beb6a01d46c861c09692403ce1f1503d444eef",
+      "size": 28585
+    },
+    {
+      "path": "app/src/main/java/ColdRoute.kt",
+      "sha256": "39d14e0cca181673cbddfae608aa269fdfc9cb6abb6ec09dd3d6afc80956cfff",
+      "size": 9185
+    },
+    {
+      "path": "app/src/main/java/CommercialBatch.kt",
+      "sha256": "82a05a645df3941136127e4011def9f3381f0c05446b0bc059a62931ba3ee91d",
+      "size": 13548
+    },
+    {
+      "path": "app/src/main/java/CommercialKit.kt",
+      "sha256": "25f3b08e7d5b8c982a100b35ccff5d2ad1a5fb91ce1b4261fc0267ba5371ee56",
+      "size": 19276
+    },
+    {
+      "path": "app/src/main/java/CustodyKit.kt",
+      "sha256": "b5ba91df96e5a7569cbcbda554d2e9d698e3934d1cf9942af967dea43ead13b1",
+      "size": 21764
+    },
+    {
+      "path": "app/src/main/java/DeliveryOverview.kt",
+      "sha256": "f48ec1cbfe617655fd4240ba68e6fefa42fe01b44edccaf878aad571a4eb3d50",
+      "size": 8193
+    },
+    {
+      "path": "app/src/main/java/DeliverySummary.kt",
+      "sha256": "3722fe8899d9096c3c9550bf7eab2012cbcfe471a6f71aac5dc4994a145602ce",
+      "size": 7240
+    },
+    {
+      "path": "app/src/main/java/DeliveryWorker.kt",
+      "sha256": "344b6eac0a7b4492644529e1a4bc2f0ce5e08230f5d6384c1edd98582793eaa5",
+      "size": 6874
+    },
+    {
+      "path": "app/src/main/java/Departure.kt",
+      "sha256": "481ef0b5840af27eec1fd86273f3b4dd7a9198834012405b4e44ac69bf14f4f6",
+      "size": 11910
+    },
+    {
+      "path": "app/src/main/java/DispatchBoard.kt",
+      "sha256": "eee9d3cc1517a4cf112c693019cef81fae100ca88e77369cb82fdeb08df117d6",
+      "size": 13399
+    },
+    {
+      "path": "app/src/main/java/DispatchKit.kt",
+      "sha256": "8dd2e5dc202a633daf4b5a6175b73c01a9a02e79448a62fb29c26f58f7cd6627",
+      "size": 14148
+    },
+    {
+      "path": "app/src/main/java/DisputeDesk.kt",
+      "sha256": "e1d784f784662527b4ba67a1044dedf8e231cbbffb544b0acc978f0fae81639f",
+      "size": 6078
+    },
+    {
+      "path": "app/src/main/java/DocumentKit.kt",
+      "sha256": "105941c422c479dc3770a902ee2b6231e0fd494c071c1faf8c8116a0fa4f2848",
+      "size": 26423
+    },
+    {
+      "path": "app/src/main/java/Domain.kt",
+      "sha256": "d13924d8ed62efcde0fa5a90fe73b021e783680e1d8710fd05f01732932d3e12",
+      "size": 2045
+    },
+    {
+      "path": "app/src/main/java/DraftSession.kt",
+      "sha256": "d18eec3dadb74a2ead4ec69e7a758afba426465df7a6a00b2c91997fe7209f58",
+      "size": 39636
+    },
+    {
+      "path": "app/src/main/java/DriverCollection.kt",
+      "sha256": "7b0127739c2bf9e35137c4b885eff1e58f2e7d74f7490ef4900057f9e4514f81",
+      "size": 7943
+    },
+    {
+      "path": "app/src/main/java/ExchangeKit.kt",
+      "sha256": "1be16ba32ebb7b9f4d920dcaa2b1b1dfeea7557b72873c83faef3cf89712051d",
+      "size": 14152
+    },
+    {
+      "path": "app/src/main/java/FieldDesk.kt",
+      "sha256": "79ac9f7c955fde6f6772a8b1a5c6349061a98f8839908e33bc2f2fd31a375f6f",
+      "size": 13176
+    },
+    {
+      "path": "app/src/main/java/FieldLog.kt",
+      "sha256": "7bb6f1ad2678f731d05a4f7b8f9538eca35c5b8d078021aef3d81980de0eabcb",
+      "size": 3711
+    },
+    {
+      "path": "app/src/main/java/FieldState.kt",
+      "sha256": "af21981cc577907f088a13571d739ea0ff9fc0dd74682b4c020011d186c1a7b4",
+      "size": 18434
+    },
+    {
+      "path": "app/src/main/java/FormGuide.kt",
+      "sha256": "c1d251b0413b0b31d2504533f1cddcc763d91aae1ce4971398316b03c19d6523",
+      "size": 1795
+    },
+    {
+      "path": "app/src/main/java/FreightPlan.kt",
+      "sha256": "8034ed9c46854e6aea36640e63f55a2190d3ba210563efbf5abb4ec847fe3cfa",
+      "size": 6439
+    },
+    {
+      "path": "app/src/main/java/FuelKit.kt",
+      "sha256": "bb30ff6f65e552846476550e4da860bccab1f4b9227c37495de194ae6b5b5f50",
+      "size": 3831
+    },
+    {
+      "path": "app/src/main/java/FuelKitPartners.kt",
+      "sha256": "a11daff000570eb9a845bb2fcc5c0a473a37c7ad6f34b663b0d69ba6964c4909",
+      "size": 6064
+    },
+    {
+      "path": "app/src/main/java/FuelKitReview.kt",
+      "sha256": "3f414ffce5b2b344b7ca9992c7500d39bb4be873e92b189a8bd8570e999bd13d",
+      "size": 9013
+    },
+    {
+      "path": "app/src/main/java/GateOutbox.kt",
+      "sha256": "3b1a094981e84f197784f829a4a69ed2215bb8b34083c67919f353e8bf9558d3",
+      "size": 4603
+    },
+    {
+      "path": "app/src/main/java/HolderDesk.kt",
+      "sha256": "5f1d34a0a492aaf057c11087e24fc994d41a94740518953fbcaf0a96f704834d",
+      "size": 7779
+    },
+    {
+      "path": "app/src/main/java/Intake.kt",
+      "sha256": "e2bb8795292e39829833eb11c55b6497f0213d39980988d2a48113cb30d44963",
+      "size": 18500
+    },
+    {
+      "path": "app/src/main/java/JourneySearch.kt",
+      "sha256": "7f177748d2e35b0d2d5a2736511f5e24a4cb191b261c671a09eda713ef4a1282",
+      "size": 23456
+    },
+    {
+      "path": "app/src/main/java/Linked.kt",
+      "sha256": "4e180466ea0a5fb18a2559e7109a95fefbe57a1a197e8bdcc58ed16f4e11b8d9",
+      "size": 1643
+    },
+    {
+      "path": "app/src/main/java/LinkedPanel.kt",
+      "sha256": "72c3d26dfe7960145fd097d0eb63a247a6f85eadb7e975853ac24e45a0c31e31",
+      "size": 2594
+    },
+    {
+      "path": "app/src/main/java/LogisticsDesign.kt",
+      "sha256": "2411ed51211462639d986f071feb99e341b6b85f9eede25bf20e566ee8c0a338",
+      "size": 16117
+    },
+    {
+      "path": "app/src/main/java/LogisticsPreferences.kt",
+      "sha256": "3574f2dd5c804907fbe86c787e1ec20a86b85b0d056f340dafd2ab5b29ac4ff5",
+      "size": 13885
+    },
+    {
+      "path": "app/src/main/java/MainActivity.kt",
+      "sha256": "f973bec4d306f8e9286f5ab1a79e584229fdcf5c5a2c87bbbcfdef1e9f327409",
+      "size": 28674
+    },
+    {
+      "path": "app/src/main/java/MaintenanceKit.kt",
+      "sha256": "0a175e8dfcd06096cc28de1a10bf6c0a32a23015bb279e2b309ceba45dd2464f",
+      "size": 13254
+    },
+    {
+      "path": "app/src/main/java/ManifestCache.kt",
+      "sha256": "cb819f31420635da081a509da933d17aedd3e891b695231c0a47088432f648d8",
+      "size": 3635
+    },
+    {
+      "path": "app/src/main/java/MissionIncidents.kt",
+      "sha256": "b4469eebfb7ebd18e55cddeb015e7fbebd11d5a0c2dddf65c4b241f98c160e04",
+      "size": 10775
+    },
+    {
+      "path": "app/src/main/java/MissionLandmark.kt",
+      "sha256": "c76edbe5d5c73423ce3b1025af48fca98a457b1bec2343bb23600b5f6ba1a0dc",
+      "size": 5842
+    },
+    {
+      "path": "app/src/main/java/MissionStatement.kt",
+      "sha256": "0fe79e7b28a546bd6b25cd96c0031bf247bc6ca0ef41e4176602dc9ae4502989",
+      "size": 10424
+    },
+    {
+      "path": "app/src/main/java/MissionWindow.kt",
+      "sha256": "f0c6d2372c7ca23a5e088748081419b69ca263989ada71792934159a3f49058e",
+      "size": 3262
+    },
+    {
+      "path": "app/src/main/java/MyNaxaContract.kt",
+      "sha256": "36b2af9064880f7737fb72396f4c1f75395ffc7e2520b200c4bc749f82827a82",
+      "size": 13574
+    },
+    {
+      "path": "app/src/main/java/Next.kt",
+      "sha256": "6fd344276867c16d5686c2659f6f6164a0ed66fc9c81409665079fd2e53e61cf",
+      "size": 1494
+    },
+    {
+      "path": "app/src/main/java/NextPanel.kt",
+      "sha256": "b742fd1793297be803ab362e77f9ec3f1a98f9d3dc054a348c0367d74da72220",
+      "size": 2585
+    },
+    {
+      "path": "app/src/main/java/OfflineFare.kt",
+      "sha256": "5a2c670203e58800150e230a41cd1ba9007e285ccaf345f3ba95162b87524ace",
+      "size": 18440
+    },
+    {
+      "path": "app/src/main/java/OpsKit.kt",
+      "sha256": "ddca54122832f3130760801768f599085b89e4c1de86ca6eb10e244efe2b7593",
+      "size": 17793
+    },
+    {
+      "path": "app/src/main/java/OpticalReader.kt",
+      "sha256": "cb53d84e950e87e6585d442b509748ea8e4e053b325c9daec96c73a1bab047e3",
+      "size": 9106
+    },
+    {
+      "path": "app/src/main/java/Paper.kt",
+      "sha256": "ffe789352d1f5b6f148bd253f39452157fa6cd983e2cba3225d6f02f3cbc6ce1",
+      "size": 10424
+    },
+    {
+      "path": "app/src/main/java/ParcelChannel.kt",
+      "sha256": "50547663a5e5d407ee5e58b47c83214bc759e18705bf9e3d77218c4e2f709418",
+      "size": 46930
+    },
+    {
+      "path": "app/src/main/java/ParcelLabel.kt",
+      "sha256": "96af74ad4b66429ace79148ed20d644d57bb79975d6b121d9fb1d80d52988f8f",
+      "size": 5235
+    },
+    {
+      "path": "app/src/main/java/PartnerKit.kt",
+      "sha256": "4c0be457bc3fd5f82e047c658a2be239aa051492db1c219960fb566d416d49a6",
+      "size": 14363
+    },
+    {
+      "path": "app/src/main/java/PartyDirectory.kt",
+      "sha256": "3def2198b681076a20b9d6cd1c2b581deb36e0d3cb636dcdb07be0008bb1beba",
+      "size": 17610
+    },
+    {
+      "path": "app/src/main/java/PassengerChannel.kt",
+      "sha256": "8a434577f4e59a0f33fd7fb36fbeb9588b692536cf8b57c772c4ae5d2e41acd2",
+      "size": 84462
+    },
+    {
+      "path": "app/src/main/java/Pilot.kt",
+      "sha256": "3cb07a0c16e52a53974949f4e8f7590035cfe6901e08cce6b72a40de29cfb4a2",
+      "size": 4233
+    },
+    {
+      "path": "app/src/main/java/PrivacyDesk.kt",
+      "sha256": "6cf4ad50c3454a36ea09a31b44bfb80dcc7f4044c08e19b2faf32aea3cc88d5e",
+      "size": 6258
+    },
+    {
+      "path": "app/src/main/java/ProviderHealth.kt",
+      "sha256": "0d5463762f39d45ef7c61c9c5fd19ccb83a41b813f3847c4de283db7c550fa69",
+      "size": 5053
+    },
+    {
+      "path": "app/src/main/java/Queue.kt",
+      "sha256": "7e13c1ced3a39b5d35146d1a9af85090a80a6e74769305c1c484e410e86c7576",
+      "size": 6997
+    },
+    {
+      "path": "app/src/main/java/RailwayKit.kt",
+      "sha256": "60815df1ad587e22275edc37c6471e8be63304ac7f8bdd14d0bc344c9fcd5acf",
+      "size": 23551
+    },
+    {
+      "path": "app/src/main/java/ReceiptAlerts.kt",
+      "sha256": "f1d3ddb5a6224b2553cb1c0b7b911df3f408e6224e164c0ba02efdd63828d4b0",
+      "size": 15670
+    },
+    {
+      "path": "app/src/main/java/Recovery.kt",
+      "sha256": "86f3dfb50567373492a0cf1752c711079245a7218ee1c8ce0da5cf1c59773182",
+      "size": 7316
+    },
+    {
+      "path": "app/src/main/java/RegisterHealth.kt",
+      "sha256": "d40392b69a0830c7de4e5e16917c6d60e9daccd3b48132620158a32376e66899",
+      "size": 4654
+    },
+    {
+      "path": "app/src/main/java/Review.kt",
+      "sha256": "56a4955613c8bed677faa3079b62c4ccb97c259e96bcf72dfc83e679003ac8a4",
+      "size": 3582
+    },
+    {
+      "path": "app/src/main/java/RouteControl.kt",
+      "sha256": "269b22b820d271fb123d832c967249f5bc9761ed3aec5cd93d3aefdb4ca07d7e",
+      "size": 12954
+    },
+    {
+      "path": "app/src/main/java/RouteSupply.kt",
+      "sha256": "34310d15807ca45f5f96712657c10267aeebe581d32bff7756a26cf72a1c0b81",
+      "size": 6066
+    },
+    {
+      "path": "app/src/main/java/Search.kt",
+      "sha256": "84dc8516251a4ef460066c1b636329ed78b6c8158f0f7837fbbf665af8361af1",
+      "size": 3599
+    },
+    {
+      "path": "app/src/main/java/SeatReview.kt",
+      "sha256": "667c6bc53c49deceab6209f2c176ba29e1dc62816c2aea3501fe9f1dcfdb838b",
+      "size": 8700
+    },
+    {
+      "path": "app/src/main/java/SettlementKit.kt",
+      "sha256": "84756f0146a61308789def6c7eee797f7d76d5c3da5671ca8c94002b1d45079c",
+      "size": 19970
+    },
+    {
+      "path": "app/src/main/java/SiteAccessCycle.kt",
+      "sha256": "4c35a07c3c1bc2232c02228c5b3def541f70c4f8a63b6654f1c823021b32ee27",
+      "size": 553
+    },
+    {
+      "path": "app/src/main/java/SiteChannel.kt",
+      "sha256": "c2d03a113ca468f0f275cf0c05faabcaa42a7bfb54808060099e289bda063f29",
+      "size": 24306
+    },
+    {
+      "path": "app/src/main/java/SiteGateBatch.kt",
+      "sha256": "5f362a9ae69f9ed7c96ce54497d141a700bd961cfd4cf02fc5fdec7708a366e5",
+      "size": 10710
+    },
+    {
+      "path": "app/src/main/java/SiteLedger.kt",
+      "sha256": "063aade8b70301b3a0c48e4b9d4fb7b52149da9f59e7db1702c9e24e5285a73d",
+      "size": 4850
+    },
+    {
+      "path": "app/src/main/java/SiteLedgerPanel.kt",
+      "sha256": "cf860caa29ef0127954c7a393ace9fb1d07e150104d9f816f0cc2bb65876db70",
+      "size": 3184
+    },
+    {
+      "path": "app/src/main/java/StartupLayer.kt",
+      "sha256": "f9827a51f31d68d88032674bae575fbfff6b75c666ed3122bf505252d9da3c50",
+      "size": 11148
+    },
+    {
+      "path": "app/src/main/java/StatementAccess.kt",
+      "sha256": "398def64dfa0f3eca9da3a56869e20a78d166a655abf08a5ae421895700fae07",
+      "size": 10354
+    },
+    {
+      "path": "app/src/main/java/TeamMissions.kt",
+      "sha256": "0b63b987aba7612854f73f9eab1756d5ab2c54a30f19451a2e9c54beeadba528",
+      "size": 30177
+    },
+    {
+      "path": "app/src/main/java/TeamPanel.kt",
+      "sha256": "b9d8d132e563347caa80eefca4b6cb6b41c755ff101c196f3276025210d596ae",
+      "size": 11981
+    },
+    {
+      "path": "app/src/main/java/TerminalDesk.kt",
+      "sha256": "ce7197d0032f5a6db6bb2c9e561664b27df26a8637e04d5cb59fc7a7a7116c62",
+      "size": 6336
+    },
+    {
+      "path": "app/src/main/java/Terms.kt",
+      "sha256": "ae8cd242289208f700821ad26229cf3cacd7fa416a7c6617d9ae817389a74366",
+      "size": 8812
+    },
+    {
+      "path": "app/src/main/java/TicketReader.kt",
+      "sha256": "b4b7259726ff74fc9ef878705291087a17cf44e59850a1ec71df1e2365bc6ce2",
+      "size": 10401
+    },
+    {
+      "path": "app/src/main/java/Tickets.kt",
+      "sha256": "0664c4a761bedf228cf98e318790008327f0f6b1ed177e655d571da73ee893df",
+      "size": 14910
+    },
+    {
+      "path": "app/src/main/java/TransitKit.kt",
+      "sha256": "15191347e40b39576a9d821607ad2d6cd28d02de9e1af07c2cb96d4770f42224",
+      "size": 6501
+    },
+    {
+      "path": "app/src/main/java/TravelInbox.kt",
+      "sha256": "deda46b40e36036afa73382ad3fc096567a823e8e5d022060f4f0516420234b2",
+      "size": 22697
+    },
+    {
+      "path": "app/src/main/java/TravelKit.kt",
+      "sha256": "1847473cf0c3e10ab76c5fcecde18e61a853a0b5922332e3492bdf3c08e9cca1",
+      "size": 10985
+    },
+    {
+      "path": "app/src/main/java/UpdatePanel.kt",
+      "sha256": "f1192eca6b6926ea2044122769536783a15089ac1c899965012e088eb72fb0e9",
+      "size": 11366
+    },
+    {
+      "path": "app/src/main/java/Vault.kt",
+      "sha256": "e37595c3cca589e2a9da75d1f5ddac5b15bdb966bad2e7340c5c4380b01760c9",
+      "size": 3414
+    },
+    {
+      "path": "app/src/main/java/VehicleKit.kt",
+      "sha256": "ea363f44423374e2c63bdb3e82ac10167f5ee0c6f933ee925d7150d33fa45bb9",
+      "size": 6900
+    },
+    {
+      "path": "app/src/main/java/VehicleKitReview.kt",
+      "sha256": "205e1e854e39f74e4f1d9b113f34a12182c98218ae0b133078ffbefd54238116",
+      "size": 25800
+    },
+    {
+      "path": "app/src/main/java/Workspace.kt",
+      "sha256": "cc0f9091718c23428b0466db7a46a1d4e1661da1977023745505d8ec7f73dded",
+      "size": 21252
+    },
+    {
+      "path": "app/src/main/res/drawable-nodpi/access_depot.jpg",
+      "sha256": "d8583c172587d43141deb2b3658a8f7b90d4d6449b81a5d2c64bcf38923bafb6",
+      "size": 170470
+    },
+    {
+      "path": "app/src/main/res/drawable-nodpi/brand.png",
+      "sha256": "ab97066726e2ff7b1f2b96c54c836e0b8a7d4596859bee8b31d8424eb29437a3",
+      "size": 1054588
+    },
+    {
+      "path": "app/src/main/res/drawable-nodpi/naxa.png",
+      "sha256": "56623ed751b3a4d6b517a6b42ab8fcb05409da250c470f6204a9aa9721716fd2",
+      "size": 70861
+    },
+    {
+      "path": "app/src/main/res/drawable-nodpi/start01_family.webp",
+      "sha256": "6e2ff4460c6a2eafed53f1b12eda2470597f8149d5c626726c8727c7d6a8167c",
+      "size": 400314
+    },
+    {
+      "path": "app/src/main/res/drawable-nodpi/start01_jour.webp",
+      "sha256": "eef83c2248fc9f3d4e0bff58a9b1db8d0ddcbcdd90096875b06611f11f01b24f",
+      "size": 12320
+    },
+    {
+      "path": "app/src/main/res/drawable-nodpi/start01_nuit.webp",
+      "sha256": "887f927267295dd30e1044eab91507a591c73ef95371805c443b4a6ab8312657",
+      "size": 13244
+    },
+    {
+      "path": "app/src/pilot/AndroidManifest.xml",
+      "sha256": "64d9b7b6bdd31beaa6f064042a9a1ed0cc291e4ff3a2815907e9ed9222074f9d",
+      "size": 331
+    },
+    {
+      "path": "app/src/release/AndroidManifest.xml",
+      "sha256": "741cdec8d3c18ed73f996ef0f2011ffd94cdd5d9409d5df1286df919f556c8f1",
+      "size": 206
+    },
+    {
+      "path": "app/src/release/java/EndpointConfig.kt",
+      "sha256": "8b8fcfec5db76e69a020b8d074b51154cac747c3558681550407fb67d297abeb",
+      "size": 434
+    },
+    {
+      "path": "app/src/test/java/AccountKitTest.kt",
+      "sha256": "38277dd31fd495a86081dfbaa22a85e7b9b9b154fee5cd93b98b0217aec6121f",
+      "size": 4351
+    },
+    {
+      "path": "app/src/test/java/BaggageTest.kt",
+      "sha256": "065337d81dced76f6c1251955a8eb3ba6481fbe0905897cbfcadfa928237bb2c",
+      "size": 2224
+    },
+    {
+      "path": "app/src/test/java/BoardTest.kt",
+      "sha256": "78f56c92ebfa02a9f80d9a04447011f1aa86e7318cd5aacefc3202cd054cd495",
+      "size": 2274
+    },
+    {
+      "path": "app/src/test/java/BookImportTest.kt",
+      "sha256": "6977f90c0c6d436142c7d8de013c2379a9e96587b993f0d44bba60bebcd416b9",
+      "size": 987
+    },
+    {
+      "path": "app/src/test/java/BorderKitTest.kt",
+      "sha256": "8e2b64ca16d0573bf3d6f481f4de6825afa17db9c713e20b717fbe8fc6c4b415",
+      "size": 7106
+    },
+    {
+      "path": "app/src/test/java/BusinessTest.kt",
+      "sha256": "62e6849240a7dffaf635838a5d7b8cbdfa4c55a238d3d8afc2d55b51e1550ccb",
+      "size": 4290
+    },
+    {
+      "path": "app/src/test/java/CargoKitTest.kt",
+      "sha256": "f5408ae26dbe9eac1d55a57d5014bf759f71057d2018e89d449a5c0b50693f2b",
+      "size": 7331
+    },
+    {
+      "path": "app/src/test/java/CaseContractTest.kt",
+      "sha256": "beb4317c523f5e1cf4ec2dfe5503ef4798bae91bc0d83211d79fe6197d222f00",
+      "size": 9642
+    },
+    {
+      "path": "app/src/test/java/CoachPeriodTest.kt",
+      "sha256": "c052add0ab766f20c675134d75554b6422e0f8167b107970837ff2ab5351c016",
+      "size": 6874
+    },
+    {
+      "path": "app/src/test/java/CoachReviewTest.kt",
+      "sha256": "f721663812f1473bbf840fe5a23ad245de1c094f4ce3314d58b21a2a15768a13",
+      "size": 6816
+    },
+    {
+      "path": "app/src/test/java/CommercialBatchTest.kt",
+      "sha256": "1847e5c2f5c7a1bfe032fc9bf9bdd54a58860fdd2c260cb1c2160f9e7035b239",
+      "size": 5341
+    },
+    {
+      "path": "app/src/test/java/CommercialKitTest.kt",
+      "sha256": "afd0ade048a1d650edefe2f694d46338da4b4bc633691712e632837d8b6e0d2f",
+      "size": 4852
+    },
+    {
+      "path": "app/src/test/java/CustodyKitTest.kt",
+      "sha256": "aee17c7acbf41fedc1b4acdbd5fdc316c171fe2a7f0004c62bcfd462eb325ff8",
+      "size": 8224
+    },
+    {
+      "path": "app/src/test/java/DepartureTest.kt",
+      "sha256": "59c8ca49907749df0baf5f3b9ff1d8e9e2e881c55190b6236e1f1cec36876010",
+      "size": 3437
+    },
+    {
+      "path": "app/src/test/java/DispatchKitTest.kt",
+      "sha256": "b47c246be43980b120e9fb5aa8264be950491855d21a1d341bfaf27ae1e6758f",
+      "size": 7011
+    },
+    {
+      "path": "app/src/test/java/DocumentKitTest.kt",
+      "sha256": "f6efebc37cfd30ceef6e72361dc505db2699a8ed3cd268359a404d80cf5168dc",
+      "size": 7352
+    },
+    {
+      "path": "app/src/test/java/DomainTest.kt",
+      "sha256": "8b0026d9ada5d3bbd814f9f8e3c1e7ac3092003fed20618c9efb3b0b9d9fdcda",
+      "size": 3597
+    },
+    {
+      "path": "app/src/test/java/ExchangeKitTest.kt",
+      "sha256": "9696bc616c0ed83b2d0c0c86059ee99b0afce239a2a4f819454f667e5405a7c1",
+      "size": 6820
+    },
+    {
+      "path": "app/src/test/java/FieldReplayTest.kt",
+      "sha256": "33ba73c709124f232e817fe41d2887ca81a5ebd960dcfe6259ef5aec1df4b7e2",
+      "size": 3301
+    },
+    {
+      "path": "app/src/test/java/FieldRulesTest.kt",
+      "sha256": "cbf838447c08d2fb1a27715c4ca628f683c8c47350efbfc1d9fbbe0d8a8fedc8",
+      "size": 1918
+    },
+    {
+      "path": "app/src/test/java/FuelKitTest.kt",
+      "sha256": "7de3d938920acf0499d54bf861a52ca25ff379f6c9f0a8be7eb117d4bbe5afec",
+      "size": 5973
+    },
+    {
+      "path": "app/src/test/java/JourneySearchTest.kt",
+      "sha256": "7d03fe5294592fe1b12b400499a423b15ca4d72ea2696bed2498bc1b43ed9306",
+      "size": 6974
+    },
+    {
+      "path": "app/src/test/java/LogisticsPreferencesTest.kt",
+      "sha256": "4582c8358bd537aaf358dbe89b9e8adfd436d38a8140925d542f15c3aadb9eed",
+      "size": 3660
+    },
+    {
+      "path": "app/src/test/java/MaintenanceKitTest.kt",
+      "sha256": "3f2a1828b64379e7f234e4a7bc94c26dea9b6ae0e378f4f44dfdda3e6b5c9a2c",
+      "size": 4361
+    },
+    {
+      "path": "app/src/test/java/MissionWindowTest.kt",
+      "sha256": "bc0fa9f0fcf2413589c1a57278ba37d5062ea389c79c968dfeaaae9232971203",
+      "size": 2810
+    },
+    {
+      "path": "app/src/test/java/MyNaxaContractTest.kt",
+      "sha256": "7de7691873672295c8e59cfd6ad47fe710b9e1444750e64cae13ab33b69da3bb",
+      "size": 9321
+    },
+    {
+      "path": "app/src/test/java/OfflineFareTest.kt",
+      "sha256": "580bb874aa5d7f44f16399ce8245d2865969755fd54e2f47a28a556f11a63ed0",
+      "size": 7386
+    },
+    {
+      "path": "app/src/test/java/OrganisationProfileTest.kt",
+      "sha256": "89c5a5a9aee4fcaef510d26443d4ecfbd01059dc88806d47da9385064b495b52",
+      "size": 3976
+    },
+    {
+      "path": "app/src/test/java/PaperTest.kt",
+      "sha256": "016b5f8aaeaaf6d6d6a5ff7232bb7cfa80806bca91612c7cc22cf19207d840c5",
+      "size": 2403
+    },
+    {
+      "path": "app/src/test/java/ParcelLabelTest.kt",
+      "sha256": "cdbd822420f6d11ef136af3c531e609d8ea9c5def70e76061fb7f8ed2174e22d",
+      "size": 2441
+    },
+    {
+      "path": "app/src/test/java/PartnerKitTest.kt",
+      "sha256": "43fdfa6822d4cc460f285da4107ebc1aaa2745cf383b2bbd647f14f490a6f265",
+      "size": 5895
+    },
+    {
+      "path": "app/src/test/java/PartyDirectoryTest.kt",
+      "sha256": "6412c23b5b639097b5c995c0e43869956403281ab229036e0cb4debd865bfdf8",
+      "size": 6334
+    },
+    {
+      "path": "app/src/test/java/PilotTargetTest.kt",
+      "sha256": "c05c5068983d9be01cd34e361dd555b19b75b1fb969969cfa81242aa3d3f8a3e",
+      "size": 1196
+    },
+    {
+      "path": "app/src/test/java/RailwayKitTest.kt",
+      "sha256": "659f591b8ec9d1bb84d3a7667f16c9171226e7e58029c123c5d50ff1c64bf0a8",
+      "size": 6448
+    },
+    {
+      "path": "app/src/test/java/RegisterUsageTest.kt",
+      "sha256": "fbeb17a2cf127e68c954b580691638894a76504233822f140fad4d4b9bcd2368",
+      "size": 1117
+    },
+    {
+      "path": "app/src/test/java/ReviewTest.kt",
+      "sha256": "26f8b4e4bc6fba055cb31c649e18e4afb0269b13fd845111d017bddac4e8b9cb",
+      "size": 2038
+    },
+    {
+      "path": "app/src/test/java/RouteControlTest.kt",
+      "sha256": "3bba4fa2c385c1b82deb80aabe5cabceb0fddea738137b4b7291ae1c1c748519",
+      "size": 4934
+    },
+    {
+      "path": "app/src/test/java/RouteOperationsTest.kt",
+      "sha256": "9216ef3446f8067e518789cb2835041f4af9b7b2c702c06b2ca104e639c7d605",
+      "size": 5446
+    },
+    {
+      "path": "app/src/test/java/SeatReviewTest.kt",
+      "sha256": "fa6caa6397ddd251c394f4701c03d07ac942f14859764314f47b4c95fcfe7232",
+      "size": 3485
+    },
+    {
+      "path": "app/src/test/java/SettlementKitTest.kt",
+      "sha256": "613fb31c20d6ffd3a287465061d0544baa5fac767543472c1dc5ce9a0e55f823",
+      "size": 6815
+    },
+    {
+      "path": "app/src/test/java/SiteAccessCycleTest.kt",
+      "sha256": "7faa3e4059b9cd582fbcc5356f3990b711f3d9cede166bafb85ab043c4e46156",
+      "size": 3517
+    },
+    {
+      "path": "app/src/test/java/SiteLedgerTest.kt",
+      "sha256": "2396338255efe454d2f89f6bc5ac2e80a333879a9490a20f19ab164284e53b91",
+      "size": 3678
+    },
+    {
+      "path": "app/src/test/java/TeamContractTest.kt",
+      "sha256": "52bc02f5e430d9a82fb14b378a852dbf767f61812d96df20d329c2db96a75e23",
+      "size": 2324
+    },
+    {
+      "path": "app/src/test/java/TicketReaderTest.kt",
+      "sha256": "a46436e54508a94fa7ba21033a29636ca8a2e07551e88a45956eb1caec2cc6a3",
+      "size": 5091
+    },
+    {
+      "path": "app/src/test/java/TicketTest.kt",
+      "sha256": "b2cb8e2ab45bd4214a2aa104c7da06a1ced2c0cb3fdd370bdcd3f9a19e3ba30f",
+      "size": 886
+    },
+    {
+      "path": "app/src/test/java/TransitKitTest.kt",
+      "sha256": "63ed3d59400954a2d86e7e2d0824e5defe2c1b12465d12ce964d8ecc85f007e1",
+      "size": 1892
+    },
+    {
+      "path": "app/src/test/java/TransitStockTest.kt",
+      "sha256": "11ad2cca59652081e50b2cd488f87d7e0759609626f195adde53da5e21028bef",
+      "size": 1934
+    },
+    {
+      "path": "app/src/test/java/TravelKitTest.kt",
+      "sha256": "3470408c639631353d124ff4eeeb2e3fda03de01f89e1891e7c34743809cca5f",
+      "size": 3732
+    },
+    {
+      "path": "app/src/test/java/UpdatePanelTest.kt",
+      "sha256": "a187a321434aca8429311d6bd88572784e3900359406ab06e970b20d2f1eef3d",
+      "size": 3613
+    },
+    {
+      "path": "app/src/test/java/VehicleKitTest.kt",
+      "sha256": "0d164dd96c92293f76df1fa7c1b286e7d7f20551e60fff2a1d6529e0533ee488",
+      "size": 8266
+    },
+    {
+      "path": "app/src/testRelease/java/ReleaseTarget41Test.kt",
+      "sha256": "cae860c2c385a799d48f6853b74433f1a433626b246de606ee99805fe532d97e",
+      "size": 1398
+    },
+    {
+      "path": "database/001_drafts.sql",
+      "sha256": "f369e91314ca47b24f0b72708c842e6a5a1402f69f563c95e26cfe684fef7a82",
+      "size": 3164
+    },
+    {
+      "path": "database/002_links.sql",
+      "sha256": "90a3d8d18089bd7bead6cecadfab39e44c7a05e05239b4569c4dcbeb1ae7e75a",
+      "size": 2879
+    },
+    {
+      "path": "database/003_session.sql",
+      "sha256": "7be99cb612713a8d3d46a6ac683cbc7b1068570f0b2b5ba63a45e5bd7ce4f295",
+      "size": 9887
+    },
+    {
+      "path": "database/004_book.sql",
+      "sha256": "86eb8cabd42890f3253b78852c881258f6d40d88f5f96ddc859ef38a8521e2c5",
+      "size": 21145
+    },
+    {
+      "path": "database/005_privacy.sql",
+      "sha256": "08ddb88823b87bedf6fc21e39558ddbd556d2bb73c1702eba1f43ed4c5b28131",
+      "size": 2276
+    },
+    {
+      "path": "database/006_missions.sql",
+      "sha256": "e21f726dfc8fc05423f038b6399cc40e4d05151cb4d624a821f09378694fa016",
+      "size": 11275
+    },
+    {
+      "path": "database/007_stock.sql",
+      "sha256": "674d66a3011c442e6de849f01a6465a3b6e41fb91f9606c44ce3348958411631",
+      "size": 30639
+    },
+    {
+      "path": "database/008_lot_location.sql",
+      "sha256": "ad1a1903d878ee00bd3f3fa400d3d8a0a402d35ae7924473677cc6a65d01ccdf",
+      "size": 2856
+    },
+    {
+      "path": "database/009_courier.sql",
+      "sha256": "ff21eeaf11d41048e1a537bc5139f607629f40c1d4e5a83e8426f52b629d8479",
+      "size": 10656
+    },
+    {
+      "path": "database/010_intake.sql",
+      "sha256": "dbe8b52e3cc0cdf0f2e3520d888d601a54ec2660d5e6cd90e7dedd934153a932",
+      "size": 14551
+    },
+    {
+      "path": "database/011_stock_documents.sql",
+      "sha256": "c31314001ba272c2190265b932a776aa03f2add4bd675df9351f78c0aa73f868",
+      "size": 6762
+    },
+    {
+      "path": "database/012_operations.sql",
+      "sha256": "8cd64fd50f8a2d660d685fd153e3f4b3a62c295233028cf93714587b89534877",
+      "size": 30636
+    },
+    {
+      "path": "database/013_cold_route.sql",
+      "sha256": "25ab0ffea2e8d89702d14e7aa9d1ef423930c83cdd5e06517c4972a4ab7f2555",
+      "size": 12449
+    },
+    {
+      "path": "database/014_mission_statement.sql",
+      "sha256": "38b1446a6b6263738aae88427d27bce014fee75018a7356b6dbf4c890dd8eff2",
+      "size": 5168
+    },
+    {
+      "path": "database/015_gate_batch.sql",
+      "sha256": "0535b576781aa7733d29d44dd4757206c43052f57b8576d7f0c0a74890610a53",
+      "size": 8834
+    },
+    {
+      "path": "database/016_travel_inbox.sql",
+      "sha256": "8b8f906f1353374584c1aa421f9eee190d55688e7210f366fb37ca559d568e1e",
+      "size": 5284
+    },
+    {
+      "path": "database/017_freight_plan.sql",
+      "sha256": "55d80022f474c2c2f9751fb731145965137bd2612fdaf7cec3cb65b2b3dd4d2a",
+      "size": 9680
+    },
+    {
+      "path": "database/018_passenger_choice.sql",
+      "sha256": "5dc64d568e0d99448a677f133dd59f561618a0f0bc6c93c8af9c119e07af4e7d",
+      "size": 5307
+    },
+    {
+      "path": "database/019_site_statement.sql",
+      "sha256": "59c1ce8d2865c3773ea20093c31598f250bd48ed0cf8ddbe029aa7e94d705ce0",
+      "size": 4374
+    },
+    {
+      "path": "database/020_mission_landmark.sql",
+      "sha256": "5bcdb682df12da5476eaf30382126a7ceab3841dc62172698a4de23e2df607ab",
+      "size": 5614
+    },
+    {
+      "path": "database/021_handover_dispute.sql",
+      "sha256": "562830554a68d26247fbac761cb4525e5299a15c4ccca336cd793832700c5834",
+      "size": 6611
+    },
+    {
+      "path": "database/022_delivery_summary.sql",
+      "sha256": "c59458f9d3609999568e0c1aa68647d0d64976fa31a9e0b3ac16189da242166c",
+      "size": 3997
+    },
+    {
+      "path": "database/023_provider_status.sql",
+      "sha256": "aafb4a13db6b9f9ef756aa2bd809285ad6540643691ec7b867780d44b1cb34e0",
+      "size": 3251
+    },
+    {
+      "path": "database/024_group_change.sql",
+      "sha256": "7a27db8d501186741e57d42ada14e2da5a08601b2af0cba4d9c59a6daf311eb6",
+      "size": 11039
+    },
+    {
+      "path": "database/025_carrier_documents.sql",
+      "sha256": "1ccdc8a4b606abeb957088700cb239d00be3b1bc1475803dbbf0089bc1b228cc",
+      "size": 5981
+    },
+    {
+      "path": "database/026_holder_transfer.sql",
+      "sha256": "c38e89e9247e41e7753f494ba462ddf71ff8617ca1bfccb4e3bf1b9f31d0828e",
+      "size": 11875
+    },
+    {
+      "path": "database/027_terminal_scope.sql",
+      "sha256": "ec2df2dc204626f290d2744613519fbddd08157551fe91d5cdfd1f94dcad35ae",
+      "size": 7239
+    },
+    {
+      "path": "database/028_offline_capacity.sql",
+      "sha256": "2df7c89003e1f4a5d8eaa7bbaf88d1cfde68159df80a583846bfb096396efff4",
+      "size": 3201
+    },
+    {
+      "path": "database/029_workpaper_terminal.sql",
+      "sha256": "f0711b303e8e8ad4bf40ca3ba6d05321cd64329e8966ef232f14c737a40ff297",
+      "size": 3110
+    },
+    {
+      "path": "gradle.properties",
+      "sha256": "a5c2a9794e8431e9a29c571b45d21202fd24c0bf9518d9bedfd4853bcdd0c085",
+      "size": 51
+    },
+    {
+      "path": "settings.gradle.kts",
+      "sha256": "3a35b1508776714f7c4749efd2e925971f31fea15832a0631d65cd9aa113b293",
+      "size": 210
+    },
+    {
+      "path": "tests/ConflictTouchTest.kt",
+      "sha256": "77e5b2832cc15ae79c0d2f134cf739aea20e1427eac19144d434fde945e2ce2d",
+      "size": 6530
+    },
+    {
+      "path": "tests/PaperTouchTest.kt",
+      "sha256": "060735fa27f5aedf0ccf826cf150b04e5b9931640c7c0ed10dca2cc542373061",
+      "size": 5052
+    },
+    {
+      "path": "tests/ReviewTouchTest.kt",
+      "sha256": "4541af4ba2af6430e7bd72894df8781a895b68291d3ddefade44f781c063423c",
+      "size": 5311
+    },
+    {
+      "path": "tests/access.py",
+      "sha256": "9688bad0ded227feda2490897d4004d78c2f34a8562092ea0f6b6ae7471d89fe",
+      "size": 17178
+    },
+    {
+      "path": "tests/isolated/041/Admission41.kt",
+      "sha256": "69a6e35be4f92bda4cee68afa35ae61bd2c03f34588239362bd91ca299d02a55",
+      "size": 10665
+    },
+    {
+      "path": "tests/isolated/041/AdmissionLab.py",
+      "sha256": "fa5a59bfc7bda92cf61fb20b6e6dfac774e16f456e412e830fbe09f90fd696a0",
+      "size": 4946
+    },
+    {
+      "path": "tests/isolated/041/VerifyPackage.py",
+      "sha256": "c6c1db64735a37345ebb761cdcfb8c22e873a77acf1a9b4f21c7bb185823a751",
+      "size": 3018
+    },
+    {
+      "path": "tests/isolated/AccessImeDeviceTest.kt",
+      "sha256": "62cb4b2bdae7838591804aca9d24abc491398eb342f33376bb0eafc4698935fb",
+      "size": 15513
+    },
+    {
+      "path": "tests/isolated/AccessLiquidDeviceTest.kt",
+      "sha256": "ec95099a628a4f8828b155dbe4c6446816fa5889677327e9ee33e5d78fdffcd7",
+      "size": 5085
+    },
+    {
+      "path": "tests/isolated/CarrierPermissions.sql",
+      "sha256": "f643737d81686b0706b56f34f39dfeeaa5901ee3e1279d149f7950aedf63206a",
+      "size": 1719
+    },
+    {
+      "path": "tests/isolated/Channel.sql",
+      "sha256": "c62bf2e03adf9b2626663b2cb58ea2f8d736876d9edbcd52b13deaf6e45f5656",
+      "size": 23271
+    },
+    {
+      "path": "tests/isolated/ChannelInstall.py",
+      "sha256": "d290f0a5708cdb1a2c77d301e7c86c285ba230bd280b89374e104c53f6e6c528",
+      "size": 29862
+    },
+    {
+      "path": "tests/isolated/ChannelRouter.sql",
+      "sha256": "839aa8044d95cc9add55cd10cdb9d5373740c2c311cb2dc1ec34767f3a140031",
+      "size": 3088
+    },
+    {
+      "path": "tests/isolated/ConsentScope.py",
+      "sha256": "fdcb3543a13d2b52b62b2d88219e5cbfe8c848e78de6bbece695328a76f137d6",
+      "size": 11051
+    },
+    {
+      "path": "tests/isolated/DriverCollection.sql",
+      "sha256": "410ff829b53777fca50f23d18fcada22879fcefc955d97c04f2588f4d18b329a",
+      "size": 14480
+    },
+    {
+      "path": "tests/isolated/FirstConsentDeviceTest.kt",
+      "sha256": "fea35ad3c543e1707a8b4542be7c612074a6fe79b7a3e322f5be68c6d3435596",
+      "size": 2799
+    },
+    {
+      "path": "tests/isolated/FleetSlot.sql",
+      "sha256": "469120a7b5587dbaee7f427cca9a87ed4606d079187128f092d9fa23f92e30e4",
+      "size": 16073
+    },
+    {
+      "path": "tests/isolated/FleetSlotTest.py",
+      "sha256": "cfdd2d7915cf1dddf339e22b87b7318ac8caa237d8471dc407facb469cc88880",
+      "size": 11703
+    },
+    {
+      "path": "tests/isolated/ImmersiveDeviceTest.kt",
+      "sha256": "f8a362dab08cab5763461622fab93f0ecc73998ee7c930c8f70a7243bf41366f",
+      "size": 10819
+    },
+    {
+      "path": "tests/isolated/LaunchStageTest.kt",
+      "sha256": "00e1dde3c6a2af90d2f9198e471f59a9aa4a07a519008ea302de6c622a54047b",
+      "size": 7007
+    },
+    {
+      "path": "tests/isolated/ManifestRestartDeviceTest.kt",
+      "sha256": "88db2725263d7819b61d8082d1dec26263f673d9ac35c463e00203e5b44899f5",
+      "size": 2741
+    },
+    {
+      "path": "tests/isolated/MissionIncident.sql",
+      "sha256": "2d628da35b44c45743d5e970fcd4d81efa3e62504eee0bfb55346a7db24b1c14",
+      "size": 11965
+    },
+    {
+      "path": "tests/isolated/OfflineGate.sql",
+      "sha256": "b73dcbfdecb0f67aa6f5244b4096f8b1108cb45651ad7436c38132c1940fe3b8",
+      "size": 12299
+    },
+    {
+      "path": "tests/isolated/OfflineGateTest.py",
+      "sha256": "d02b13d2522832b070343d57b28c5423060a7670a81c5c9e2af278dfe9756366",
+      "size": 10679
+    },
+    {
+      "path": "tests/isolated/ParcelChannel.sql",
+      "sha256": "a5ed1620a31c3010e7da9549236595ce764693dfcaf6d1944340bb44a3b5246f",
+      "size": 32650
+    },
+    {
+      "path": "tests/isolated/PassengerChannel.sql",
+      "sha256": "f6e9780a1d5de06af3e72e46ed02933276c33babaa7c70d24f9e50a468ccacc9",
+      "size": 68035
+    },
+    {
+      "path": "tests/isolated/ProjectionBridge.sql",
+      "sha256": "52e8578a4280deade522789a289272fbd79952dd6ae93a50ec84fcf2e9f194a9",
+      "size": 1030
+    },
+    {
+      "path": "tests/isolated/ReportTrip.sql",
+      "sha256": "ef025302851df621e809c7e67482811488017df6ae42a3a9edba1dcdf6a8d86c",
+      "size": 14986
+    },
+    {
+      "path": "tests/isolated/ReportTripTest.py",
+      "sha256": "8617300bb866f6d13f4a0ac286b66fe09f9cd8ff3ca3c52452e902044d12616a",
+      "size": 10758
+    },
+    {
+      "path": "tests/isolated/RouteSupply.sql",
+      "sha256": "e89b4c7862cd1d7966acc108592c2e00ad9cf8de60d8f0a112613f5aaa9fd45e",
+      "size": 12072
+    },
+    {
+      "path": "tests/isolated/ScopedDelivery.sql",
+      "sha256": "12ff4a723a4bbf7417c19565866d2c4f8128a08c8e49f3da315212d4f4e4f6dd",
+      "size": 12254
+    },
+    {
+      "path": "tests/isolated/ScopedDeliveryTest.py",
+      "sha256": "31f0003b5681d1dbc5e64fcc33c81571d388978846af9a97b85352bb3bf27caa",
+      "size": 12063
+    },
+    {
+      "path": "tests/isolated/ScopedStatementDeviceTest.kt",
+      "sha256": "3a4a7c12794cab82b7113836c340e5e9210bf9087bb02e1b96cffbcb21e44fc9",
+      "size": 4662
+    },
+    {
+      "path": "tests/isolated/SiteChannel.sql",
+      "sha256": "903f70341428dffe3e6e10c341c86d1e4c03e1f72901c07fa574beecd90c8d7f",
+      "size": 31102
+    },
+    {
+      "path": "tests/isolated/TerminalBudgetBoundary.sql",
+      "sha256": "858e0097163167813455283da802c3a9a033d4603c7856f3c27e5a4255a4d719",
+      "size": 3609
+    },
+    {
+      "path": "tests/journal_lab.py",
+      "sha256": "5756cd22bb61e1c803cb09c5389738405220bd5576ffc9cf7d8e9a6634de8bf4",
+      "size": 6355
+    },
+    {
+      "path": "tests/seed.py",
+      "sha256": "225dac972288ff5f65272250232cf4e89ed602f36540b3d6b1abb1d9785834bd",
+      "size": 2317
+    }
+  ],
+  "release_inputs": 114,
+  "count": 275,
+  "delta": 12,
+  "files_sha256": "8c39c25ac269800b2cc83d41a2b8f165b4a8c9ac7bfc12caa578aa718fb5c54a",
+  "release_inputs_sha256": "d7589d1b1086d7c44b56905c8adc232f96773e643bfed5e8abd022e781565ae9",
+  "application_id_sha256": "b2edc7a3c0846fb4a783291c381125a9b3ce37e56aae88e68f9e3494f06ed7cd",
+  "package_root_in_jobly": ".",
+  "module": ":app",
+  "gradle": "8.14.3",
+  "variant_gradle": "Release",
+  "approved_jobly_source_commit": null,
+  "protected_build_authorized": false,
+  "authorized_to_dispatch": false,
+  "signing_kit_inactive": true,
+  "signature_release_gate": "HOLD",
+  "device_kit": {
+    "active": false,
+    "device_access": false
+  },
+  "transport_issuer": {
+    "gradle_property": "NAXA_LOGISTICS_ORG_TRANSPORT_PUBLIC",
+    "type": "EC P-256 X.509 SPKI Base64",
+    "approved_public_key_configured": false,
+    "lab_key_allowed": false,
+    "signed_fields": [
+      "NAXA-TRANSPORT-TITLE-1",
+      "NAXA-TRANSPORT-RECEIPT-1"
+    ],
+    "fingerprint_property": "NAXA_LOGISTICS_ORG_TRANSPORT_PUBLIC_SHA256",
+    "fingerprint_format": "SHA-256 of DER SPKI, 64 lower-case hex characters",
+    "issuer_pin_verified": false,
+    "negative_controls": 52410282073
+  },
+  "release_parameters": {
+    "project": "NAXA_LOGISTICS_ORG_PROJECT",
+    "public_key": "NAXA_LOGISTICS_ORG_PUBLISHABLE_KEY",
+    "discovery": "NAXA_LOGISTICS_ORG_DISCOVER=true",
+    "site": "empty when discovery is active",
+    "source": "protected approved profile only",
+    "synthetic_profile_forbidden": true
+  },
+  "migrations": {
+    "applied_earlier": [
+      "027",
+      "029"
+    ],
+    "not_applied": [
+      "024",
+      "025",
+      "026",
+      "028"
+    ],
+    "executed_this_delta": []
+  },
+  "signing_prerequisites": [
+    "new central slot and approval",
+    "verified Jobly source mapping and protected selection",
+    "authorised hosted admission",
+    "approved issuer public key plus pin for regulated ticket scope",
+    "new valid private recipient",
+    "fresh protected build and owner approval for signature",
+    "verify certificate, v2/v3, alignment, clean install and upgrade from 21"
+  ],
+  "inspection": {
+    "name": "NAXA-Logistics-0.41-41-qa-unsigned.apk",
+    "run": 52495149954,
+    "job": 162402843383,
+    "run_status": "failure",
+    "build_step": "success",
+    "configuration": "synthetic discovery only",
+    "sha256": "048c0f9f040c6305f88ff7452d860235a8ac603fbe4ecf222d72bc5eb4b8ba85",
+    "size": 13104907,
+    "signed": false,
+    "installable": false,
+    "distribution_allowed": false,
+    "private_readback": true,
+    "zip_entries": 533,
+    "manifestBinarySHA256": "509adce3fa13718682732c48241cb08c9f306cf0af297b344077e62ab398e810",
+    "zipalign4": true,
+    "cleartext": false,
+    "configured_constants_checked": true,
+    "fixture_check": "pass",
+    "local_url_check": "pass"
+  },
+  "continuity_040": {
+    "source": "99e18da9576f1e521c70ed6f0f1c0fd732ed3be7",
+    "continuity": "ce68a9b59c5b889fe8b4babbf0368c71ad6a675e",
+    "reference_sha256": "5f0aefdfb4932f1b18b3850e3976f93553e27bc4a9e10d85148824ce941b7daa",
+    "prior_passes": 70,
+    "prior_scenarios": 37,
+    "rerun": false
+  },
+  "evidence_runs": [
+    {
+      "run": 52490240497,
+      "conclusion": "failure",
+      "source": "1dbc5f238d86a7c4538cb021949a4292ecaea6b9",
+      "joblyWorkflow": "dbfd6f6ec23cb35ab34f0b464040a273d768e17c",
+      "individualAndroidPasses": 0
+    },
+    {
+      "run": 52491494163,
+      "conclusion": "success",
+      "source": "1dbc5f238d86a7c4538cb021949a4292ecaea6b9",
+      "joblyWorkflow": "82b510850680080337e5da2bd1971d97b1268b42",
+      "individualAndroidPasses": 14
+    },
+    {
+      "run": 52495149954,
+      "conclusion": "failure",
+      "source": "0f189922191579b1cddc80df5b538a663706da3b",
+      "joblyWorkflow": "35e03acbc9bc61de9261048e3418df2621239269",
+      "individualAndroidPasses": 11
+    },
+    {
+      "run": 52498021908,
+      "conclusion": "failure",
+      "source": "0f189922191579b1cddc80df5b538a663706da3b",
+      "joblyWorkflow": "0989589d435da9828057127f0db95fbf472d3f96",
+      "individualAndroidPasses": 0
+    },
+    {
+      "run": 52499657349,
+      "conclusion": "success",
+      "source": "0f189922191579b1cddc80df5b538a663706da3b",
+      "joblyWorkflow": "4d184611232542d502a6db9257dad72d2a514883",
+      "individualAndroidPasses": 1
+    }
+  ],
+  "isolated_branch_cleanup": {
+    "base": "377e897c636d792b9fcbb6d0063e40d23e678273",
+    "head": "db62db71de592b4b4409303b9172aa3bb2095d6c",
+    "files": 0,
+    "tree": "4431fcc68b6bd132bf15bbe4d26909da08e57690"
+  },
+  "lab_runner": {
+    "target": "cm.naxa.logistics.lab",
+    "assertions": "13 methods on API 26 and 35 across two revisions",
+    "hosted_admission": false,
+    "local_gotrue": true,
+    "logistics_rpc": "simulated",
+    "physical": false
+  }
+}
