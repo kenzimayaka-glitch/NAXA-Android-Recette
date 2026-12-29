@@ -1,0 +1,20 @@
+{
+  "source": "fe17f3a61cad2b0517f3778766c98fa8f6c8a392",
+  "tree": "e4b81484fa4475e1339f8b02ee05cf317921b0b6",
+  "code": 19,
+  "version": "0.9.10",
+  "package": "cm.naxa.naxa360.nativeqa",
+  "official16": "49947768103719c94d52e58e0b81c2816a40973e1a715e671983a55361259b5a",
+  "certificateDerSha256": "a7a92a2de57224c395b611e82b073d040cec58d9ff96747e576935ac9697601e",
+  "unsignedSize": 9918629,
+  "unsignedSha256": "471d1eb6b6f1b8ee2c8558d0a3ed16c61dff2ebff71b25fe7de8f09d3e9f796a",
+  "inputSize": 1382842,
+  "inputSha256": "c12704ce8d72c0cfdc6c2711356de861621a884bdf4529d450fca7b942473103",
+  "run": 52502297453,
+  "launcher": "e7fc6f5464acbfbf4cbd97210d0e656c8573db65",
+  "template": "2938cb0c4cbc27ee23ce4c09304815b4147b23a3d9e8688ae344c4ac93ea85bb",
+  "device": {
+    "26": "533dd71f8cc78fd8c1beaf0202fc699568fe2e0e9ef935cd8516d5e6f39b1d3d",
+    "35": "e05883d8b779cd77e3ec8755db12bb6f7047306778d62a3a955a3eb08b02e34f"
+  }
+}
