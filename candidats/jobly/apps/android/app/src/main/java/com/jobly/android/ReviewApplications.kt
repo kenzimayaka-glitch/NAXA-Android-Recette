@@ -27,6 +27,8 @@ internal fun DeskLanguage.applyLabel(code:String)=when(code){
     "READY"->talentText("Prête à envoyer","Ready to submit","جاهز للإرسال")
     "RECEIVED"->talentText("Candidature reçue","Application received","تم استلام الطلب")
     "EXISTING"->talentText("Dossier existant · voir mes candidatures","Existing file · check applications","الطلب موجود")
+    "UNAVAILABLE"->talentText("Service ou offre indisponible","Service or job unavailable","الخدمة أو العرض غير متاح")
+    "NOT_SENT"->talentText("Non envoyée · lot interrompu","Not sent · batch interrupted","لم يُرسل · توقفت الدفعة")
     "CLOSED"->talentText("Offre clôturée","Job closed","انتهى الإعلان")
     "STALE"->talentText("Offre ou CV modifié. Rouvrez la fiche.","Job or CV changed. Reopen to review.","تغير العرض أو السيرة. افتح التفاصيل مجددًا.")
     "QUOTA"->talentText("Limite atteinte","Limit reached","بلغت الحد")
@@ -62,7 +64,8 @@ internal fun DeskLanguage.applyLabel(code:String)=when(code){
         return when((e as? JoblyFailure)?.status){
             401->{expired(); "DENIED"}
             403->"DENIED"
-            404,410->"CLOSED"
+            404->"UNAVAILABLE"
+            410->"CLOSED"
             429->"QUOTA"
             else->"UNKNOWN"
         }
@@ -104,7 +107,7 @@ internal fun DeskLanguage.applyLabel(code:String)=when(code){
                     valid()
                     stage="${i+1} / ${ready.size}"
                     val j=current.job
-                    var stop=false
+
                     val result=try{
                         val fresh=prepare(j)
                         when{
@@ -122,11 +125,14 @@ internal fun DeskLanguage.applyLabel(code:String)=when(code){
                         }
                     }catch(e:Exception){
                         val reason=failure(e)
-                        stop=reason=="DENIED" || reason=="QUOTA"
                         if(reason=="UNKNOWN")current else outcome(j,reason)
                     }
                     valid()
-                    items=items.map{if(it.job.key==j.key)result else if(stop && it.canSend)outcome(it.job,result.state) else it}
+                    // A business reply can stop the batch even when the transport didn't throw.
+                    // Never rewrite earlier receipts or attempts still awaiting verification.
+                    val stop=result.state in setOf("DENIED","QUOTA","UNAVAILABLE")
+                    val unattempted=if(stop) ready.drop(i+1).map{it.job.key}.toSet() else emptySet()
+                    items=items.map{if(it.job.key==j.key)result else if(it.job.key in unattempted)outcome(it.job,"NOT_SENT") else it}
                     if(result.state=="RECEIVED")finished(j.key,result.data)
                     if(stop)break
                 }
@@ -149,9 +155,16 @@ internal fun DeskLanguage.applyLabel(code:String)=when(code){
                 val n=items.count{it.sent}
                 val old=items.count{it.state=="RECEIVED" && !it.sent}
                 val other=items.count{it.state in setOf("EXTERNAL","CLASSIC","CV_REQUIRED")}
-                Text(t.talentText("Envoyées $n · déjà reçues $old · à finaliser $other · échecs ${items.size-n-old-other}",
-                    "Sent $n · on file $old · to complete $other · failed ${items.size-n-old-other}",
-                    "أُرسلت $n · مستلمة $old · للإكمال $other · فشل ${items.size-n-old-other}"),
+                val skipped=items.count{it.state=="NOT_SENT"}
+                val existing=items.count{it.state=="EXISTING"}
+                val failures=items.size-n-old-other-skipped-existing
+                val extra=buildString{
+                    if(existing>0)append(t.talentText(" · dossiers existants $existing"," · existing files $existing"," · ملفات موجودة $existing"))
+                    if(skipped>0)append(t.talentText(" · non tentées $skipped"," · unattempted $skipped"," · لم تُحاول $skipped"))
+                }
+                Text(t.talentText("Envoyées $n · déjà reçues $old · à finaliser $other · échecs $failures",
+                    "Sent $n · on file $old · to complete $other · failed $failures",
+                    "أُرسلت $n · مستلمة $old · للإكمال $other · فشل $failures")+extra,
                     Modifier.fillMaxWidth().testTag("review-finished").semantics{liveRegion=LiveRegionMode.Polite})
             }
             Text("Talent · "+session.name)
@@ -186,7 +199,7 @@ internal fun DeskLanguage.applyLabel(code:String)=when(code){
         if(!busy && error.isEmpty() && ready.isNotEmpty())ApplyButton(t,"confirm-apply",
             if(tried)t.talentText("Vérifier et réessayer","Check and retry","تحقق وأعد المحاولة")+" · "+ready.size
             else t.talentText("Confirmer l’envoi","Confirm submission","تأكيد الإرسال")+" · "+ready.size){submit()}
-        if(!busy && !tried && error=="UNKNOWN")TextButton(onClick={busy=true;scope.launch{inspect()}}){Text(t.talentText("Revérifier","Check again","تحقق مجددًا"))}
+        if(!busy && !tried && error in setOf("UNKNOWN","UNAVAILABLE"))TextButton(onClick={busy=true;scope.launch{inspect()}},modifier=Modifier.testTag("review-recheck")){Text(t.talentText("Revérifier","Check again","تحقق مجددًا"))}
         TextButton(enabled=!busy,onClick=dismiss,modifier=Modifier.testTag("review-back")){Text(t.talentText("Retour","Back","رجوع"))}
     }
 }

@@ -72,6 +72,9 @@ export async function GET(request:NextRequest){
   if(!user)return NextResponse.json({message:"Compte Jobly introuvable."},{status:404});
   const {searchParams}=new URL(request.url);
   const filterContract=searchParams.get("contractType"),filterCity=searchParams.get("city"),filterRemote=searchParams.get("remote"),search=searchParams.get("q");
+  const caps=searchParams.getAll("marketProtocol");
+  const capable=caps.length===1 && caps[0]==="local-v2";
+  if(caps.length&&!capable)return NextResponse.json({code:"UNSUPPORTED_MARKET_PROTOCOL"},{status:400});
   const requestedScope=searchParams.get("scope") || "local";
   const scope=requestedScope==="africa" ? "africa" : requestedScope==="countries" ? "countries" : "local";
   const targetCountryCodes=normalizeTargetCountryCodes((searchParams.get("targetCountryCodes")||"").split(","));
@@ -109,6 +112,7 @@ export async function GET(request:NextRequest){
   // A missing profile is not a grant to change markets. Selection is a
   // transient discovery filter, never used by applications, plans or alerts.
   if(localInput.length){
+    if(!capable)return NextResponse.json({code:"MARKET_CLIENT_UPGRADE"},{status:409});
     if(scope!=="local"||requestedScope!=="local"||localInput.length!==1||!explicit||!getAfricaCountry(explicit))
       return NextResponse.json({code:"LOCAL_COUNTRY_INVALID"},{status:400});
     if(!talent)return NextResponse.json({code:"LOCAL_COUNTRY_DENIED"},{status:403});
@@ -117,7 +121,8 @@ export async function GET(request:NextRequest){
   }
   const activeCountryCode=scope==="local"?(userCountryCode||explicit||null):null;
   if(scope==="local"&&!activeCountryCode){
-    return NextResponse.json({code:"LOCAL_COUNTRY_REQUIRED",jobs:[],count:0,totalAvailable:0,
+    if(!capable)return NextResponse.json({code:"MARKET_CLIENT_UPGRADE"},{status:409});
+    return NextResponse.json({code:"LOCAL_COUNTRY_REQUIRED",marketProtocol:"local-v2",jobs:[],count:0,totalAvailable:0,
       matchingCount:0,hasMore:false,page,limit,market:{scope,countryCode:null,countryName:null,
       userCountryCode:null,targetCountryCodes:[],selectionRequired:true,canSelect:talent}});
   }
@@ -248,6 +253,6 @@ export async function GET(request:NextRequest){
   // counts and never expose more than the permitted provider excerpt.
   const publisher=pilot && remoteVersion==="af2"?await readMarkets(supabase,activeCountryCode??"",Date.now()).catch(()=>[]):[];
   const partnerOffers=publisher.map(x=>({...x,description:Array.from(String(x.description)).slice(0,300).join("")}));
-  return NextResponse.json({...(partnerOffers.length?{partnerOffers}:{}),...(remoteCM?{remoteCM}:{}),totalAvailable,matchingCount,count:results.length,page,limit,hasMore:start+limit<totalAvailable,yearsExperience,preferredLanguages,jobs:results,market:{scope,selectionRequired:false,selectedForSearch:scope==="local"&&!userCountryCode,canSelect:talent&&!userCountryCode,countryCode:activeCountryCode,countryName:activeCountryCode?(getAfricaCountry(activeCountryCode)?.name||"Pays sélectionné"):null,userCountryCode,targetCountryCodes:scope==="countries"?targetCountryCodes:[]},matchingPolicy:{matchingThreshold:50,ordering:"match_then_publication",externalRequiresApplicationReady:false,directApplicationRequiredForApplyAction:true,sourceOnlyOffersAllowed:true}});
+  return NextResponse.json({...(capable?{marketProtocol:"local-v2"}:{}),...(partnerOffers.length?{partnerOffers}:{}),...(remoteCM?{remoteCM}:{}),totalAvailable,matchingCount,count:results.length,page,limit,hasMore:start+limit<totalAvailable,yearsExperience,preferredLanguages,jobs:results,market:{scope,selectionRequired:false,selectedForSearch:scope==="local"&&!userCountryCode,canSelect:talent&&!userCountryCode,countryCode:activeCountryCode,countryName:activeCountryCode?(getAfricaCountry(activeCountryCode)?.name||"Pays sélectionné"):null,userCountryCode,targetCountryCodes:scope==="countries"?targetCountryCodes:[]},matchingPolicy:{matchingThreshold:50,ordering:"match_then_publication",externalRequiresApplicationReady:false,directApplicationRequiredForApplyAction:true,sourceOnlyOffersAllowed:true}});
  }catch(error){return NextResponse.json({message:"Impossible de charger les offres."},{status:500});}
 }

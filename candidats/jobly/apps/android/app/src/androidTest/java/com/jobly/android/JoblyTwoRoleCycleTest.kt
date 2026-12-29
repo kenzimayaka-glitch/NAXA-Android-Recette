@@ -45,11 +45,11 @@ class JoblyTwoRoleCycleTest {
                     job.put("status", requireNotNull(body).getString("status"))
                     result.put("job", copy(job))
                 }
-                "/jobs?page=1&limit=20&remoteCard=af2" -> {
+                "/jobs?page=1&limit=20&marketProtocol=local-v2&remoteCard=af2" -> {
                     check(!recruiter && method == "GET")
                     val offers = JSONArray()
                     if (job.optString("status") == "published") offers.put(copy(job))
-                    result.put("jobs", offers)
+                    result.put("marketProtocol","local-v2").put("market",JSONObject().put("scope","local").put("countryCode","CM")).put("jobs", offers)
                 }
                 "/jobs/job1" -> {
                     val p = requireNotNull(body)

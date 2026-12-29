@@ -681,8 +681,8 @@ class Variants16Test {
                 if(path=="/me")return JSONObject().put("user",JSONObject().put("authUserId","user").put("role","talent"))
                 paths.add(path)
                 return when(path){
-                    "/jobs?page=1&limit=20&remoteCard=af2"->results(false)
-                    "/jobs?page=1&limit=20&localCountry=CM"->results(true)
+                    "/jobs?page=1&limit=20&marketProtocol=local-v2&remoteCard=af2"->results(false)
+                    "/jobs?page=1&limit=20&localCountry=CM&marketProtocol=local-v2"->results(true).put("marketProtocol","local-v2")
                     "/jobs/cm-qa?source=discovery"->JSONObject().put("source","discovery").put("job",listing)
                     else->error("request not allowed")
                 }
@@ -744,7 +744,7 @@ class Variants16Test {
             override suspend fun request(path:String,method:String,body:JSONObject?,bearer:String):JSONObject{
                 if(path=="/auth/username/login")return JSONObject().put("access_token","demo")
                 check(bearer=="demo")
-                if(path=="/jobs?page=1&limit=20&localCountry=CM")return JSONObject().put("market",JSONObject().put("scope","local").put("countryCode","CM")).put("jobs",org.json.JSONArray(catalog.map{it.reference().put("countryCode","CM").put("title",it.title)}))
+                if(path=="/jobs?page=1&limit=20&localCountry=CM&marketProtocol=local-v2")return JSONObject().put("marketProtocol","local-v2").put("market",JSONObject().put("scope","local").put("countryCode","CM")).put("jobs",org.json.JSONArray(catalog.map{it.reference().put("countryCode","CM").put("title",it.title)}))
                 if(path=="/me")return JSONObject().put("user",JSONObject().put("authUserId","qa").put("role","talent").put("firstName","QA"))
                 check(method=="POST")
                 val req=checkNotNull(body)
@@ -806,7 +806,7 @@ class Variants16Test {
     @Test fun localContract(){
         val assets=androidx.test.platform.app.InstrumentationRegistry.getInstrumentation().context.assets
         val tape=assets.open("local-contract.json").bufferedReader().use{JSONObject(it.readText())}
-        val path="/jobs?page=1&limit=20&localCountry=CM"
+        val path="/jobs?page=1&limit=20&localCountry=CM&marketProtocol=local-v2"
         val attempts=java.util.concurrent.CopyOnWriteArrayList<String>()
         val acknowledged=mutableSetOf<String>()
         val wire=object:JoblyTransport{
@@ -885,5 +885,132 @@ class Variants16Test {
         check(acknowledged==setOf("recruiter:north","recruiter:south"))
         ui.onNodeWithTag("confirm-apply").assertDoesNotExist()
         log("TS contract CM list detail unknown dates return review 2 receipts 1 external no network")
+    }
+
+    private fun isolatedTalent(handler:suspend (String,JSONObject?)->JSONObject):JoblySession {
+        val wire=object:JoblyTransport {
+            override suspend fun request(path:String,method:String,body:JSONObject?,bearer:String):JSONObject{
+                if(path=="/auth/username/login")return JSONObject().put("access_token","demo")
+                check(bearer=="demo")
+                if(path=="/me")return JSONObject().put("user",JSONObject().put("authUserId","qa").put("role","talent").put("firstName","QA"))
+                return handler(path,body)
+            }
+        }
+        val session=JoblySession(wire)
+        runBlocking{session.login("fixture","local","talent")}
+        val clock=session.serverTime
+        val tick=clock.tick()
+        check(clock.observe(tick,tick,java.time.Instant.now().epochSecond*1000L,null,"no-store",null))
+        move.value=false
+        return session
+    }
+
+    private fun prepared()=JSONObject().put("state","READY").put("revision","v1")
+        .put("version","2026-12-28T04:00:00Z").put("file","QA.pdf")
+
+    @Test fun batchLimit(){
+        val attempts=mutableListOf<String>()
+        val receipts=mutableListOf<String>()
+        val jobs=listOf("alpha","beta","gamma","delta").map{JobBookmark("recruiter",it,it,null)}
+        val session=isolatedTalent{path,body->
+            val req=checkNotNull(body)
+            if(path=="/applications/bulk-check"){
+                check(req.getInt("selectedCount")==4)
+                JSONObject().put("ok",true).put("selectedCount",4).put("weeklyRemaining",4)
+            }else if(req.getString("action")=="prepare")prepared()
+            else {
+                check(req.getString("action")=="apply" && req.getBoolean("consent") && req.getInt("bulkCount")==4)
+                val key=path.substringAfterLast("/")
+                attempts.add(key)
+                when(key){
+                    "alpha"->JSONObject().put("state","RECEIVED").put("reference","QA-1").put("submittedAt","2026-12-29T00:00:00Z")
+                    "beta"->JSONObject().put("state","EXISTING")
+                    "gamma"->JSONObject().put("state","QUOTA")
+                    else->error("unexpected")
+                }
+            }
+        }
+        ui.setContent{Scene{t->Column(Modifier.fillMaxSize().safeDrawingPadding()){
+            ReviewApplications(session,t,jobs,{error("expired")},{key,_->receipts.add(key)},{})
+        }}}
+        check(attempts.isEmpty())
+        ui.onNodeWithTag("confirm-apply").assertIsDisplayed().performClick()
+        ui.onNodeWithTag("review-finished").assertTextContains("non tentées 1",substring=true)
+            .assertTextContains("échecs 1",substring=true).assertTextContains("dossiers existants 1",substring=true)
+        listOf("alpha-RECEIVED","beta-EXISTING","gamma-QUOTA","delta-NOT_SENT").forEach{
+            ui.onNodeWithTag("result-"+it).performScrollTo().assertIsDisplayed()
+        }
+        ui.onNodeWithTag("confirm-apply").assertDoesNotExist()
+        check(attempts==listOf("alpha","beta","gamma") && receipts==listOf(jobs.first().key))
+    }
+
+    @Test fun unavailableRetry(){
+        var reads=0
+        var writes=0
+        val session=isolatedTalent{path,body->
+            check(path=="/jobs/alpha")
+            if(checkNotNull(body).getString("action")=="prepare"){
+                reads++
+                if(reads==1)throw JoblyFailure(404)
+                prepared()
+            }else{
+                writes++
+                throw JoblyFailure(410)
+            }
+        }
+        lang.value="en"
+        ui.setContent{Scene{t->Column(Modifier.fillMaxSize().safeDrawingPadding()){
+            ReviewApplications(session,t,listOf(JobBookmark("recruiter","alpha","QA",null)),{error("expired")},{_,_->error("no receipt")},{})
+        }}}
+        ui.onNodeWithTag("submit-error").assertTextEquals("Service or job unavailable")
+        ui.onNodeWithTag("review-recheck").performClick()
+        ui.onNodeWithTag("confirm-apply").assertIsDisplayed()
+        check(writes==0)
+        ui.onNodeWithTag("confirm-apply").performClick()
+        ui.onNodeWithTag("result-alpha-CLOSED").assertTextEquals("Job closed")
+        check(reads==3 && writes==1)
+    }
+
+    @Test fun marketIsolation(){
+        val selected=mutableStateOf(TalentRegion("local",listOf("CM")))
+        val gate=CompletableDeferred<Unit>()
+        val reads=mutableListOf<String>()
+        val countries=mutableListOf<String>()
+        val session=isolatedTalent{path,_->
+            reads.add(path)
+            when{
+                path.startsWith("/jobs?")->{
+                    check(path.endsWith("&marketProtocol=local-v2"))
+                    val country=path.substringAfter("localCountry=").substringBefore("&")
+                    countries.add(country)
+                    if(country=="SN")gate.await()
+                    val row=JSONObject().put("countryCode",country).put("title","QA "+country).put("source","discovery").put("id","qa_"+country)
+                    JSONObject().put("marketProtocol","local-v2").put("jobs",org.json.JSONArray().put(row)).put("totalAvailable",1)
+                        .put("market",JSONObject().put("scope","local").put("countryCode",country))
+                }
+                path=="/profile"->JSONObject().put("user",JSONObject().put("profilePhotoUnavailable",true))
+                path=="/applications"->JSONObject().put("applications",org.json.JSONArray())
+                path=="/talent/ai-bonus"->JSONObject()
+                else->error("unexpected")
+            }
+        }
+        val feed=JobFeedOptions()
+        var page:Desk?=null
+        ui.setContent{Scene{t->CompositionLocalProvider(LocalJobFeed provides feed,LocalTalentRegion provides selected){
+            DirectTalent(session,t,Desk.allowed(session.role),{page=it},{},{},{error("expired")})
+        }}}
+        ui.onNodeWithText("Réessayer de charger le portrait").assertExists()
+        val card=ui.onNodeWithTag("home-recommendation")
+        card.performScrollTo().assertIsDisplayed()
+        ui.runOnIdle{selected.value=TalentRegion("local",listOf("SN"))}
+        card.assertDoesNotExist()
+        check(countries==listOf("CM","SN"))
+        ui.runOnIdle{gate.complete(Unit)}
+        ui.waitUntil(12000){ui.onAllNodesWithTag("home-recommendation").fetchSemanticsNodes().isNotEmpty()}
+        card.performScrollTo().assertIsDisplayed().performClick()
+        ui.runOnIdle{
+            check(page==Desk.JOBS && session.pendingOffer?.getString("id")=="qa_SN")
+            check(reads.count{it=="/profile"}==1 && reads.count{it=="/applications"}==1)
+        }
     }
 }

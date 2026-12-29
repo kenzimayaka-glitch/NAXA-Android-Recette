@@ -107,8 +107,12 @@ const list=load("app/api/jobs/route.ts","GET",deps);
 const details=load("app/api/jobs/[id]/route.ts","GET,POST",deps);
 const quota=load("app/api/applications/bulk-check/route.ts","POST",deps);
 const argsFor=id=>({params:Promise.resolve({id})});
-const path="/jobs?page=1&limit=20&localCountry=CM";
+const path="/jobs?page=1&limit=20&localCountry=CM&marketProtocol=local-v2";
 const res=await list.GET({url:"https://example.org/api"+path});eq(res.status,200);eq(res.body.totalAvailable,3);
+eq(res.body.marketProtocol,"local-v2");
+eq((await list.GET({url:"https://example.org/api"+path.split("&marketProtocol")[0]})).status,409);
+eq((await list.GET({url:"https://example.org/api"+path+"&marketProtocol=local-v2"})).status,400);
+eq((await list.GET({url:"https://example.org/api"+path.replace("local-v2","other")})).status,400);
 const output={[path]:res.body};
 for(const row of res.body.jobs){
  const url="/jobs/"+row.id+"?source="+row.source;
@@ -134,5 +138,40 @@ for(const {id} of owned){
 }
 eq(calls,["north","south"]);eq(documents,2);
 eq(tables.jobly_direct_receipts.length,2);eq(network,0);
+{
+area="photo";
+const privacy=load("lib/profile-photo-privacy.ts","ownerPhotoUrls,photoLocation,PHOTO_HEADERS");
+const owned="00000000-0000-4000-8000-000000000001";
+const original=owned+"/"+owned+".png";
+let specimen,storageMode,attempts;
+const dbPhoto={
+  from(){return {select(){return this},eq(){return this},order(){return {data:[]}},maybeSingle(){return {data:null}}}},
+  storage:{
+    getBucket:async()=>({data:{public:storageMode==="public"}}),
+    from(){return {async createSignedUrl(path,seconds){
+      attempts++;
+      eq(seconds,60);
+      if(storageMode==="fail" || (storageMode==="optional" && path.endsWith(".hero.png")))throw Error("offline");
+      if(storageMode==="missing")return {error:true,data:null};
+      return {data:{signedUrl:path.endsWith(".hero.png")?"hero":"owner"}}
+    }}}
+  }
+};
+const account=load("app/api/profile/route.ts","GET",{...privacy,NextResponse:{json:(body,o={})=>({body,status:o.status||200,headers:o.headers})},
+   getAuthUser:async()=>({id:owned}),adminClient:()=>dbPhoto,ensureUser:async()=>specimen});
+for(const [path,mode,failed,legacy,url,hero,n] of [
+  [null,"ok",false,false,null,null,0],["unowned/file.png","ok",true,false,null,null,0],
+  [original,"public",true,false,null,null,0],[original,"fail",true,false,null,null,1],
+  [original,"missing",true,false,null,null,1],[original,"optional",false,false,"owner",null,2],
+  [original,"ok",false,false,"owner","hero",2],["legacy:"+original,"ok",false,true,"owner",null,1]
+]){
+  attempts=0;storageMode=mode;specimen={id:"qa",authUserId:owned,profilePhotoVisibility:"PRIVATE",profilePhotoStoragePath:path};
+  const response=await account.GET({});
+  eq(response.status,200);eq(response.headers["Cache-Control"],"private, no-store");
+  const u=response.body.user;
+  eq([u.profilePhotoUnavailable,u.profilePhotoLegacy,u.profilePhotoUrl,u.heroPhotoUrl,attempts],[failed,legacy,url,hero,n]);
+  ok(!("profilePhotoStoragePath" in u));eq(network,0);
+}
+}
 writeFileSync(process.argv[1],JSON.stringify(output));
 console.log("JOBLY_CHECK",JSON.stringify(report),"sourceOnly=1","internal=2","rpcDouble=2","network=0");

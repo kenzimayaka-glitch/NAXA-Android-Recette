@@ -166,6 +166,7 @@ internal suspend fun JoblySession.readDesk(tab:Desk,page:Int=1,talentSearch:Stri
     if(tab.api.isBlank())return JSONObject()
     val suffix=when{
         tab==Desk.JOBS->jobFeedQuery(page,talentSearch,jobScope,jobCountries)+
+            (if(jobScope=="local")"&marketProtocol=local-v2" else "")+
             if(role=="talent" && page==1 && jobScope=="local" && jobCountries.isEmpty() && talentSearch.isBlank())"&remoteCard=af2" else ""
         tab==Desk.ACCOUNTS->"?nativePage=$page"
         tab==Desk.PEOPLE->"?nativePage=$page"+if(talentSearch.isBlank())"" else "&search="+java.net.URLEncoder.encode(talentSearch,"UTF-8")
@@ -177,6 +178,13 @@ internal suspend fun JoblySession.readDesk(tab:Desk,page:Int=1,talentSearch:Stri
     }
     val data=try{call(tab.api+suffix)}catch(e:JoblyFailure){if(tab==Desk.STATUS && e.status==404)JSONObject().put("empty",true) else throw e}
     if(!data.optBoolean("available",true))throw JoblyFailure(503)
+    if(tab==Desk.JOBS && jobScope=="local"){
+        // A legacy server can serve a known profile. It cannot attest an explicit search.
+        val market=data.optJSONObject("market")
+        if(data.has("marketProtocol") || jobCountries.isNotEmpty()){
+            if(data.optString("marketProtocol")!="local-v2" || market==null)throw JoblyFailure(503)
+        }else if(market==null)throw JoblyFailure(503)
+    }
     if(tab==Desk.JOBS)projectJobFeed(data,page,jobScope,jobCountries)
     if(tab in providerPages){
         val me=call(Desk.PROVIDER.api)
