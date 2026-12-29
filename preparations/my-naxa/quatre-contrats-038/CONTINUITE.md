@@ -1,0 +1,17 @@
+# My NAXA · Contrats de recette 0.3.8 (12) · 29 décembre 2026
+
+[Rapport Audrey](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/blob/ed56cdc28fc447f9173724b88eb1a7dcc333d776/docs/naxa-control/qualification/quatre-contrats-038/README.md) · [banc immuable](https://github.com/kenzimayaka-glitch/NAXA-Android-Recette/tree/aaab12b353fb1da49541868649fd19e817b92356/preparations/my-naxa/quatre-contrats-038) · [Jobly 52549976530](https://github.com/kenzimayaka-glitch/NAXA/actions/runs/52549976530/job/162589469608) · [dossier de signature inactif](https://github.com/kenzimayaka-glitch/NAXA-Android-Recette/blob/e14259f739c5dd9ca2682382ebe161f99dea0202/preparations/my-naxa/0.3.8-12-822a9748-signature/CONTINUITE.md).
+
+**Succès du banc commun. Maintenir HOLD.** Les fichiers du laboratoire sont exclusivement réservés aux essais, y compris les valeurs fictives de signature et de configuration. Aucun déploiement de hub.py. Le téléphone, les 22 fragments du candidat, les paramètres de production et les comptes du propriétaire sont inchangés.
+
+### Raccords à conserver
+
+- Collect. Les objets de [l’autorité](https://github.com/kenzimayaka-glitch/NAXA-Android-Recette/tree/6e0ae44de811400b267e1a8a9ff68a9b1aeb0126/preparations/my-naxa/collect-034-admission) et du [kit 36](https://github.com/kenzimayaka-glitch/NAXA-Android-Recette/tree/e7e499e8fe847cd57f111f4a5946b26e77bc1875/collect/0.36-36/grille/points-prives) concordent pour authority.py. Le banc exécute l’autorité avec un répertoire synthétique et une base SQLite en mémoire. Le lecteur NOTICE vérifie un exemple synthétique distinct du canal JOIN. Les deux origines, clés et fournisseurs restent vides dans le profil d’admission. Aucune route de service ou preuve de mTLS réelle.
+- Logistics. Le mandant et l’administrateur synthétiques ont des portées distinctes. L’adaptateur de laboratoire dans HubFour utilise l’interface Source et les offres du code 44. Il ne crée ni identité ni abonnement et ne remplace pas la supervision de révocation GoTrue.
+- Services. Le contrat court ne peut être activé sur la passerelle v11 en place. Maintenir le cumul Web séparé. La convergence v1 exige l’accès autorisé à l’indicateur et à sa relecture sous gel strictement limité à Services.
+
+### Action de coordination unique pour Pages 360
+
+Réserver au hub un créneau exclusif pour le [contrôle protégé P0](https://github.com/kenzimayaka-glitch/NAXA-Android-Recette/blob/fd3d3c99d09b20b4ed3ba922820a5d6f6bceff8e/libelles21/reception-360/P0_JOBLY.md). Les deux précédents de publication 52150750778 et 52190553520 ont été rapprochés du modèle, y compris le nom de l’environnement et les références de paramètres. Aucune valeur lue. Le dernier contrôle sur branche isolée 52533751945 s’est arrêté avant exécution. Ne pas le rejouer.
+
+Relire la tête au moment du créneau. Le relevé de cette passe n’est pas un verrou. Revoir les annotations et le modèle inactif avant tout lancement, conserver les protections et restituer l’arbre. En présence d’une production historique, les dix derniers déploiements ne suffisent pas à exclure une opération plus ancienne encore en cours. Faire contrôler l’absence d’opération, l’aperçu, la restauration et les deux URL avant tout ordre de bascule. Si la production est déjà conforme, recevoir le manifeste et les 34 ressources sans redéploiement. La branche de signature reste indépendante de ce contrôle. Aucune étape P1 à P4 engagée.

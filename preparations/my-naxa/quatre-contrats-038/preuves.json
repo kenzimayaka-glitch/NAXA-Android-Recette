@@ -1,0 +1,207 @@
+{
+  "job": 162589469608,
+  "id": 52549976530,
+  "head": "2c874f2cd66b78c4b7c3c5f64b8dcd4f7717efa1",
+  "source": "822a974882206e15978826c429d381135eaf1305",
+  "conclusion": "success",
+  "completed": "2026-12-29T15:20:19Z",
+  "markers": [
+    "MN_FOUR_PINNED 84",
+    "MN_SOURCE_OK 822a974882206e15978826c429d381135eaf1305",
+    "MN_BUILD_OK",
+    "MN_PROFILE_OK 35",
+    "MN_PASS 35 admissionAndWithdrawal"
+  ],
+  "steps": [
+    [
+      "Set up job",
+      "success"
+    ],
+    [
+      "Run actions/setup-java@v5",
+      "success"
+    ],
+    [
+      "Run gradle/actions/setup-gradle@v4",
+      "success"
+    ],
+    [
+      "Créer une clé de réception à usage unique",
+      "success"
+    ],
+    [
+      "Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02",
+      "success"
+    ],
+    [
+      "Vérifier la capsule et les empreintes Git en mémoire",
+      "success"
+    ],
+    [
+      "Compiler My NAXA avec profil de test inerte",
+      "success"
+    ],
+    [
+      "My NAXA API 35",
+      "success"
+    ],
+    [
+      "Retirer les copies temporaires",
+      "success"
+    ],
+    [
+      "Post Run gradle/actions/setup-gradle@v4",
+      "success"
+    ],
+    [
+      "Post Run actions/setup-java@v5",
+      "success"
+    ],
+    [
+      "Complete job",
+      "success"
+    ]
+  ],
+  "androidTree": "0ef75468a6a1ef97cd05d3703936eb4caae9b4be",
+  "scope": "synthetic cross-contract exercise only",
+  "workerBranch": "ci/my-naxa-final-038-20261229",
+  "restored": "46dc977753eeb32700ac6593a6fb18113fa367d6",
+  "initialTree": "36e026b0187519488d3cf44f4e8ef201c1d7438f",
+  "finalTree": "36e026b0187519488d3cf44f4e8ef201c1d7438f",
+  "clients": {
+    "naxa360": {
+      "src": "748d57395264f1daeaf83c0b1063af07f0dba95d",
+      "old": "12d535816e7e042e251c786abff7a7e08bf49cd8",
+      "proofs": [
+        [
+          "Activation.kt",
+          "02e0451a9c29fa9e5bb77f117a2c2ec66d240f7f",
+          "02e0451a9c29fa9e5bb77f117a2c2ec66d240f7f"
+        ],
+        [
+          "NaxaIdentity.kt",
+          "cd0c997ec697485d5bbdbbb22314a9e9399d1ba3",
+          "cd0c997ec697485d5bbdbbb22314a9e9399d1ba3"
+        ],
+        [
+          "SessionBoundary.kt",
+          "96fe3a0cfab0f5edb2fc72b06d8aa5daa1949d4f",
+          "96fe3a0cfab0f5edb2fc72b06d8aa5daa1949d4f"
+        ]
+      ]
+    },
+    "naxa-services": {
+      "src": "8721b84715acaff46222aca1e91872d2b1f247b5",
+      "old": "b1e5300dfdf2ba82342bdcc756672d8b580af9e7",
+      "proofs": [
+        [
+          "AuthApi.kt",
+          "dda90598dd1eb4a7c71d746a46c971f52496e44f",
+          "85351cb9280ca143dbe2f3ce2d4be9eef3cf622b"
+        ],
+        [
+          "ResponseClock.kt",
+          "c14ddd047268678b56831a517f4976a65c826ab3",
+          "c14ddd047268678b56831a517f4976a65c826ab3"
+        ]
+      ]
+    }
+  },
+  "servicesPayloadSha256": "28e4318a078975c4c9e1a5af711677c1259869f62a255cb4d34b4088eff9b787",
+  "collectAuthorityGitBlob": "dead78cd03f85c08f2cb2fe4c0a15e052636f30b",
+  "edge": [
+    {
+      "slug": "naxa360-access",
+      "version": 1,
+      "status": "ACTIVE",
+      "verify_jwt": false,
+      "ezbr_sha256": "61c80f0bb5ed1385ef23aa3c072b7d246e0722dbe7dd25e34f2ff67fb01612f7"
+    },
+    {
+      "slug": "naxa-control-360",
+      "version": 5,
+      "status": "ACTIVE",
+      "verify_jwt": true,
+      "ezbr_sha256": "c90f36f2f9e16cea2d555a94f7258bfc0244311debdbe96822730f49e4c4bf7f"
+    },
+    {
+      "slug": "naxa-control-client-provision",
+      "version": 11,
+      "status": "ACTIVE",
+      "verify_jwt": true,
+      "ezbr_sha256": "15a50562c62d3a64d2b087d9d526b22650c20a008ae4646b58c6f6bad850009b"
+    },
+    {
+      "slug": "naxa-services-auth",
+      "version": 60,
+      "status": "ACTIVE",
+      "verify_jwt": false,
+      "ezbr_sha256": "0c430c15ca019e14db0f87475f49298d705f843a4e9e1c0878d494d8bdf2b78e"
+    }
+  ],
+  "meta": {
+    "observed": "2026-12-29 15:16:09.613691+00",
+    "functions": 29,
+    "anon": 0,
+    "shared_actor": 2,
+    "restricted": 4,
+    "matching_named_ports": 0
+  },
+  "servicesPreflight": {
+    "functions": 6,
+    "locked_functions": true,
+    "bodies": {
+      "finish_code": "166e0b59369a8aee11e639c7e60c162eb51832fb458c1c464c05687a25c9cccb",
+      "activation_step": "c1789bd47b42f3d7dee8835af8f4309d3dc9e01ede9bd963c2f83bd4e6b5312a",
+      "personal_login_step": "c7b87f91eaa9651a4ed925ec7aa52fcae960c7d686baf30572a85222b471fbbb",
+      "ns_personal_login_step": "8be24787202a00e75d84d3b1b7290d54bbfc2b086b176bc8dcb396a51841825f",
+      "ns_control_promoter_activation": "26cead4c45a2e597a1f35530ce27593d09f8b4aeff345c9e2bac35b49462ee86",
+      "ns_control_promoter_finish_code": "b0cab2813441d769df06d9c53f328d98cac65952a9ed25a923a24708d179081a"
+    },
+    "tables": 3,
+    "private_tables": true,
+    "locales": 1,
+    "projections": 4
+  },
+  "qa360": {
+    "before": {
+      "observed": "2026-12-29 15:08:44.73287+00",
+      "events_since_approval": 0,
+      "windows": 0,
+      "orders": 2,
+      "enabled": 0,
+      "requests": 2,
+      "revoked": 2,
+      "pending_material": 0,
+      "synthetic_identities": 0
+    },
+    "after": {
+      "observed": "2026-12-29 15:20:44.392268+00",
+      "events_since_approval": 0,
+      "windows": 0,
+      "orders": 2,
+      "enabled": 0,
+      "requests": 2,
+      "revoked": 2,
+      "pending_material": 0,
+      "synthetic_identities": 0
+    }
+  },
+  "productionWrites": 0,
+  "releaseSigned": false,
+  "releaseDistribution": false,
+  "privateLab": "aaab12b353fb1da49541868649fd19e817b92356",
+  "privateInputs": {
+    "HubFour.kt": "4ec89a15a7e925d3a2fe7d6f20c8a5e179ddf8b6",
+    "bench.sh": "673c74aa40dca564adbf027af8d63d30349ad74a",
+    "hub.py": "5a071a6eb3c600d8aec36485e4fdc814cda732b8",
+    "inputs.json": "f020e189a11851e642f98688944854b4ea9b0ad5",
+    "stub.kt": "573982775d80a24298e14b58757f18634bd0fa7e"
+  },
+  "receipt": "e7e499e8fe847cd57f111f4a5946b26e77bc1875",
+  "collectorAuthority": "6e0ae44de811400b267e1a8a9ff68a9b1aeb0126",
+  "transport": "X25519 / HKDF-SHA256 / AES-GCM; ephemeral receiver; run-bound",
+  "targetP0": "fd3d3c99d09b20b4ed3ba922820a5d6f6bceff8e",
+  "targetsApproved": false,
+  "maySign": false
+}
