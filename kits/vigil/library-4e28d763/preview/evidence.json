@@ -1,0 +1,55 @@
+{
+  "run": 52506162635,
+  "job": 162440229510,
+  "ref": "41c9a7320c0b0c2891557072171a68a0a06b7139",
+  "sha": "fa79c43b73e90a4656c1520b60cac716846905eaa528b574fce95ae9b78e5b89",
+  "bytes": 1099868,
+  "wfref": "3231f9e904cbf5323e8adbd5b2c710fcf8867d09",
+  "blobs": {
+    "apps/android/naxa-security/src/main/java/cm/naxa/naxasecurity/VigilReportRows.kt": "04698c26b0eb19a8646c21bfcab5d485265d8297",
+    "apps/android/naxa-security/src/androidTest/java/cm/naxa/naxasecurity/LegacyReportRows.kt": "375d455d63b450b638ead792235f4f04523a3b0d",
+    "apps/android/naxa-security/src/androidTest/java/cm/naxa/naxasecurity/VigilReportLocaleTest.kt": "eae378a739fc6e99f9284bace497ce254ed17b0b"
+  },
+  "markers": [
+    "SOURCE_OK 112",
+    "OK (2 tests)",
+    "REPORT_OK fr true",
+    "REPORT_OK en true",
+    "REPORT_OK ff-CM true",
+    "REPORT_OK ar true",
+    "REPORT_OK fr false",
+    "REPORT_OK en false",
+    "REPORT_OK ff-CM false",
+    "REPORT_OK ar false",
+    "CHECK REPORT_SITE_THEME"
+  ],
+  "result": "success",
+  "preview": {
+    "state": "PREVIEW_ONLY_NOT_FOR_SIGNING",
+    "baseline": "4e28d763ba4a3bf419031f2b91591c63ad8133c6",
+    "baselineManifest": "d1aa828c0f5edde26200f7cef8565e87e64ed65e3640e6c533dd5e9fe0dd926d",
+    "privateReview": "41c9a7320c0b0c2891557072171a68a0a06b7139",
+    "sourcePath": "apps/android/naxa-security/src/main/java/cm/naxa/naxasecurity/VigilReportRows.kt",
+    "before": [
+      "100644",
+      "9cfbdff7cbada44a80424f154bab6257404b46da",
+      6634
+    ],
+    "after": [
+      "100644",
+      "04698c26b0eb19a8646c21bfcab5d485265d8297",
+      8177
+    ],
+    "sha256": "1b9ab6513a6d222a2446a6cb2ec87f44563fe35325d77a82012420fa2f599730",
+    "hypotheticalManifest": "25959b73154277d84d2c4e0044a5c156a2d6269fb96fc14ed0421a1a98c2caec",
+    "inputCount": 105,
+    "bytes": 1579169,
+    "releaseRebuilt": false,
+    "actualApplicationModified": false
+  },
+  "count": 112,
+  "isSigned": false,
+  "isPreview": true,
+  "realData": false,
+  "talkBackAudition": false
+}
