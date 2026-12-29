@@ -25,7 +25,8 @@ class FinanceDrive38Test {
  private val links=listOf(listOf("D1","2","1","2026-02-02T00:00:00","Référence")+List(prompts.size){"Fictif"})
  private fun tag(name:String):SemanticsNodeInteraction{
   ui.waitUntil(30000){ui.onAllNodesWithTag(name).fetchSemanticsNodes().size==1}
-  return ui.onNodeWithTag(name).performScrollTo()
+  val node=ui.onNodeWithTag(name)
+  return if(name=="archive.confirm") node.assertIsDisplayed() else node.performScrollTo()
  }
  private fun provision(){
   check(BuildConfig.DEBUG && !file.exists() && book.read().isEmpty() && book.related().read().isEmpty())
