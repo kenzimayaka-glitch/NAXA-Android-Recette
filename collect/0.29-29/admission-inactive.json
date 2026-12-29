@@ -1,0 +1,253 @@
+{
+  "state": "INACTIVE_REVIEW_ONLY",
+  "authorization": false,
+  "trigger": false,
+  "app": "naxa-collect",
+  "workflow": {
+    "repository": "kenzimayaka-glitch/NAXA",
+    "path": ".github/workflows/audrey-six-qualification.yml",
+    "reviewed_main": "b04c8d6b7a1ba6b8129d60b230c8a512a242b75a",
+    "reviewed_blob": "a93d128aeb47f65abdfd1092b6e6c245032e3cc5",
+    "branch": "refs/heads/main",
+    "event": "push",
+    "environment": "production",
+    "jobs": [
+      "build",
+      "sign_naxa_collect",
+      "install_naxa_collect"
+    ],
+    "current_source": "2825ba4223083b64132edc445f8254c8ab53622e",
+    "current_digest": "073f55760ab3aa221ef52c0ab18230c475839626561975fd1218d279b40ced3d",
+    "proposed_collect_base": "86fd55ef536d272f3ea61af9cfd166f73eb26d5c",
+    "change_scope": "Collect only. Separate its source from the shared SOURCE. No activation, no other matrix member.",
+    "required_review": [
+      "matrix.app=naxa-collect: base and digest of the approved payload",
+      "SOURCE only for Collect, retained unchanged for other products",
+      "Host and public notice verification key must be expressly approved and injected into the Collect release profile"
+    ]
+  },
+  "requested": {
+    "repo": "audreymendomo23-netizen/FAMILLE-NAXA",
+    "commit": "99614ecb16079b47fc9d564033d42abd9fd3e669",
+    "root": "apps/android/naxa-collect/",
+    "tree": "cd03db6a2601a81890d66eb932949165add1992c",
+    "git_objects": {
+      "app/build.gradle.kts": "03c3a4f081ad204c3dbcbc2c1b34be23887f883b",
+      "app/src/main": "001943d88ef0d090809e01300271a9715eef633a",
+      "app/src/main/AndroidManifest.xml": "e2ce72ae09c32877e972315181182c2e8c9674fe",
+      "app/src/main/java/InstallationPanel.kt": "61184a9ef82008c177469f804b9130fc807eeaba",
+      "app/src/main/res/drawable-nodpi/brand.png": "0e6b3e94f90c1ce5a0031f0b1e1541f12964428d",
+      "scripts/qualification-naxa-six/release.sh": "43d1cb686a407a8da8fa74b30b716f0dc86664de",
+      "scripts/qualification-naxa-six/sources.tsv": "89632b199b04e5bec6346cafd18aeb716b46c2f8",
+      "tests/check_distribution.py": "d680163c9d81652397e1af7b7792f1a3b9788f60",
+      "app/src/release": "e4315832a5e1db97d1138b16f702f77245d173b8",
+      "app/src/main/java/ReleaseChannel.kt": "49995aa946771f408ba02b9bb5f564d27670b93f",
+      "app/src/main/java/PublishedUpdate.kt": "1f39dece1f90f0d9afffe1dcd0d87bf201f1b2cc",
+      "app/src/main/java/UpdateInbox.kt": "ca263524fce25da49b876826f55d670e4fa6f1c8",
+      "app/src/main/java/CaseDesk.kt": "aeaede858695bd26fc2a7194a898e3ad202400c5",
+      "app/src/main/java/Workspace.kt": "81670ca396d6e87e699fd983973cc1c03a111679",
+      "app/src/main/java/Vault.kt": "4620a5b5077b45f6eba37be00f13549e2e71ba61",
+      "database": "f10a9c52c5ccae1d8e98e085e766ab484d5e631a",
+      "app/src/androidTest/java/BranchReadingTest.kt": "d96a2b5558ff6dbd92a30f3c56c8ca22d6b67689",
+      "app/src/androidTest/java/FieldChartsTest.kt": "7196330441c0ca8792f2924ce7cd6127b2904409",
+      "app/src/main/java/FieldCharts.kt": "b5c2ce16063afec36c618d8cf8e605a0dac50eeb",
+      "app/src/main/java/FieldMetrics.kt": "420d3a0152950e81ef3486c9075974bc39be64e6",
+      "app/src/main/java/MainActivity.kt": "c0fa361f3f92466e93309d2901455eca8e49111e",
+      "app/src/main/java/ReadingPanel.kt": "14e1b347bfcd6bdd200e81371e916694b41c19c4",
+      "app/src/receiptTest/java/DepositReviewTraceTest.kt": "4c8200324524079866ff22aca459f66968b6c262",
+      "app/src/test/java/FieldMetricsTest.kt": "17a4780cbef230dfc7a49ed457e18a601b8ee652",
+      "tests/run_access.py": "c4e593c11ebcc291eeebf753ccd07f7d2303b9ec",
+      "app/src/androidTest/java/ArabicFieldTest.kt": "2a97f33c684ac9dab2f4c6713c6a963846a5a991",
+      "app/src/androidTest/java/LocaleOpeningTest.kt": "65b637c3f7a7fd9f5d17ab1c8a9c17bc0dfef4a2",
+      "app/src/main/java/AccessEnvelope.kt": "2fb03dd8ec4fb453392340ffc7ec8225d5d2c53f",
+      "app/src/main/java/CollectOpening.kt": "9a8419eddb8b9ddb8f8fea9253f376f66a810c7f",
+      "app/src/main/java/PrivateField.kt": "1599a8567a3b28398d1f333b14692e62eeefa0fd",
+      "app/src/main/java/RecoveryPanel.kt": "4489488044978c5c50fd1e427381eb0121d325e6",
+      "app/src/main/java/Terms.kt": "3a0434ea0dfd2b73684adf01fb23b7f3e4e2f8db",
+      "app/src/main/res/drawable-nodpi/naxa_family.png": "35bcabde901a60c7e92f44e9003fb22a1e722007",
+      "tests/catalogue_029.sql": "74b0dc871028f4a889b1be2675dd526ab1becc22",
+      "tests/contract_029.py": "b5f871d5fa147444645bf3518e69b137d761784f"
+    },
+    "package": "cm.naxa.collect",
+    "versionName": "0.29",
+    "versionCode": 29,
+    "minSdk": 26,
+    "targetSdk": 36,
+    "expected_signer_sha256_from_app": "edd24d6f2d638d471cfee2d303810985ee42581c2c7996307940a766850a1f9b",
+    "verified_signed_apk_sha256": null,
+    "verified_der_sha256": null,
+    "gradle": "8.14.3",
+    "brand_base": "86fd55ef536d272f3ea61af9cfd166f73eb26d5c",
+    "approved_profile_reference": null,
+    "approved_bundle_sha256": null,
+    "expected_artifact": "input-naxa-collect-<run_id>",
+    "expected_signed_transfer": "protected-naxa-collect-<run_id>",
+    "expected_provenance": "same repository, workflow, Jobly commit, event and run",
+    "release_approval": null,
+    "approved_jobly_commit": null,
+    "approved_notice_host": null,
+    "approved_notice_spki_sha256": null,
+    "approved_notice_contract": null,
+    "release_bytes": null,
+    "protected_files_modified": false,
+    "approved_previous_package_sha256": null,
+    "requires_user_consent": [
+      "POST_NOTIFICATIONS (API 33+)",
+      "REQUEST_INSTALL_PACKAGES (special access)"
+    ],
+    "notice_properties": [
+      "NAXA_COLLECT_NOTICE_HOST",
+      "NAXA_COLLECT_NOTICE_SPKI"
+    ],
+    "organization_properties": [
+      "NAXA_COLLECT_ORG_PROJECT",
+      "NAXA_COLLECT_ORG_PUBLISHABLE_KEY",
+      "NAXA_COLLECT_ORG_SITE"
+    ],
+    "current_release_script_includes_notice_properties": false,
+    "required_notice_contract": "collect-release-v1",
+    "reference_assets": [
+      {
+        "path": "app/src/main/res/drawable-nodpi/brand.png",
+        "blob": "0e6b3e94f90c1ce5a0031f0b1e1541f12964428d"
+      },
+      {
+        "path": "app/src/main/res/drawable-nodpi/collect_field.webp",
+        "blob": "90af43b53e800ffb85eb17e62c20555e72b3cb32"
+      },
+      {
+        "path": "app/src/main/res/drawable-nodpi/naxa_family.png",
+        "blob": "35bcabde901a60c7e92f44e9003fb22a1e722007"
+      }
+    ]
+  },
+  "exclusions": [
+    "other applications",
+    "debug or lab profiles",
+    "manual dispatch",
+    "alternative signing key",
+    "historical run 51755308940",
+    "unverified APK or manifest"
+  ],
+  "requires_previous_signed_release": true,
+  "release_url": null,
+  "proposed_collect_only_edits": [
+    {
+      "file": "scripts/qualification-naxa-six/sources.tsv",
+      "base_blob": "89632b199b04e5bec6346cafd18aeb716b46c2f8",
+      "line": 2,
+      "from": "f313d57a9862b96614fc200d84b67ba655a77a8b\tapps/android/naxa-collect",
+      "to": "cd03db6a2601a81890d66eb932949165add1992c\tapps/android/naxa-collect"
+    },
+    {
+      "file": "scripts/qualification-naxa-six/release.sh",
+      "base_blob": "43d1cb686a407a8da8fa74b30b716f0dc86664de",
+      "line": 76,
+      "from": " \"naxa-collect\":(\"cm.naxa.collect\",25,36),",
+      "to": " \"naxa-collect\":(\"cm.naxa.collect\",29,36),"
+    },
+    {
+      "file": "scripts/qualification-naxa-six/release.sh",
+      "base_blob": "43d1cb686a407a8da8fa74b30b716f0dc86664de",
+      "line": 89,
+      "from": "expected=\"0.25\" if app==\"naxa-collect\" else {8:\"0.8.0\",9:\"0.9.0\",23:\"0.23\",24:\"0.24\"}[version]",
+      "to": "expected=\"0.29\" if app==\"naxa-collect\" else {8:\"0.8.0\",9:\"0.9.0\",23:\"0.23\",24:\"0.24\"}[version]"
+    }
+  ],
+  "delta_from": {
+    "commit": "de3e67d2f5ddb38a1d7f39490b4f74e00ecd9543",
+    "tree": "c0f12c9d4915759b9ffe2d351a57cfbfa4b25fe3",
+    "files": [
+      {
+        "path": "app/build.gradle.kts",
+        "blob": "03c3a4f081ad204c3dbcbc2c1b34be23887f883b",
+        "bytes": 5049
+      },
+      {
+        "path": "app/src/androidTest/java/ArabicFieldTest.kt",
+        "blob": "2a97f33c684ac9dab2f4c6713c6a963846a5a991",
+        "bytes": 6155
+      },
+      {
+        "path": "app/src/androidTest/java/LocaleOpeningTest.kt",
+        "blob": "65b637c3f7a7fd9f5d17ab1c8a9c17bc0dfef4a2",
+        "bytes": 3867
+      },
+      {
+        "path": "app/src/main/AndroidManifest.xml",
+        "blob": "e2ce72ae09c32877e972315181182c2e8c9674fe",
+        "bytes": 587
+      },
+      {
+        "path": "app/src/main/java/AccessEnvelope.kt",
+        "blob": "2fb03dd8ec4fb453392340ffc7ec8225d5d2c53f",
+        "bytes": 10961
+      },
+      {
+        "path": "app/src/main/java/CollectOpening.kt",
+        "blob": "9a8419eddb8b9ddb8f8fea9253f376f66a810c7f",
+        "bytes": 2450
+      },
+      {
+        "path": "app/src/main/java/FieldCharts.kt",
+        "blob": "b5c2ce16063afec36c618d8cf8e605a0dac50eeb",
+        "bytes": 18648
+      },
+      {
+        "path": "app/src/main/java/MainActivity.kt",
+        "blob": "c0fa361f3f92466e93309d2901455eca8e49111e",
+        "bytes": 21739
+      },
+      {
+        "path": "app/src/main/java/PrivateField.kt",
+        "blob": "1599a8567a3b28398d1f333b14692e62eeefa0fd",
+        "bytes": 2746
+      },
+      {
+        "path": "app/src/main/java/RecoveryPanel.kt",
+        "blob": "4489488044978c5c50fd1e427381eb0121d325e6",
+        "bytes": 17904
+      },
+      {
+        "path": "app/src/main/java/Terms.kt",
+        "blob": "3a0434ea0dfd2b73684adf01fb23b7f3e4e2f8db",
+        "bytes": 8992
+      },
+      {
+        "path": "app/src/main/java/Workspace.kt",
+        "blob": "81670ca396d6e87e699fd983973cc1c03a111679",
+        "bytes": 27665
+      },
+      {
+        "path": "app/src/main/res/drawable-nodpi/naxa_family.png",
+        "blob": "35bcabde901a60c7e92f44e9003fb22a1e722007",
+        "bytes": 70861
+      },
+      {
+        "path": "app/src/receiptTest/java/DepositReviewTraceTest.kt",
+        "blob": "4c8200324524079866ff22aca459f66968b6c262",
+        "bytes": 6435
+      },
+      {
+        "path": "tests/catalogue_029.sql",
+        "blob": "74b0dc871028f4a889b1be2675dd526ab1becc22",
+        "bytes": 6584
+      },
+      {
+        "path": "tests/check_distribution.py",
+        "blob": "d680163c9d81652397e1af7b7792f1a3b9788f60",
+        "bytes": 4091
+      },
+      {
+        "path": "tests/contract_029.py",
+        "blob": "b5f871d5fa147444645bf3518e69b137d761784f",
+        "bytes": 3378
+      },
+      {
+        "path": "tests/run_access.py",
+        "blob": "c4e593c11ebcc291eeebf753ccd07f7d2303b9ec",
+        "bytes": 5895
+      }
+    ]
+  }
+}

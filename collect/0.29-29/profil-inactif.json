@@ -1,0 +1,64 @@
+{
+  "state": "INACTIF",
+  "authorized": false,
+  "source": "99614ecb16079b47fc9d564033d42abd9fd3e669",
+  "tree": "cd03db6a2601a81890d66eb932949165add1992c",
+  "app": "cm.naxa.collect",
+  "versionCode": 29,
+  "organization": {
+    "project": null,
+    "publishable": null,
+    "bootstrap": null,
+    "authorized_site": false
+  },
+  "channel": {
+    "host": null,
+    "spki_der_base64": null,
+    "spki_sha256": null,
+    "source_approval": null,
+    "avoided_fallbacks": [
+      "project host",
+      "login URL",
+      "message URL",
+      "test key",
+      "APK signing key"
+    ],
+    "signature": "SHA256withRSA",
+    "public_key": "RSA SPKI DER, >=2048 bits",
+    "protocol": "collect-release-v1",
+    "status": "published",
+    "visibility": "commercial",
+    "lookup": "/collect/v1/notice?challenge={UUID}",
+    "signature_header": "X-Collect-Signature",
+    "binary": "/collect/v1/{versionCode}.apk",
+    "fields": [
+      "protocol",
+      "package",
+      "channel",
+      "state",
+      "challenge",
+      "code",
+      "version",
+      "minSdk",
+      "byte_length",
+      "sha256",
+      "signer_der_sha256",
+      "source_git_sha",
+      "qa_reference",
+      "expected",
+      "executed",
+      "passed",
+      "fr",
+      "en"
+    ]
+  },
+  "checks": {
+    "trusted_public_profile_digest": null,
+    "authenticated_notice": null,
+    "artifact_digest": null,
+    "qa_manifest": null,
+    "proof_of_install": null,
+    "proof_of_upgrade": null,
+    "download_digest": null
+  }
+}

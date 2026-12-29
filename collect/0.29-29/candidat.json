@@ -1,0 +1,347 @@
+{
+  "status": "INACTIF",
+  "activation": false,
+  "product": "NAXA Collect",
+  "candidate": {
+    "repo": "audreymendomo23-netizen/FAMILLE-NAXA",
+    "commit": "99614ecb16079b47fc9d564033d42abd9fd3e669",
+    "root": "apps/android/naxa-collect/",
+    "tree": "cd03db6a2601a81890d66eb932949165add1992c",
+    "git_objects": {
+      "app/build.gradle.kts": "03c3a4f081ad204c3dbcbc2c1b34be23887f883b",
+      "app/src/main": "001943d88ef0d090809e01300271a9715eef633a",
+      "app/src/main/AndroidManifest.xml": "e2ce72ae09c32877e972315181182c2e8c9674fe",
+      "app/src/main/java/InstallationPanel.kt": "61184a9ef82008c177469f804b9130fc807eeaba",
+      "app/src/main/res/drawable-nodpi/brand.png": "0e6b3e94f90c1ce5a0031f0b1e1541f12964428d",
+      "scripts/qualification-naxa-six/release.sh": "43d1cb686a407a8da8fa74b30b716f0dc86664de",
+      "scripts/qualification-naxa-six/sources.tsv": "89632b199b04e5bec6346cafd18aeb716b46c2f8",
+      "tests/check_distribution.py": "d680163c9d81652397e1af7b7792f1a3b9788f60",
+      "app/src/release": "e4315832a5e1db97d1138b16f702f77245d173b8",
+      "app/src/main/java/ReleaseChannel.kt": "49995aa946771f408ba02b9bb5f564d27670b93f",
+      "app/src/main/java/PublishedUpdate.kt": "1f39dece1f90f0d9afffe1dcd0d87bf201f1b2cc",
+      "app/src/main/java/UpdateInbox.kt": "ca263524fce25da49b876826f55d670e4fa6f1c8",
+      "app/src/main/java/CaseDesk.kt": "aeaede858695bd26fc2a7194a898e3ad202400c5",
+      "app/src/main/java/Workspace.kt": "81670ca396d6e87e699fd983973cc1c03a111679",
+      "app/src/main/java/Vault.kt": "4620a5b5077b45f6eba37be00f13549e2e71ba61",
+      "database": "f10a9c52c5ccae1d8e98e085e766ab484d5e631a",
+      "app/src/androidTest/java/BranchReadingTest.kt": "d96a2b5558ff6dbd92a30f3c56c8ca22d6b67689",
+      "app/src/androidTest/java/FieldChartsTest.kt": "7196330441c0ca8792f2924ce7cd6127b2904409",
+      "app/src/main/java/FieldCharts.kt": "b5c2ce16063afec36c618d8cf8e605a0dac50eeb",
+      "app/src/main/java/FieldMetrics.kt": "420d3a0152950e81ef3486c9075974bc39be64e6",
+      "app/src/main/java/MainActivity.kt": "c0fa361f3f92466e93309d2901455eca8e49111e",
+      "app/src/main/java/ReadingPanel.kt": "14e1b347bfcd6bdd200e81371e916694b41c19c4",
+      "app/src/receiptTest/java/DepositReviewTraceTest.kt": "4c8200324524079866ff22aca459f66968b6c262",
+      "app/src/test/java/FieldMetricsTest.kt": "17a4780cbef230dfc7a49ed457e18a601b8ee652",
+      "tests/run_access.py": "c4e593c11ebcc291eeebf753ccd07f7d2303b9ec",
+      "app/src/androidTest/java/ArabicFieldTest.kt": "2a97f33c684ac9dab2f4c6713c6a963846a5a991",
+      "app/src/androidTest/java/LocaleOpeningTest.kt": "65b637c3f7a7fd9f5d17ab1c8a9c17bc0dfef4a2",
+      "app/src/main/java/AccessEnvelope.kt": "2fb03dd8ec4fb453392340ffc7ec8225d5d2c53f",
+      "app/src/main/java/CollectOpening.kt": "9a8419eddb8b9ddb8f8fea9253f376f66a810c7f",
+      "app/src/main/java/PrivateField.kt": "1599a8567a3b28398d1f333b14692e62eeefa0fd",
+      "app/src/main/java/RecoveryPanel.kt": "4489488044978c5c50fd1e427381eb0121d325e6",
+      "app/src/main/java/Terms.kt": "3a0434ea0dfd2b73684adf01fb23b7f3e4e2f8db",
+      "app/src/main/res/drawable-nodpi/naxa_family.png": "35bcabde901a60c7e92f44e9003fb22a1e722007",
+      "tests/catalogue_029.sql": "74b0dc871028f4a889b1be2675dd526ab1becc22",
+      "tests/contract_029.py": "b5f871d5fa147444645bf3518e69b137d761784f"
+    }
+  },
+  "identity": {
+    "package": "cm.naxa.collect",
+    "versionName": "0.29",
+    "versionCode": 29,
+    "minSdk": 26,
+    "targetSdk": 36,
+    "expected_signer_sha256_from_app": "edd24d6f2d638d471cfee2d303810985ee42581c2c7996307940a766850a1f9b",
+    "verified_signed_apk_sha256": null,
+    "verified_der_sha256": null
+  },
+  "protected_source_read_only": {
+    "repo": "kenzimayaka-glitch/NAXA",
+    "main": "b04c8d6b7a1ba6b8129d60b230c8a512a242b75a",
+    "workflow": "audrey-six-qualification.yml",
+    "workflow_blob": "a93d128aeb47f65abdfd1092b6e6c245032e3cc5",
+    "source": "2825ba4223083b64132edc445f8254c8ab53622e",
+    "app": "naxa-collect",
+    "base": "657ba118a6b98a085bb47dcd1940ae8ea878021c",
+    "digest": "073f55760ab3aa221ef52c0ab18230c475839626561975fd1218d279b40ced3d",
+    "gradle": "8.14.3",
+    "compatible": false,
+    "rechecked_main_same_blobs": "b04c8d6b7a1ba6b8129d60b230c8a512a242b75a"
+  },
+  "historical_not_for_use": {
+    "workflow": "android-protected-sign.yml",
+    "workflow_blob": "5f8b01e53c69a990e9cadd9ea153b4ad83a576c5",
+    "run": 51755308940,
+    "commit": "6935fa6985cf01aab59354501e4c8d006256a41c"
+  },
+  "required_evidence": {
+    "protected_approval": null,
+    "approved_qualification_job": null,
+    "approved_mobile_profile": null,
+    "approved_bundle_sha256": null,
+    "release_manifest": null,
+    "signature_job": null,
+    "previous_release": null,
+    "fresh_install": null,
+    "in_place_upgrade": null,
+    "after_download_sha256": null,
+    "release_url": null,
+    "approved_notice_contract": null
+  },
+  "offline_proposal": {
+    "transfer_permitted_by_kit": false,
+    "includes_approved_profile": false,
+    "sha256_without_profile": null,
+    "proposed_base": "86fd55ef536d272f3ea61af9cfd166f73eb26d5c",
+    "approved": false,
+    "current_release_script_includes_notice_properties": false
+  },
+  "targeted_receipt": {
+    "id": 52412465387,
+    "wc": "83eea93362db4ecf797038e0f3939f8089a7c968",
+    "sha": "99614ecb16079b47fc9d564033d42abd9fd3e669",
+    "tree": "cd03db6a2601a81890d66eb932949165add1992c",
+    "job": 162127631723,
+    "result": "success",
+    "withdrawal": "5c71c2855d78b4577db0ac88ed8cf11424c18448",
+    "url": "https://github.com/kenzimayaka-glitch/NAXA/actions/runs/52412465387/job/162127631723",
+    "marks": [
+      "Verified 99614ecb16079b47fc9d564033d42abd9fd3e669 cd03db6a2601a81890d66eb932949165add1992c",
+      "Collect preserved inputs 52410540348",
+      "Collect unsigned release inspected f0f8aadfb5d57f3378c38349690841e6d20a1adbc2767ac5599afea480bf2550 10253114",
+      "Synthetic profiles checked",
+      "LocaleOpeningTest passed",
+      "LocaleOpeningTest passed"
+    ],
+    "steps": [
+      [
+        "Set up job",
+        "success"
+      ],
+      [
+        "Run actions/checkout@v4",
+        "success"
+      ],
+      [
+        "Session",
+        "success"
+      ],
+      [
+        "Run actions/upload-artifact@v4",
+        "success"
+      ],
+      [
+        "Verify Collect",
+        "success"
+      ],
+      [
+        "Run actions/setup-java@v4",
+        "success"
+      ],
+      [
+        "Run gradle/actions/setup-gradle@v4",
+        "success"
+      ],
+      [
+        "Run supabase/setup-cli@v1",
+        "success"
+      ],
+      [
+        "Prepare isolated database",
+        "success"
+      ],
+      [
+        "Compile Android",
+        "success"
+      ],
+      [
+        "KVM",
+        "success"
+      ],
+      [
+        "Collect · accès et pilotage API 35",
+        "success"
+      ],
+      [
+        "Collect · accès et pilotage API 26",
+        "success"
+      ],
+      [
+        "Close local database",
+        "success"
+      ],
+      [
+        "Post Run gradle/actions/setup-gradle@v4",
+        "success"
+      ],
+      [
+        "Post Run actions/setup-java@v4",
+        "success"
+      ],
+      [
+        "Post Run actions/checkout@v4",
+        "success"
+      ],
+      [
+        "Complete job",
+        "success"
+      ]
+    ],
+    "kind": "isolated_qa_unsigned",
+    "commercial": false
+  },
+  "runner": {
+    "state": "INACTIF",
+    "dispatch": false,
+    "device_access": false,
+    "attachment": null,
+    "installation_authorized": false
+  },
+  "readonly_admission": "admission-inactive.json",
+  "prior_targeted_evidence": {
+    "id": 52410540348,
+    "wc": "4239b61906e7f768d8ee3f94f02cc4a556126a5f",
+    "sha": "4f7d5f2d85c7feb538c56478ff8f23d0cfd83b55",
+    "tree": "25c4893a7a926f9bb10517a211e368d2c6f6da0a",
+    "job": 162121209984,
+    "result": "failure",
+    "withdrawal": "671a3e32e13011d4b398d7160c8a35b9dc6eccaa",
+    "url": "https://github.com/kenzimayaka-glitch/NAXA/actions/runs/52410540348/job/162121209984",
+    "marks": [
+      "Verified 4f7d5f2d85c7feb538c56478ff8f23d0cfd83b55 25c4893a7a926f9bb10517a211e368d2c6f6da0a",
+      "Collect unsigned release inspected 463ca2508491dbe7bce33343822e157bdbe3037d594014a21d55e8667ff1627c 10253114",
+      "Synthetic profiles checked",
+      "LocaleOpeningTest failed",
+      "AssertionError",
+      "Assertions.kt:264",
+      "Assertions.kt:254",
+      "Assertions.kt:141",
+      "LocaleOpeningTest.kt:37",
+      "AssertionError",
+      "Assertions.kt:264",
+      "Assertions.kt:254",
+      "Assertions.kt:141",
+      "LocaleOpeningTest.kt:37",
+      "ArabicFieldTest passed",
+      "LocaleOpeningTest failed",
+      "AssertionError",
+      "Assertions.kt:264",
+      "Assertions.kt:254",
+      "Assertions.kt:141",
+      "LocaleOpeningTest.kt:37",
+      "AssertionError",
+      "Assertions.kt:264",
+      "Assertions.kt:254",
+      "Assertions.kt:141",
+      "LocaleOpeningTest.kt:37",
+      "ArabicFieldTest passed",
+      "Dependency isolated 1",
+      "Dependency isolated 2",
+      "Dependency isolated 3",
+      "Dependency isolated 4",
+      "Dependency isolated 5",
+      "Dependency isolated 6",
+      "Dependency isolated 7",
+      "Dependency isolated 8",
+      "Dependency isolated 9",
+      "Dependency isolated 10",
+      "Dependency isolated 11",
+      "Collect contract passed 11 19 48"
+    ],
+    "steps": [
+      [
+        "Set up job",
+        "success"
+      ],
+      [
+        "Run actions/checkout@v4",
+        "success"
+      ],
+      [
+        "Session",
+        "success"
+      ],
+      [
+        "Run actions/upload-artifact@v4",
+        "success"
+      ],
+      [
+        "Verify Collect",
+        "success"
+      ],
+      [
+        "Run actions/setup-java@v4",
+        "success"
+      ],
+      [
+        "Run gradle/actions/setup-gradle@v4",
+        "success"
+      ],
+      [
+        "Run supabase/setup-cli@v1",
+        "success"
+      ],
+      [
+        "Prepare isolated database",
+        "success"
+      ],
+      [
+        "Compile Android",
+        "success"
+      ],
+      [
+        "KVM",
+        "success"
+      ],
+      [
+        "Collect · accès et pilotage API 35",
+        "failure"
+      ],
+      [
+        "Collect · accès et pilotage API 26",
+        "failure"
+      ],
+      [
+        "Collect · contrat transactionnel 044-046",
+        "success"
+      ],
+      [
+        "Close local database",
+        "success"
+      ],
+      [
+        "Post Run gradle/actions/setup-gradle@v4",
+        "success"
+      ],
+      [
+        "Post Run actions/setup-java@v4",
+        "success"
+      ],
+      [
+        "Post Run actions/checkout@v4",
+        "success"
+      ],
+      [
+        "Complete job",
+        "success"
+      ]
+    ],
+    "kind": "isolated_qa_unsigned",
+    "commercial": false
+  },
+  "reuse": {
+    "verification": "Full tree with three previous blob IDs compared in the final Jobly run",
+    "changed": [
+      "Workspace.kt",
+      "PrivateField.kt",
+      "LocaleOpeningTest.kt"
+    ],
+    "retained": [
+      "ArabicFieldTest",
+      "contract_029.py"
+    ],
+    "replaced": [
+      "LocaleOpeningTest"
+    ]
+  }
+}
