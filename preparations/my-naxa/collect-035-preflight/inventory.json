@@ -1,0 +1,240 @@
+{
+  "status": "INACTIVE_REVIEW",
+  "product": "cm.naxa.collect",
+  "version": "0.35",
+  "code": 35,
+  "source": "3bf6ac6bc239b16e3ea9bcac0d0145edb697b03c",
+  "androidTree": "7675b07161f8ba1f4c974b4f7a73648cc9d0444f",
+  "reviewUnsigned": "0408abf6776065112a92489083a26d1f03f3f9c6e6aa1ee281194a664f0670ef",
+  "certificateHistorical": "edd24d6f2d638d471cfee2d303810985ee42581c2c7996307940a766850a1f9b",
+  "mobileReview": "d701b7624c5119a8cb30c8c2d78629d98b94fee1",
+  "authorityReview": "6e0ae44de811400b267e1a8a9ff68a9b1aeb0126",
+  "authorityObjects": {
+    "authority.py": "dead78cd03f85c08f2cb2fe4c0a15e052636f30b",
+    "bench.py": "a6ef821b50a178e2d83569240f521802faa9047f"
+  },
+  "parameters": {
+    "NAXA_COLLECT_JOIN_HOST": null,
+    "NAXA_COLLECT_JOIN_SPKI": null,
+    "NAXA_COLLECT_NOTICE_HOST": null,
+    "NAXA_COLLECT_NOTICE_SPKI": null
+  },
+  "empty": [
+    "NAXA_COLLECT_ORG_PROJECT",
+    "NAXA_COLLECT_ORG_PUBLISHABLE_KEY",
+    "NAXA_COLLECT_ORG_SITE",
+    "NAXA_COLLECT_PILOT_PROJECT",
+    "NAXA_COLLECT_PILOT_PUBLISHABLE_KEY",
+    "NAXA_COLLECT_PILOT_SITE"
+  ],
+  "control": {
+    "authorityApproved": false,
+    "privateNetworkApproved": false,
+    "profileDigest": null,
+    "activated": false
+  },
+  "checkout": {
+    "record": "c50b490010568c8bd9d7695aec70e3f77f5bbd71",
+    "from": "08f718f4d85093141798f268440ba2ef03475b91",
+    "clientObjects": [
+      [
+        "CollectWorkspace.kt",
+        "a815d6f9ea7a1e64302428467b2c446beb6c1ea9",
+        "a815d6f9ea7a1e64302428467b2c446beb6c1ea9"
+      ],
+      [
+        "DraftSession.kt",
+        "ef05b9edf77fef01f5af3a724b9ae18ed2c76c5b",
+        "ef05b9edf77fef01f5af3a724b9ae18ed2c76c5b"
+      ],
+      [
+        "FirstJoin.kt",
+        "15e6f622e8509ad4260d3b806096737eff731c38",
+        "e6c89d435d5cb358b2f64b73399c32890ed26bf5"
+      ],
+      [
+        "JoinService.kt",
+        "42118aaf322305d0b49014949e71e1c806c8bf88",
+        "42118aaf322305d0b49014949e71e1c806c8bf88"
+      ],
+      [
+        "Pilot.kt",
+        "4a10328cbf5defa171d6df36212500fd3ababeb9",
+        "4a10328cbf5defa171d6df36212500fd3ababeb9"
+      ],
+      [
+        "ReleaseChannel.kt",
+        "95fedc00f3b54dfaf8983c56da4e19e85fc79202",
+        "95fedc00f3b54dfaf8983c56da4e19e85fc79202"
+      ],
+      [
+        "UpdateInbox.kt",
+        "ca263524fce25da49b876826f55d670e4fa6f1c8",
+        "ca263524fce25da49b876826f55d670e4fa6f1c8"
+      ],
+      [
+        "Workspace.kt",
+        "9701b367439b5e89ab0be608d3a61c3769dd368b",
+        "9701b367439b5e89ab0be608d3a61c3769dd368b"
+      ]
+    ],
+    "prior": {
+      "52486368150": "success",
+      "52488013372": "success",
+      "52489029693": "success",
+      "52490067922": "success"
+    },
+    "signingPathSnapshot": {
+      "ref": "00fc8246e2f2e0363c3ed71eaa72991e4478eb8e",
+      "blob": "a93d128aeb47f65abdfd1092b6e6c245032e3cc5",
+      "names": [
+        [
+          "JOIN_HOST",
+          false
+        ],
+        [
+          "JOIN_SPKI",
+          false
+        ],
+        [
+          "NOTICE_HOST",
+          false
+        ],
+        [
+          "NOTICE_SPKI",
+          false
+        ]
+      ]
+    }
+  },
+  "hosted": {
+    "observedUtc": "2026-12-29 11:08 UTC",
+    "project": "FAMILLE-NAXA",
+    "standardApiOriginConfirmed": true,
+    "approvedJoinOrigin": null,
+    "approvedNoticeOrigin": null,
+    "edgeCount": 62,
+    "explicitCollectRoutes": [],
+    "catalog": {
+      "missing": [
+        "private.collect_branches",
+        "private.collect_care_history",
+        "private.collect_care_immutable()",
+        "private.collect_institutions",
+        "private.collect_lab_finance",
+        "private.collect_members",
+        "private.collect_payment_files",
+        "private.collect_payment_journal",
+        "private.collect_regions",
+        "private.collect_reserved(uuid)",
+        "private.collect_tills"
+      ],
+      "present": 8,
+      "bindings": [
+        {
+          "rls": true,
+          "name": "private.collect_access"
+        }
+      ],
+      "routines": [
+        "public.collect_access_check",
+        "private.collect_allowed",
+        "public.collect_sites",
+        "public.naxa_control_collection_pilot_revoke"
+      ]
+    },
+    "columns": [
+      "actor",
+      "site",
+      "can_write",
+      "valid_until"
+    ],
+    "routines": [
+      {
+        "ns": "public",
+        "fn": "collect_access_check",
+        "args": "s uuid",
+        "result": "boolean",
+        "anon": false,
+        "authenticated": true
+      },
+      {
+        "ns": "private",
+        "fn": "collect_allowed",
+        "args": "s uuid",
+        "result": "boolean",
+        "anon": false,
+        "authenticated": true
+      },
+      {
+        "ns": "public",
+        "fn": "collect_continue",
+        "args": "s uuid, edition_id text",
+        "result": "jsonb",
+        "anon": false,
+        "authenticated": true
+      },
+      {
+        "ns": "public",
+        "fn": "collect_new_space",
+        "args": "",
+        "result": "jsonb",
+        "anon": false,
+        "authenticated": true
+      },
+      {
+        "ns": "public",
+        "fn": "collect_sites",
+        "args": "",
+        "result": "jsonb",
+        "anon": false,
+        "authenticated": true
+      },
+      {
+        "ns": "private",
+        "fn": "naxa_six_actor",
+        "args": "",
+        "result": "uuid",
+        "anon": false,
+        "authenticated": true
+      }
+    ],
+    "dependencies": [
+      [
+        "collect_access_check",
+        [
+          "private.collect_access",
+          "public.collect_access_check",
+          "private.naxa_six_actor"
+        ]
+      ],
+      [
+        "collect_allowed",
+        [
+          "private.collect_access",
+          "private.collect_allowed",
+          "private.naxa_six_actor",
+          "private.collect_terms"
+        ]
+      ],
+      [
+        "collect_sites",
+        [
+          "private.collect_access",
+          "private.naxa_six_actor",
+          "public.collect_sites"
+        ]
+      ],
+      [
+        "naxa_six_actor",
+        [
+          "auth.uid",
+          "private.naxa_six_actor",
+          "auth.jwt",
+          "auth.sessions",
+          "auth.users"
+        ]
+      ]
+    ]
+  }
+}
