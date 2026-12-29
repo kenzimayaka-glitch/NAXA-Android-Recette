@@ -1,5 +1,11 @@
 # Continuité My NAXA · 29 décembre 2026 · Notifications et Backup
 
+## 29 décembre · Décision actualisée sur les notifications et Google Drive
+
+[**Extension de quatorze applications uniquement**](../extensions-14/CONTINUITE.md) · [399 événements](../extensions-14/EVENEMENTS.md) · [Drive, 22 produits](../extensions-14/DRIVE.md) · [Jobly 52569778126](https://github.com/kenzimayaka-glitch/NAXA/actions/runs/52569778126/job/162658535951).
+
+NAXA Services, WideMeet, Jobly, BootiK, NAXA+, Loyable, Kiosko et GrillaD gardent chacun leur dispositif indépendant. La décision remplace les anciennes propositions de raccordement des huit. Les preuves ci-dessous sont historiques. Aucun de ces projets n’est une ressource de l’extension. Le moteur destiné aux quatorze autres reste fermé aux fournisseurs, sans notification réelle. Les quatre clients Drive historiques restent inchangés, **Drive Loyable demeure vert** selon confirmation du propriétaire. Aucun élargissement de Drive ni nouvelle recette des acquis.
+
 Cette annexe privée prolonge le dossier My NAXA. [Matrice par application et révision](INVENTAIRE.md) · [cahier commun](CAHIER_COMMUN.md) · [origine des composants](README.md) · [empreintes et résultats](preuves.json).
 
 ## Périmètre conservé
