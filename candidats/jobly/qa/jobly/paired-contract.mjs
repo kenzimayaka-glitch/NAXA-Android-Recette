@@ -85,13 +85,13 @@ const owned=["north","south"].map((id,i)=>({id,countryCode:"CM",status:"publishe
  recruiterUserId:"company",updatedAt:iso(-760000),applicationProfile:{channel:"JOBLY",adapterKey:"JOBLY_ATS_CV_ONLY"}}));
 const tables={User:[user],Profile:[],Experience:[],Skill:[],Education:[],Job:jobs,RecruiterJob:owned,
  JobHarvestCapture:[{jobId:listing.id,discoveredAt:iso(-43200000)}],Company:[{id:"org",...listing.company}],Application:[],jobly_direct_receipts:[]};
-let calls=[],documents=0;
+let calls=[],documents=0, sequence=0;
 const db={...dbFor(tables),storage:{getBucket:async()=>({data:{public:false}}),from:bucket=>({
   async download(path){eq(bucket,"talent-cvs");eq(path,user.cvOriginalStoragePath);documents++;
     return {data:new Blob(["%PDF-TEST-NO-DOCUMENT"])}}
 })},rpc:async(name,x)=>{
   eq(name,"jobly_android_offer");eq(x.actor,"actor");eq(x.operation,"apply");
-  calls.push(x.offer_id);const id="test-"+x.offer_id;
+  calls.push(x.offer_id);const id=x.candidate_id;
   tables.Application.push({id,userId:x.actor,recruiterJobId:x.offer_id,submittedAt:iso(0),status:"SUBMITTED",viewedAt:null,sourceType:"JOBLY",createdAt:iso(0),updatedAt:iso(0)});
   tables.jobly_direct_receipts.push({application:id,candidate_account:x.actor,recruiter:"company",sent_at:iso(0)});
   return {data:{state:"RECEIVED",reference:id,submittedAt:iso(0)}}
@@ -102,12 +102,72 @@ const deps={...isoCodes,...entitled,...fresh,...clean,...identity,...contact,nor
  getActivePlanCode:async()=>"START",normalizeJobLanguage:tidy,computeYearsExperience:()=>0,
  adaptiveMatch:()=>({matchPercent:28,confidence:1,breakdown:[]}),readRemoteCM:async()=>{throw Error("partner")},
  checkBulkApplicationLimit:async()=>({allowed:true,limit:3}),checkWeeklyApplicationQuota:async()=>({allowed:true,used:0,limit:5}),
- getEntitlements:()=>({applicationsPerWeek:5,bulkApplicationLimit:3}),isTestUnlimited:()=>false,newId:()=>"fixture",
+ getEntitlements:()=>({applicationsPerWeek:5,bulkApplicationLimit:3}),isTestUnlimited:()=>false,newId:()=>"00000000-0000-4000-8000-"+String(++sequence).padStart(12,"0"),
  process:{env:{JOBLY_ANDROID_OFFER_QA:"enabled",NEXT_PUBLIC_SUPABASE_URL:"https://ofqqrryamslxoqkklraw.supabase.co"}}};
 const list=load("app/api/jobs/route.ts","GET",deps);
 const details=load("app/api/jobs/[id]/route.ts","GET,POST",deps);
 const quota=load("app/api/applications/bulk-check/route.ts","POST",deps);
 const argsFor=id=>({params:Promise.resolve({id})});
+if(process.argv[2]==="--receipt-delta"){
+ area="post-lock";
+ const send=(id,action,body={})=>details.POST({json:async()=>({owner:"qa",source:"recruiter",action,...body})},argsFor(id));
+ const check=await send("north","prepare");eq(check.status,200);
+ const body={consent:true,revision:check.body.revision,version:check.body.version};
+ const original=db.rpc;
+ // A denial after initial preflight must not be reported as a network issue.
+ for(const [state,code,status] of [["FORBIDDEN","FORBIDDEN",403],["INELIGIBLE","STALE",409],["CLOSED","CLOSED",410],["QUOTA","QUOTA",429]]){
+   db.rpc=async()=>({data:{state}});
+   const denial=await send("north","apply",body);
+   eq([denial.status,denial.body.state],[status,code]);eq(Object.keys(denial.body),["state"]);
+ }
+ for(const [reference,submittedAt] of [["",iso(0)],["valid","0"],["bad/ref",iso(0)],["valid",null]]){
+   db.rpc=async()=>({data:{state:"RECEIVED",reference,submittedAt}});
+   const r=await send("north","apply",body);eq([r.status,r.body.state],[503,"UNCONFIRMED"]);
+ }
+ eq(tables.Application.length,0);
+ db.rpc=original;
+ const fresh=await send("north","apply",body);
+ eq([fresh.status,fresh.body.replayed,fresh.body.offerId],[200,false,"north"]);
+ const again=await send("north","apply",body);
+ eq([again.status,again.body.reference,again.body.replayed],[200,fresh.body.reference,true]);
+ area="race";
+ // The other writer commits after preflight and before this transaction takes its lock.
+ db.rpc=async(name,x)=>original(name,{...x,candidate_id:"00000000-0000-4000-8000-000000000777"});
+ const south=await send("south","prepare");
+ const other=await send("south","apply",{consent:true,revision:south.body.revision,version:south.body.version});
+ eq([other.status,other.body.replayed,other.body.offerId],[200,true,"south"]);
+ eq(other.body.reference,"00000000-0000-4000-8000-000000000777");
+ eq(calls,["north","south"]);eq(tables.jobly_direct_receipts.length,2);
+ const actor=load("app/api/applications/route.ts","GET",deps);
+ const inbox=async id=>load("app/api/recruiter/applications/route.ts","GET",{...deps,ensureUser:async()=>({id,role:"RECRUITER"})})
+   .GET({url:"https://example.org/api/recruiter/applications?markViewed=0"});
+ for(const history of [await actor.GET({}),await inbox("company")]){
+   eq(history.status,200);
+   eq(history.body.applications.map(x=>x.id).sort(),[fresh.body.reference,other.body.reference].sort());
+   ok(history.body.applications.every(x=>x.viewedAt===null));
+ }
+ eq((await inbox("elsewhere")).body.applications,[]);
+ tables.jobly_direct_receipts[0].sent_at="invalid";
+ eq((await send("north","prepare")).status,503);
+ area="cm-excerpt";
+ const {createHash}=await import("node:crypto");
+ const feed=load("lib/joblyPublisherFeed.ts","parseFeed,display,publisherExcerpt",{createHash});
+ const long="é".repeat(299)+"🎯"+"X".repeat(25);
+ eq(feed.publisherExcerpt(long),"é".repeat(299)+"🎯");
+ const rss=(where,tail="")=>"<rss><channel><item><title>Maintenance terrain</title><link>https://remowork.life/jobs/12345</link><pubDate>"+iso(-3000)+"</pubDate><description><![CDATA[Where: "+where+"<br>"+long+tail+"]]></description></item></channel></rss>";
+ const rows=feed.parseFeed(rss("Cameroon"),time).cards;
+ eq(rows.length,1);eq(Array.from(rows[0].description).length,300);
+ eq(feed.parseFeed(rss("Worldwide"),time).cards.length,0);
+ eq(feed.parseFeed(rss("Cameroon"," qa@example.org"),time).cards.length,0);
+ const legacy={...rows[0],description:long,expires_at:iso(5000)};
+ const card=feed.display([legacy,legacy],"CM",time);eq(card.length,1);
+ eq(card[0].description,"é".repeat(299)+"🎯");
+ eq([card[0].sourceUrl,card[0].sourcePlatform,card[0].applicationReady],[legacy.sourceUrl,"RemoWork",false]);
+ eq(feed.display([legacy],"SN",time),[]);eq(feed.display([legacy],"CM",time+5000),[]);
+ eq(feed.display([{...legacy,expires_at:iso(86400001)}],"CM",time),[]);
+ eq(network,0);
+ console.log("JOBLY_DELTA",JSON.stringify(report),"network=0");
+}else{
 const path="/jobs?page=1&limit=20&localCountry=CM&marketProtocol=local-v2";
 const res=await list.GET({url:"https://example.org/api"+path});eq(res.status,200);eq(res.body.totalAvailable,3);
 eq(res.body.marketProtocol,"local-v2");
@@ -239,3 +299,4 @@ eq(tables.jobly_direct_receipts.length,2);eq(network,0);
 }
 writeFileSync(process.argv[1],JSON.stringify(output));
 console.log("JOBLY_CHECK",JSON.stringify(report),"network=0");
+}

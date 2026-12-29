@@ -118,6 +118,25 @@ private fun sectionName(raw:String)=when(raw.trim().lowercase()){
     else->null
 }
 
+// Some publishers collapse headings and bullet lists into a single line.
+// Preserve sentence punctuation. A colon inside a URL is never a heading.
+private val sectionBreak=Regex("""(?<=[.!?;؛؟…])\s+|\s+[•▪●◦‣]\s*""")
+private fun headingLines(text:String):List<String>{
+    if(':' !in text && '：' !in text)return listOf(text)
+    val lines=mutableListOf<String>()
+    var start=0
+    for(boundary in sectionBreak.findAll(text)){
+        val offset=boundary.range.last+1
+        val prefix=text.substring(offset,minOf(offset+49,text.length))
+        val split=prefix.indexOfAny(charArrayOf(':','：'))
+        if(split !in 1..48 || sectionName(prefix.take(split))==null)continue
+        lines.add(text.substring(start,boundary.range.first))
+        start=offset
+    }
+    lines.add(text.substring(start))
+    return lines
+}
+
 private fun JSONObject.copyLines(key:String):List<String>{
     val items=optJSONArray(key)
     val strings=if(items==null)listOfNotNull(opt(key) as? String)
@@ -156,7 +175,7 @@ internal fun offerParts(info:JSONObject,title:String):Map<String,List<String>> {
     groups.forEach{seen.add(it.lowercase())}
     val body=values("description").ifEmpty{info.copyLines("description")}
     var current="description"
-    for(line in body){
+    for(raw in body)for(line in headingLines(raw.replaceFirst(listMarker,""))){
         val split=line.indexOfAny(charArrayOf(':','：'))
         val name=when{
             split in 1..48->sectionName(line.take(split))
@@ -523,22 +542,41 @@ internal fun partnerLink(local:String,x:JSONObject):URI? {
         Regex("""(?i)%(?![0-9a-f]{2})|%(?:2f|5c|0d|0a|2e|00|25)""").containsMatchIn(href))return null
     return offerSource(href)
 }
+internal fun attributedExcerpt(raw:String):String{
+    val cleaned=offerText(raw)
+    val end=cleaned.offsetByCodePoints(0,minOf(300,cleaned.codePointCount(0,cleaned.length)))
+    return cleaned.substring(0,end).trimEnd()
+}
+
+internal fun visiblePartners(rows:org.json.JSONArray,local:String,clock:JoblyServerTime):List<Triple<JSONObject,URI,Long>>{
+    val latest=clock.bounds()?.latest?:return emptyList()
+    return (0 until minOf(rows.length(),100)).mapNotNull{i->
+        val record=rows.optJSONObject(i)?:return@mapNotNull null
+        val uri=partnerLink(local,record)?:return@mapNotNull null
+        val end=joblyDeadline(record.field("validUntil"))?:return@mapNotNull null
+        if(end<=latest || end-latest>86_400_000L)return@mapNotNull null
+        Triple(record,uri,end)
+    }.distinctBy{it.first.field("sourceKey")}
+}
+
 @Composable internal fun PartnerFeed(session:JoblySession,t:DeskLanguage,local:String,rows:org.json.JSONArray){
     if(session.role!="talent" || session.institutionOnly || local !in remoteMarkets)return
-    val offers=remember(rows,local,session.owner){
-        (0 until minOf(rows.length(),100)).mapNotNull{i->
-            val record=rows.optJSONObject(i)?:return@mapNotNull null
-            val uri=partnerLink(local,record)?:return@mapNotNull null
-            val end=joblyDeadline(record.field("validUntil"))?:return@mapNotNull null
-            Triple(record,uri,end)
-        }.distinctBy{it.first.field("sourceKey")}
+    var refresh by remember(rows,local,session.owner){mutableIntStateOf(0)}
+    val offers=remember(rows,local,session.owner,refresh){
+        visiblePartners(rows,local,session.serverTime)
     }
     if(offers.isEmpty())return
+    // Independent sources expire at different times. Never hide all valid
+    // opportunities because the current one expired. Never transfer consent.
+    val firstExpiry=offers.minOf{it.third}
+    val expired=session.deadlineClosed(firstExpiry,t)
+    LaunchedEffect(expired,firstExpiry){if(expired)refresh++}
+    if(expired)return
     var open by remember(rows,local,session.owner){mutableStateOf(false)}
-    var detail by remember(rows,local,session.owner){mutableStateOf(false)}
-    var pos by remember(rows,local,session.owner){mutableIntStateOf(0)}
+    var selectedKey by remember(rows,local,session.owner){mutableStateOf("")}
+    val pos=offers.indexOfFirst{it.first.field("sourceKey")==selectedKey}.coerceAtLeast(0)
     val (record,link,end)=offers[pos]
-    if(session.deadlineClosed(end,t))return
+    var detail by remember(rows,local,session.owner,link){mutableStateOf(false)}
     androidx.activity.compose.BackHandler(enabled=open){if(detail)detail=false else open=false}
     val country=java.util.Locale("",local).getDisplayCountry(java.util.Locale(if(t.arabic)"ar" else if(t.english)"en" else "fr"))
     OutlinedCard(Modifier.fillMaxWidth().testTag("partner-feed")){
@@ -554,7 +592,10 @@ internal fun partnerLink(local:String,x:JSONObject):URI? {
                 Text(offerText(record.field("title")),style=MaterialTheme.typography.titleLarge,
                     modifier=Modifier.testTag("partner-title").semantics{liveRegion=LiveRegionMode.Polite})
                 if(detail){
-                    Text(offerText(record.field("description")),modifier=Modifier.testTag("partner-description"))
+                    Text(attributedExcerpt(record.field("description")),modifier=Modifier.testTag("partner-description"))
+                    OfferFact(t.talentText("Disponible sur Jobly jusqu’au","Listed on Jobly until","متاح على جوبيلي حتى"),
+                        offerDate(record.field("validUntil"),t,true))
+                    Text(t.applyLabel("EXTERNAL"),style=MaterialTheme.typography.bodyMedium)
                     SourceVisit(link,t,false){session.role=="talent" && !session.institutionOnly && session.serverTime.before(end)}
                 }
                 TextButton(onClick={detail=!detail},modifier=Modifier.testTag("partner-detail")){
@@ -564,9 +605,9 @@ internal fun partnerLink(local:String,x:JSONObject):URI? {
                 if(offers.size>1){
                     Text((pos+1).toString()+" / "+offers.size)
                     Row(Modifier.fillMaxWidth()){
-                        TextButton(enabled=pos>0,onClick={detail=false;pos--},modifier=Modifier.weight(1f).testTag("partner-prev")){
+                        TextButton(enabled=pos>0,onClick={detail=false;selectedKey=offers[pos-1].first.field("sourceKey")},modifier=Modifier.weight(1f).testTag("partner-prev")){
                             Text(t.talentText("Précédent","Previous","السابق"))}
-                        TextButton(enabled=pos<offers.lastIndex,onClick={detail=false;pos++},modifier=Modifier.weight(1f).testTag("partner-next")){
+                        TextButton(enabled=pos<offers.lastIndex,onClick={detail=false;selectedKey=offers[pos+1].first.field("sourceKey")},modifier=Modifier.weight(1f).testTag("partner-next")){
                             Text(t.talentText("Suivant","Next","التالي"))}
                     }
                 }

@@ -36,10 +36,11 @@ internal class TalentChoices {
     }
     suspend fun checkRoom(session:JoblySession):Int{
         val stamp=session.photoTicket()
-        val selected=basket.values.toList()
-        require(selected.size in 1..10)
-        fun current()=session.photoTicket()==stamp && selected.size==basket.size &&
-            selected.all{basket[it.key]==it && session.serverTime.before(it.deadline)}
+        val frozen=basket.values.toList()
+        val selected=frozen.filter{it.source=="recruiter"}
+        require(frozen.size in 1..10 && selected.isNotEmpty())
+        fun current()=session.photoTicket()==stamp && frozen.size==basket.size && frozen.all{basket[it.key]==it} &&
+            selected.all{session.serverTime.before(it.deadline)}
         check(current())
         val history=session.call("/applications").getJSONArray("applications")
         check(current() && selected.all{canAdd(it,history)})
@@ -136,7 +137,7 @@ internal class TalentChoices {
                 }
             }
             if(basket && entries.isNotEmpty())item{
-                Button(enabled=!busy,modifier=Modifier.testTag("job-check-room"),onClick={
+                if(entries.values.any{it.source=="recruiter"})Button(enabled=!busy,modifier=Modifier.testTag("job-check-room"),onClick={
                     if(!busy){
                         busy=true;error="";remaining=null
                         scope.launch{

@@ -1152,4 +1152,172 @@ class Variants16Test {
     @Test fun quoteTalent(){quoteJourney("TALENT","fr")}
     @Test fun quoteRecruiter(){quoteJourney("RECRUITER","en")}
     @Test fun quoteRtl(){quoteJourney("RECRUITER","ar",true)}
+    @Test fun profileHeadroom(){
+        val image=android.graphics.Bitmap.createBitmap(90,210,android.graphics.Bitmap.Config.ARGB_8888)
+        image.eraseColor(android.graphics.Color.rgb(8,68,125))
+        val probe=image.asImageBitmap()
+        val threshold=mutableStateOf<Int?>(null)
+        val rows=listOf(NativeTalentOffer("north","recruiter","QA",null,null,65))
+        val base=NativeTalentHomeData(firstName="QA",completion=75,applications=1,offers=1,
+            recommendations=rows,portrait=probe,cutout=true)
+        var density=0f
+        lang.value="en";move.value=false
+        ui.setContent{Scene{
+            density=LocalDensity.current.density
+            NativeTalentHomeScreen(base.copy(matchingThreshold=threshold.value),lang.value,{},{},{})
+        }}
+        val layer=ui.onNodeWithTag("portrait-layer").performScrollTo()
+        val frame=ui.onNodeWithTag("portrait-stage")
+        val topGap=layer.fetchSemanticsNode().positionInRoot.y-frame.fetchSemanticsNode().positionInRoot.y
+        check(topGap>=14.72f*density)
+        ui.onNodeWithText("Explore jobs").performScrollTo().assertIsDisplayed()
+        ui.runOnIdle{threshold.value=50}
+        ui.onNodeWithText("Recommended jobs").performScrollTo().assertIsDisplayed()
+        ui.runOnIdle{lang.value="ar";threshold.value=80;scale.value=2f}
+        ui.onNodeWithText("فرص للاستكشاف").performScrollTo().assertIsDisplayed()
+        ui.onNodeWithTag("portrait-layer").performScrollTo().assertIsDisplayed()
+    }
+
+    @Test fun noUnverifiedJia(){
+        val session=isolatedTalent{_,_->error("no remote data")}
+        val list=mutableStateOf<List<JiaAsset>>(emptyList())
+        val hold=java.util.concurrent.CountDownLatch(1)
+        ui.setContent{Scene{t->CompositionLocalProvider(LocalJiaBench provides list.value){
+            Column(Modifier.fillMaxSize().safeDrawingPadding()){
+                JiaPresence(session,t,false,""){error("expired")}
+            }
+        }}}
+        ui.onNodeWithTag("jia-text-only").assertIsDisplayed()
+        ui.onNodeWithTag("jia-live").assertDoesNotExist()
+        try{
+            ui.runOnIdle{
+                list.value=listOf(JiaAsset("denied","0".repeat(64)){
+                    hold.await(15,java.util.concurrent.TimeUnit.SECONDS)
+                    java.io.ByteArrayInputStream(byteArrayOf())
+                })
+            }
+            ui.onNodeWithTag("jia-preparing").assertIsDisplayed()
+            ui.onNodeWithTag("jia-live").assertDoesNotExist()
+        }finally{hold.countDown()}
+        ui.waitUntil(10000){ui.onAllNodesWithText("Animation indisponible").fetchSemanticsNodes().isNotEmpty()}
+        ui.onNodeWithTag("jia-live").assertDoesNotExist()
+        check(opened.isEmpty())
+    }
+    @Test fun partialDenial(){
+        val sent=mutableListOf<String>()
+        val acknowledged=mutableListOf<String>()
+        val frozen=listOf("gone","alpha","beta","gamma").map{JobBookmark("recruiter",it,it,null)}+
+            JobBookmark("discovery","partner","Partner",null)
+        val session=isolatedTalent{path,body->
+            val req=checkNotNull(body)
+            val id=path.substringAfterLast("/")
+            if(path=="/applications/bulk-check"){
+                check(req.getInt("selectedCount")==3)
+                JSONObject().put("ok",true).put("selectedCount",3).put("weeklyRemaining",3)
+            }else if(req.getString("action")=="prepare"){
+                check(id!="partner")
+                if(id=="gone")throw JoblyFailure(404)
+                prepared()
+            }else{
+                check(req.getString("action")=="apply" && req.getBoolean("consent") && req.getInt("bulkCount")==3)
+                sent.add(id)
+                when(id){
+                    "alpha"->JSONObject().put("state","RECEIVED").put("reference","QA-1")
+                        .put("offerId",id).put("replayed",true).put("submittedAt","2026-12-29T00:00:00Z")
+                    "beta"->JSONObject().put("state","FORBIDDEN")
+                    else->error("a denial stops remaining writes")
+                }
+            }
+        }
+        ui.setContent{Scene{t->Column(Modifier.fillMaxSize().safeDrawingPadding()){
+            ReviewApplications(session,t,frozen,{error("expired")},{key,_->acknowledged.add(key)},{})
+        }}}
+        ui.onNodeWithTag("result-gone-UNAVAILABLE").performScrollTo().assertIsDisplayed()
+        check(sent.isEmpty())
+        ui.onNodeWithTag("confirm-apply").performScrollTo().performClick()
+        ui.onNodeWithTag("review-finished").performScrollTo()
+            .assertTextContains("Envoyées 0 · déjà reçues 1",substring=true)
+            .assertTextContains("non tentées 1",substring=true)
+        for(key in listOf("alpha-RECEIVED","beta-DENIED","gamma-NOT_SENT","partner-EXTERNAL")){
+            ui.onNodeWithTag("result-"+key).performScrollTo().assertIsDisplayed()
+        }
+        ui.onNodeWithTag("confirm-apply").assertDoesNotExist()
+        check(sent==listOf("alpha","beta") && acknowledged==listOf(frozen[1].key))
+    }
+
+    @Test fun unconfirmedRetryOnly(){
+        val attempts=mutableListOf<String>()
+        val jobs=listOf("alpha","beta").map{JobBookmark("recruiter",it,it,null)}
+        val session=isolatedTalent{path,body->
+            val cmd=checkNotNull(body)
+            if(path=="/applications/bulk-check")JSONObject().put("ok",true).put("selectedCount",2).put("weeklyRemaining",2)
+            else if(cmd.getString("action")=="prepare")prepared()
+            else{
+                val id=path.substringAfterLast("/")
+                attempts.add(id)
+                JSONObject().put("state","RECEIVED").put("reference","ack-"+id)
+                    .put("submittedAt","2026-12-29T01:23:45Z").put("offerId",if(attempts.size==2)"alpha" else id)
+            }
+        }
+        lang.value="en"
+        val signed=mutableListOf<String>()
+        ui.setContent{Scene{t->Column(Modifier.fillMaxSize().safeDrawingPadding()){
+            ReviewApplications(session,t,jobs,{error("expired")},{k,_->signed.add(k)},{})
+        }}}
+        ui.onNodeWithTag("confirm-apply").performClick()
+        ui.onNodeWithTag("review-finished").assertTextContains("unconfirmed 1",substring=true)
+        check(signed==listOf(jobs.first().key))
+        ui.onNodeWithTag("confirm-apply").performClick()
+        ui.onNodeWithTag("review-finished").assertTextContains("Sent 2",substring=true)
+        check(attempts==listOf("alpha","beta","beta") && signed==jobs.map{it.key})
+    }
+
+    @Test fun partnerExpiryAndSections(){
+        val session=isolatedTalent{_,_->error("offline")}
+        val now=checkNotNull(session.serverTime.bounds()).latest
+        fun row(key:String,delta:Long)=JSONObject().put("title","Poste "+key)
+            .put("sourceUrl","https://remowork.life/jobs/12345").put("sourceKey",key.repeat(64))
+            .put("sourcePlatform","RemoWork").put("remoteMode","REMOTE").put("applicationReady",false)
+            .put("validUntil",java.time.Instant.ofEpochMilli(now+delta).toString())
+            .put("countryCode","CM").put("description","é".repeat(299)+"🎯"+"X".repeat(10))
+        val rows=org.json.JSONArray().put(row("a",-5000)).put(row("b",600000)).put(row("b",600000)).put(row("c",90000000))
+        check(visiblePartners(rows,"SN",session.serverTime).isEmpty())
+        check(visiblePartners(rows,"CM",session.serverTime).single().first.getString("sourceKey")=="b".repeat(64))
+        fun body(s:String)=offerParts(JSONObject().put("description",s),"Titre")
+        val fr=body("Douala. Missions : Trier • Emballer • Profil recherché : CAP. Avantages : Bus. Comment postuler : En ligne")
+        check(fr["missions"]==listOf("Trier","Emballer") && fr["profile"]==listOf("CAP.") && fr["application"]==listOf("En ligne"))
+        check(body("Duties: Prepare deliveries. Requirements: Forklift licence")["profile"]==listOf("Forklift licence"))
+        check(body("المهام: ترتيب المخزون؛ المتطلبات: شهادة")["profile"]==listOf("شهادة"))
+        check(body("La fiche mentionne vos missions : voir https://example.org/role").keys==setOf("description"))
+        val offer=NativeTalentOffer("north","recruiter","QA",null,null,50)
+        val data=NativeTalentHomeData(recommendations=listOf(offer),matchingThreshold=50)
+        check(NativeTalentHomeContract.recommended(data))
+        check(!NativeTalentHomeContract.recommended(data.copy(recommendations=listOf(offer,offer.copy(match=49)))))
+        check(!NativeTalentHomeContract.recommended(data.copy(matchingThreshold=null)))
+        ui.setContent{Scene{t->Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState())){
+            PartnerFeed(session,t,"CM",rows)
+        }}}
+        ui.onNodeWithTag("partner-open").performClick()
+        ui.onNodeWithTag("partner-detail").performScrollTo().performClick()
+        ui.onNodeWithTag("partner-description").performScrollTo().assertTextEquals("é".repeat(299)+"🎯")
+        ui.onNodeWithTag("partner-next").assertDoesNotExist()
+        check(opened.isEmpty())
+    }
+
+    @Test fun passiveRecruiter(){
+        val entry=JSONObject().put("jobTitle","Coordinateur logistique").put("status","SUBMITTED")
+            .put("submittedAt","2026-12-29T00:00:00Z").put("id","qa-ref").put("recruiterJobId","north")
+        var count=0
+        val allowed=mutableStateOf(false)
+        lang.value="ar";dark.value=true;scale.value=2f
+        ui.setContent{Scene{t->Column(Modifier.fillMaxSize().safeDrawingPadding().verticalScroll(rememberScrollState())){
+            IncomingApplication(JSONObject(entry.toString()).put("directCvAvailable",allowed.value),t,"QA"){count++}
+        }}}
+        ui.onNodeWithTag("recruiter-document",useUnmergedTree=true).assertDoesNotExist()
+        ui.runOnIdle{allowed.value=true}
+        ui.onNodeWithTag("recruiter-document",useUnmergedTree=true).performScrollTo().assertIsDisplayed()
+        check(count==0)
+        ui.onNodeWithTag("recruiter-receipt").performClick()
+        check(count==1)
+    }
 }

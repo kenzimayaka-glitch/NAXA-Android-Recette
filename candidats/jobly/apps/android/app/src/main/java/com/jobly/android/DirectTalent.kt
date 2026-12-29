@@ -150,7 +150,8 @@ internal fun talentProfileCompletion(data:JSONObject):Int? {
             item.takeIf{it.title.isNotBlank() && NativeTalentHomeContract.offerRoute(it)!=null}
         }?.take(3)
         if(session.owner!=portraitOwner || session.photoTicket()!=sourceTicket || session.role!="talent" || session.institutionOnly)return@LaunchedEffect
-        market=NativeTalentHomeData(loading=false,chooseMarket=needsMarket,offers=if(needsMarket)null else jobs?.optInt("totalAvailable",-1)?.takeIf{it>=0},recommendations=recommendations)
+        market=NativeTalentHomeData(loading=false,chooseMarket=needsMarket,offers=if(needsMarket)null else jobs?.optInt("totalAvailable",-1)?.takeIf{it>=0},recommendations=recommendations,
+            matchingThreshold=jobs?.optJSONObject("matchingPolicy")?.optInt("matchingThreshold",-1)?.takeIf{it in 0..100})
     }
     LaunchedEffect(session,portraitOwner,attempt){
         if(session.role!="talent" || session.institutionOnly || portraitOwner.isBlank())return@LaunchedEffect
@@ -198,7 +199,7 @@ internal fun talentProfileCompletion(data:JSONObject):Int? {
         session.listOffsets.remove(Desk.JOBS)
         open(Desk.JOBS)
     }
-    NativeTalentHomeScreen(model.copy(loading=market.loading,offers=market.offers,recommendations=market.recommendations,chooseMarket=market.chooseMarket),when{t.arabic->"ar";t.english->"en";else->"fr"},onNavigate={route->
+    NativeTalentHomeScreen(model.copy(loading=market.loading,offers=market.offers,recommendations=market.recommendations,matchingThreshold=market.matchingThreshold,chooseMarket=market.chooseMarket),when{t.arabic->"ar";t.english->"en";else->"fr"},onNavigate={route->
         when{
             route=="/ecosystem?mode=switcher"->switch()
             route=="/jobs?focus=match"->open(Desk.MATCH)

@@ -52,12 +52,18 @@ internal data class NativeTalentHomeData(
     val firstName:String="",val offers:Int?=null,val applications:Int?=null,val completion:Int?=null,
     val recommendations:List<NativeTalentOffer>?=null,val portrait:ImageBitmap?=null,
     val cutout:Boolean=false,val welcomeBonus:String?=null,val loading:Boolean=false,val allowMotion:Boolean=true,val canSwitchAdmin:Boolean=false,
-    val portraitLoading:Boolean=false,val portraitFailed:Boolean=false,val chooseMarket:Boolean=false
+    val portraitLoading:Boolean=false,val portraitFailed:Boolean=false,val chooseMarket:Boolean=false,
+    val matchingThreshold:Int?=null
 )
 internal object NativeTalentHomeContract {
     val routes=setOf("/jobs","/candidatures","/career-os","/ai/companion","/talent/cvs","/ai/learning",
         "/career-gps","/career-gap","/opportunity-radar","/jobly-id","/market-intelligence","/communities",
         "/campus","/events","/talent/profile","/talent/settings","/settings","/notifications","/support","/jobs?focus=match","/ecosystem?mode=switcher","/bons-plans","/abonnement","/offline")
+    fun recommended(data:NativeTalentHomeData):Boolean{
+        val threshold=data.matchingThreshold?.takeIf{it in 0..100}?:return false
+        val shown=data.recommendations?.take(3).orEmpty()
+        return shown.isNotEmpty() && shown.all{(it.match?:-1) in threshold..100}
+    }
     fun accepts(route:String):Boolean = route in routes
     fun offerRoute(offer:NativeTalentOffer):String? =
         if(offer.id.matches(Regex("[A-Za-z0-9_-]{1,160}")) && offer.source in setOf("discovery","recruiter"))
@@ -187,7 +193,8 @@ internal object NativeTalentHomeContract {
                     }
                 }
                 val heroPortrait: @Composable (Modifier)->Unit = { slot ->
-                    Box(slot.testTag("portrait-stage").heightIn(min=210.dp).clipToBounds(),contentAlignment=Alignment.BottomEnd){
+                    // Reserve the complete upward travel (32dp × 0.46), including on motion changes.
+                    Box(slot.testTag("portrait-stage").heightIn(min=226.dp).clipToBounds(),contentAlignment=Alignment.BottomEnd){
                         Box(Modifier.align(Alignment.Center).fillMaxWidth().height(168.dp).graphicsLayer{translationY=-travel*.12f;alpha=if(canMove)talentRevealPhase(reveal.value,0,200) else 1f}
                             .background(Brush.radialGradient(listOf(Color(0xFF173B70),Color(0xFF081B33))),RoundedCornerShape(28.dp)))
                         // The arcs and the alpha contour remain behind the unmodified portrait.
@@ -304,18 +311,24 @@ internal object NativeTalentHomeContract {
                 statTile(stats[2],Modifier.fillMaxWidth())
             }
         }
-        Text(copy("Offres recommandées","Recommended jobs"),Modifier.semantics{heading()},style=MaterialTheme.typography.titleLarge)
+        val groupTitle=when{
+            NativeTalentHomeContract.recommended(data)->copy("Offres recommandées","Recommended jobs")
+            lang=="ar"->"فرص للاستكشاف"
+            lang=="en"->"Explore jobs"
+            else->"Offres à découvrir"
+        }
+        Text(groupTitle,Modifier.semantics{heading()},style=MaterialTheme.typography.titleLarge)
         when{
             data.chooseMarket -> TextButton(onClick=onExplore,modifier=Modifier.heightIn(min=48.dp)){
                 Text(if(lang=="ar")"اختر بلدًا لعرض الوظائف" else copy("Choisir un pays pour voir les offres","Choose a country to see jobs"))
             }
             data.recommendations==null -> {
-                Text(copy("Recommandations indisponibles","Recommendations unavailable"))
+                Text(if(lang=="ar")"تعذّر تحميل الوظائف" else copy("Offres indisponibles","Jobs unavailable"))
                 if(onRetry!=null) TextButton(onClick=onRetry,modifier=Modifier.heightIn(min=48.dp)){
                     Text(copy("Réessayer","Try again"))
                 }
             }
-            data.recommendations.isEmpty() -> Text(copy("Aucune recommandation disponible","No recommendations available"))
+            data.recommendations.isEmpty() -> Text(if(lang=="ar")"لا توجد وظائف في هذا السوق حالياً" else copy("Aucune offre dans ce marché pour le moment","No jobs in this market yet"))
             else -> data.recommendations.take(3).forEach{offer->
                 val route=NativeTalentHomeContract.offerRoute(offer)
                 AlphaImmersiveCard(onClick={route?.let(onNavigate)},enabled=route!=null,modifier=Modifier.fillMaxWidth().testTag("home-recommendation")){

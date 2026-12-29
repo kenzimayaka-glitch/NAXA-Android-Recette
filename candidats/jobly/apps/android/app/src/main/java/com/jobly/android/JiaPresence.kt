@@ -86,7 +86,7 @@ internal val LocalJiaBench=staticCompositionLocalOf<List<JiaAsset>> {emptyList()
     var problem by remember{mutableStateOf(false)}
     var active by remember{mutableStateOf(false)}
     fun stop(){playing?.cancel();playing=null;speech=null;stage?.voice=null}
-    DisposableEffect(lifecycle,session.owner,reply,lang){
+    DisposableEffect(lifecycle,session.owner,session.role,reply,lang){
         val observer=LifecycleEventObserver{_,event->
             if(event==Lifecycle.Event.ON_RESUME){active=true;stage?.let{it.active=true;it.wake()}}
             if(event==Lifecycle.Event.ON_PAUSE || event==Lifecycle.Event.ON_STOP){
@@ -108,7 +108,7 @@ internal val LocalJiaBench=staticCompositionLocalOf<List<JiaAsset>> {emptyList()
             }
         }
         var location by remember(session.owner){mutableFloatStateOf(1f)}
-        key(index,gallery[index].sha,session.owner){
+        key(index,gallery[index].sha,session.owner,session.role){
             val asset=gallery[index]
             var unavailable by remember{mutableStateOf(false)}
             val bytes by produceState<ByteBuffer?>(null,asset){
@@ -177,12 +177,16 @@ internal val LocalJiaBench=staticCompositionLocalOf<List<JiaAsset>> {emptyList()
                             else->Unit
                         }
                     })
-                if(!ready.value)Box(Modifier.fillMaxSize(),
+                if(!ready.value)Box(Modifier.align(AbsoluteAlignment.BottomLeft).width(side).fillMaxHeight()
+                    .absoluteOffset{IntOffset((travel*location).roundToInt(),0)}.testTag("jia-preparing"),
                     contentAlignment=Alignment.Center){
                     Text(label("Préparation de J’IA…","Preparing J’IA…","جارٍ تحضير J’IA…"),modifier=Modifier.semantics{liveRegion=LiveRegionMode.Polite})
                 }
             }
         }
+    }else{
+        Text(label("J’IA · échange par écrit","J’IA · text chat","J’IA · محادثة نصية"),
+            modifier=Modifier.testTag("jia-text-only"),style=MaterialTheme.typography.titleMedium)
     }
     if(reply.isBlank() || busy)return
     if(playing!=null)TextButton(onClick={stop()}){Text(label("Arrêter","Stop","إيقاف"))}

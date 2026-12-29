@@ -103,13 +103,18 @@ export async function GET(request: NextRequest, context: Context) {
     return NextResponse.json({ source, job: { ...data, title: cleanedTitle, description: cleanedDescription, companyName: cleanedCompanyName, displayTitle: cleanedTitle, displayCompanyName: cleanedCompanyName,
           detailSections, applicationProfile } });
   } catch (error) {
-    return NextResponse.json({ message: error instanceof Error ? error.message : "Impossible de charger l'offre." }, { status: 500 });
+    return NextResponse.json({ message: "Impossible de charger l’offre." }, { status: 500 });
   }
 }
 
-// Isolated QA adapter. No implicit submission from the GET handler.
+// Production and isolated environments retain separate opt-in gates.
+// Only explicit application after consent can create a dossier.
 export async function POST(request: NextRequest, context: Context) {
   const reply = (state:string,status:number) => NextResponse.json({state},{status,headers:{"Cache-Control":"private, no-store"}});
+  const validReceipt=(reference:unknown,sentAt:unknown)=>
+    typeof reference==="string" && /^[a-zA-Z0-9_-]{1,160}$/.test(reference) &&
+    typeof sentAt==="string" && /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d{1,9})?(?:Z|[+-]\d{2}:\d{2})$/.test(sentAt) &&
+    Number.isFinite(Date.parse(sentAt));
   const offerEnabled=process.env.VERCEL_ENV==="production"
       ? process.env.JOBLY_NATIVE_OFFERS_ENABLED==="true" &&
         process.env.NEXT_PUBLIC_SUPABASE_URL==="https://mpoyaegtwtmhookdzqdy.supabase.co"
@@ -152,7 +157,8 @@ export async function POST(request: NextRequest, context: Context) {
         const receipt=await db.from("jobly_direct_receipts").select("sent_at").eq("application",existing.data.id).eq("recruiter",offer.recruiterUserId).eq("candidate_account",actor).maybeSingle();
         if(receipt.error) return reply("UNAVAILABLE",503);
         if(!receipt.data?.sent_at || !existing.data.submittedAt) return NextResponse.json({state:"EXISTING",revision},{status:409,headers:{"Cache-Control":"private, no-store"}});
-        return NextResponse.json({state:"RECEIVED",revision,reference:existing.data.id,submittedAt:receipt.data.sent_at},{headers:{"Cache-Control":"private, no-store"}});
+        if(!validReceipt(existing.data.id,receipt.data.sent_at))return reply("UNCONFIRMED",503);
+        return NextResponse.json({state:"RECEIVED",offerId:id,replayed:true,revision,reference:existing.data.id,submittedAt:receipt.data.sent_at},{headers:{"Cache-Control":"private, no-store"}});
       }
     }
     if(offer.status!=="published" || !resolveEffectivePublicationDate({sourcePublishedAt:offer.createdAt,firstHarvestAt:null,createdAt:offer.createdAt,deadline:null}).visible) return reply("CLOSED",410);
@@ -161,7 +167,7 @@ export async function POST(request: NextRequest, context: Context) {
       const profile=offer.applicationProfile;
       if(!offer.applicationReady || profile?.channel!=="JOBLY" || profile.adapterKey!=="JOBLY_ATS_CV_ONLY" || Object.keys(profile).length!==2) return NextResponse.json({state:"CLASSIC",revision},{status:422});
       if(!version || typeof path!=="string" || !path.startsWith(auth.id+"/") || !/^[a-f0-9-]{36}\.pdf$/i.test(path.slice(auth.id.length+1))) return NextResponse.json({state:"CV_REQUIRED",revision},{status:422});
-      if(body.action==="prepare") return NextResponse.json({state:"READY",revision,version,file:user.data.cvOriginalFileName});
+      if(body.action==="prepare") return NextResponse.json({state:"READY",offerId:id,revision,version,file:user.data.cvOriginalFileName},{headers:{"Cache-Control":"private, no-store"}});
       if(body.revision!==revision || body.version!==version || body.consent!==true) return reply("STALE",409);
       // Check the current plan again after consent, even if the mobile preflight passed.
       // Receipts have already been replayed above. The RPC checks weekly quota atomically.
@@ -179,9 +185,22 @@ export async function POST(request: NextRequest, context: Context) {
       pdf=bytes.toString("base64");
       weekly=isTestUnlimited()?2147483647:getEntitlements(await getActivePlanCode(db,actor,"TALENT")).applicationsPerWeek;
     } else if(body.rendered!==true || body.revision!==revision) return reply("STALE",409);
-    const {data,error}=await db.rpc("jobly_android_offer",{actor,offer_id:id,operation:body.action,revision,cv_path:path??null,pdf,weekly,candidate_id:newId()});
+    const candidateId=newId();
+    const {data,error}=await db.rpc("jobly_android_offer",{actor,offer_id:id,operation:body.action,revision,cv_path:path??null,pdf,weekly,candidate_id:candidateId});
     if(error?.message.includes("QUOTA_EXCEEDED")) return reply("QUOTA",429);
     if(error || !data?.state) return reply("UNCONFIRMED",503);
-    return NextResponse.json(data,{status:["RECORDED","RECEIVED"].includes(data.state)?200:409});
+    // The transactional role or CV check may detect changes after preflight.
+    if(data.state==="FORBIDDEN")return reply("FORBIDDEN",403);
+    if(data.state==="INELIGIBLE")return reply("STALE",409);
+    if(data.state==="QUOTA")return reply("QUOTA",429);
+    if(data.state==="CLOSED")return reply("CLOSED",410);
+    if(data.state==="EXISTING" || data.state==="STALE")return reply(data.state,409);
+    if(data.state==="RECORDED" && body.action==="render")return reply("RECORDED",200);
+    if(body.action!=="apply" || data.state!=="RECEIVED" ||
+       !validReceipt(data.reference,data.submittedAt))
+      return reply("UNCONFIRMED",503);
+    // A concurrent request may already have committed the unique receipt.
+    return NextResponse.json({state:"RECEIVED",reference:data.reference,submittedAt:data.submittedAt,
+      offerId:id,replayed:data.reference!==candidateId},{headers:{"Cache-Control":"private, no-store"}});
   }catch{return reply("UNCONFIRMED",503);}
 }

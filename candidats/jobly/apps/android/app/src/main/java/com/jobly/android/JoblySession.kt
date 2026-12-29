@@ -154,7 +154,13 @@ internal object JoblyApi:JoblyTransport {
                 }
                 JSONObject(out.toString())
             }
-            if(status>=400 && value.field("state") !in setOf("CV_REQUIRED","CLOSED","EXISTING","STALE","QUOTA","CLASSIC"))throw JoblyFailure(status)
+            if(status>=400){
+                // Older servers exposed transaction denials as HTTP 409.
+                // Keep them distinct from a lost acknowledgement.
+                if(status==409 && value.opt("state")=="FORBIDDEN")throw JoblyFailure(403)
+                if(status==409 && value.opt("state")=="INELIGIBLE")value.put("state","STALE")
+                if(value.field("state") !in setOf("CV_REQUIRED","CLOSED","EXISTING","STALE","QUOTA","CLASSIC"))throw JoblyFailure(status)
+            }
             if(status==200 && method=="GET" && bearer.isNotBlank() && time!=null &&
                 sent!=null && received!=null && c.url.toExternalForm()==target.toExternalForm()){
                 time.observe(sent,received,c.date,c.getHeaderField("Age"),
@@ -601,7 +607,19 @@ internal class JoblySession(private val transport:JoblyTransport=JoblyApi){
             else -> error("Unsupported action")
         }
         val reply=call("/jobs/"+localId(id),"POST",body)
-        if(reply.field("state")=="RECEIVED")require(reply.field("reference").isNotBlank() && reply.field("submittedAt").isNotBlank())
+        if(reply.has("offerId"))require(reply.opt("offerId")==id)
+        when(reply.opt("state")){
+            "FORBIDDEN"->throw JoblyFailure(403)
+            "INELIGIBLE"->reply.put("state","STALE")
+            "RECEIVED"->{
+                require(action!="render")
+                val ref=reply.opt("reference") as? String
+                val at=reply.opt("submittedAt") as? String
+                require(ref!=null && ref.matches(Regex("[A-Za-z0-9_-]{1,160}")))
+                require(at!=null && runCatching{java.time.OffsetDateTime.parse(at)}.isSuccess)
+                require(!reply.has("replayed") || reply.opt("replayed") is Boolean)
+            }
+        }
         return reply.put("offerId",id)
     }
 }

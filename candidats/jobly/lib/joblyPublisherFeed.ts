@@ -4,6 +4,11 @@ type DB={from:(name:string)=>any};
 export const regions:Record<string,string>={"AO":"angola","BF":"burkina-faso","BI":"burundi","BJ":"benin","BW":"botswana","CD":"democratic-republic-of-the-congo","CF":"central-african-republic","CG":"republic-of-the-congo","CI":"cote-divoire","CM":"cameroon","CV":"cabo-verde","DJ":"djibouti","DZ":"algeria","EG":"egypt","ER":"eritrea","ET":"ethiopia","GA":"gabon","GH":"ghana","GM":"gambia","GN":"guinea","GQ":"equatorial-guinea","GW":"guinea-bissau","KE":"kenya","KM":"comoros","LR":"liberia","LS":"lesotho","LY":"libya","MA":"morocco","MG":"madagascar","ML":"mali","MR":"mauritania","MU":"mauritius","MW":"malawi","MZ":"mozambique","NA":"namibia","NE":"niger","NG":"nigeria","RW":"rwanda","SC":"seychelles","SD":"sudan","SL":"sierra-leone","SN":"senegal","SO":"somalia","SS":"south-sudan","ST":"sao-tome-and-principe","SZ":"eswatini","TD":"chad","TG":"togo","TN":"tunisia","TZ":"tanzania","UG":"uganda","ZA":"south-africa","ZM":"zambia","ZW":"zimbabwe"};
 const table="jobly_market_feeds";
 const hour=3600000;
+// The publisher permits only an attributed excerpt. Never split a surrogate
+// pair. Inspect eligibility and contact rules before excerpting.
+export function publisherExcerpt(value:string){
+ return Array.from(value).slice(0,300).join("").trimEnd();
+}
 const iso=(n:number)=>new Date(n).toISOString();
 const ua="JoblyFeedReview/1.0 (+https://jobly-c0651.vercel.app)";
 const base="https://remowork.life";
@@ -69,7 +74,7 @@ export function parseFeed(xml:string,now:number){
    const eligible=Object.keys(regions).filter(k=>namesHere.includes(plain(regions[k])));
    if(!eligible.length)continue;
    seen.add(id);names.add(key);
-   cards.push({key:id,title,description,sourceUrl:url,listedAt:iso(date),eligible});
+   cards.push({key:id,title,description:publisherExcerpt(description),sourceUrl:url,listedAt:iso(date),eligible});
  }
  return {cards,raw:parts.length};
 }
@@ -81,9 +86,9 @@ export function display(rows:any,market:string,now:number){
     if(!title||!x?.key||!Array.isArray(x.eligible)||!x.eligible.includes(market)||
        !Number.isFinite(until)||until<=now||until>now+24*hour||routeKey(x.sourceUrl)!==x.key||
        !(Date.parse(x.listedAt)<=now && Date.parse(x.listedAt)>now-720*hour)||
-       typeof x.description!=="string"||contact.test(x.title+" "+x.description)||ids.has(x.key)||titles.has(title))return false;
+       typeof x.description!=="string"||!x.description.trim()||contact.test(x.title+" "+x.description)||ids.has(x.key)||titles.has(title))return false;
     ids.add(x.key);titles.add(title);return true;
-   }).slice(0,100).map((x:any)=>({title:x.title,description:x.description,sourceUrl:x.sourceUrl,
+   }).slice(0,100).map((x:any)=>({title:x.title,description:publisherExcerpt(x.description),sourceUrl:x.sourceUrl,
       sourcePlatform:"RemoWork",countryCode:market,validUntil:x.expires_at,
       sourceKey:x.key,applicationReady:false,remoteMode:"REMOTE"}));
 }

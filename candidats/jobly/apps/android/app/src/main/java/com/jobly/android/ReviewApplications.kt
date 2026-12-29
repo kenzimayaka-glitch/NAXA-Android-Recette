@@ -49,6 +49,14 @@ internal fun DeskLanguage.applyLabel(code:String)=when(code){
 /** The selection is frozen on entry. No PDF bytes, session token or résumé path stored here. */
 @Composable internal fun ReviewApplications(session:JoblySession,t:DeskLanguage,offers:List<JobBookmark>,
     expired:()->Unit,finished:(String,JSONObject)->Unit,dismiss:()->Unit){
+    if(session.role!="talent" || session.institutionOnly || session.owner.isBlank())return
+    key(session,session.owner,session.photoTicket()){
+        AccountReview(session,t,offers,expired,finished,dismiss)
+    }
+}
+
+@Composable private fun AccountReview(session:JoblySession,t:DeskLanguage,offers:List<JobBookmark>,
+    expired:()->Unit,finished:(String,JSONObject)->Unit,dismiss:()->Unit){
     val snapshot=remember{offers.toList().also{require(it.size in 1..10 && it.distinctBy{j->j.key}.size==it.size)}}
     val ticket=remember{session.photoTicket()}
     val scope=rememberCoroutineScope()
@@ -72,8 +80,8 @@ internal fun DeskLanguage.applyLabel(code:String)=when(code){
     }
     suspend fun prepare(j:JobBookmark):Submission {
         valid()
-        if(j.source!="recruiter")return outcome(j,"EXTERNAL")
         if(!session.serverTime.before(j.deadline))return outcome(j,"STALE")
+        if(j.source!="recruiter")return outcome(j,"EXTERNAL")
         val d=session.internalOffer(j.id,"prepare")
         valid()
         val row=Submission(j,d)
@@ -82,7 +90,20 @@ internal fun DeskLanguage.applyLabel(code:String)=when(code){
     suspend fun inspect(){
         busy=true;error="";items=emptyList()
         try{
-            val checked=snapshot.map{prepare(it)}
+            val checked=snapshot.map{job->
+                // A single missing vacancy must not erase the other review rows.
+                // An identity or connectivity failure still stops this inspection.
+                try{prepare(job)}catch(e:JoblyFailure){
+                    if(snapshot.size==1)throw e
+                    when(e.status){
+                        404->outcome(job,"UNAVAILABLE")
+                        410->outcome(job,"CLOSED")
+                        else->throw e
+                    }
+                }
+            }
+            valid()
+            items=checked
             val pending=checked.filter{it.canSend}
             if(pending.map{it.data.field("version") to it.data.field("file")}.distinct().size>1){
                 error="STALE";return
@@ -93,13 +114,13 @@ internal fun DeskLanguage.applyLabel(code:String)=when(code){
                 valid()
                 check(reply.opt("ok")==true && reply.getInt("selectedCount")==pending.size && reply.getInt("weeklyRemaining")>=pending.size)
             }
-            items=checked;count=pending.size
+            count=pending.size
         }catch(e:Exception){error=failure(e)}finally{busy=false}
     }
-    LaunchedEffect(Unit){inspect()}
+    LaunchedEffect(session,session.owner,ticket){inspect()}
     val ready=items.filter{it.canSend}
     fun submit(){
-        if(busy || ready.isEmpty())return
+        if(busy || ready.isEmpty() || error.isNotEmpty())return
         busy=true;tried=true;error=""
         scope.launch{
             try{
@@ -118,7 +139,7 @@ internal fun DeskLanguage.applyLabel(code:String)=when(code){
                                 valid()
                                 val reply=session.internalOffer(j.id,"apply",fresh.data,count)
                                 valid()
-                                if(reply.field("state")=="RECEIVED")Submission(j,reply,true)
+                                if(reply.field("state")=="RECEIVED")Submission(j,reply,reply.opt("replayed")!=true)
                                 else if(reply.field("state") in setOf("CLOSED","CLASSIC","STALE","EXISTING","QUOTA","CV_REQUIRED"))Submission(j,reply)
                                 else current
                             }
@@ -157,8 +178,10 @@ internal fun DeskLanguage.applyLabel(code:String)=when(code){
                 val other=items.count{it.state in setOf("EXTERNAL","CLASSIC","CV_REQUIRED")}
                 val skipped=items.count{it.state=="NOT_SENT"}
                 val existing=items.count{it.state=="EXISTING"}
-                val failures=items.size-n-old-other-skipped-existing
+                val unconfirmed=items.count{it.canSend}
+                val failures=items.size-n-old-other-skipped-existing-unconfirmed
                 val extra=buildString{
+                    if(unconfirmed>0)append(t.talentText(" · à vérifier $unconfirmed"," · unconfirmed $unconfirmed"," · غير مؤكد $unconfirmed"))
                     if(existing>0)append(t.talentText(" · dossiers existants $existing"," · existing files $existing"," · ملفات موجودة $existing"))
                     if(skipped>0)append(t.talentText(" · non tentées $skipped"," · unattempted $skipped"," · لم تُحاول $skipped"))
                 }

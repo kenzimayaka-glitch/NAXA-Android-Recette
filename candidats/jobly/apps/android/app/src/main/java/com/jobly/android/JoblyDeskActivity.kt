@@ -744,6 +744,8 @@ private fun entryTitle(tab:Desk,r:JSONObject):String=when(tab){
                 if(talent){
                     val heading=if(page==Desk.JOBS)offerHeadline(r,r).ifBlank{t.talentName(page)} else title
                     TalentResultRow(page,r,heading,if(page==Desk.JOBS)offerText(secondary) else secondary,t){notice="";selected=r}
+                }else if(page==Desk.INBOX && session.role=="recruiter"){
+                    IncomingApplication(r,t,title){notice="";selected=r}
                 }else if(page==Desk.OFFERS){
                     RecruiterOpening(r,t,secondary){notice="";selected=r}
                 }else{
@@ -869,6 +871,35 @@ internal fun statusLabel(code:String,t:DeskLanguage)=when(code.uppercase(java.ut
     "REJECTED"->t.talentText("Refusée","Declined","مرفوض")
     "ACCEPTED"->t("Acceptée","Accepted")
     else->code.replace('_',' ')
+}
+
+/** A passive inbox preview. Only the existing detail action can request a document. */
+@Composable internal fun IncomingApplication(row:JSONObject,t:DeskLanguage,name:String,select:()->Unit){
+    val job=offerText(row.field("jobTitle"))
+    val context=listOf(row.field("companyName"),row.field("location"),row.field("headline"),partnerTypeLabel(row.field("accountType"),t))
+        .map{offerText(it)}.filter{it.isNotBlank() && it!=name && it!=job}.distinct().joinToString(" · ")
+    val label=t.talentText("Consulter le dossier","Review application","مراجعة الطلب")
+    Surface(modifier=Modifier.fillMaxWidth().padding(vertical=6.dp),shape=MaterialTheme.shapes.large,
+        color=MaterialTheme.colorScheme.surface,tonalElevation=2.dp){
+        Column(Modifier.testTag("recruiter-receipt").clickable(role=Role.Button,onClickLabel=label,onClick=select)
+            .padding(16.dp),verticalArrangement=Arrangement.spacedBy(8.dp)){
+            if(job.isNotBlank())Text(job,style=MaterialTheme.typography.titleMedium,modifier=Modifier.semantics{heading()})
+            Text(name,style=MaterialTheme.typography.bodyLarge)
+            if(context.isNotBlank())Text(context,color=MaterialTheme.colorScheme.onSurfaceVariant)
+            val status=row.field("status")
+            if(status.isNotBlank())Surface(color=AlphaDesign.Sapphire,contentColor=androidx.compose.ui.graphics.Color.White,
+                    shape=MaterialTheme.shapes.small){
+                Row(verticalAlignment=Alignment.CenterVertically,modifier=Modifier.padding(horizontal=10.dp,vertical=6.dp)){
+                    Spacer(Modifier.size(8.dp).background(AlphaDesign.Canary,androidx.compose.foundation.shape.CircleShape))
+                    Text(statusLabel(status,t),Modifier.padding(start=8.dp),style=MaterialTheme.typography.labelLarge)
+                }
+            }
+            ApplicationStamp(row,t)
+            if(recruiterAttachment(row)!=null)Text(t.talentText("CV disponible · PDF","CV available · PDF","السيرة الذاتية متاحة · PDF"),
+                modifier=Modifier.testTag("recruiter-document"),style=MaterialTheme.typography.labelMedium)
+            Text(label,style=MaterialTheme.typography.labelLarge,color=MaterialTheme.colorScheme.primary)
+        }
+    }
 }
 
 @Composable internal fun RecruiterOpening(row:JSONObject,t:DeskLanguage,secondary:String,select:()->Unit){
