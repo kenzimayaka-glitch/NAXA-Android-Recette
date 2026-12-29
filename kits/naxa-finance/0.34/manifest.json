@@ -349,5 +349,75 @@
     "registryBlob": "f2ef8338f9f5388d43ca47f5000cda8408551e45",
     "releaseBlob": "0744dd84a948831edd2cc5a28139b6dcbab70b84",
     "recipient": null
+  },
+  "admissionReview": {
+    "decision": "HOLD",
+    "ruleRevision": "3aabc92e17f161addb741d380876a590e257f0f0",
+    "rulePath": "prompts-maitres/refonte-20261228/REGLES_ADMISSION_SIGNATURE_ANDROID_20261229.md",
+    "ruleBlob": "886d63a1e998a6e6c96c823eda99adfab5b802c5",
+    "resultsRevision": "5abda5a503b24603cf2a10670d1224143bb9f4fa",
+    "registerPath": "docs/apps/naxa-finance/recensement/REGISTRE_ADMISSION_034.tsv",
+    "matrixPath": "docs/apps/naxa-finance/recensement/ECARTS_UI_034_S.tsv",
+    "reportPath": "docs/apps/naxa-finance/recensement/QUALIFICATION_UI_034_S.md",
+    "tracePath": "docs/apps/naxa-finance/recensement/TRACES_JOBLY_034_S.tsv",
+    "runs": [
+      {
+        "lot": "S1",
+        "run": 52511338268,
+        "job": 162457599606,
+        "status": "failure",
+        "source": "65c20dbadad4e3a706756fe760e4c0bcdae0c7f5",
+        "androidPasses": 0
+      },
+      {
+        "lot": "S2",
+        "run": 52512102468,
+        "job": 162460154732,
+        "status": "success",
+        "source": "65c20dbadad4e3a706756fe760e4c0bcdae0c7f5",
+        "androidPasses": 8
+      },
+      {
+        "lot": "S3",
+        "run": 52512450199,
+        "job": 162461332293,
+        "status": "failure",
+        "source": "65c20dbadad4e3a706756fe760e4c0bcdae0c7f5",
+        "androidPasses": 0
+      },
+      {
+        "lot": "S4",
+        "run": 52512741424,
+        "job": 162462330052,
+        "status": "success",
+        "source": "65c20dbadad4e3a706756fe760e4c0bcdae0c7f5",
+        "androidPasses": 0
+      },
+      {
+        "lot": "S5",
+        "run": 52513407177,
+        "job": 162464516700,
+        "status": "failure",
+        "source": "65c20dbadad4e3a706756fe760e4c0bcdae0c7f5",
+        "androidPasses": 2
+      },
+      {
+        "lot": "S6",
+        "run": 52515042106,
+        "job": 162470009189,
+        "status": "success",
+        "source": "65c20dbadad4e3a706756fe760e4c0bcdae0c7f5",
+        "androidPasses": 2
+      }
+    ],
+    "gates": {
+      "M": "open",
+      "U": "open",
+      "I": "open",
+      "P": "configured-profile-verified-live-protections-unconfirmed",
+      "S": "not-started"
+    },
+    "privateKitRevision": "ba57df080ab2d3455f957fc6fb1e24adb48c930c",
+    "branchAfterCleanup": "fbb2d24f37d27bc1cd6ef1745c2514640a1a46a9"
   }
 }

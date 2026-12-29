@@ -1,5 +1,7 @@
 # NAXA Finance 0.34 · dossier privé inactif
 
+[Décision d’admission M/U/I/P/S](PASSAGE_034.md) · Non admissible au lot en l’état. La coordination du lot central prévaut sur toute mention antérieure de créneau individuel.
+
 [Admission de la Release configurée](ADMISSION_034.md) · [Contrôle S4](https://github.com/kenzimayaka-glitch/NAXA/actions/runs/52512741424) · [Texte inactif](finance-qualification-officielle.yml.txt)
 
 La source est gelée. Le contrôle R7 sans profil est conservé pour l’historique. La nouvelle référence technique de préqualification est S4 avec le profil mobile historique. Elle n’autorise aucune signature ou diffusion.
