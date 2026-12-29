@@ -36,13 +36,30 @@
   "approval": {
     "status": "NOT_ACTIVATED",
     "path": ".github/workflows/finance-qualification-officielle.yml",
-    "candidateTextSha256": "12ecafe1c2683d0f318cd935f81e5ea81ec7e0315cb2f694ae00d57e800a6766",
+    "candidateTextSha256": "be5be84e078b3502e7f6f5581ad0dd65da05e256e13b41fbf1efa40d445522d1",
     "officialTemplateBlob": "a93d128aeb47f65abdfd1092b6e6c245032e3cc5",
     "sourceRegistry": "f3a439b35de2ea609c04ed3a4feaf70b77cc000f",
     "releaseScript": "2eb3c9f9b849d22c51f351501875592a45fe286f",
     "transferSha256": "466a55f9d558bf49e63821f61ace7bd3942d7727d0da04a718a4186d535a5fa0",
     "baseJobly": "b7bdfe55ed82aad7d5a1c9738dc272732bb1a39d",
-    "validationEnvelopeSha256": "100869f10885ab5c12eb0bfca531309522f77dd590523bbc9fa7fcbfa261ba0b",
-    "transferredFiles": 496
+    "validationEnvelopeSha256": null,
+    "transferredFiles": 496,
+    "previousCandidateTextSha256": "12ecafe1c2683d0f318cd935f81e5ea81ec7e0315cb2f694ae00d57e800a6766",
+    "previousValidationEnvelopeSha256": "100869f10885ab5c12eb0bfca531309522f77dd590523bbc9fa7fcbfa261ba0b"
+  },
+  "deliveryProbe": {
+    "recipientSha256": "3be488f2843f8a293922a45a9fda3fb1c81a3884934f595d35284ce324e875ef",
+    "fromUTC": "2026-12-29T02:34:50Z",
+    "untilUTC": "2026-12-31T02:34:50Z",
+    "run": 52434369759,
+    "job": 162201606206,
+    "artifact": 18107607710,
+    "zipSha256": "e6b756bbe3e0f935660337ef8393d8c049f657e2f2c82ef6e1724e953f1d4d3c",
+    "file": "finance-031-check.cms",
+    "envelopeSha256": "42b86d4cbdc1abb85ca383b551f96832c6c898268145d4ba853db7e13299ae0c",
+    "bytes": 715,
+    "algorithm": "CMS DER, AES-256-GCM, RSA 3072",
+    "plainSha256": "651cf1eca49633b5f496a0786e5e7b3f3083607022024d8e426c4a906ce11dd4",
+    "verifiedByRecipient": false
   }
 }
