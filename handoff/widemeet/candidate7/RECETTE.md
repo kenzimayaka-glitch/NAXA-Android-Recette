@@ -1,0 +1,7 @@
+# WideMeet 0.1.6 code 7 · HOLD
+
+Dossier de préparation inactif pour le pilote. Aucun APK commercial ici. Aucun lancement, aucune commande ADB. Seul le pilote central peut accorder le créneau. Laisser les précédents kits et le téléphone intacts.
+
+Source Audrey dedafbf847d5fb51ab1824f061a068631c65a493. Contrôler les empreintes, les trois étapes protégées et la mise à niveau depuis le code 3 sur émulateur selon SIGNATURE.md. Ne jamais utiliser le SHA du précontrôle non signé pour une installation. Les références de notifications et d’accessibilité sont historiques. Le banc LiveKit a exercé la politique Kotlin en boucle locale avec clients logiciels.
+
+Après attribution et signature, actualiser les champs nuls avec le fichier vérifié par le mainteneur. Ne remettre que ce binaire au pilote pour le contrôle de paquet hors téléphone. Sur Honor BND-L21 API 26 uniquement sous verrou du pilote, vérifier package et certificat existant avant toute mise à niveau, exclure toute régression de version et ne jamais désinstaller ou effacer. Vérifier sur données synthétiques le lancement à deux marques, la lecture RTL et le Retour, les barres et le clavier, le comportement avec TalkBack et mouvement réduit, la perte de réseau et le retour sans republication ni réouverture du partage, puis le refus après révocation si un service isolé est autorisé. Aucun accès aux données réelles, paiement, SMS, enregistrement ou envoi externe. Distinguer les contrôles non réalisés du journal des résultats.

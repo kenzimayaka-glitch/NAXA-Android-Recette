@@ -1,0 +1,113 @@
+{
+  "status": "HOLD",
+  "automatic_dispatch": false,
+  "source_repository": "audreymendomo23-netizen/FAMILLE-NAXA",
+  "branch": "qa/widemeet-native-collaboration-20261221",
+  "source_commit": "dedafbf847d5fb51ab1824f061a068631c65a493",
+  "input_count": 128,
+  "input_map_sha256": "8614076aaa7e688576ebe3da48426e63c3f8e9a9709ce5ee2f36d0d4fb5acbf7",
+  "input_map_file": "sources.json",
+  "build": {
+    "package": "cm.naxa.widemeet",
+    "version_name": "0.1.6",
+    "version_code": 7,
+    "minimum_sdk": 26,
+    "target_sdk": 35,
+    "required_abis": [
+      "arm64-v8a",
+      "armeabi-v7a"
+    ],
+    "debuggable": false,
+    "test_only": false,
+    "gradle_flags": [
+      "-PWM_MEDIA_ENABLED=true",
+      "-PWM_CONNECT_ENABLED=true",
+      "-PWM_PUSH_ENABLED=true",
+      "-PWM_MAIL_ENABLED=true",
+      "-PWM_CHAT_MEDIA_ENABLED=true",
+      "-PWM_SUPPORT_RECOVERY_ENABLED=true",
+      "-PWM_RECOVERY_ENABLED=true",
+      "-PWM_REPORTS_ENABLED=true",
+      "-PWM_EXTERNAL_ENABLED=true",
+      "-PWM_NOTICES_ENABLED=true",
+      "-PWM_PRESENCE_ENABLED=true",
+      "-PWM_RECORDING_STORAGE_ENABLED=true",
+      "-PWM_SERIES_ENABLED=true",
+      "-PWM_MINUTES_ENABLED=true"
+    ],
+    "preflight": {
+      "type": "LAB_UNSIGNED_DESTROYED",
+      "run_id": 52415366992,
+      "job_id": 162137428654,
+      "commit": "7ccff84f71dd7131df5444d4f7c79f381244c233",
+      "apk_bytes": 57884194,
+      "unsigned_apk_sha256": "ab0ae4b4c355249ccc741194925ccc8b70a90d99534e074910f52f53c3a27577"
+    }
+  },
+  "protected_build": {
+    "repository": "kenzimayaka-glitch/NAXA",
+    "ref": "refs/heads/main",
+    "environment": "production",
+    "event": "push",
+    "template": {
+      "primary": "065000a25f151a03edee25ae872abe114655eba6",
+      "workflow": ".github/workflows/audrey-famille-widemeet-prod2.yml",
+      "sha256": "e7145fc611f9c583e8dd6b5885c9d63cbc5f3a2052e107b387bab32796f2b980",
+      "commonSha256": "cfa776a67200c37ccc97867241888a1590818b32f8db5ca52f85ed6d5f8b6c9d"
+    },
+    "require_same_run": true,
+    "steps": [
+      "build",
+      "sign",
+      "install"
+    ],
+    "active": false,
+    "one_time_transport_digest": null,
+    "approved_workflow_sha": null,
+    "run_id": null,
+    "review": {
+      "workflow": ".github/workflows/audrey-famille-widemeet-prod7.yml",
+      "commit": "8e544997df80518687dba30ddd285c3d0b494124",
+      "workflow_sha256": "203dfa6e5e753bb00b57c91997758f4529462d5de5bf5617b998e12b13ecac52",
+      "static_run_id": 52416936282,
+      "static_job_id": 162142818942,
+      "candidate_provenance_sha256": "de656c068ce50715416afb44f7e2fd786779dc436d3d806cb0a8617a15257106",
+      "public_transport_metadata_installed": false,
+      "delivery_helper_sha256": "57767da7767b53438173cddc873a58b3350753e8c3dbf668a7427caabbd9d42a"
+    },
+    "reference_only_code4": "2c696a5d98f6175f495241795ca9593de587cee0",
+    "candidate_provenance_sha256": "de656c068ce50715416afb44f7e2fd786779dc436d3d806cb0a8617a15257106",
+    "reference_only_code5": "200a1482ed632258508aaa8b9bdb27179b951c00",
+    "reference_only_code6": "c37cc97ffbe3400293bc171945ae51b3e7e3c91d"
+  },
+  "verification": {
+    "previous_version_code": 3,
+    "previous_apk_sha256": "9c1cff64e49cdf4ec03751530839eb858076f847f5886178a514b24cf64cde7e",
+    "certificate_sha256": "cbdb4125a4d212c9395358eb0254c3692a7fac415b1e261bd5198d62072bd90c",
+    "file_check_sha256": "dc33808f54deb57729c61388f13e72f39e1fd177c9b47771b994a0841dd6cfb3",
+    "signed_apk_sha256": null,
+    "signed_apk_bytes": null,
+    "updated_in_place": false,
+    "release_approved": false,
+    "auth_job": 162137428654,
+    "auth_source": "dedafbf847d5fb51ab1824f061a068631c65a493",
+    "notification_job": 162089419823,
+    "accessibility_job": 162091319049,
+    "accessibility_lab": "01ac6f24b72eb9d3001158fcf601878700336153",
+    "historical_only_code6": [
+      "notification_job",
+      "accessibility_job",
+      "accessibility_lab"
+    ],
+    "automatic_reentry_job": 162131631557,
+    "automatic_reentry_source": "6d24ca8339c7323b1bf99454e72684732d86c4db",
+    "policy_unit_job": 162137428654,
+    "ui_unit_run": 52415366992,
+    "ui_cases_per_api": 3,
+    "ui_apis": [
+      26,
+      35
+    ],
+    "policy_tests": 7
+  }
+}
