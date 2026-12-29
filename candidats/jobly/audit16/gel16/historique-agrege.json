@@ -1,0 +1,780 @@
+{
+  "time": [
+    {
+      "observed": "2026-12-29 10:11:10.04122+00",
+      "all_types": 7481,
+      "recent_recruiter": 0
+    }
+  ],
+  "funnel": [
+    {
+      "scope": "CM",
+      "raw": 489,
+      "ids": 489,
+      "distinct_tech": 489,
+      "urls": 465,
+      "active": 105,
+      "inactive": 384,
+      "deadline": 0,
+      "estimate_old": 14,
+      "source_old": 80,
+      "other": 0,
+      "visible": 11,
+      "visible_tech": 11,
+      "visible_urls": 11,
+      "countries": 1,
+      "normalized": 11,
+      "ready": 5,
+      "dated": 11,
+      "real30": 0,
+      "created30": 0,
+      "inactive_window": 1,
+      "inactive_source": 1,
+      "last_created": "2026-11-05 12:19:42.215+00",
+      "last_source": "2026-11-04 00:00:00+00"
+    },
+    {
+      "scope": "no_cc",
+      "raw": 91,
+      "ids": 91,
+      "distinct_tech": 91,
+      "urls": 91,
+      "active": 14,
+      "inactive": 77,
+      "deadline": 0,
+      "estimate_old": 0,
+      "source_old": 1,
+      "other": 0,
+      "visible": 13,
+      "visible_tech": 13,
+      "visible_urls": 13,
+      "countries": 0,
+      "normalized": 13,
+      "ready": 13,
+      "dated": 13,
+      "real30": 13,
+      "created30": 13,
+      "inactive_window": 0,
+      "inactive_source": 0,
+      "last_created": "2026-12-23 12:15:23.774173+00",
+      "last_source": "2026-12-23 11:00:06+00"
+    },
+    {
+      "scope": "other",
+      "raw": 6847,
+      "ids": 6847,
+      "distinct_tech": 6847,
+      "urls": 6841,
+      "active": 1310,
+      "inactive": 5537,
+      "deadline": 33,
+      "estimate_old": 415,
+      "source_old": 149,
+      "other": 0,
+      "visible": 713,
+      "visible_tech": 713,
+      "visible_urls": 713,
+      "countries": 17,
+      "normalized": 713,
+      "ready": 38,
+      "dated": 713,
+      "real30": 353,
+      "created30": 352,
+      "inactive_window": 6,
+      "inactive_source": 6,
+      "last_created": "2026-12-28 22:29:00.371+00",
+      "last_source": "2026-12-28 22:28:07.667+00"
+    },
+    {
+      "scope": "all",
+      "raw": 7427,
+      "ids": 7427,
+      "distinct_tech": 7427,
+      "urls": 7383,
+      "active": 1429,
+      "inactive": 5998,
+      "deadline": 33,
+      "estimate_old": 429,
+      "source_old": 230,
+      "other": 0,
+      "visible": 737,
+      "visible_tech": 737,
+      "visible_urls": 737,
+      "countries": 18,
+      "normalized": 737,
+      "ready": 56,
+      "dated": 737,
+      "real30": 366,
+      "created30": 365,
+      "inactive_window": 7,
+      "inactive_source": 7,
+      "last_created": "2026-12-28 22:29:00.371+00",
+      "last_source": "2026-12-28 22:28:07.667+00"
+    }
+  ],
+  "cm": [
+    {
+      "src": "emplois_cameroun",
+      "n": 219,
+      "urls": 211,
+      "active": 86,
+      "visible": 9,
+      "ready": 5,
+      "review": 1,
+      "dated": 180,
+      "lastpub": "2026-11-04 00:00:00+00",
+      "lastseen": "2026-12-04 18:00:35.307+00"
+    },
+    {
+      "src": "jobincamer",
+      "n": 139,
+      "urls": 136,
+      "active": 13,
+      "visible": 0,
+      "ready": 0,
+      "review": 0,
+      "dated": 0,
+      "lastpub": null,
+      "lastseen": "2026-12-04 18:00:35.307+00"
+    },
+    {
+      "src": "jobinfocamer",
+      "n": 82,
+      "urls": 72,
+      "active": 5,
+      "visible": 1,
+      "ready": 0,
+      "review": 0,
+      "dated": 18,
+      "lastpub": "2026-11-02 00:00:00+00",
+      "lastseen": "2026-11-05 12:19:42.215+00"
+    },
+    {
+      "src": "fne",
+      "n": 21,
+      "urls": 21,
+      "active": 0,
+      "visible": 0,
+      "ready": 0,
+      "review": 0,
+      "dated": 0,
+      "lastpub": null,
+      "lastseen": "2026-09-26 12:17:13.045+00"
+    },
+    {
+      "src": "infosconcourseducation",
+      "n": 15,
+      "urls": 12,
+      "active": 0,
+      "visible": 0,
+      "ready": 0,
+      "review": 0,
+      "dated": 0,
+      "lastpub": null,
+      "lastseen": "2026-12-04 18:00:35.307+00"
+    },
+    {
+      "src": "non_classe",
+      "n": 10,
+      "urls": 10,
+      "active": 0,
+      "visible": 0,
+      "ready": 0,
+      "review": 0,
+      "dated": 0,
+      "lastpub": null,
+      "lastseen": "2026-09-15 19:11:14.153855+00"
+    },
+    {
+      "src": "unjobs",
+      "n": 1,
+      "urls": 1,
+      "active": 0,
+      "visible": 0,
+      "ready": 0,
+      "review": 0,
+      "dated": 0,
+      "lastpub": null,
+      "lastseen": "2026-11-05 13:43:37.623+00"
+    },
+    {
+      "src": "minajobs_rss",
+      "n": 1,
+      "urls": 1,
+      "active": 0,
+      "visible": 0,
+      "ready": 0,
+      "review": 0,
+      "dated": 0,
+      "lastpub": null,
+      "lastseen": "2026-11-05 13:44:49.768+00"
+    },
+    {
+      "src": "africarrieres",
+      "n": 1,
+      "urls": 1,
+      "active": 1,
+      "visible": 1,
+      "ready": 0,
+      "review": 0,
+      "dated": 1,
+      "lastpub": "2026-10-30 16:40:14+00",
+      "lastseen": "2026-11-05 13:36:02.788+00"
+    }
+  ],
+  "period": [
+    {
+      "m": null,
+      "n": 290,
+      "urls": 280,
+      "ids": 290,
+      "active_now": 14,
+      "visible_now": 0
+    },
+    {
+      "m": "2026-11-01 00:00:00+00",
+      "n": 10,
+      "urls": 10,
+      "ids": 10,
+      "active_now": 7,
+      "visible_now": 7
+    },
+    {
+      "m": "2026-10-01 00:00:00+00",
+      "n": 123,
+      "urls": 123,
+      "ids": 123,
+      "active_now": 56,
+      "visible_now": 4
+    },
+    {
+      "m": "2026-09-01 00:00:00+00",
+      "n": 66,
+      "urls": 66,
+      "ids": 66,
+      "active_now": 28,
+      "visible_now": 0
+    }
+  ],
+  "backup": [
+    {
+      "total": 28,
+      "then_active": 4,
+      "urls": 28,
+      "retained": 28,
+      "current_cm": 28,
+      "was_active_current_cm": 4,
+      "visible": 0,
+      "visible_cm": 0,
+      "missing": 0,
+      "missing_url_matched": 0,
+      "last_record": "2026-09-23 18:15:47.936744+00"
+    }
+  ],
+  "p1": [
+    {
+      "action": "JobP1ApplicationReadyCorrectionBackup",
+      "n": 28,
+      "ids": 28,
+      "first": "2026-11-05 23:49:46.646556+00",
+      "last_seen": "2026-11-05 23:49:46.646556+00",
+      "missing": 0,
+      "cm": 19,
+      "inactive_cm": 0,
+      "in_window_cm": 0
+    },
+    {
+      "action": "JobP1AuditV6RemediationBackup",
+      "n": 44,
+      "ids": 44,
+      "first": "2026-11-05 23:53:25.70693+00",
+      "last_seen": "2026-11-05 23:56:05.751084+00",
+      "missing": 0,
+      "cm": 15,
+      "inactive_cm": 7,
+      "in_window_cm": 0
+    },
+    {
+      "action": "JobP1AuditV7RemediationBackup",
+      "n": 1,
+      "ids": 1,
+      "first": "2026-11-06 00:03:10.091374+00",
+      "last_seen": "2026-11-06 00:03:10.091374+00",
+      "missing": 0,
+      "cm": 0,
+      "inactive_cm": 0,
+      "in_window_cm": 0
+    },
+    {
+      "action": "JobP1DeadlinePrecisionBackup",
+      "n": 48,
+      "ids": 48,
+      "first": "2026-11-06 00:09:40.884206+00",
+      "last_seen": "2026-11-06 00:09:40.884206+00",
+      "missing": 0,
+      "cm": 0,
+      "inactive_cm": 0,
+      "in_window_cm": 0
+    },
+    {
+      "action": "JobP1QualityCorrectionsBackup",
+      "n": 3891,
+      "ids": 3891,
+      "first": "2026-11-05 13:45:57.976641+00",
+      "last_seen": "2026-11-05 16:53:02.947835+00",
+      "missing": 0,
+      "cm": 307,
+      "inactive_cm": 264,
+      "in_window_cm": 0
+    },
+    {
+      "action": "JobP1QualityEvidenceBackup",
+      "n": 87,
+      "ids": 87,
+      "first": "2026-11-05 17:14:00.360543+00",
+      "last_seen": "2026-11-05 17:38:29.479058+00",
+      "missing": 0,
+      "cm": 51,
+      "inactive_cm": 26,
+      "in_window_cm": 1
+    },
+    {
+      "action": "JobP1QualityLiveIngestionBackup",
+      "n": 252,
+      "ids": 252,
+      "first": "2026-11-05 23:41:43.768869+00",
+      "last_seen": "2026-11-05 23:41:43.768869+00",
+      "missing": 0,
+      "cm": 2,
+      "inactive_cm": 2,
+      "in_window_cm": 0
+    },
+    {
+      "action": "JobP1QualityStatusBackup",
+      "n": 1201,
+      "ids": 1201,
+      "first": "2026-11-05 16:56:53.001745+00",
+      "last_seen": "2026-11-05 16:56:53.001745+00",
+      "missing": 0,
+      "cm": 14,
+      "inactive_cm": 6,
+      "in_window_cm": 1
+    },
+    {
+      "action": "JobP1SourceGoneBackup",
+      "n": 61,
+      "ids": 61,
+      "first": "2026-11-05 17:00:06.694286+00",
+      "last_seen": "2026-11-06 00:03:18.813029+00",
+      "missing": 0,
+      "cm": 0,
+      "inactive_cm": 0,
+      "in_window_cm": 0
+    }
+  ],
+  "src": [
+    {
+      "country": "CM",
+      "active": true,
+      "discoverystatus": "READY",
+      "adapterkey": "FNE_HTML",
+      "total": 1,
+      "queued": null,
+      "executed": null,
+      "success": null
+    },
+    {
+      "country": "CM",
+      "active": true,
+      "discoverystatus": "READY",
+      "adapterkey": "RSS_GENERIC",
+      "total": 1,
+      "queued": null,
+      "executed": null,
+      "success": null
+    },
+    {
+      "country": "CM",
+      "active": true,
+      "discoverystatus": "READY",
+      "adapterkey": "UN_CAMEROON_HTML",
+      "total": 1,
+      "queued": null,
+      "executed": null,
+      "success": null
+    }
+  ],
+  "dis": [
+    {
+      "n": 0,
+      "last": null,
+      "week": 0
+    }
+  ],
+  "cap": [
+    {
+      "status": "PROCESSED",
+      "n": 17,
+      "exhausted": 0,
+      "sources": 4,
+      "last": "2026-12-28 22:28:31.692+00"
+    },
+    {
+      "status": "QUARANTINED",
+      "n": 270,
+      "exhausted": 270,
+      "sources": 9,
+      "last": "2026-12-28 06:32:22.936+00"
+    }
+  ],
+  "pipe": [
+    {
+      "status": "READY",
+      "n": 162,
+      "last": "2026-12-28 22:29:00.371+00"
+    }
+  ],
+  "cron": [
+    {
+      "schedule": "15 */6 * * *",
+      "active": true,
+      "week": 28,
+      "last": "2026-12-29 06:15:00.254951+00",
+      "last_cron_success": "2026-12-29 06:15:00.254951+00"
+    }
+  ],
+  "pilot": [
+    {
+      "state": "READY",
+      "n": 1,
+      "until_at": "2026-12-29 20:03:10.615+00"
+    }
+  ],
+  "former": [
+    {
+      "was_active": true,
+      "n": 307,
+      "urls": 307,
+      "active_now": 43,
+      "visible_now": 0,
+      "cm_then": 307,
+      "emploi_then": 307
+    }
+  ],
+  "cadence": [
+    {
+      "src": "emplois_cameroun",
+      "sep": 57,
+      "oct": 114,
+      "nov": 9,
+      "last30": 0,
+      "dated": 180
+    },
+    {
+      "src": "jobinfocamer",
+      "sep": 9,
+      "oct": 8,
+      "nov": 1,
+      "last30": 0,
+      "dated": 18
+    },
+    {
+      "src": "africarrieres",
+      "sep": 0,
+      "oct": 1,
+      "nov": 0,
+      "last30": 0,
+      "dated": 1
+    },
+    {
+      "src": "jobincamer",
+      "sep": 0,
+      "oct": 0,
+      "nov": 0,
+      "last30": 0,
+      "dated": 0
+    },
+    {
+      "src": "minajobs_rss",
+      "sep": 0,
+      "oct": 0,
+      "nov": 0,
+      "last30": 0,
+      "dated": 0
+    },
+    {
+      "src": "non_classe",
+      "sep": 0,
+      "oct": 0,
+      "nov": 0,
+      "last30": 0,
+      "dated": 0
+    },
+    {
+      "src": "unjobs",
+      "sep": 0,
+      "oct": 0,
+      "nov": 0,
+      "last30": 0,
+      "dated": 0
+    },
+    {
+      "src": "fne",
+      "sep": 0,
+      "oct": 0,
+      "nov": 0,
+      "last30": 0,
+      "dated": 0
+    },
+    {
+      "src": "infosconcourseducation",
+      "sep": 0,
+      "oct": 0,
+      "nov": 0,
+      "last30": 0,
+      "dated": 0
+    }
+  ],
+  "dupes": [
+    {
+      "repeated": 24,
+      "current_conflicts": 5,
+      "changed_hash": 3,
+      "extra": "24"
+    }
+  ],
+  "why": [
+    {
+      "reasons": "{STALE_ESTIMATED_PUBLICATION}",
+      "n": 156,
+      "active_now": 0,
+      "still_in_window": 0
+    },
+    {
+      "reasons": "{EXPIRED_DEADLINE}",
+      "n": 80,
+      "active_now": 0,
+      "still_in_window": 0
+    },
+    {
+      "reasons": "{APPLICATION_CONTACT_RECOVERED_P1}",
+      "n": 51,
+      "active_now": 43,
+      "still_in_window": 0
+    },
+    {
+      "reasons": "{EXPIRED_DEADLINE,STALE_ESTIMATED_PUBLICATION}",
+      "n": 10,
+      "active_now": 0,
+      "still_in_window": 0
+    },
+    {
+      "reasons": "{NON_JOB_PAGE}",
+      "n": 9,
+      "active_now": 0,
+      "still_in_window": 0
+    },
+    {
+      "reasons": "{DUPLICATE_CANONICAL_SOURCE_URL}",
+      "n": 1,
+      "active_now": 0,
+      "still_in_window": 0
+    }
+  ],
+  "pending": [
+    {
+      "reasons": "{NON_INDIVIDUAL_LISTING_PAGE}",
+      "qualityStatus": "ok",
+      "pub": "2026-11-04 00:00:00+00",
+      "ends": null,
+      "n": 1,
+      "collision": false
+    }
+  ],
+  "p1sources": [
+    {
+      "src": "emplois_cameroun",
+      "n": 137,
+      "active_now": 43,
+      "urls_then": 137,
+      "dated_now": 128,
+      "source_old": 44,
+      "deadline": 87,
+      "estimate_old": 6
+    },
+    {
+      "src": "jobincamer",
+      "n": 81,
+      "active_now": 0,
+      "urls_then": 81,
+      "dated_now": 0,
+      "source_old": 0,
+      "deadline": 7,
+      "estimate_old": 74
+    },
+    {
+      "src": "jobinfocamer",
+      "n": 49,
+      "active_now": 0,
+      "urls_then": 49,
+      "dated_now": 12,
+      "source_old": 8,
+      "deadline": 4,
+      "estimate_old": 37
+    },
+    {
+      "src": "fne",
+      "n": 21,
+      "active_now": 0,
+      "urls_then": 21,
+      "dated_now": 0,
+      "source_old": 0,
+      "deadline": 0,
+      "estimate_old": 21
+    },
+    {
+      "src": "nc",
+      "n": 10,
+      "active_now": 0,
+      "urls_then": 10,
+      "dated_now": 0,
+      "source_old": 0,
+      "deadline": 0,
+      "estimate_old": 10
+    },
+    {
+      "src": "infosconcourseducation",
+      "n": 8,
+      "active_now": 0,
+      "urls_then": 8,
+      "dated_now": 0,
+      "source_old": 0,
+      "deadline": 0,
+      "estimate_old": 8
+    },
+    {
+      "src": "unjobs",
+      "n": 1,
+      "active_now": 0,
+      "urls_then": 1,
+      "dated_now": 0,
+      "source_old": 0,
+      "deadline": 0,
+      "estimate_old": 1
+    }
+  ],
+  "quality": [
+    {
+      "qualityStatus": "needs_review",
+      "n": 38,
+      "active": 0,
+      "fresh": 0,
+      "inactive_deadline": 6,
+      "inactive_estimate": 24,
+      "inactive_source": 8,
+      "review": 0
+    },
+    {
+      "qualityStatus": "ok",
+      "n": 451,
+      "active": 105,
+      "fresh": 11,
+      "inactive_deadline": 116,
+      "inactive_estimate": 228,
+      "inactive_source": 1,
+      "review": 1
+    }
+  ],
+  "capCM": [
+    {
+      "source": "africarrieres",
+      "status": "PROCESSED",
+      "n": 488,
+      "last": "2026-11-01 23:05:41.479+00",
+      "last30": 0
+    },
+    {
+      "source": "emplois_cameroun",
+      "status": "PROCESSED",
+      "n": 123,
+      "last": "2026-11-04 06:48:46.417+00",
+      "last30": 0
+    },
+    {
+      "source": "jobincamer",
+      "status": "PROCESSED",
+      "n": 23,
+      "last": "2026-11-04 06:48:46.417+00",
+      "last30": 0
+    },
+    {
+      "source": "jobinfocamer",
+      "status": "PROCESSED",
+      "n": 16,
+      "last": "2026-11-04 06:48:46.417+00",
+      "last30": 0
+    },
+    {
+      "source": "infosconcourseducation",
+      "status": "PROCESSED",
+      "n": 3,
+      "last": "2026-11-04 06:48:46.417+00",
+      "last30": 0
+    },
+    {
+      "source": "emplois_cameroun",
+      "status": "QUARANTINED",
+      "n": 2,
+      "last": "2026-10-19 14:25:08.225+00",
+      "last30": 0
+    },
+    {
+      "source": "unjobs",
+      "status": "PROCESSED",
+      "n": 1,
+      "last": "2026-11-03 01:25:21.474+00",
+      "last30": 0
+    },
+    {
+      "source": "minajobs_rss",
+      "status": "PROCESSED",
+      "n": 1,
+      "last": "2026-11-04 06:48:46.417+00",
+      "last30": 0
+    }
+  ],
+  "limit": [
+    {
+      "n": 600,
+      "cm": 0,
+      "cm_fresh": 0,
+      "all_fresh": 557,
+      "boundary": "2026-11-05 12:20:30.434+00",
+      "last_cm": "2026-11-05 12:19:42.215+00"
+    }
+  ],
+  "remote": [
+    {
+      "mode": "YES",
+      "n": 1,
+      "visible": 0,
+      "dated": 0
+    },
+    {
+      "mode": "NO",
+      "n": 488,
+      "visible": 11,
+      "dated": 199
+    }
+  ],
+  "cmdup": [
+    {
+      "hashed": 419,
+      "hashes": 418,
+      "visible_hashes": 0,
+      "companies": 5,
+      "with_company": 6,
+      "possible_groups": 11
+    }
+  ]
+}

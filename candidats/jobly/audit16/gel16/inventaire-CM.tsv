@@ -1,0 +1,71 @@
+Catégorie	Piste	Signal	Preuve documentaire publique	Portée établie ou à confirmer	Clé historique CM	Septembre 2026	Octobre 2026	Novembre 2026	30 derniers jours	Import autorisé par cette revue	Point de contrôle
+Portails	Emplois Cameroun	CM	https://emploiscameroun.com/offres/3-derniers-jours/	Orientation vers site tiers	emplois_cameroun	57	114	9	0	NON	Priorité 1. Négocier sortie différentielle, identifiant stable, première publication et retrait
+Portails	JobInfoCamer	CM	https://jobinfocamer.com/terms-of-use	Orientation vers site tiers	jobinfocamer	9	8	1	0	NON	Priorité 2. Vérifier licence bilatérale et lien canonique
+Portails	Job in Cameroun	CM	https://www.jobincamer.com/page/our-services	Orientation vers site tiers	jobincamer	0	0	0	0	NON	139 lignes sans date source. Exiger dates d’origine et d’arrêt
+Portails	Africarrières	HIST	https://africarrieres.com/index.php/cameroon/fr/guide/pratique/finding-jobs	Orientation vers site tiers	africarrieres	0	1	0	0	NON	Trace CM en base. Guide Cameroun, site multinational
+Portails	Infos Concours Education	HIST	https://infosconcourseducation.com/mentions-legales/	Orientation vers site tiers	infosconcourseducation	0	0	0	0	NON	Restreindre aux emplois. Exclure concours et formations
+Portails	MinaJobs	HIST	https://www.minajobs.net/rss https://cm.minajobs.net/emplois	RSS à requalifier	minajobs_rss	0	0	0	0	NON	RSS ancien. Vérifier droits sur nouveau domaine et nouveau format avant tout accès
+Portails	Cameroon Desk	CM	https://www.cameroondesks.com/p/blog-page_85.html	Orientation vers site tiers	—	ND	ND	ND	ND	NON	Dépôt d’annonces. Obtenir un mandat de diffusion distinct
+Portails	JobsCameroon	CM	https://www.jobscameroon.com/fr	Orientation vers site tiers	—	ND	ND	ND	ND	NON	Mise à jour quotidienne déclarée, aucun débit garanti
+Portails	Louma Jobs	CM	https://louma-jobs.com/cameroun/conditions-utilisation/	Orientation vers site tiers	—	ND	ND	ND	ND	NON	Lire les conditions par usage. Aucun accord Jobly établi
+Portails	Kamerpower	CM	https://kamerpower.com/fr/category/emplois/amp/	Orientation vers site tiers	—	ND	ND	ND	ND	NON	Séparer bourses, admissions et emplois
+Portails	CameroonJobs	HIST	https://www.cameroonjobs.net/view-job-post.php?id=670	Orientation vers site tiers	—	ND	ND	ND	ND	NON	Exemple documentaire seulement. Confirmer l’activité et les retraits
+Portails	EmploiCmr	CM	https://www.emploicmr.com/terms	Orientation vers site tiers	—	ND	ND	ND	ND	NON	Conditions propres, ne pas fusionner avec Emploi.cm
+Portails	Emploi.cm	CM	https://www.emploi.cm/propriete-intellectuelle	Usage commercial exclu sans accord	emploi_cm	ND	ND	ND	ND	NON	Consultation privée, diffusion exclue sans accord
+Portails	Optioncarriere Cameroun	CM	https://www.optioncarriere.cm/partners/api https://www.optioncarriere.cm/partners/api/terms-and-conditions	API conditionnelle	—	ND	ND	ND	ND	NON	API partenaire Web sous conditions. Application Android hors portée prouvée
+Portails	AFEC Cameroun	CM	https://www.afecameroun.com/rubriques/liens-et-sources/rss-feed-emploi.html	RSS à requalifier	—	ND	ND	ND	ND	NON	Lien RSS CEA. Vérifier auprès du diffuseur primaire
+Public	Fonds National de l’Emploi	CM	https://fnecm.org/	Orientation vers site tiers	fne	0	0	0	0	NON	FNECONNECT. Distinguer postes et annonces, convenir d’une syndication bilingue
+Public	MINFOPRA	CM	https://www.minfopra.gov.cm/index.php/fr/143-carrieres-et-parcours-professionnels/carriere-recrutement?layout=blog	Orientation vers site tiers	—	ND	ND	ND	ND	NON	Concours et fonction publique, hors compteur par défaut
+Public	MINEFOP	CM	https://minefop.gov.cm/fr/opportunites/?type=concours	Orientation vers site tiers	—	ND	ND	ND	ND	NON	Séparer formations, concours et postes salariés
+Public	BEAC	REG	https://recrutement.beac.int/	Orientation vers site tiers	—	ND	ND	ND	ND	NON	Portail régional de recrutement. Exclure tests et affectations non précisées
+Public	COSUMAF	REG	https://cosumaf.org/emplois	Orientation vers site tiers	—	ND	ND	ND	ND	NON	Exclure stages et affectations hors CM
+Public	BDEAC	REG	https://www.bdeac.org/jcms/rh_30747/carriere	Orientation vers site tiers	—	ND	ND	ND	ND	NON	Vérifier la ville d’affectation dans la CEMAC
+Public	Haut-Commissariat britannique à Yaoundé	CM	https://www.gov.uk/world/organisations/british-high-commission-yaounde/about/recruitment https://www.gov.uk/help/terms-conditions https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/	OGL institutionnel	—	ND	ND	ND	ND	NON	OGL pour texte institutionnel couvert seulement. Aucun transfert au portail tiers
+Réseaux	CCIMA	REL	https://ccima.cm/delegations-regionales/	Relais sans flux	—	ND	ND	ND	ND	NON	Délégations régionales. Inviter les employeurs à mandater séparément Jobly
+Réseaux	AmCham Cameroon	REL	https://amchamcam.org/fr/about/who-we-are	Relais sans flux	—	ND	ND	ND	ND	NON	Relais d’entreprises. Aucun export d’annuaire
+Réseaux	GECAM	REL	https://legecam.cm/gecam-a-propos/	Relais sans flux	—	ND	ND	ND	ND	NON	Cadre de mandat employeurs par secteur. Ne pas extraire les membres
+Cabinets	Bassagal Consulting Africa	CM	https://www.bassagal-consulting.com/offres-emploi/	Orientation vers site tiers	—	ND	ND	ND	ND	NON	Obtenir mandat du client final et clé d’offre
+Cabinets	AfricaWork Cameroun	CM	https://www.africawork.com/fr/cabinet-recrutement/cameroun/offres-emploi	Orientation vers site tiers	—	ND	ND	ND	ND	NON	Distinguer postes et pages par métier, rapprocher les doublons Emploi.cm
+Cabinets	Michael Page Cameroun	CM	https://www.michaelpageafrica.com/fr/jobs/cameroun	Orientation vers site tiers	—	ND	ND	ND	ND	NON	Vérifier affectation locale et référence client
+Cabinets	Jely Group	REG	https://www.jely-group.com/offres-emplois	Orientation vers site tiers	—	ND	ND	ND	ND	NON	Exiger confirmation d’affectation CM
+Cabinets	AfricSearch	REG	https://africsearch.com/collaborer-avec-africsearch/	Orientation vers site tiers	—	ND	ND	ND	ND	NON	Partenariat régional sous mandat, aucun décompte par siège
+Cabinets	RMO JobCenter	REG	https://rmo-jobcenter.com/fr.html	Orientation vers site tiers	—	ND	ND	ND	ND	NON	Confirmer opération CM avant raccordement
+Employeurs	Boissons du Cameroun	CM	https://boissonsducameroun.com/carriere/les-offres-demplois/	Orientation vers site tiers	—	ND	ND	ND	ND	NON	Conserver le portail employeur comme destination de référence
+Employeurs	Orange Cameroun	CM	https://orange.jobs/fr/fr/afrique-moyen-orient/cameroun https://orange.jobs/fr/fr/mention-legal-et-cgu	Usage commercial exclu sans accord	—	ND	ND	ND	ND	NON	Réutilisation commerciale à exclure sans accord explicite
+Employeurs	CAMTEL	CM	https://career.camtel.cm/	Orientation vers site tiers	—	ND	ND	ND	ND	NON	Portail de recrutement. Vivier distinct des emplois
+Employeurs	Afriland First Bank	CM	https://career.afrilandfirstbank.com/fr	Orientation vers site tiers	—	ND	ND	ND	ND	NON	Recrutement et candidature spontanée à séparer
+Employeurs	UBA	REG	https://www.ubagroup.com/about-us/careers/	Orientation vers site tiers	—	ND	ND	ND	ND	NON	Sélection Cameroun obligatoire
+Employeurs	Société Générale Cameroun	CM	https://particuliers.societegenerale.cm/fr/nous-connaitre/nous-rejoindre/nos-offres-demploi-postulez-ligne/	Orientation vers site tiers	—	ND	ND	ND	ND	NON	Confirmer marque et rattachement du recruteur à la date de l’offre
+Employeurs	CFAO	REG	https://www.cfaogroup.com/talents/ https://cfaocareers.talent-soft.com/job/all-rss-feeds.aspx?LCID=1033	RSS à requalifier	—	ND	ND	ND	ND	NON	Talentsoft, RSS à qualifier sous mandat écrit
+Employeurs	Africa Global Logistics	REG	https://acareerbyagl.talent-soft.com/Pages/Offre/ListeRss.aspx?LCID=1033	RSS à requalifier	—	ND	ND	ND	ND	NON	Talentsoft, rubrique flux publiée. Aucun droit de réindexation déduit
+Employeurs	TotalEnergies	REG	https://careers.totalenergies.com/fr/search/grid/TOTAL%20CAMEROUN?page=4	Orientation vers site tiers	—	ND	ND	ND	ND	NON	Un résultat de recherche Cameroun ne fixe pas le pays d’emploi
+Employeurs	Dangote	REG	https://www.dangote.com/careers/	Orientation vers site tiers	—	ND	ND	ND	ND	NON	Tenir compte de la filiale et du site industriel
+Employeurs	Cimencam	CM	https://www.cimencam.com/fr/recrutements-chez-cimencam	Orientation vers site tiers	—	ND	ND	ND	ND	NON	Vérifier disponibilité des postes et modalités du groupe
+Employeurs	Nestlé Afrique centrale et de l’Ouest	REG	https://www.nestle-cwa.com/en/jobs/jobs	Orientation vers site tiers	—	ND	ND	ND	ND	NON	Filtre par lieu effectif, pas par région
+Employeurs	DHL	HIST	https://careers.dhl.com/global/en/job/DPDHGLOBALAV355111ENGLOBALEXTERNAL/HEAD-OF-AIRFREIGHT	Orientation vers site tiers	—	ND	ND	ND	ND	NON	Trace Douala sur portail employeur. Aucune présomption de poste ouvert
+Employeurs	MTN Cameroun	REL	https://www.mtn.com/country/cameroon/	Relais sans flux	—	ND	ND	ND	ND	NON	Page de présence locale. Demander seulement un flux employeur mandaté
+Universités	University of Buea	CM	https://www.ubuea.cm/index.php/about-us/job-opportunities/	Orientation vers site tiers	—	ND	ND	ND	ND	NON	Section emplois. Séparer appel à projets et recrutement du personnel
+Universités	UCAC	CM	https://ucac-icy.net/category/recrutement/	Orientation vers site tiers	—	ND	ND	ND	ND	NON	Archives recrutement. Ne pas republier les anciennes éditions
+Universités	Université de Dschang	REL	https://www.univ-dschang.org/la-direction-des-affaires-administratives-et-financieres/	Relais sans flux	—	ND	ND	ND	ND	NON	Administration et personnel. Mandat requis pour les postes
+Universités	Université de Yaoundé I	REL	https://uy1.uninet.cm/category/actualites/	Relais sans flux	—	ND	ND	ND	ND	NON	Actualités. Aucune admission ni bourse comptée
+Universités	Université de Yaoundé II	REL	https://site.univ-yaounde2.org/	Relais sans flux	—	ND	ND	ND	ND	NON	Réseau universitaire. Exclure appels étudiants
+Universités	University of Bamenda	REL	https://uniba.cm/	Relais sans flux	—	ND	ND	ND	ND	NON	Actualités institutionnelles, aucune fréquence de recrutement établie
+ONG et coopération	Nations Unies Cameroun	CM	https://cameroon.un.org/fr/jobs	Orientation vers site tiers	—	ND	ND	ND	ND	NON	Rapprocher les identifiants des agences et des agrégateurs
+ONG et coopération	UNICEF Cameroun	CM	https://www.unicef.org/cameroon/opportunities	Orientation vers site tiers	—	ND	ND	ND	ND	NON	Écarter appels d’offres et prestations hors emploi
+ONG et coopération	PNUD Cameroun	CM	https://www.undp.org/cameroon/jobs	Orientation vers site tiers	—	ND	ND	ND	ND	NON	Emplois et contrats de service à distinguer
+ONG et coopération	OMS	REG	https://www.who.int/Careers	Orientation vers site tiers	—	ND	ND	ND	ND	NON	Affectation CM obligatoire, exclure consultants non salariés
+ONG et coopération	FAO Cameroun	REL	https://www.fao.org/cameroun/en	Relais sans flux	—	ND	ND	ND	ND	NON	Bureau régional, exiger preuve sur le canal de recrutement
+ONG et coopération	PAM Cameroun	REL	https://fr.wfp.org/countries/cameroun	Relais sans flux	—	ND	ND	ND	ND	NON	Relais pays, offre locale à documenter
+ONG et coopération	HCR Cameroun	REL	https://www.unhcr.org/where-we-work/countries/cameroon	Relais sans flux	—	ND	ND	ND	ND	NON	Bureau pays. Contrôler attribution et statut
+ONG et coopération	NRC Cameroun	REL	https://www.nrc.no/countries/africa/cameroon	Relais sans flux	—	ND	ND	ND	ND	NON	Présence locale, pas de mandat d’ingestion
+ONG et coopération	GIZ Cameroun	REL	https://www.giz.de/en/fr/cameroun	Relais sans flux	—	ND	ND	ND	ND	NON	Coopération. Distinguer marchés et emplois
+ONG et coopération	Plan International	REG	https://jobs.plan-international.org/	Orientation vers site tiers	—	ND	ND	ND	ND	NON	Poste explicitement basé au Cameroun requis
+ONG et coopération	International Rescue Committee	REG	https://careers.rescue.org/fr/	Orientation vers site tiers	—	ND	ND	ND	ND	NON	Filtrer postes internationaux et nationaux
+ONG et coopération	CARE	REG	https://www.care.org/Careers/ https://www.care.org/our-work/where-we-work/cameroon/	Orientation vers site tiers	—	ND	ND	ND	ND	NON	Valider pays et lien de candidature de l’organisation
+ONG et coopération	Catholic Relief Services	REG	https://www.crs.org/about-us/careers https://www.crs.org/where-we-work/africa/cameroon	Orientation vers site tiers	—	ND	ND	ND	ND	NON	Contrôler employeur local et identifiant
+ONG et coopération	Médecins Sans Frontières	REG	https://www.msf.org/work-msf	Orientation vers site tiers	—	ND	ND	ND	ND	NON	Ne pas compter une réserve mobile comme emploi local
+ONG et coopération	World Vision	REG	https://www.wvi.org/careers	Orientation vers site tiers	—	ND	ND	ND	ND	NON	Vérifier l’entité et la zone géographique
+ONG et coopération	SNV	REG	https://www.snv.org/careers	Orientation vers site tiers	—	ND	ND	ND	ND	NON	Identifiant employeur pour rapprochement ATS
+ONG et coopération	ALIMA	REG	https://alima.ngo/en/take-action/join-our-teams/our-jobs/ https://alima.ngo/en/about-us/where-we-work/cameroon/	Orientation vers site tiers	—	ND	ND	ND	ND	NON	Lieu de mission et contrat à confirmer
+ONG et coopération	CICR	REG	https://careers.icrc.org/content/Local-Opportunities/?locale=en_GB%2F	Orientation vers site tiers	—	ND	ND	ND	ND	NON	Postes locaux, distinguer déploiement itinérant
+ONG et coopération	ReliefWeb	REG	https://apidoc.reliefweb.int/	API conditionnelle	—	ND	ND	ND	ND	NON	API sous conditions et appname. Les droits de chaque diffuseur restent distincts
