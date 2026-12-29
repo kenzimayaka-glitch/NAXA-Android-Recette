@@ -1,0 +1,565 @@
+{
+  "schema": 1,
+  "executable": false,
+  "release_authorized": false,
+  "package": "cm.naxa.grillad",
+  "candidate_sha": "2d6ed016b779b5d03e7d34b5b18ad8001139cd64",
+  "source_tree": "d6285648c0385fb66f6c373fe396e4d7cbbbf9ce",
+  "version_name": "1.0.4",
+  "version_code": 13,
+  "source_repository": "audreymendomo23-netizen/FAMILLE-NAXA",
+  "historical_ref": "refs/heads/work/grillad-foundation-20261127",
+  "historical_head": "cb85d9435aa19f8c6deaa187a69218d04396d390",
+  "private_repository_required": true,
+  "historical_source_in_branch": false,
+  "gradle_blob": "8c831ac62b1fde9d64dc0164c3ec9aa6198e4488",
+  "environment_required": "grillad-signing",
+  "audrey_execution_allowed": false,
+  "required_qualifications": {
+    ".github/workflows/grillad-android-connected.yml": {
+      "blob": "c477af18f109404d67a2684fb28d2245b2f2492e",
+      "required_commit": "2d6ed016b779b5d03e7d34b5b18ad8001139cd64",
+      "required_conclusion": "success",
+      "verified_run": null
+    },
+    ".github/workflows/grillad-android-device.yml": {
+      "blob": "3fc5afd96a463e781425bb677f12221463219a62",
+      "required_commit": "2d6ed016b779b5d03e7d34b5b18ad8001139cd64",
+      "required_conclusion": "success",
+      "verified_run": null
+    },
+    ".github/workflows/grillad-android-navigation3.yml": {
+      "blob": "829226955d91e394bfe980f0c2b6b3b312b979c8",
+      "required_commit": "2d6ed016b779b5d03e7d34b5b18ad8001139cd64",
+      "required_conclusion": "success",
+      "verified_run": null
+    },
+    ".github/workflows/grillad-firebase.yml": {
+      "blob": "5e5715c03ce0972846172ce966b896c059820078",
+      "required_commit": "2d6ed016b779b5d03e7d34b5b18ad8001139cd64",
+      "required_conclusion": "success",
+      "verified_run": null
+    },
+    ".github/workflows/grillad-foundation.yml": {
+      "blob": "3cd5150b1fbeb8b315c98eaf33ac25a1b9c726f9",
+      "required_commit": "2d6ed016b779b5d03e7d34b5b18ad8001139cd64",
+      "required_conclusion": "success",
+      "verified_run": null
+    },
+    ".github/workflows/grillad-local-real.yml": {
+      "blob": "8bade235d61c37d1193522bd1c330aad53213de6",
+      "required_commit": "2d6ed016b779b5d03e7d34b5b18ad8001139cd64",
+      "required_conclusion": "success",
+      "verified_run": null
+    },
+    ".github/workflows/grillad-naxa-replay.yml": {
+      "blob": "c62755c88d8ccba17a25d98bd2e495c48e74f69f",
+      "required_commit": "2d6ed016b779b5d03e7d34b5b18ad8001139cd64",
+      "required_conclusion": "success",
+      "verified_run": null
+    }
+  },
+  "release_workflow": {
+    "path": ".github/workflows/grillad-commercial-release.yml",
+    "blob": "de7a4eff2a25bb32c6ad4d34a3454d701028be0a",
+    "hosted_contract": null,
+    "signing_readiness": null,
+    "dispatch_permitted": false
+  },
+  "apk": null,
+  "certificate_sha256": null,
+  "apk_sha256": null,
+  "bytes": null,
+  "historical_distance": 199,
+  "scope": "grillad_composition_review",
+  "shared_signing_not_requested": true,
+  "historical_kit_version_code": 9,
+  "physical_runner_enabled": false,
+  "official_success_count": 0,
+  "private_repository_verified": false,
+  "kit_verifier": {
+    "ref": "2d6ed016b779b5d03e7d34b5b18ad8001139cd64",
+    "path": "scripts/grillad/physical-kit/verify_bundle.py",
+    "sha256": "8ebb84325c1429f52ece0a756ce67d02f3584c7e9e2bde074974acabf1f8ed1c"
+  },
+  "runner_authorized": false,
+  "source_branch": "qa/grillad-ret-360-20261229",
+  "historical_baseline": "5b55ddf03075f68ea1f810f34b70a0456aa37298",
+  "changed_source_blobs": {
+    "apps/android/grillad/build.gradle.kts": "8c831ac62b1fde9d64dc0164c3ec9aa6198e4488",
+    "apps/android/grillad/src/androidTest/java/cm/naxa/grillad/GrilladRetentionTest.kt": "df9fceadb4d53968a635d2f98a42bef53b0e920f",
+    "apps/android/grillad/src/main/java/cm/naxa/grillad/ConnectedGrillad.kt": "7c527309979dd2b57e568a0c33ca63383843f438",
+    "apps/android/grillad/src/main/java/cm/naxa/grillad/GrilladCommerceScreens.kt": "999493d9754512016903087e98d10205a67fc62d",
+    "apps/android/grillad/src/main/java/cm/naxa/grillad/GrilladDirectBasket.kt": "8bc2eb6fd5c71ce5369939b3255f1c594f0b9a1d",
+    "apps/android/grillad/src/main/java/cm/naxa/grillad/GrilladLocale.kt": "45312925bca93865654126f5d70472a164d4c45a",
+    "apps/android/grillad/src/main/java/cm/naxa/grillad/GrilladProductDetail.kt": "4655f438621e5e12e1c2fd22cba2b07337aeaf9b",
+    "apps/android/grillad/src/main/java/cm/naxa/grillad/GrilladRetention.kt": "837757a43987defbd8b280ccdbe7e4d9fecf7b8d",
+    "apps/android/grillad/src/main/java/cm/naxa/grillad/GrilladSaleComposition.kt": "f1466cccb3acd8ddfd2f4c9fe1dd5cb122ea66a8",
+    "apps/android/grillad/src/main/java/cm/naxa/grillad/GrilladTheme.kt": "381f7dfcd5e9161e2b5fe8479d038fd636f73c8f",
+    "apps/web/grillad/e2e/retention.spec.ts": "5a27ba945def49517c71891bdc365e2b7b2af42d",
+    "apps/web/grillad/src/PublicCard.tsx": "9d575fcba4582c9fcc2dd7d8bf5d92d7dbc92a0b",
+    "apps/web/grillad/src/cardVault.ts": "154e84475b0378b7291f3b4298a7ea1b192bb8ee",
+    "apps/web/grillad/src/cardWords.ts": "18c18200a35c3b6d90eb7275de1eb0dbe740e8b4",
+    "supabase/drafts/grillad_sale_composition_v1.sql": "dedc514104a71ba79448a8a0c1ce7e3106181554",
+    "supabase/local-tests/grillad_sale_composition_test.sql": "ce63eb3ebb8237f89fbd50f246a7d71bb046a4d5"
+  },
+  "physical_test_eligible": false,
+  "inactive_intake_kit_code": 13,
+  "jobly_inspection": {
+    "repository": "kenzimayaka-glitch/NAXA",
+    "main": "b04c8d6b7a1ba6b8129d60b230c8a512a242b75a",
+    "owner_workflow_found": false,
+    "approved_signing_path": false
+  },
+  "lab": {
+    "official": false,
+    "execution_repository": "kenzimayaka-glitch/NAXA",
+    "branch": "ci/grillad-ret-360-20261229",
+    "verified_unique_paths": 402,
+    "cleanup": {
+      "base": "541de184037e957f7776b7439ec66d315c26967c",
+      "head": "a4cd06a315772cb544e31e580980ed66ebf4cb48",
+      "tree": "c14aa7f9836537262cb283f2a019f9349bc39241",
+      "unchanged": true
+    },
+    "runs": [
+      {
+        "source": "675f8862291b1d91fe9c169459619d61e227cb37",
+        "run": 52414092479,
+        "job": 162133107763,
+        "attempt": 1,
+        "workflow": ".github/workflows/grillad-android-ord13a.yml",
+        "workflow_commit": "24bfa910caa71b007f54a10053f58341ee045d09",
+        "workflow_blob": "e371bc626ba5d958d05b33d054ea4ecbb8d17314",
+        "verified_input_count": 156,
+        "unmodified_inputs_since_run": false,
+        "changed_files_covered": [
+          "apps/android/grillad/build.gradle.kts",
+          "apps/android/grillad/src/main/java/cm/naxa/grillad/ConnectedGrillad.kt",
+          "apps/android/grillad/src/main/java/cm/naxa/grillad/GrilladCommerceScreens.kt",
+          "apps/android/grillad/src/main/java/cm/naxa/grillad/GrilladLocale.kt",
+          "apps/android/grillad/src/main/java/cm/naxa/grillad/GrilladProductDetail.kt",
+          "apps/android/grillad/src/main/java/cm/naxa/grillad/GrilladRetention.kt",
+          "apps/android/grillad/src/main/java/cm/naxa/grillad/GrilladSaleComposition.kt"
+        ],
+        "conclusion": "failure",
+        "finished": "2026-12-29T00:15:57Z",
+        "steps": [
+          [
+            "Contrôler les empreintes de chaque entrée privée avant compilation",
+            "success"
+          ],
+          [
+            "Assembler uniquement le banc temporaire",
+            "success"
+          ],
+          [
+            "Fidélité Android API 26",
+            "success"
+          ],
+          [
+            "Fidélité Android API 35",
+            "failure"
+          ]
+        ],
+        "proof": [
+          "RET_SHA_OK 156",
+          "RET_ANDROID_API 26",
+          "Time: 24.5",
+          "OK (4 tests)",
+          "RET_ANDROID_OK 26",
+          "RET_ANDROID_API 35",
+          "Error in customerStaysWithBasketAndResetRemovesCard(cm.naxa.grillad.GrilladRetentionTest):",
+          "Error in changedRecipeCannotUsePriorConfirmation(cm.naxa.grillad.GrilladRetentionTest):",
+          "Time: 37.735",
+          "Tests run: 4,  Failures: 2"
+        ],
+        "source_tree": "924c030a6fb2237a79275b6a53eb716cb7fea8b7",
+        "modified_inputs_since_run": [
+          "apps/android/grillad/src/main/java/cm/naxa/grillad/GrilladDirectBasket.kt",
+          "apps/android/grillad/src/main/java/cm/naxa/grillad/GrilladTheme.kt",
+          "apps/android/grillad/src/androidTest/java/cm/naxa/grillad/GrilladRetentionTest.kt"
+        ]
+      },
+      {
+        "source": "675f8862291b1d91fe9c169459619d61e227cb37",
+        "run": 52414207306,
+        "job": 162133488517,
+        "attempt": 1,
+        "workflow": ".github/workflows/grillad-android-ord13b.yml",
+        "workflow_commit": "5cbfd68bff635998e49322d294dd6eded71456a3",
+        "workflow_blob": "ffc1ee21d7693b5539ed09f3fea82399307122e2",
+        "verified_input_count": 187,
+        "unmodified_inputs_since_run": true,
+        "changed_files_covered": [
+          "apps/web/grillad/e2e/retention.spec.ts",
+          "apps/web/grillad/src/PublicCard.tsx",
+          "apps/web/grillad/src/cardVault.ts",
+          "apps/web/grillad/src/cardWords.ts",
+          "supabase/drafts/grillad_sale_composition_v1.sql",
+          "supabase/local-tests/grillad_sale_composition_test.sql"
+        ],
+        "conclusion": "success",
+        "finished": "2026-12-29T00:09:42Z",
+        "steps": [
+          [
+            "Contrôler les empreintes de chaque entrée privée avant compilation",
+            "success"
+          ],
+          [
+            "Contrôler les révisions des articles et la caisse",
+            "success"
+          ],
+          [
+            "Vérifier la reprise du coffre après rotation et révocation",
+            "success"
+          ]
+        ],
+        "proof": [
+          "RET_SHA_OK 187",
+          "RET_DATABASE_READY",
+          "RET_COMPOSITION_PASS",
+          "RET_WEB_BUNDLE",
+          "  5 passed (7.7s)",
+          "RET_VAULT_PASS"
+        ],
+        "source_tree": "924c030a6fb2237a79275b6a53eb716cb7fea8b7",
+        "modified_inputs_since_run": []
+      },
+      {
+        "source": "675f8862291b1d91fe9c169459619d61e227cb37",
+        "run": 52414467936,
+        "job": 162134385003,
+        "attempt": 1,
+        "workflow": ".github/workflows/grillad-android-ord13c.yml",
+        "workflow_commit": "2ffff4f8eb3c2c68da0c3c18c078d68f9dd704dd",
+        "workflow_blob": "60e456d5f10572ae673d5c97a964001ac999507a",
+        "verified_input_count": 81,
+        "unmodified_inputs_since_run": true,
+        "changed_files_covered": [],
+        "conclusion": "failure",
+        "finished": "2026-12-29T00:11:05Z",
+        "steps": [
+          [
+            "Contrôler les empreintes de chaque entrée privée avant compilation",
+            "success"
+          ],
+          [
+            "Contrats applicatifs et contrôles hors ligne du replay",
+            "success"
+          ],
+          [
+            "PostgreSQL 17 · identité et cinq scénarios d'infrastructure",
+            "failure"
+          ]
+        ],
+        "proof": [
+          "RET_SHA_OK 81",
+          "RET_OFFLINE_REPLAY PASS",
+          "RET_LOT_01 PASS",
+          "RET_LOT_02 PASS",
+          "RET_LOT_03 PASS",
+          "RET_LOT_04 PASS",
+          "RET_EDGE_INFRA PASS",
+          "RET_PG17 identity PASS",
+          "RET_PG17 business PASS",
+          "RET_PG17 attendance PASS",
+          "RET_PG17 lifecycle FAIL",
+          "RET_PG17 backup PASS",
+          "RET_PG17 product-race PASS"
+        ],
+        "test_counts": {
+          "OFFLINE_REPLAY": {
+            "tests": 9,
+            "pass": 9,
+            "fail": 0,
+            "skipped": 0
+          },
+          "LOT_01": {
+            "tests": 54,
+            "pass": 54,
+            "fail": 0,
+            "skipped": 0
+          },
+          "LOT_02": {
+            "tests": 15,
+            "pass": 15,
+            "fail": 0,
+            "skipped": 0
+          },
+          "LOT_03": {
+            "tests": 30,
+            "pass": 30,
+            "fail": 0,
+            "skipped": 0
+          },
+          "LOT_04": {
+            "tests": 24,
+            "pass": 24,
+            "fail": 0,
+            "skipped": 0
+          },
+          "EDGE_INFRA": {
+            "tests": 75,
+            "pass": 75,
+            "fail": 0,
+            "skipped": 0
+          }
+        },
+        "source_tree": "924c030a6fb2237a79275b6a53eb716cb7fea8b7",
+        "modified_inputs_since_run": []
+      },
+      {
+        "source": "675f8862291b1d91fe9c169459619d61e227cb37",
+        "run": 52414885842,
+        "job": 162135782963,
+        "attempt": 1,
+        "workflow": ".github/workflows/grillad-android-ord13d.yml",
+        "workflow_commit": "bcc1989feffe3077f8e5048e73530fbd01935b63",
+        "workflow_blob": "acfcaafdc78092e042c72be4ec76be3188ac5321",
+        "verified_input_count": 92,
+        "unmodified_inputs_since_run": false,
+        "changed_files_covered": [
+          "apps/android/grillad/src/main/java/cm/naxa/grillad/ConnectedGrillad.kt"
+        ],
+        "conclusion": "failure",
+        "finished": "2026-12-29T00:14:47Z",
+        "steps": [
+          [
+            "Contrôler les empreintes de chaque entrée privée avant compilation",
+            "success"
+          ],
+          [
+            "PostgreSQL 17 · cycle de vie avec archive locale",
+            "success"
+          ],
+          [
+            "Contrôler les composants et les éléments visuels historiques",
+            "failure"
+          ]
+        ],
+        "proof": [
+          "RET_SHA_OK 92",
+          "RET_PG17 lifecycle PASS",
+          "RET_INFRA_OTHER FAIL",
+          "RET_DESIGN FAIL"
+        ],
+        "test_counts": {
+          "INFRA_OTHER": {
+            "tests": 14,
+            "pass": 12,
+            "fail": 2,
+            "skipped": 0
+          },
+          "DESIGN": {
+            "tests": 5,
+            "pass": 4,
+            "fail": 1,
+            "skipped": 0
+          }
+        },
+        "source_tree": "924c030a6fb2237a79275b6a53eb716cb7fea8b7",
+        "modified_inputs_since_run": [
+          "apps/android/grillad/src/main/java/cm/naxa/grillad/GrilladTheme.kt"
+        ]
+      },
+      {
+        "source": "04b67d6502c298e001dfca840cc23ca4045972ea",
+        "run": 52415573589,
+        "job": 162138134636,
+        "attempt": 1,
+        "workflow": ".github/workflows/grillad-android-ord13e.yml",
+        "workflow_commit": "cdb4bdf07af9c1cb05d96675352114b6be786bbb",
+        "workflow_blob": "9666eb5b601e760eaa8cc4040d033fcd6fae5a78",
+        "verified_input_count": 156,
+        "unmodified_inputs_since_run": false,
+        "changed_files_covered": [
+          "apps/android/grillad/build.gradle.kts",
+          "apps/android/grillad/src/androidTest/java/cm/naxa/grillad/GrilladRetentionTest.kt",
+          "apps/android/grillad/src/main/java/cm/naxa/grillad/ConnectedGrillad.kt",
+          "apps/android/grillad/src/main/java/cm/naxa/grillad/GrilladCommerceScreens.kt",
+          "apps/android/grillad/src/main/java/cm/naxa/grillad/GrilladLocale.kt",
+          "apps/android/grillad/src/main/java/cm/naxa/grillad/GrilladProductDetail.kt",
+          "apps/android/grillad/src/main/java/cm/naxa/grillad/GrilladRetention.kt",
+          "apps/android/grillad/src/main/java/cm/naxa/grillad/GrilladSaleComposition.kt",
+          "apps/android/grillad/src/main/java/cm/naxa/grillad/GrilladTheme.kt"
+        ],
+        "conclusion": "failure",
+        "finished": "2026-12-29T00:27:24Z",
+        "steps": [
+          [
+            "Contrôler les empreintes de chaque entrée privée avant compilation",
+            "success"
+          ],
+          [
+            "Assembler uniquement le banc temporaire",
+            "success"
+          ],
+          [
+            "Fidélité Android API 26",
+            "failure"
+          ],
+          [
+            "Fidélité Android API 35",
+            "failure"
+          ]
+        ],
+        "proof": [
+          "RET_SHA_OK 156",
+          "RET_ANDROID_API 26",
+          "Error in changedRecipeCannotUsePriorConfirmation(cm.naxa.grillad.GrilladRetentionTest):",
+          "Time: 30.576",
+          "Tests run: 3,  Failures: 1",
+          "RET_ANDROID_API 35",
+          "Error in changedRecipeCannotUsePriorConfirmation(cm.naxa.grillad.GrilladRetentionTest):",
+          "Time: 48.363",
+          "Tests run: 3,  Failures: 1"
+        ],
+        "source_tree": "54ab42736b77efb8de1c3345104a7c043838904b",
+        "modified_inputs_since_run": [
+          "apps/android/grillad/src/main/java/cm/naxa/grillad/GrilladDirectBasket.kt"
+        ]
+      },
+      {
+        "source": "04b67d6502c298e001dfca840cc23ca4045972ea",
+        "run": 52415942753,
+        "job": 162139420172,
+        "attempt": 1,
+        "workflow": ".github/workflows/grillad-android-ord13f.yml",
+        "workflow_commit": "3151365752743bbd18423db4be18545b9780e031",
+        "workflow_blob": "378d5dd8521e2b6bafe582fdb1991cf0c7469d73",
+        "verified_input_count": 191,
+        "unmodified_inputs_since_run": true,
+        "changed_files_covered": [
+          "apps/android/grillad/src/main/java/cm/naxa/grillad/ConnectedGrillad.kt",
+          "apps/android/grillad/src/main/java/cm/naxa/grillad/GrilladLocale.kt",
+          "apps/android/grillad/src/main/java/cm/naxa/grillad/GrilladTheme.kt",
+          "apps/web/grillad/e2e/retention.spec.ts",
+          "apps/web/grillad/src/PublicCard.tsx",
+          "apps/web/grillad/src/cardVault.ts",
+          "apps/web/grillad/src/cardWords.ts"
+        ],
+        "conclusion": "success",
+        "finished": "2026-12-29T00:21:33Z",
+        "steps": [
+          [
+            "Contrôler les empreintes de chaque entrée privée avant compilation",
+            "success"
+          ],
+          [
+            "Contrôler les composants et les éléments visuels historiques",
+            "success"
+          ],
+          [
+            "Vérifier le refus d'une livraison vide",
+            "success"
+          ],
+          [
+            "Vérifier les contrats de la carte et du client hors ligne",
+            "success"
+          ]
+        ],
+        "proof": [
+          "RET_SHA_OK 191",
+          "RET_ADMIN_RUNNER PASS",
+          "RET_DESIGN PASS",
+          "RET_EMPTY_DELIVERY_REJECTED",
+          "RET_WEB_UNIT_PASS"
+        ],
+        "test_counts": {
+          "ADMIN_RUNNER": {
+            "tests": 6,
+            "pass": 6,
+            "fail": 0,
+            "skipped": 0
+          },
+          "DESIGN": {
+            "tests": 5,
+            "pass": 5,
+            "fail": 0,
+            "skipped": 0
+          },
+          "WEB_UNIT": {
+            "tests": 74,
+            "pass": 74,
+            "fail": 0,
+            "skipped": 0
+          }
+        },
+        "source_tree": "54ab42736b77efb8de1c3345104a7c043838904b",
+        "modified_inputs_since_run": []
+      },
+      {
+        "source": "2d6ed016b779b5d03e7d34b5b18ad8001139cd64",
+        "run": 52417120268,
+        "job": 162143449276,
+        "attempt": 1,
+        "workflow": ".github/workflows/grillad-android-ord13g.yml",
+        "workflow_commit": "b453426a105fd059212e57787e0b1443bf5e655b",
+        "workflow_blob": "76ee31a9fcda9621bbda807eef047f7d483f80f4",
+        "verified_input_count": 156,
+        "unmodified_inputs_since_run": true,
+        "changed_files_covered": [
+          "apps/android/grillad/build.gradle.kts",
+          "apps/android/grillad/src/androidTest/java/cm/naxa/grillad/GrilladRetentionTest.kt",
+          "apps/android/grillad/src/main/java/cm/naxa/grillad/ConnectedGrillad.kt",
+          "apps/android/grillad/src/main/java/cm/naxa/grillad/GrilladCommerceScreens.kt",
+          "apps/android/grillad/src/main/java/cm/naxa/grillad/GrilladDirectBasket.kt",
+          "apps/android/grillad/src/main/java/cm/naxa/grillad/GrilladLocale.kt",
+          "apps/android/grillad/src/main/java/cm/naxa/grillad/GrilladProductDetail.kt",
+          "apps/android/grillad/src/main/java/cm/naxa/grillad/GrilladRetention.kt",
+          "apps/android/grillad/src/main/java/cm/naxa/grillad/GrilladSaleComposition.kt",
+          "apps/android/grillad/src/main/java/cm/naxa/grillad/GrilladTheme.kt"
+        ],
+        "conclusion": "success",
+        "finished": "2026-12-29T00:39:24Z",
+        "steps": [
+          [
+            "Contrôler les empreintes de chaque entrée privée avant compilation",
+            "success"
+          ],
+          [
+            "Assembler uniquement le banc temporaire",
+            "success"
+          ],
+          [
+            "Fidélité Android API 26",
+            "success"
+          ],
+          [
+            "Fidélité Android API 35",
+            "success"
+          ]
+        ],
+        "proof": [
+          "RET_SHA_OK 156",
+          "RET_ANDROID_API 26",
+          "Time: 12.051",
+          "OK (1 test)",
+          "RET_ANDROID_OK 26",
+          "RET_ANDROID_API 35",
+          "Time: 20.356",
+          "OK (1 test)",
+          "RET_ANDROID_OK 35"
+        ],
+        "source_tree": "d6285648c0385fb66f6c373fe396e4d7cbbbf9ce",
+        "modified_inputs_since_run": []
+      }
+    ]
+  },
+  "hosted_read_only": {
+    "grillad": {
+      "version": 34,
+      "status": "ACTIVE",
+      "sha256": "6e922273fa80616b52d6b60ed4a97f660c28bbcb92141ed5de6a1a0eeefae0d5"
+    },
+    "grillad_drive": {
+      "version": 5,
+      "status": "ACTIVE",
+      "sha256": "32fd11f06b470c9988ab56b45f412a51b20e630e45abdcd5367e68bf60b6402c"
+    },
+    "last_drive_probe": 52124396932,
+    "drive_retested": false,
+    "retention_route_verified": false
+  }
+}
