@@ -1,0 +1,98 @@
+{
+  "source": "0eec0d5f7708018e6dae69442320ff35ea60e093",
+  "production": {
+    "apps/android/widemeet/build.gradle.kts": "57eb2517da85aaef73e9d5a77dcb97a277bc80a1",
+    "apps/android/widemeet/src/main/AndroidManifest.xml": "32eaa7662f5c864c842fbdf13cf7a0961030b949",
+    "apps/android/widemeet/src/main/java/cm/naxa/widemeet/MainActivity.kt": "bb98c365fe188ad99bb5d1743bec747b760384f4",
+    "apps/android/widemeet/src/main/java/cm/naxa/widemeet/NoticeInbox.kt": "312d4c24a1d3013f3fcfb9dc4f023b4107b10707",
+    "apps/android/widemeet/src/main/java/cm/naxa/widemeet/PushPreferences.kt": "d58ee437f50d8a27fe01c984a4d69ae7d3bbce56",
+    "apps/android/widemeet/src/main/java/cm/naxa/widemeet/WideMeetNavigator.kt": "e5d3e3512e476997920692ca19828f3452ef8918",
+    "docs/widemeet/hosted-migrations/widemeet_push_inbox_alignment.sql": "c5864e54213970105a5689bf0b33944a6de2de28",
+    "packages/widemeet-domain/push-delivery.mjs": "6d9d91f8ec87e3d99fc363daee86c0b7e723005a"
+  },
+  "baseline": "c8cda3b897ac27240a98069bdc8a891c73c0e560",
+  "restored": "d1a89cdbf386cca9049ee6aac2de2daf120494bd",
+  "hub": "0ca1be12c16bd9bf300aca7a073fbee498a78aa7",
+  "jobs": [
+    {
+      "id": 52501302031,
+      "job": 162423654429,
+      "workflow": "56526151ff786a3bd0d0fd8ff1841f1274160536",
+      "withdrawn": "8206deb335062d29f9371dcde71ba41447e39f66",
+      "conclusion": "failure",
+      "files": {
+        "apps/android/widemeet/src/debug/java/cm/naxa/widemeet/ColdSeed.kt": "5cc64f83f896492291d10b09397c743e58ca6ea5",
+        "apps/android/widemeet/src/debug/AndroidManifest.xml": "c97c366fe3ff78ed83f8cecd9d531999dae266e8",
+        "lab14/cold.py": "95997754f2db144d7095da2d0056a0dcc0f0d746",
+        "lab14/hub.py": "d90f4a89901299e1dd7e4ae39779985f2eddf806",
+        "lab14/fixtures.py": "418c308690ec483538c7445363baec7e42b3d1ad",
+        "lab14/rehearse.py": "4ca254ddea54244e05caffb1632df7e45bcc2534",
+        "lab14/link.mjs": "566ff02a19cca9c16d73beeb18c420ae9554f1c3",
+        "lab14/delivery.mjs": "6d9d91f8ec87e3d99fc363daee86c0b7e723005a",
+        "apps/android/widemeet/src/androidTest/java/cm/naxa/widemeet/HubBoundaryTest.kt": "76ff097fd2b78ad4a6658903cc559c0a39058db5"
+      },
+      "measurements": "fef21ee68e567fb8cb840cde29829558712af7d04e7caf6184fdb271ffc4fd6a",
+      "checks": {
+        "26": {
+          "original_sha256": "d0b00e28b9b915416973274ad9f2e0c30916a159f731e1f1b8f5014f23b97b05",
+          "ok": true
+        },
+        "35": {
+          "original_sha256": "9678a50906f6b8024ea3781359c4bef7e81d0fdc386d350f57431af1bfa98aa0",
+          "ok": true
+        }
+      }
+    },
+    {
+      "id": 52502951864,
+      "job": 162429239833,
+      "workflow": "a883e7fba0afce09b8593bbd36f5ea1dfd1c10d4",
+      "withdrawn": "6588b6cb53eeea029a6bdd60ac45e9ef48afe96e",
+      "conclusion": "failure",
+      "files": {
+        "apps/android/widemeet/src/debug/java/cm/naxa/widemeet/ColdSeed.kt": "df4d2d9a1dc416ce5b65fed39a22e1dc6835da50",
+        "apps/android/widemeet/src/debug/AndroidManifest.xml": "bfd562d9f65626a790df178ce11a0d68175a3490",
+        "lab14/cold.py": "d058e16752a6e917634eeb76878e7dfdfcaea5e3",
+        "apps/android/widemeet/src/debug/java/cm/naxa/widemeet/HubGateActivity.kt": "de7597ce3be667f3b8ef74153952dc5b6faeb3e5",
+        "lab14/variant.py": "c64ed73eb56b73408671f23871321d041aead275",
+        "lab14/base.py": "ae79df0aa0846b4182377d3e55b02c0f318d3609",
+        "lab14/hub.py": "d90f4a89901299e1dd7e4ae39779985f2eddf806",
+        "lab14/fixtures.py": "418c308690ec483538c7445363baec7e42b3d1ad",
+        "lab14/rehearse.py": "4ca254ddea54244e05caffb1632df7e45bcc2534",
+        "lab14/link.mjs": "566ff02a19cca9c16d73beeb18c420ae9554f1c3",
+        "lab14/delivery.mjs": "6d9d91f8ec87e3d99fc363daee86c0b7e723005a",
+        "apps/android/widemeet/src/androidTest/java/cm/naxa/widemeet/HubBoundaryTest.kt": "953ed5f50d87a56351ab57571ba755125bd80b96"
+      },
+      "measurements": "de7f3c3dc3c838909a937301f50f469071fb43da0884ad0271158ff37e2c6291",
+      "checks": {
+        "26": {
+          "original_sha256": "4581cdb7a0ac25b88769d46ae72523acca8f0916dee8bc9ae05c633e58f1f5a9",
+          "ok": true
+        },
+        "35": {
+          "original_sha256": "4581cdb7a0ac25b88769d46ae72523acca8f0916dee8bc9ae05c633e58f1f5a9",
+          "ok": true
+        }
+      }
+    },
+    {
+      "id": 52504798809,
+      "job": 162435552253,
+      "workflow": "b6f610a44a0d4a06b023df8687b40dbcc45e4287",
+      "withdrawn": "056ec2ce00ee1c04bb61c24262808c3594bf69f6",
+      "conclusion": "success",
+      "files": {
+        "apps/android/widemeet/src/debug/java/cm/naxa/widemeet/ColdSeed.kt": "367e8ad5f4d873fe7b13711ee94f4133d6a22e43",
+        "apps/android/widemeet/src/debug/AndroidManifest.xml": "c97c366fe3ff78ed83f8cecd9d531999dae266e8",
+        "lab14/cold.py": "4f768851612dff01830eb22020fb5bd44300796e",
+        "lab14/hub.py": "d90f4a89901299e1dd7e4ae39779985f2eddf806",
+        "lab14/fixtures.py": "418c308690ec483538c7445363baec7e42b3d1ad",
+        "lab14/rehearse.py": "4ca254ddea54244e05caffb1632df7e45bcc2534",
+        "lab14/link.mjs": "566ff02a19cca9c16d73beeb18c420ae9554f1c3",
+        "lab14/delivery.mjs": "6d9d91f8ec87e3d99fc363daee86c0b7e723005a"
+      },
+      "measurements": "4ad776324d7c0926b4f9eaca7ec51abdff96eb225dee2abf5da85599cbe6a758",
+      "checks": {}
+    }
+  ]
+}
