@@ -1,0 +1,17 @@
+# Agricolte 0.2.4 (12) · Reprise d’installation soumise à autorisation
+
+Le modèle inactif `agricolte-distribution-024.yml.inactive` (42 714 octets, SHA-256 `92d422b38dedd94660ad8723774de5913e9c35c3a75f8a5ec052dad04b832752`) se limite à l’installation et à la remise. Structure YAML et syntaxe des blocs Python et Bash vérifiées à la préparation. Aucune exécution de ce modèle à cette étape.
+
+## Provenance obligatoire
+
+- [Exécution propriétaire initiale](https://github.com/kenzimayaka-glitch/NAXA/actions/runs/52571127218), tentative 1, révision `ff7e312c107c2d0eb46325a04d1d106ef8397032`. Source `7a528ccd72aa4ebfc3adddf034cd8bbbcc02bec7`. Construction 162663216039 et signature 162666641817 réussies.
+- Paquet signé de 19 070 797 octets, SHA-256 `74d032a69a9fb759e6a95bbf3d40c791b89e465d472aa8b9449646f2b879c881`. Certificat SHA-256 `294d42e850badb2e6c3bac77daafe6ff12ab4999d5e75eb9ee50b0e05e852ce7`.
+- Installation 162666786098 arrêtée sur la comparaison textuelle du certificat des archives. Le seul artefact admissible est `protected-agricolte-52571127218`, ID 18166287023, ZIP de 19 071 507 octets, SHA-256 `cbf730d352e526f7af07719789075bbd5a2d32210548f630ddbb18e831acb348`, expiration annoncée le 30 décembre 2026 à 17 h 12 min 56 s UTC. Refuser toute substitution, toute expiration et tout rejeu de l’ancienne tentative.
+- Seule la méthode de lecture de l’empreinte des prédécesseurs change. Après vérification de chaque signature par apksigner, exiger un seul certificat PEM, convertir en DER, vérifier son SHA-256 intégral. Le paquet cible conserve les deux contrôles des empreintes officielles de production. Le modèle ne construit rien et n’a aucun accès à la clé de signature.
+
+## Opération unique après accord
+
+1. Confirmer l’accord pour une exécution supplémentaire d’installation, le créneau exclusif, la présence de l’opérateur et la possession du même destinataire éphémère. Son SHA-256 est épinglé dans le modèle. Ne jamais communiquer sa clé privée. Vérifier que le run initial reste en tentative 1 et que l’artefact est disponible.
+2. Contrôler la tête et l’absence de concurrence. Préparer le seul fichier temporaire `.github/workflows/agricolte-distribution-024.yml` et son retrait exact. Ne modifier aucun autre fichier, secret ou droit. Vérifier le contenu relu et le SHA effectivement en tête avant transmission au propriétaire. Seul le propriétaire peut déclencher sur main avec le nouveau SHA approuvé et le destinataire vérifié. Conserver production et la tentative 1.
+3. Confirmer la provenance du nouveau run et la concordance du destinataire avant transfert. Une fois le paquet signé vérifié sur Jobly, envoyer uniquement les deux anciens APK chiffrés au canal à usage unique de ce run. Éliminer son index après réception. Conserver les contrôles hors ligne API 35 puis 26, installations neuves et mises à niveau depuis les codes 5 et 6. Les étapes depuis le premier émulateur jusqu’à la suppression finale sont identiques au modèle initial.
+4. En cas de succès intégral, vérifier le condensat de la remise chiffrée et l’identité du run, déchiffrer chez le destinataire puis contrôler la longueur et le SHA-256 du paquet avant et après archivage privé. Aucun envoi externe. Retirer le seul workflow temporaire dans tous les cas et contrôler la comparaison avec le contenu de départ. Si une condition échoue, arrêter la remise, consigner la preuve et conserver les protections.
