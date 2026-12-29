@@ -1,0 +1,33 @@
+name: Android portfolio · isolated contract
+on:
+  push:
+    branches: [qa/android-portfolio-v1]
+    paths:
+      - '.github/workflows/portfolio-contract-v1.yml'
+      - 'portfolio-android/**'
+      - '!portfolio-android/**/*.md'
+permissions:
+  contents: read
+concurrency:
+  group: private-portfolio-contract-v1
+  cancel-in-progress: false
+jobs:
+  contract:
+    if: github.repository == 'kenzimayaka-glitch/NAXA-Android-Recette' && github.event.repository.private == true
+    runs-on: ubuntu-24.04
+    timeout-minutes: 2
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: portfolio-android
+          fetch-depth: 1
+      - name: Contrat du contrôleur, des recettes et des preuves isolées
+        working-directory: portfolio-android
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          /usr/bin/python3 -B test_portfolio.py
+          /usr/bin/python3 -B generate.py controller | sha256sum
+          echo "CONTRACT_ONLY $GITHUB_SHA"

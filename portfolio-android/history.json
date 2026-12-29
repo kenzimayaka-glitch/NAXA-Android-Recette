@@ -1,0 +1,35 @@
+[
+  {
+    "app": "naxa-btp",
+    "code": 28,
+    "version": "0.28",
+    "package": "cm.naxa.btp",
+    "source": "177dd053a46dac8ef9d2c15018e7bbb7c26adef0",
+    "unsigned": "659babf630705478951bc4782270a4d6c83ca63410b79d1c88c8d82ecacc3301",
+    "signed": "9a847812d87b486ae8ffb1e478b633a65a4f4872adb844b6dd8381f93d20eac9",
+    "cert": "a56c862edd5ef41f7bfc5c47fc07e254072a932959fbef29c1f6d19c7605cf7d",
+    "previous": "a738f069bfb26719767fd9407066d168ee2b26fb16d5404309f7cc05615477a8",
+    "build": 162580739024,
+    "sign": 162583612732,
+    "run": 52547448825,
+    "workflow_sha": "e44e21111b05a88a3de4d5874cd1db5dec9f1491",
+    "run_result": "failure",
+    "install_run": 52555908073,
+    "install_job": 162610146097,
+    "install_sha": "4d194be3202bdbd9090bc678547b8c6cf2639c9b",
+    "install_result": "success",
+    "state": "signed_install_verified",
+    "transfer": [
+      {
+        "id": 18156152433,
+        "digest": "sha256:63ecd1d5d6e946bd6870742dd04a72a0b294f9dc218ee1b8f0e107211659636d",
+        "name": "input-naxa-btp-52547448825"
+      },
+      {
+        "id": 18155267753,
+        "digest": "sha256:b1df30c7feed8da4a8e190afaedcae6aa40abfa83bae0ab23aa1fd6f3f3bc28e",
+        "name": "protected-naxa-btp-52547448825"
+      }
+    ]
+  }
+]

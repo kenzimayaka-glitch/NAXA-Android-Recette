@@ -1,0 +1,108 @@
+[
+  {
+    "id": 52547448825,
+    "head_sha": "e44e21111b05a88a3de4d5874cd1db5dec9f1491",
+    "repo": "kenzimayaka-glitch/NAXA",
+    "path": ".github/workflows/naxa-btp-distribution-028.yml",
+    "attempt": 1,
+    "branch": "main",
+    "conclusion": "failure",
+    "jobs": [
+      {
+        "id": 162580739024,
+        "name": "NAXA BTP · Compilation",
+        "conclusion": "success",
+        "sha": "e44e21111b05a88a3de4d5874cd1db5dec9f1491",
+        "steps": [
+          [
+            "Compiler et vérifier le profil 0.28",
+            "success"
+          ]
+        ]
+      },
+      {
+        "id": 162583612732,
+        "name": "Signature / naxa-btp",
+        "conclusion": "success",
+        "sha": "e44e21111b05a88a3de4d5874cd1db5dec9f1491",
+        "steps": [
+          [
+            "Signer et comparer les deux empreintes officielles",
+            "success"
+          ],
+          [
+            "Transmettre exclusivement l’APK signé sous enveloppe chiffrée",
+            "success"
+          ]
+        ]
+      },
+      {
+        "id": 162583769237,
+        "name": "Installation / naxa-btp",
+        "conclusion": "failure",
+        "sha": "e44e21111b05a88a3de4d5874cd1db5dec9f1491",
+        "steps": [
+          [
+            "Vérifier la provenance des paquets chiffrés",
+            "success"
+          ],
+          [
+            "Recevoir la précédente distribution privée 0.27",
+            "success"
+          ],
+          [
+            "Vérifier la distribution privée exacte du propriétaire",
+            "success"
+          ],
+          [
+            "Tester installation et remplacement hors ligne sur API 26 puis 35",
+            "failure"
+          ],
+          [
+            "Valider le profil et conserver le seul binaire vérifié",
+            "skipped"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": 52555908073,
+    "head_sha": "4d194be3202bdbd9090bc678547b8c6cf2639c9b",
+    "repo": "kenzimayaka-glitch/NAXA",
+    "path": ".github/workflows/naxa-btp-distribution-028.yml",
+    "attempt": 1,
+    "branch": "main",
+    "conclusion": "success",
+    "jobs": [
+      {
+        "id": 162610146097,
+        "name": "Installation / naxa-btp",
+        "conclusion": "success",
+        "sha": "4d194be3202bdbd9090bc678547b8c6cf2639c9b",
+        "steps": [
+          [
+            "Vérifier la provenance des paquets chiffrés",
+            "success"
+          ],
+          [
+            "Recevoir la précédente distribution privée 0.27",
+            "success"
+          ],
+          [
+            "Vérifier la distribution privée exacte du propriétaire",
+            "success"
+          ],
+          [
+            "Tester installation et remplacement hors ligne sur API 26 puis 35",
+            "success"
+          ],
+          [
+            "Valider le profil et conserver le seul binaire vérifié",
+            "success"
+          ]
+        ]
+      }
+    ]
+  }
+]
