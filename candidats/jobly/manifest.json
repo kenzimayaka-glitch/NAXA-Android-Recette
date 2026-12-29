@@ -32,7 +32,7 @@
   "apps/android/app/src/androidTest/java/com/jobly/android/DirectJoblyTest.kt": "3738e27889ddb986abd95d6fe3b71b736ba4fe62d16b2d781e3c3cac2fdda138",
   "apps/android/app/src/androidTest/java/com/jobly/android/JoblyTwoRoleCycleTest.kt": "d6ffa1c28551cded42cfbed41c1fd5595927cc27e861f52fae678336ffcadbe6",
   "apps/android/app/src/androidTest/java/com/jobly/android/Focus16Test.kt": "0e67acb6c192e5cdda45f715947b709121b4987f610a73af7f898872ef0d62fe",
-  "apps/android/app/src/androidTest/java/com/jobly/android/Variants16Test.kt": "056084f3868a45e1498dbbd41febbcf6ecfcbe70cf5d2a71abe25fd8a718ed42",
+  "apps/android/app/src/androidTest/java/com/jobly/android/Variants16Test.kt": "5d1b82745bb86e3fae9442b1110548757c0f41a59e51f640ed12dfa81615595b",
   "apps/android/app/src/main/java/com/jobly/android/NativePublicPages.kt": "5e4aef5646a6de8f2deb2e54bfe201549b8c308827b2a02252541044f7da9569",
   "apps/android/app/src/main/java/com/jobly/android/DeskRecruitmentActions.kt": "37224194b9b8e0dd0a602bbe012026112726020b0b8519ce88c51af8b4afea85"
 }

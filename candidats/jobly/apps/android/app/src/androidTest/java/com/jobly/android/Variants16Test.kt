@@ -421,27 +421,49 @@ class Variants16Test {
         val layer=ui.onNodeWithTag("portrait-layer")
         val stage=ui.onNodeWithTag("portrait-stage")
         val scroll=ui.onNodeWithTag("talent-home-scroll")
-        fun relative()=layer.fetchSemanticsNode().boundsInRoot.bottom-stage.fetchSemanticsNode().boundsInRoot.bottom
-        val a=relative()
-        capture("portraitFR")
+        // Follow the illustrated subject *after* the paint transform. Its layout box
+        // deliberately remains fixed inside portrait-stage during parallax.
+        fun relative(tag:String):Float {
+            capture(tag)
+            val shot=checkNotNull(android.graphics.BitmapFactory.decodeFile(java.io.File(context.filesDir,tag+".png").absolutePath))
+            val colors=IntArray(shot.width*shot.height)
+            shot.getPixels(colors,0,shot.width,0,0,shot.width,shot.height)
+            var mass=0; var moment=0L
+            for(i in colors.indices){
+                val p=colors[i]
+                if((p shr 16 and 255) in 193..199 && (p shr 8 and 255) in 106..112 && (p and 255) in 65..71){
+                    moment+=(i/shot.width).toLong()
+                    mass++
+                }
+            }
+            shot.recycle()
+            val bottom=stage.fetchSemanticsNode().boundsInRoot.bottom
+            val offset=scroll.fetchSemanticsNode().config[SemanticsProperties.VerticalScrollAxisRange].value()
+            log("track "+tag+" mask="+mass+" centroid="+(moment.toFloat()/mass)+" panel="+bottom+" scroll="+offset)
+            check(mass>500)
+            return moment.toFloat()/mass-bottom
+        }
+        val a=relative("origin")
         scroll.performSemanticsAction(androidx.compose.ui.semantics.SemanticsActions.ScrollBy){it(0f,144f)}
         ui.waitForIdle()
-        val b=relative()
+        val b=relative("forward")
         log("subject alpha="+partial+" delta="+(b-a))
         check(b<a-2f && b>=a-46f)
+        val distance=scroll.fetchSemanticsNode().config[SemanticsProperties.VerticalScrollAxisRange].value()
+        check(distance>=140f && kotlin.math.abs((b-a)+distance*.046f)<1.75f)
         scroll.performSemanticsAction(androidx.compose.ui.semantics.SemanticsActions.ScrollBy){it(0f,-144f)}
         ui.waitForIdle()
-        check(kotlin.math.abs(relative()-a)<2f)
-        ui.onNodeWithText("Parler à J’IA").performScrollTo().performClick()
+        check(kotlin.math.abs(relative("reverse")-a)<2f)
+        ui.onNodeWithText("Parler à J’IA").performScrollTo().assertIsDisplayed().performClick()
         ui.onNodeWithTag("qa-arrival").assertIsDisplayed()
         back()
         layer.assertIsDisplayed()
         ui.runOnIdle{check(hits.size==1);dark.value=true;move.value=false}
-        val atRest=relative()
+        val atRest=relative("stationary")
         scroll.performTouchInput{swipe(center,androidx.compose.ui.geometry.Offset(center.x,center.y-158f),600)}
         ui.waitForIdle()
         val range=scroll.fetchSemanticsNode().config[SemanticsProperties.VerticalScrollAxisRange]
-        check(range.value()>0f && kotlin.math.abs(relative()-atRest)<2f)
+        check(range.value()>0f && kotlin.math.abs(relative("reduced")-atRest)<2f)
         val after=IntArray(original.size)
         bmp.getPixels(after,0,480,0,0,480,620)
         check(original.contentEquals(after))
