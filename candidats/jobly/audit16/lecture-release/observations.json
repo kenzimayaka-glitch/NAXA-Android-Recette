@@ -1,0 +1,166 @@
+{
+  "project": "JOBLY-PROD",
+  "observation": "read only",
+  "endpoint": {
+    "id": "dpl_HKpSLy5vZ3Y13tyG5s6r595RMS8K",
+    "state": "READY",
+    "sha": "bcae09566a22b1ff059bb1913c1cae5d20bafc8e",
+    "target": "production"
+  },
+  "edge": {
+    "name": "discover-jobs",
+    "version": 36,
+    "sha256": {
+      "index.ts": "1340f38de6b52c45a7514ba36c4f6d57e41884f7b4110830fbba3dc49f13ec5d",
+      "date-extraction.ts": "4070c12d8c09e4b0f344e495b2319102999757baa34dfbd7b6ba7a9585a9d611",
+      "job-freshness.ts": "ab2ed990b5a35e82f27bc31e5ac74d08a3adac890fdf7159e4810819ed58779c",
+      "publication-decision.ts": "b4e160d8289dcf203cb2bcc18245a4b1f135922ed27a4ef580b475cb0be497fb",
+      "processor-logic.ts": "6350144009b3cdfad3d61e3732043c75695fcbda1b21bf1660ba4db16d7d0623",
+      "sources.ts": "12b7a557bc3c3c9d571de422ef966cc4f2ac2deb989ffb81575b200dfe3ed1a1",
+      "cm-public.ts": "78f82440b4b02c6f8bdcf12a2dc653dccd7561adc6b8647ba9000461b7014c19",
+      "source-engine.ts": "0077cd0d4f29fc766c985ddbce02aa1659aaa87e0ac18d35b9c63974217e3a30",
+      "source-registry.ts": "eee92f62d4f5fc7d593f8467d7fcaea99ee0b5505173ab67b744cce60d80a32c",
+      "country-url-resolver.ts": "cb6ea81f9ad5207b7279bc389e67a22c4ba10e846a75d9d8f22c4adba9bc62f8",
+      "exhaustive-crawler.ts": "444f36799bdc3d0a6e53763bead3620055f8b1c08fea0fc241ea38ef5efdac7e",
+      "application-contact.ts": "7f0e4474ae16e777228f63c2ee8d7d815487c704d00d8497f39919adbe010734",
+      "import_map.json": "511ad3cbe225fcdcf4947a23554c76ef9856a805a191217456c1db50ce3fe87c"
+    }
+  },
+  "aggregate": {
+    "eStats": {
+      "query": "with h as (select \"jobId\",min(\"discoveredAt\") hd from public.\"JobHarvestCapture\" where \"jobId\" is not null group by 1), j as (select \"isActive\" as active, \"countryCode\" as cc, \"sourcePublishedAt\" as pub, \"createdAt\" as born,\"lastSeenAt\" as seen, \"deadline\" as ends, \"normalizedContent\" is not null as norm, \"applicationReady\" as ready,\"sourceKey\" as source_key, coalesce(\"sourcePublishedAt\",hd,\"createdAt\") dt,coalesce(nullif(lower(split_part(split_part(trim(\"sourceUrl\"),'#',1),'?',1)),''),'id:'||id::text) as path_key, nullif(trim(\"sourceUrl\"),'') as url, nullif(\"contentHash\",'') as fingerprint, case when nullif(\"externalId\",'') is not null and \"sourceKey\" is not null then 'ext:'||\"sourceKey\"||':'||\"externalId\" else coalesce(nullif(trim(\"sourceUrl\"),''),'id:'||id::text) end as tech, id from public.\"Job\" left join h on id::text=h.\"jobId\"::text where \"opportunityType\"='EMPLOI' or \"opportunityType\" is null), t as (select statement_timestamp() as atime), d as (select *,case when dt is null then 'missing' when ends<atime then 'deadline' when dt>atime then 'future' when pub is not null and ((pub at time zone 'UTC')+interval '2 months') at time zone 'UTC'<atime then 'source_old' when pub is null and dt+interval '720 hours'<atime then 'estimate_old' else 'within' end as age from j cross join t), a as (select *,active and age='within' as fresh from d),z as (select * from a where cc='CM'), cut as (select cc from public.\"Job\" x join lateral (select x.\"countryCode\" as cc) k on true where x.\"isActive\" order by x.\"createdAt\" desc limit 600) select now() as observed, count(*) as cm,count(*) filter(where active) as active,count(*) filter(where fresh) as fresh,count(*) filter(where fresh and ready) as ready,count(*) filter(where fresh and ends is null) as no_deadline,count(*) filter(where fresh and pub is null) as no_date,count(*) filter(where fresh and pub>atime-interval '720 hours') as new_dated,count(*) filter(where born>atime-interval '720 hours') as created30,(select count(*) from cut where cc='CM') as in600,(select count(*) from a where fresh) as fresh_all,(select count(*) from public.\"JobHarvestCapture\" where \"discoveredAt\">=date_trunc('day',now())) as capture_today,(select count(*) from public.\"DiscoveryRun\" where \"createdat\">=date_trunc('day',now())) as discover_today,(select count(*) from information_schema.columns where table_schema='public' and table_name='RecruiterJob' and column_name='countryCode') as recruiter_country, (select to_regprocedure('public.jobly_discovery_take(text,text[],integer,boolean)') is not null) as windows_rpc from z",
+      "data": [
+        {
+          "observed": "2026-12-29 11:12:32.362896+00",
+          "cm": 489,
+          "active": 105,
+          "fresh": 11,
+          "ready": 5,
+          "no_deadline": 10,
+          "no_date": 0,
+          "new_dated": 0,
+          "created30": 0,
+          "in600": 0,
+          "fresh_all": 737,
+          "capture_today": 0,
+          "discover_today": 0,
+          "recruiter_country": 1,
+          "windows_rpc": false
+        }
+      ]
+    },
+    "eBreakdown": {
+      "query": "with h as (select \"jobId\",min(\"discoveredAt\") hd from public.\"JobHarvestCapture\" where \"jobId\" is not null group by 1), j as (select \"isActive\" as active, \"countryCode\" as cc, \"sourcePublishedAt\" as pub, \"createdAt\" as born,\"lastSeenAt\" as seen, \"deadline\" as ends, \"normalizedContent\" is not null as norm, \"applicationReady\" as ready,\"sourceKey\" as source_key, coalesce(\"sourcePublishedAt\",hd,\"createdAt\") dt,coalesce(nullif(lower(split_part(split_part(trim(\"sourceUrl\"),'#',1),'?',1)),''),'id:'||id::text) as path_key, nullif(trim(\"sourceUrl\"),'') as url, nullif(\"contentHash\",'') as fingerprint, case when nullif(\"externalId\",'') is not null and \"sourceKey\" is not null then 'ext:'||\"sourceKey\"||':'||\"externalId\" else coalesce(nullif(trim(\"sourceUrl\"),''),'id:'||id::text) end as tech, id from public.\"Job\" left join h on id::text=h.\"jobId\"::text where \"opportunityType\"='EMPLOI' or \"opportunityType\" is null), t as (select statement_timestamp() as atime), d as (select *,case when dt is null then 'missing' when ends<atime then 'deadline' when dt>atime then 'future' when pub is not null and ((pub at time zone 'UTC')+interval '2 months') at time zone 'UTC'<atime then 'source_old' when pub is null and dt+interval '720 hours'<atime then 'estimate_old' else 'within' end as age from j cross join t), a as (select *,active and age='within' as fresh from d),z as (select * from a where cc='CM'), cut as (select cc from public.\"Job\" x join lateral (select x.\"countryCode\" as cc) k on true where x.\"isActive\" order by x.\"createdAt\" desc limit 600) select case when source_key in ('emplois_cameroun','jobinfocamer','africarrieres','fne','minajobs_rss') then source_key else 'autres' end as source, count(*) filter(where fresh) fresh,count(*) filter(where fresh and ready) ready,count(*) filter(where fresh and ends is null) without_deadline, count(distinct url) filter(where fresh) as unique_urls, count(*) filter(where fresh and pub>atime-interval '720 hours') as new_dated from z group by 1 order by 1",
+      "data": [
+        {
+          "source": "africarrieres",
+          "fresh": 1,
+          "ready": 0,
+          "without_deadline": 0,
+          "unique_urls": 1,
+          "new_dated": 0
+        },
+        {
+          "source": "autres",
+          "fresh": 0,
+          "ready": 0,
+          "without_deadline": 0,
+          "unique_urls": 0,
+          "new_dated": 0
+        },
+        {
+          "source": "emplois_cameroun",
+          "fresh": 9,
+          "ready": 5,
+          "without_deadline": 9,
+          "unique_urls": 9,
+          "new_dated": 0
+        },
+        {
+          "source": "fne",
+          "fresh": 0,
+          "ready": 0,
+          "without_deadline": 0,
+          "unique_urls": 0,
+          "new_dated": 0
+        },
+        {
+          "source": "jobinfocamer",
+          "fresh": 1,
+          "ready": 0,
+          "without_deadline": 1,
+          "unique_urls": 1,
+          "new_dated": 0
+        },
+        {
+          "source": "minajobs_rss",
+          "fresh": 0,
+          "ready": 0,
+          "without_deadline": 0,
+          "unique_urls": 0,
+          "new_dated": 0
+        }
+      ]
+    },
+    "eCron": {
+      "query": "with j as (select jobid,active,schedule,case when command ilike '%discover-jobs%' then 'discover' when command ilike '%job-harvest-process%' then 'processor' else 'ingest' end as stage from cron.job where command ~* '(discover-jobs|job-harvest-process|job-harvest-ingest)') select stage,active,schedule,count(r.jobid) as runs_24h,count(*) filter(where status='succeeded') as scheduled_ok,max(start_time) as latest from j left join cron.job_run_details r on j.jobid=r.jobid and r.start_time>now()-interval '24 hours' group by 1,2,3",
+      "data": [
+        {
+          "stage": "discover",
+          "active": true,
+          "schedule": "15 */6 * * *",
+          "runs_24h": 4,
+          "scheduled_ok": 4,
+          "latest": "2026-12-29 06:15:00.254951+00"
+        }
+      ]
+    },
+    "eNet": {
+      "query": "select status_code,count(*) as responses,max(created) as latest,count(*) filter(where content like '%WORKER_RESOURCE_LIMIT%') as resource_limit from net._http_response where created>now()-interval '16 hours' and status_code=546 group by 1",
+      "data": [
+        {
+          "status_code": 546,
+          "responses": 1,
+          "latest": "2026-12-29 06:15:00.372278+00",
+          "resource_limit": 1
+        }
+      ]
+    },
+    "eCorrelate": {
+      "query": "with d as (select r.start_time,r.end_time from cron.job_run_details r join cron.job j on j.jobid=r.jobid where j.command ilike '%discover-jobs%' and r.start_time>now()-interval '16 hours' order by r.start_time desc limit 1) select d.start_time,d.end_time, (select count(*) from net._http_response h where h.created between d.start_time-interval '1 second' and d.end_time+interval '2 seconds') as in_window,(select count(*) from cron.job_run_details t where t.start_time between d.start_time-interval '1 second' and d.end_time+interval '2 seconds') as jobs_in_window,(select count(*) from net._http_response h where h.created between d.start_time and d.end_time+interval '2 seconds' and h.status_code=546 and h.content like '%WORKER_RESOURCE_LIMIT%') as resource_546 from d",
+      "data": [
+        {
+          "start_time": "2026-12-29 06:15:00.254951+00",
+          "end_time": "2026-12-29 06:15:00.364846+00",
+          "in_window": 1,
+          "jobs_in_window": 1,
+          "resource_546": 1
+        }
+      ]
+    },
+    "eCache": {
+      "query": "select now() as observed,(select count(*) from public.\"JoblyRemotePilotCM\" where id=1 and state='READY' and until_at>now()) as himalajas_ready,(select count(*) from public.jobly_market_feeds where market='CM' and expires_at>now()) as cm_current,(select max(checked_at) from public.jobly_market_feeds where market='CM') as cm_check,(select max(checked_at) from public.jobly_market_feeds where market='ALL') as worldwide_check,(select count(*) from public.jobly_market_feeds f cross join lateral jsonb_array_elements(f.items) a where f.market in ('CM','ALL') and f.expires_at>now() and (a->'eligible') ? 'CM') as eligible_candidates,(select count(*) from public.\"RecruiterJob\" where \"countryCode\"='CM' and status='published' and \"applicationReady\" and \"createdAt\" between now()-interval '2 months' and now()) as cm_recruiter",
+      "data": [
+        {
+          "observed": "2026-12-29 11:18:58.80426+00",
+          "himalajas_ready": 1,
+          "cm_current": 0,
+          "cm_check": null,
+          "worldwide_check": "2026-12-29 06:26:45.316+00",
+          "eligible_candidates": 0,
+          "cm_recruiter": 0
+        }
+      ]
+    },
+    "eHim": {
+      "query": "select now() as observed,count(*) filter(where id=1 and state='READY' and until_at>now() and item->>'countryCode'='CM' and item->>'sourcePlatform'='Himalayas' and item->>'sourceUrl' ~ '^https://himalayas\\.app/companies/[a-zA-Z0-9_-]+/jobs/[a-zA-Z0-9_-]+(\\?utm_source=api)?$' and item->'applicationReady'='false'::jsonb and (item->>'validUntil')::timestamptz=until_at and (item->>'deadline')::timestamptz>now() and (coalesce(jsonb_typeof(item->'eligibleCodes'),'')<>'array' or (item->'eligibleCodes') ? 'CM')) as eligible_cache_cm,max(until_at) as cache_limit from public.\"JoblyRemotePilotCM\"",
+      "data": [
+        {
+          "observed": "2026-12-29 11:19:17.258398+00",
+          "eligible_cache_cm": 1,
+          "cache_limit": "2026-12-29 20:03:10.615+00"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,91 @@
+diff --git a/app/api/jobs/route.ts b/app/api/jobs/route.ts
+--- a/app/api/jobs/route.ts
++++ b/app/api/jobs/route.ts
+@@ -16,8 +16,6 @@
+ export const dynamic = "force-dynamic";
+ export const maxDuration = 30;
+ 
+-// ISO 3166-1 alpha-2. Keep existing non-African profile markets, reject placeholders.
+-const isoMarkets = new Set("AD AE AF AG AI AL AM AO AQ AR AS AT AU AW AX AZ BA BB BD BE BF BG BH BI BJ BL BM BN BO BQ BR BS BT BV BW BY BZ CA CC CD CF CG CH CI CK CL CM CN CO CR CU CV CW CX CY CZ DE DJ DK DM DO DZ EC EE EG EH ER ES ET FI FJ FK FM FO FR GA GB GD GE GF GG GH GI GL GM GN GP GQ GR GS GT GU GW GY HK HM HN HR HT HU ID IE IL IM IN IO IQ IR IS IT JE JM JO JP KE KG KH KI KM KN KP KR KW KY KZ LA LB LC LI LK LR LS LT LU LV LY MA MC MD ME MF MG MH MK ML MM MN MO MP MQ MR MS MT MU MV MW MX MY MZ NA NC NE NF NG NI NL NO NP NR NU NZ OM PA PE PF PG PH PK PL PM PN PR PS PT PW PY QA RE RO RS RU RW SA SB SC SD SE SG SH SI SJ SK SL SM SN SO SR SS ST SV SX SY SZ TC TD TF TG TH TJ TK TL TM TN TO TR TT TV TW TZ UA UG UM US UY UZ VA VC VE VG VI VN VU WF WS YE YT ZA ZM ZW".split(" "));
+ const DEFAULT_FEED_SIZE = 200;
+ const MAX_FEED_SIZE = 200;
+ 
+@@ -100,34 +98,19 @@
+   // non-registry ISO codes on existing accounts without widening their local feed.
+   const normalizeCountryCode=(value:unknown)=>{
+     const raw=String(value??"").trim().toUpperCase();
+-    return isoMarkets.has(raw)?raw:resolveAfricaCountryCode(raw);
++    return /^[A-Z]{2}$/.test(raw)?raw:resolveAfricaCountryCode(raw);
+   };
+   const userCountryCode=normalizeCountryCode((userRes.data as any)?.country);
+-  const localInput=searchParams.getAll("localCountry");
+-  const explicit=localInput[0]?.trim().toUpperCase();
+-  const talent=String((userRes.data as any)?.role??"").toUpperCase()==="TALENT";
+-  // A missing profile is not a grant to change markets. Selection is a
+-  // transient discovery filter, never used by applications, plans or alerts.
+-  if(localInput.length){
+-    if(scope!=="local"||requestedScope!=="local"||localInput.length!==1||!explicit||!getAfricaCountry(explicit))
+-      return NextResponse.json({code:"LOCAL_COUNTRY_INVALID"},{status:400});
+-    if(!talent)return NextResponse.json({code:"LOCAL_COUNTRY_DENIED"},{status:403});
+-    if(userCountryCode&&userCountryCode!==explicit)
+-      return NextResponse.json({code:"PROFILE_COUNTRY_CHANGED"},{status:409});
+-  }
+-  const activeCountryCode=scope==="local"?(userCountryCode||explicit||null):null;
+-  if(scope==="local"&&!activeCountryCode){
+-    return NextResponse.json({code:"LOCAL_COUNTRY_REQUIRED",jobs:[],count:0,totalAvailable:0,
+-      matchingCount:0,hasMore:false,page,limit,market:{scope,countryCode:null,countryName:null,
+-      userCountryCode:null,targetCountryCodes:[],selectionRequired:true,canSelect:talent}});
+-  }
++  const activeCountryCode=scope==="africa"||scope==="countries"?null:userCountryCode;
+   // Query the selected market before pagination. A global 600-row cap hid valid
+   // local offers whenever other countries occupied the newest rows.
+   const jobsRes = scope === "africa"
+     ? await fetchAllActiveJobs(supabase)
+     : scope === "countries"
+       ? await fetchAllActiveJobs(supabase, targetCountryCodes)
+-      : await fetchAllActiveJobs(supabase, activeCountryCode?[activeCountryCode]:[]);
++      : activeCountryCode
++        ? await fetchAllActiveJobs(supabase, [activeCountryCode])
++        : await supabase.from("Job").select("*").eq("isActive", true).order("createdAt", { ascending: false }).limit(600);
+   if (jobsRes.error) throw new Error(jobsRes.error.message);
+   const fallbackJobIds=Array.from(new Set(((jobsRes.data as Job[])||[]).filter(j=>!j.sourcePublishedAt).map(j=>j.id)));
+   const firstHarvestByJob=new Map<string,string>();
+@@ -162,7 +145,7 @@
+     return String(job.location??"").split(/[,;|·•/()\\]|\s+[-–—]\s+/)
+       .some(component=>component.trim().length>2 && resolveAfricaCountryCode(component)===userCountryCode);
+   };
+-  unified=unified.filter(j=>scope==="africa" ? !isLocalCountryOffer(j) : scope==="countries" ? targetCountryCodes.includes(normalizeCountryCode(j.countryCode)||"") : Boolean(activeCountryCode) ? normalizeCountryCode(j.countryCode)===activeCountryCode : false);
++  unified=unified.filter(j=>scope==="africa" ? !isLocalCountryOffer(j) : scope==="countries" ? targetCountryCodes.includes(normalizeCountryCode(j.countryCode)||"") : Boolean(activeCountryCode) ? normalizeCountryCode(j.countryCode)===activeCountryCode : true);
+   unified=unified.map(job=>{const description=cleanJobDescription(job.description,job.title);const title=cleanJobTitle(job.title);const companyName=cleanCompanyName(job.companyName)||extractCompanyNameFromDescription(description);return {...job,title,description,companyName};});
+   if(filterContract)unified=unified.filter(j=>normalize(j.contractType)===normalize(filterContract));if(filterCity)unified=unified.filter(j=>normalize(j.location).includes(normalize(filterCity)));if(filterRemote)unified=unified.filter(j=>normalize(j.remoteMode)===normalize(filterRemote));
+   // Listing visibility is independent from application readiness: fresh source-only offers remain visible.
+@@ -171,10 +154,7 @@
+     const contact=resolveApplicationContact(job.applicationProfile,job.description);
+     return {
+       ...job,
+-      // Match the detail endpoint. Only the persisted readiness decision is
+-      // authoritative. A link alone grants nothing, and Jobly's own ATS
+-      // needs neither an external URL nor a public email address.
+-      applicationReady:job.applicationReady===true,
++      applicationReady:Boolean(contact.email||contact.phone||job.applicationProfile?.applicationUrl||job.applicationProfile?.applyUrl),
+       applicationProfile:{
+         ...job.applicationProfile,
+         ...(contact.email?{applicationEmail:contact.email}:{}),
+@@ -240,14 +220,11 @@
+   });const matchingCount=visibleRanked.reduce((count,job)=>count+(job.matchPercent>=50?1:0),0);
+   // Opt-in only from the attributed native surface. Do not alter catalogue totals or scores.
+   const remoteVersion=searchParams.get("remoteCard");
+-  const pilot=Boolean(userCountryCode) && (remoteVersion==="af1" || remoteVersion==="af2" || (remoteVersion==="cm1" && activeCountryCode==="CM")) && page===1 && scope==="local" &&
++  const pilot=(remoteVersion==="af1" || remoteVersion==="af2" || (remoteVersion==="cm1" && activeCountryCode==="CM")) && page===1 && scope==="local" &&
+     getAfricaCountry(activeCountryCode)!=null && !search && !filterContract && !filterCity && !filterRemote &&
+     String((userRes.data as any)?.role||"").toUpperCase()==="TALENT";
+   const remoteCM=pilot?await readRemoteCM(supabase,Date.now(),activeCountryCode??"").catch(()=>null):null;
+-  // af2 is the deployed, attributed read surface. Keep it outside all Job
+-  // counts and never expose more than the permitted provider excerpt.
+-  const publisher=pilot && remoteVersion==="af2"?await readMarkets(supabase,activeCountryCode??"",Date.now()).catch(()=>[]):[];
+-  const partnerOffers=publisher.map(x=>({...x,description:Array.from(String(x.description)).slice(0,300).join("")}));
+-  return NextResponse.json({...(partnerOffers.length?{partnerOffers}:{}),...(remoteCM?{remoteCM}:{}),totalAvailable,matchingCount,count:results.length,page,limit,hasMore:start+limit<totalAvailable,yearsExperience,preferredLanguages,jobs:results,market:{scope,selectionRequired:false,selectedForSearch:scope==="local"&&!userCountryCode,canSelect:talent&&!userCountryCode,countryCode:activeCountryCode,countryName:activeCountryCode?(getAfricaCountry(activeCountryCode)?.name||"Pays sélectionné"):null,userCountryCode,targetCountryCodes:scope==="countries"?targetCountryCodes:[]},matchingPolicy:{matchingThreshold:50,ordering:"match_then_publication",externalRequiresApplicationReady:false,directApplicationRequiredForApplyAction:true,sourceOnlyOffersAllowed:true}});
++  const partnerOffers=pilot && remoteVersion==="af2"?await readMarkets(supabase,activeCountryCode??"",Date.now()).catch(()=>[]):[];
++  return NextResponse.json({...(partnerOffers.length?{partnerOffers}:{}),...(remoteCM?{remoteCM}:{}),totalAvailable,matchingCount,count:results.length,page,limit,hasMore:start+limit<totalAvailable,yearsExperience,preferredLanguages,jobs:results,market:{scope,countryCode:activeCountryCode,countryName:activeCountryCode?(getAfricaCountry(activeCountryCode)?.name||"Pays sélectionné"):null,userCountryCode,targetCountryCodes:scope==="countries"?targetCountryCodes:[]},matchingPolicy:{matchingThreshold:50,ordering:"match_then_publication",externalRequiresApplicationReady:false,directApplicationRequiredForApplyAction:true,sourceOnlyOffersAllowed:true}});
+  }catch(error){return NextResponse.json({message:"Impossible de charger les offres."},{status:500});}
+ }

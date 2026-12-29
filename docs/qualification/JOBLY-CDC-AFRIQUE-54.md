@@ -89,3 +89,13 @@ Conserver l’identifiant d’origine du reçu et utiliser l’horodatage comple
 - Distinguer stock consultable, variation nette, nouvelles entrées Jobly et premières publications originales admissibles sur 30 jours glissants et par mois civil. Dédupliquer par réquisition, exclure du flux les dates inconnues, les rééditions et mises à jour. Séparer postes locaux et télétravail explicitement éligible. Montrer un total continental unique distinct des crédits par pays. L’objectif de 300 par pays reste à prouver.
 
 [Preuves et limites du candidat 87791bc6](../../candidats/jobly/audit16/renouvellement/README.md) · [conditions du pilote](../../candidats/jobly/audit16/renouvellement/pilote.md).
+
+## 29 décembre · lecture locale, données manquantes et preuve de candidature
+
+Un Talent dont le pays n’est pas reconnu doit choisir explicitement son marché local avant la recherche. La liste ne doit jamais remplacer silencieusement ce marché par un instantané mondial. Préserver les droits d’accès, l’éligibilité et les filtres. Une correspondance faible peut changer le classement sans transformer la fiche en candidature autorisée. Le choix ne vaut ni écriture sur le profil ni autorisation d’un nouvel espace partenaire.
+
+La liste et la fiche doivent respecter la même décision d’admissibilité enregistrée. La présence d’une URL ne prouve pas que le candidat puisse déposer son dossier. Inversement une offre interne autorisée peut accepter le dépôt d’un CV sans URL de candidature externe. La vérification serveur au moment de l’envoi reste obligatoire. Aucune candidature émise ou comptabilisée pour une simple consultation. Le récapitulatif doit séparer dossiers reçus et annonces nécessitant une action hors Jobly.
+
+Sur la fiche, les dates de publication et de clôture absentes sont identifiées séparément. Ne pas déduire une ouverture d’une échéance inconnue. Une date de création technique ne vaut jamais nouvelle publication attestée. L’admission d’un contenu exige toujours une preuve suffisante d’actualité et les droits correspondants. Une carte de télétravail explicitement ouverte au marché ne constitue pas une offre locale supplémentaire.
+
+Le contrôle de la lecture et les conditions de retour arrière sont consignés dans le [dossier privé](../../candidats/jobly/audit16/lecture-release/README.md). Aucun seuil ni réglage de collecte n’a changé. Le stock instantané, la réussite d’une exécution planifiée et les nouvelles publications admissibles sur trente jours doivent être suivis séparément.
