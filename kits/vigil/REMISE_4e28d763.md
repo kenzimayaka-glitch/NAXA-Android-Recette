@@ -1,0 +1,27 @@
+# Vigil · proposition de remise privée sous contrôle du pilote
+
+**Document inactif**. Aucune demande de déploiement, de secret ou de signature. Révision à reconstruire `4e28d763ba4a3bf419031f2b91591c63ad8133c6`, code 5. Empreinte du manifeste de 105 entrées `d1aa828c0f5edde26200f7cef8565e87e64ed65e3640e6c533dd5e9fe0dd926d`. La référence configurée du code 5 antérieur au correctif de langue est exclue de la signature.
+
+## Diagnostic
+
+Le dernier gestionnaire relu est la version 72. La vérification JWT est en place. La fonction est active au sens administratif, mais son gestionnaire renvoie systématiquement HTTP 410. Aucun appel réseau de vérification n’est justifié. Le circuit historique, blob `cb095921f1db9e7365ca4355734a611d438619bb`, attend après installation et contrôle de signature un accusé positif avec égalité exacte du SHA-256. Un paquet CMS chiffré n’est pas à lui seul une preuve de réception privée. Le chemin de retour et les empreintes de validation du code 4 ne sont pas réutilisables tels quels.
+
+## Correction recommandée, soumise à autorisation distincte
+
+Conserver la destination historique et ses protections. Rétablir temporairement le gestionnaire approuvé, après revue du diff sur la version fermée et du retour arrière. Ne pas retirer le contrôle JWT. Vérifier avant tout engagement que le mécanisme historique de remise est compatible avec le contrôle d’identité de la passerelle. Arrêter sur incompatibilité. Refuser toute redirection et tout changement implicite de destinataire.
+
+1. Le pilote doit approuver la destination privée exacte, son propriétaire, la fenêtre d’ouverture, le workflow protégé et la source. Le manifeste de distribution, l’empreinte du livrable signé et son certificat doivent être vérifiés avant remise. Un seul destinataire, aucun stockage public.
+2. Réserver atomiquement la remise au run, à sa tentative, au produit, au code, au destinataire et à la somme du binaire. Contrôler identité, portée, usage unique et péremption côté serveur. Aucun identifiant dans les traces. Ne pas accorder de permission à un autre produit. Ne jamais remettre de clé serveur à l’application.
+3. Recevoir uniquement la charge autorisée dans la limite de sa taille exacte. Vérifier signature Android, nom du paquet et certificat DER sur le fichier effectivement reçu. Écrire exclusivement dans la destination privée avec création conditionnelle sans écrasement. Relire les octets, recomparer longueur et SHA-256. Consommer la réservation dans la transaction de confirmation. Le reçu positif doit porter `verified=true` et `checksum` strictement égal au SHA-256 calculé des deux côtés. Si réponse interrompue, interroger l’état privé de cette remise autorisée avant toute répétition.
+4. Refuser l’absence d’identité, la mauvaise audience, le mauvais run, un produit différent, un octet changé, un colis tronqué, un rejeu même concurrent, une erreur de lecture et toute fermeture de fenêtre. Aucun reçu positif sans relecture. Vérifier ces cas en laboratoire avant autorisation. Une erreur après écriture place la copie en quarantaine privée avec rapprochement manuel et aucune diffusion.
+5. Refermer dès confirmation ou expiration, rétablir le comportement 410, retirer les entrées temporaires et les droits éphémères, vérifier le retour à l’état fermé, conserver un journal de résultat minimal. Réconcilier les empreintes du reçu, de la copie privée et du fichier d’installation. Ne jamais remplacer l’APK par le témoin non signé ou un binaire du code 4.
+
+Si la remise d’origine reste indisponible, seul le pilote peut homologuer une destination équivalente. Exiger avant toute modification les mêmes preuves d’identité et de relecture, la même confidentialité et les mêmes refus. Aucun basculement automatique, URL de repli, élargissement de privilège ou simple validation d’un téléversement.
+
+## Précontrôles exigés pour cette source
+
+Le bordereau joint identifie les 105 objets de livraison et le témoin sans configuration du [run 52496333967](https://github.com/kenzimayaka-glitch/NAXA/actions/runs/52496333967/job/162406866013). L’application compilée a été contrôlée et détruite. Aucune valeur à injecter dans ce dossier. Recalculer les objets, le manifeste canonique et le lot depuis la source, vérifier le ref et les contenus du job avant tout transfert. Le lot ne doit contenir que les chemins du manifeste. Ne pas relancer les jobs dont la clé de réception a été détruite.
+
+Après accord distinct, reproduire uniquement les paramètres clients homologués dans un canal éphémère dédié au runner vérifié. Valider le statut de la clé publiable, projet attendu, origine HTTPS égale à HOST et absence de toute valeur serveur. Vérifier les champs générés et l’isolation de la Release. Figurer séparément la nouvelle empreinte configurée et sa reproduction indépendante. Aucun emprunt d’empreinte à la version précédente.
+
+Ne pas signer tant que les preuves UI ne sont pas admises, la remise bloquée ou le créneau absent. Après autorisation, comparer le certificat à l’empreinte historique, contrôler version et paquet, installation vierge et remplacement du code 4 sur API 26 et 35. Même fichier signé, même UID, date de première installation inchangée, préférences témoins et données préservées, aucune activation ni création de droits. Suspendre la remise à la moindre différence. L’exception de fluidité ne dispense d’aucun contrôle de signature ou d’accessibilité.
