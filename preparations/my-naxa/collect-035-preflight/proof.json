@@ -1,0 +1,233 @@
+{
+  "lab": {
+    "head": "3520098cc9f2dcd9d255d9631c1a50dceb3d66a3",
+    "pins": [
+      [
+        "admission.py",
+        "1ca59da30c42061ce1aab7d08fea23669fd47a13"
+      ],
+      [
+        "verify.py",
+        "a527a75af6f6d8ef0e5794dc9604f609f31d57a2"
+      ],
+      [
+        "inventory.json",
+        "a629c67882fbaa520316cc61b04b30670c395199"
+      ],
+      [
+        "authority.py",
+        "dead78cd03f85c08f2cb2fe4c0a15e052636f30b"
+      ],
+      [
+        "bench.py",
+        "a6ef821b50a178e2d83569240f521802faa9047f"
+      ]
+    ],
+    "run": 52508073912,
+    "job": 162446532459,
+    "workflow": "3a39f1962c45818ff707bde34cd4ffdcae70edd8",
+    "status": "success",
+    "steps": [
+      [
+        "Set up job",
+        "success"
+      ],
+      [
+        "Préparer le canal éphémère",
+        "success"
+      ],
+      [
+        "Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02",
+        "success"
+      ],
+      [
+        "Vérifier la capsule privée et la base",
+        "success"
+      ],
+      [
+        "Contrat hors ligne et refus croisés",
+        "success"
+      ],
+      [
+        "Nettoyage",
+        "success"
+      ],
+      [
+        "Complete job",
+        "success"
+      ]
+    ],
+    "results": [
+      "MN_ blobs 5",
+      "MC35_INACTIVE_4_NULL_8_OF_19",
+      "MC35_PROFILE_PURPOSE_PIN_SOURCE_EXPIRY_EMPTY_TENANT",
+      "MC35_JOIN_SUBJECT_STAFF_ORG_SITE_ACTOR",
+      "MC35_SESSION_ROTATION_IN_FLIGHT_WITHDRAWAL_PENDING_CLOSED",
+      "MC35_NOTICE_PRIVATE_RECIPIENT_ROTATION_REVOKE_STREAM_RESUME",
+      "MC35_OK_SYNTHETIC_ONLY"
+    ],
+    "restored": "65ab3abc462453178017f538475b7082b11dfaa9",
+    "tree": "36e026b0187519488d3cf44f4e8ef201c1d7438f"
+  },
+  "reviewProfiles": [
+    {
+      "path": "collect/0.27-27/admission-inactive.json",
+      "sha": "d4a0d02f85b09ec3704916004800a9b61d2e143b",
+      "fields": []
+    },
+    {
+      "path": "collect/0.28-28/admission-inactive.json",
+      "sha": "99efc88690d3bc6eb9dc2118275d01d608f8cce2",
+      "fields": []
+    },
+    {
+      "path": "collect/0.29-29/admission-inactive.json",
+      "sha": "7269780ef4b7c8534834e17048ce5a1a1449ac44",
+      "fields": []
+    },
+    {
+      "path": "collect/0.29-29/profil-inactif.json",
+      "sha": "482b425818be77eed022d5ec57f781aa96c0587a",
+      "fields": [
+        [
+          "host",
+          "unset"
+        ]
+      ]
+    },
+    {
+      "path": "collect/0.29-29/revue/admission-2/profil-inactif-v3.json",
+      "sha": "2aeecefc602e4bffb74be14aea5ff7a104f949ea",
+      "fields": [
+        [
+          "host",
+          "unset"
+        ],
+        [
+          "NAXA_COLLECT_NOTICE_HOST",
+          "inactive_no_value"
+        ],
+        [
+          "NAXA_COLLECT_NOTICE_SPKI",
+          "inactive_no_value"
+        ]
+      ]
+    },
+    {
+      "path": "collect/0.29-29/revue/admission.json",
+      "sha": "7269780ef4b7c8534834e17048ce5a1a1449ac44",
+      "fields": []
+    },
+    {
+      "path": "collect/0.29-29/revue/profil-inactif-v2.json",
+      "sha": "3f6e947a872d3d3cf022f64daa62e9187d27f459",
+      "fields": [
+        [
+          "host",
+          "unset"
+        ]
+      ]
+    },
+    {
+      "path": "collect/0.30-30/revue/admission.json",
+      "sha": "3ffa0e54793f9623e2511c1846171152c0a28a80",
+      "fields": []
+    },
+    {
+      "path": "collect/0.30-30/revue/profil-inactif.json",
+      "sha": "14d51ed53b004eb1b030966b84a69b5e17b7ff6b",
+      "fields": [
+        [
+          "host",
+          "unset"
+        ],
+        [
+          "NAXA_COLLECT_NOTICE_HOST",
+          "inactive_no_value"
+        ],
+        [
+          "NAXA_COLLECT_NOTICE_SPKI",
+          "inactive_no_value"
+        ]
+      ]
+    },
+    {
+      "path": "collect/0.34-34/interop/admission-034.json",
+      "sha": "e11bc7946b2ab103a24376616c16db154680f671",
+      "fields": [
+        [
+          "NAXA_COLLECT_JOIN_HOST",
+          "unset"
+        ],
+        [
+          "NAXA_COLLECT_JOIN_SPKI",
+          "unset"
+        ],
+        [
+          "NAXA_COLLECT_NOTICE_HOST",
+          "unset"
+        ],
+        [
+          "NAXA_COLLECT_NOTICE_SPKI",
+          "unset"
+        ]
+      ]
+    },
+    {
+      "path": "collect/0.34-34/interop/membership-v1.json",
+      "sha": "752e71d0924e85b6ecc982131ea40baf789c84d4",
+      "fields": [
+        [
+          "host",
+          "unset"
+        ],
+        [
+          "spki",
+          "unset"
+        ],
+        [
+          "spki",
+          "schema_only"
+        ]
+      ]
+    },
+    {
+      "path": "collect/0.34-34/interop/notice-v1.json",
+      "sha": "a529973bba0108a134735555f2f0644eed9372f7",
+      "fields": [
+        [
+          "host",
+          "unset"
+        ],
+        [
+          "spki",
+          "unset"
+        ]
+      ]
+    },
+    {
+      "path": "collect/0.35-35/revue/admission-035.json",
+      "sha": "0987d28f929ce5bdf384935d168280f2388a2416",
+      "fields": [
+        [
+          "NAXA_COLLECT_JOIN_HOST",
+          "unset"
+        ],
+        [
+          "NAXA_COLLECT_JOIN_SPKI",
+          "unset"
+        ],
+        [
+          "NAXA_COLLECT_NOTICE_HOST",
+          "unset"
+        ],
+        [
+          "NAXA_COLLECT_NOTICE_SPKI",
+          "unset"
+        ]
+      ]
+    }
+  ],
+  "activated": false,
+  "environment": "isolated-memory-only"
+}
