@@ -1,0 +1,86 @@
+{
+  "version": "collect-membership-v1",
+  "audience": "cm.naxa.collect",
+  "source": "08f718f4d85093141798f268440ba2ef03475b91",
+  "proposed": true,
+  "host": null,
+  "spki": null,
+  "privateServiceRequired": true,
+  "method": "POST",
+  "route": "/collect/v1/membership",
+  "contentType": "text/plain; charset=utf-8",
+  "requestFields": [
+    "version",
+    "audience",
+    "operation",
+    "requestId",
+    "challenge"
+  ],
+  "operations": [
+    "REQUEST",
+    "STATUS"
+  ],
+  "response": {
+    "status": 200,
+    "mode": "echo_request_then_LF_then_decision",
+    "contentLength": [
+      1,
+      3072
+    ],
+    "encoding": "UTF-8",
+    "separator": "LF",
+    "terminalLF": false,
+    "signatureHeader": "X-Collect-Signature",
+    "signature": "SHA256withRSA",
+    "signatureEncoding": "Base64",
+    "signatureChars": [
+      256,
+      1024
+    ],
+    "minRsaBits": 2048,
+    "spki": "Base64(X.509 SubjectPublicKeyInfo DER)",
+    "decisionFields": {
+      "PENDING": [
+        "PENDING"
+      ],
+      "REVOKED": [
+        "REVOKED"
+      ],
+      "APPROVED": [
+        "APPROVED",
+        "LOGIN",
+        "120",
+        "orgUUID",
+        "siteUUID",
+        "actorUUID",
+        "projectRef",
+        "publishableKey"
+      ]
+    },
+    "requestTimeoutMillis": 15000,
+    "connectTimeoutMillis": 5000,
+    "readTimeoutMillis": 8000,
+    "renewAfterMillis": 45000,
+    "validFrom": "request_start_elapsedRealtime",
+    "validMillis": 120000,
+    "redirects": false
+  },
+  "vectors": {
+    "signed": false,
+    "testOnly": true,
+    "request": "collect-membership-v1\ncm.naxa.collect\nREQUEST\n00000000-0000-4000-8000-000000000001\n00000000-0000-4000-8000-000000000002",
+    "pending": "collect-membership-v1\ncm.naxa.collect\nREQUEST\n00000000-0000-4000-8000-000000000001\n00000000-0000-4000-8000-000000000002\nPENDING",
+    "status": "collect-membership-v1\ncm.naxa.collect\nSTATUS\n00000000-0000-4000-8000-000000000001\n00000000-0000-4000-8000-000000000003",
+    "revoked": "collect-membership-v1\ncm.naxa.collect\nSTATUS\n00000000-0000-4000-8000-000000000001\n00000000-0000-4000-8000-000000000003\nREVOKED",
+    "approvalTemplate": "collect-membership-v1\ncm.naxa.collect\nSTATUS\n00000000-0000-4000-8000-000000000001\n00000000-0000-4000-8000-000000000003\nAPPROVED\nLOGIN\n120\n{orgUUID}\n{siteUUID}\n{actorUUID}\n{projectRef}\n{publishableKey}",
+    "rejectAsDecision": [
+      "collect-membership-v1\ncm.naxa.collect\nSTATUS\n00000000-0000-4000-8000-000000000001\n00000000-0000-4000-8000-000000000003\nDENIED",
+      "collect-membership-v1\ncm.naxa.collect\nSTATUS\n00000000-0000-4000-8000-000000000001\n00000000-0000-4000-8000-000000000003\nPENDING\n",
+      "collect-membership-v1\ncm.naxa.collect\nSTATUS\n00000000-0000-4000-8000-000000000001\n00000000-0000-4000-8000-000000000003\nAPPROVED\nADMIN\n120",
+      "collect-membership-v1\ncm.naxa.collect\nSTATUS\n00000000-0000-4000-8000-000000000001\n00000000-0000-4000-8000-000000000003\nPENDING\r\n"
+    ],
+    "rejectForStatus": [
+      "collect-membership-v1\ncm.naxa.collect\nREQUEST\n00000000-0000-4000-8000-000000000001\n00000000-0000-4000-8000-000000000002\nPENDING"
+    ]
+  }
+}
