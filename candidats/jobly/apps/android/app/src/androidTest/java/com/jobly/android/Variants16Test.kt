@@ -260,4 +260,94 @@ class Variants16Test {
             capture(if(locale=="en")"bounds" else "boundsRTL")
         }
     }
+
+    @Test fun refreshControls(){
+        val image=android.graphics.Bitmap.createBitmap(48,64,android.graphics.Bitmap.Config.ARGB_8888).asImageBitmap()
+        var model by mutableStateOf(NativeTalentHomeData(portrait=image,completion=22))
+        var retry=0
+        val routes=mutableListOf<String>()
+        move.value=false
+        lang.value="en"
+        ui.setContent{Scene{
+            NativeTalentHomeScreen(model,lang.value,{routes.add(it)},{},{},
+                modifier=Modifier.safeDrawingPadding().imePadding().clipToBounds(),onRetry={retry++})
+        }}
+        ui.onNodeWithTag("portrait-layer").assertExists()
+        ui.runOnIdle{model=model.copy(portraitLoading=true)}
+        ui.onNodeWithTag("portrait-layer").assertDoesNotExist()
+        ui.onNodeWithText("Loading portrait…").assertExists()
+        ui.runOnIdle{model=model.copy(portraitLoading=false,portraitFailed=true)}
+        ui.onNodeWithTag("portrait-layer").assertDoesNotExist()
+        ui.onNodeWithText("Retry loading portrait").performScrollTo().performClick()
+        ui.runOnIdle{assertEquals(1,retry);model=model.copy(portraitFailed=false,completion=88)}
+        ui.onNodeWithTag("portrait-layer").assertExists()
+        ui.onNodeWithText("88%",useUnmergedTree=true).performScrollTo().assertIsDisplayed()
+        ui.onNodeWithText("22%",useUnmergedTree=true).assertDoesNotExist()
+        ui.runOnIdle{model=model.copy(completion=null)}
+        ui.onNodeWithTag("talent-profile-progress",useUnmergedTree=true).assertDoesNotExist()
+        ui.onNodeWithContentDescription("More options").performScrollTo().assert(SemanticsMatcher.expectValue(SemanticsProperties.StateDescription,"Collapsed")).performClick()
+        ui.onNodeWithTag("menu/talent/profile").assertIsDisplayed().performClick()
+        ui.waitForIdle()
+        ui.runOnIdle{assertEquals(listOf("/talent/profile"),routes);lang.value="ar";scale.value=2f;dark.value=true}
+        ui.onNodeWithContentDescription("فتح التنقل").performScrollTo().performClick()
+        ui.onNodeWithTag("drawer/communities").performScrollTo().performClick()
+        ui.runOnIdle{assertEquals(listOf("/talent/profile","/communities"),routes)}
+        ui.onNodeWithContentDescription("خيارات أخرى").performClick()
+        ui.onNodeWithText("ADMIN").assertDoesNotExist()
+        ui.onNodeWithTag("menu/talent/settings").performScrollTo().performClick()
+        ui.runOnIdle{assertEquals("/talent/settings",routes.last())}
+        log("refresh stale excluded retry=1 profile 22 to 88 to unavailable menus EN AR200 no admin")
+    }
+
+    @Test fun recommendation(){
+        val routes=mutableListOf<String>()
+        val submitted=mutableListOf<String>()
+        val original=NativeTalentOffer("qa_1","discovery","Coordination logistique","Atelier QA","Douala",null)
+        var job by mutableStateOf(original)
+        lang.value="fr";move.value=false
+        ui.setContent{Scene{
+            NativeTalentHomeScreen(NativeTalentHomeData(recommendations=listOf(job)),lang.value,{routes.add(it)},{submitted.add(it)},{},
+                modifier=Modifier.safeDrawingPadding().imePadding().clipToBounds())
+        }}
+        val field=ui.onNodeWithTag("talent-query")
+        field.performScrollTo().performTextReplacement("x".repeat(199)+"🚀")
+        field.assertTextContains("x".repeat(199))
+        field.performClick().performTextReplacement("   achats  ").performImeAction()
+        ui.runOnIdle{assertEquals(listOf("achats"),submitted)}
+        field.assertIsNotFocused()
+        val card=ui.onNodeWithTag("home-recommendation")
+        card.performScrollTo().assertIsDisplayed()
+        ui.onNodeWithText("Compatibilité",useUnmergedTree=true).assertDoesNotExist()
+        card.performClick()
+        ui.runOnIdle{assertEquals(listOf("/jobs/qa_1?source=discovery"),routes);job=job.copy(id="../bad")}
+        card.performScrollTo().assertIsNotEnabled()
+        ui.runOnIdle{job=job.copy(id="qa_2",source="recruiter",match=0);lang.value="ar";scale.value=2f;dark.value=true}
+        ui.onNodeWithContentDescription("التوافق 0%",useUnmergedTree=true).assertExists()
+        ui.runOnIdle{job=job.copy(match=100,title="تنسيق الخدمات اللوجستية")}
+        val score=ui.onNodeWithContentDescription("التوافق 100%",useUnmergedTree=true)
+        score.performScrollTo().assertIsDisplayed()
+        capture("matchAR")
+        card.performClick()
+        ui.runOnIdle{assertEquals("/jobs/qa_2?source=recruiter",routes.last());assertEquals(2,routes.size)}
+        log("trim IME focus unicode source discovery recruiter invalid disabled AR200 absent zero 100")
+    }
+
+    @Test fun privacyFallback(){
+        var closed by mutableStateOf(false)
+        lang.value="ar";dark.value=true;scale.value=2f
+        ui.setContent{Scene{t->
+            if(!closed)NativePublicPage("/legal/privacy",{closed=true},english=t.english,arabic=t.arabic)
+        }}
+        ui.onNodeWithText("سياسة الخصوصية متاحة هنا بالفرنسية.").assertIsDisplayed()
+        capture("noticeAR")
+        ui.onNode(hasScrollToIndexAction()).performScrollToIndex(9)
+        ui.onNodeWithText("9. Contact et identité du responsable").assertIsDisplayed()
+        ui.onNodeWithText("العودة إلى JOBLY →").performClick()
+        ui.runOnIdle{assertTrue(closed);lang.value="en";scale.value=1f;dark.value=false;closed=false}
+        ui.onNodeWithText("Privacy policy").assertIsDisplayed()
+        ui.onNodeWithText("سياسة الخصوصية متاحة هنا بالفرنسية.").assertDoesNotExist()
+        ui.onNodeWithText("← Back to JOBLY").performClick()
+        ui.runOnIdle{assertTrue(closed)}
+        log("privacy FR fallback signalled AR200 section9 return EN no notice return")
+    }
 }

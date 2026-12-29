@@ -148,7 +148,7 @@ internal class DeskLanguage(val english:Boolean,val arabic:Boolean=false){
                         Button(enabled=NativePublicPassContract.code("/pass/"+input)!=null,onClick={route="/pass/"+input}){Text(t("Consulter","View"))}
                     }
                 }
-                else->NativePublicPage(portal,done,Modifier.fillMaxSize(),t.english)
+                else->NativePublicPage(portal,done,Modifier.fillMaxSize(),t.english,arabic=t.arabic)
             }
             }
         }else if(shared)SharedDocument(t,initialLink=launch?.share.orEmpty()){shared=false;launch=null}

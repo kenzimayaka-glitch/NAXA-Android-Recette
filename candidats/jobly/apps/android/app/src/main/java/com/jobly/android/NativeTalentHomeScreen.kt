@@ -37,6 +37,7 @@ import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
@@ -72,6 +73,11 @@ internal object NativeTalentHomeContract {
     var menu by remember { mutableStateOf(false) }
     var drawer by remember { mutableStateOf(false) }
     var query by remember { mutableStateOf("") }
+    val menuState:(Boolean)->String={expanded->when(lang){
+        "ar"->if(expanded)"مفتوحة" else "مغلقة"
+        "en"->if(expanded)"Expanded" else "Collapsed"
+        else->if(expanded)"Ouvert" else "Fermé"
+    }}
     val account=listOf(copy("Mon profil","My profile") to "/talent/profile",copy("Visibilité du profil","Profile visibility") to "/talent/settings",
         copy("Appareils connectés","Connected devices") to "/settings",copy("Notifications","Notifications") to "/notifications",copy("Aide et support","Help and support") to "/support","JOBLY ID" to "/jobly-id",copy("Changer d’espace","Switch workspace") to "/ecosystem?mode=switcher")
     val scrollState=rememberScrollState()
@@ -93,10 +99,11 @@ internal object NativeTalentHomeContract {
         }
     }
     val limit=with(LocalDensity.current){32.dp.toPx()}
-    val canMove=motion&&data.allowMotion&&data.cutout&&motionEnabled
+    val portrait=data.portrait?.takeUnless { data.portraitLoading || data.portraitFailed }
+    val canMove=portrait!=null&&motion&&data.allowMotion&&data.cutout&&motionEnabled
     val travel by remember(scrollState,limit,canMove){derivedStateOf{if(canMove)(scrollState.value*.10f).coerceIn(0f,limit) else 0f}}
-    val reveal=remember(data.portrait,data.cutout){Animatable(if(canMove&&data.portrait!=null)0f else 1f)}
-    LaunchedEffect(data.portrait,canMove){if(canMove&&data.portrait!=null&&reveal.value<1f)reveal.animateTo(1f,tween(950))else reveal.snapTo(1f)}
+    val reveal=remember(portrait,data.cutout){Animatable(if(canMove&&portrait!=null)0f else 1f)}
+    LaunchedEffect(portrait,canMove){if(canMove&&portrait!=null&&reveal.value<1f)reveal.animateTo(1f,tween(950))else reveal.snapTo(1f)}
     val density=LocalDensity.current
     CompositionLocalProvider(LocalLayoutDirection provides if(lang=="ar") LayoutDirection.Rtl else LayoutDirection.Ltr){
     Surface(modifier.fillMaxSize(),color=MaterialTheme.colorScheme.background,
@@ -113,7 +120,7 @@ internal object NativeTalentHomeContract {
         Row(Modifier.fillMaxWidth(),verticalAlignment=Alignment.CenterVertically){
             Box{
                 IconButton(onClick={drawer=true},modifier=Modifier.size(48.dp)
-                    .semantics{contentDescription=copy("Ouvrir la navigation","Open navigation")}){
+                    .semantics{stateDescription=menuState(drawer);contentDescription=copy("Ouvrir la navigation","Open navigation")}){
                     val ink=LocalContentColor.current
                     Canvas(Modifier.size(24.dp)){
                         val start=if(layoutDirection==LayoutDirection.Rtl) size.width-2.dp.toPx() else 2.dp.toPx()
@@ -132,7 +139,7 @@ internal object NativeTalentHomeContract {
                         "Campus" to "/campus",copy("Événements","Events") to "/events",copy("Marché de l’emploi","Labour market") to "/market-intelligence",
                         copy("Mon abonnement","Subscription") to "/abonnement",copy("Notifications","Notifications") to "/notifications",
                         copy("Aide et assistance","Help and support") to "/support",copy("Hors connexion","Offline") to "/offline")
-                    destinations.forEach{(label,route)->DropdownMenuItem(text={Text(label)},onClick={drawer=false;navigate(route)})}
+                    destinations.forEach{(label,route)->DropdownMenuItem(modifier=Modifier.testTag("drawer"+route),text={Text(label)},onClick={drawer=false;navigate(route)})}
                 }
             }
             Image(androidx.compose.ui.res.painterResource(R.drawable.jobly_official_wordmark),"JOBLY",
@@ -142,7 +149,7 @@ internal object NativeTalentHomeContract {
             IconButton(onClick={navigate("/notifications")},modifier=Modifier.size(48.dp).semantics{contentDescription=copy("Notifications","Notifications")}){TalentBell()}
             Box{
                 IconButton(onClick={menu=true},modifier=Modifier.size(48.dp)
-                    .semantics { contentDescription=copy("Autres options","More options") }) {
+                    .semantics { stateDescription=menuState(menu);contentDescription=copy("Autres options","More options") }) {
                     Box(Modifier.size(40.dp).background(AlphaDesign.Canary,RoundedCornerShape(14.dp)),contentAlignment=Alignment.Center){
                         Canvas(Modifier.size(22.dp,12.dp)) {
                             for(i in 0..2) drawCircle(AlphaDesign.Ink,2.dp.toPx(),androidx.compose.ui.geometry.Offset((3+8*i).dp.toPx(),center.y))
@@ -198,7 +205,7 @@ internal object NativeTalentHomeContract {
                             drawArc(Color(0x9900C2FF),190f,120f,false,style=pen)
                             drawArc(Color(0xAAFFD600),22f,88f,false,style=pen)
                         }
-                        data.portrait?.let { bitmap ->
+                        portrait?.let { bitmap ->
                             if(data.cutout)TalentSilhouetteDepth(bitmap,{travel},{reveal.value},canMove)
                             if(data.cutout)Canvas(Modifier.matchParentSize().graphicsLayer{
                                 alpha=if(canMove)talentRevealPhase(reveal.value,750,950) else 1f
@@ -212,7 +219,7 @@ internal object NativeTalentHomeContract {
                         }
                     }
                 }
-                if(data.portrait==null){
+                if(portrait==null){
                     Column(Modifier.fillMaxWidth()){
                         if(data.portraitLoading){
                             Box(Modifier.fillMaxWidth().height(128.dp).background(AlphaDesign.Sapphire),
@@ -245,14 +252,15 @@ internal object NativeTalentHomeContract {
             Text(copy("Chargement…","Loading…"),Modifier.semantics{liveRegion=LiveRegionMode.Polite})
             return@Column
         }
+        val searchFocus=androidx.compose.ui.platform.LocalFocusManager.current
         val searchOptions=KeyboardOptions(imeAction=ImeAction.Search)
-        val submitSearch:()->Unit={onSearch(query.trim())}
+        val submitSearch:()->Unit={searchFocus.clearFocus();onSearch(query.trim())}
         val searchActions=KeyboardActions(onSearch={submitSearch()})
         if(density.fontScale>=1.3f || narrowScreen)Column(Modifier.fillMaxWidth(),verticalArrangement=Arrangement.spacedBy(8.dp)){
-            OutlinedTextField(query,{query=it.take(200)},Modifier.fillMaxWidth(),shape=RoundedCornerShape(16.dp),singleLine=true,keyboardOptions=searchOptions,keyboardActions=searchActions,label={Text(copy("Rechercher une offre","Search jobs"))})
+            OutlinedTextField(query,{query=if(it.length<=200)it else it.take(if(it[199].isHighSurrogate())199 else 200)},Modifier.testTag("talent-query").fillMaxWidth(),shape=RoundedCornerShape(16.dp),singleLine=true,keyboardOptions=searchOptions,keyboardActions=searchActions,label={Text(copy("Rechercher une offre","Search jobs"))})
             Button(onClick=submitSearch,colors=ButtonDefaults.buttonColors(containerColor=AlphaDesign.Canary,contentColor=AlphaDesign.Ink),shape=RoundedCornerShape(16.dp),modifier=Modifier.fillMaxWidth().heightIn(min=48.dp)){Text(copy("Chercher","Search"))}
         }else Row(Modifier.fillMaxWidth(),verticalAlignment=Alignment.CenterVertically,horizontalArrangement=Arrangement.spacedBy(8.dp)){
-            OutlinedTextField(query,{query=it.take(200)},Modifier.weight(1f),shape=RoundedCornerShape(16.dp),singleLine=true,keyboardOptions=searchOptions,keyboardActions=searchActions,
+            OutlinedTextField(query,{query=if(it.length<=200)it else it.take(if(it[199].isHighSurrogate())199 else 200)},Modifier.testTag("talent-query").weight(1f),shape=RoundedCornerShape(16.dp),singleLine=true,keyboardOptions=searchOptions,keyboardActions=searchActions,
                 label={Text(copy("Rechercher une offre","Search jobs"))})
             Button(onClick=submitSearch,colors=ButtonDefaults.buttonColors(containerColor=AlphaDesign.Canary,contentColor=AlphaDesign.Ink),shape=RoundedCornerShape(16.dp),modifier=Modifier.heightIn(min=48.dp)){Text(copy("Chercher","Search"))}
         }
@@ -307,14 +315,27 @@ internal object NativeTalentHomeContract {
             data.recommendations.isEmpty() -> Text(copy("Aucune recommandation disponible","No recommendations available"))
             else -> data.recommendations.take(3).forEach{offer->
                 val route=NativeTalentHomeContract.offerRoute(offer)
-                AlphaImmersiveCard(onClick={route?.let(onNavigate)},enabled=route!=null,modifier=Modifier.fillMaxWidth()){
+                AlphaImmersiveCard(onClick={route?.let(onNavigate)},enabled=route!=null,modifier=Modifier.fillMaxWidth().testTag("home-recommendation")){
                     Column(Modifier.padding(16.dp),verticalArrangement=Arrangement.spacedBy(4.dp)){
                         Text(offer.title,style=MaterialTheme.typography.titleMedium)
                         Text(listOfNotNull(offer.company,offer.location).filter{it.isNotBlank()}.joinToString(" · ").ifBlank{copy("Détails dans l’offre","Details in listing")})
-                        Row(Modifier.fillMaxWidth().padding(top=6.dp),horizontalArrangement=Arrangement.spacedBy(8.dp),verticalAlignment=Alignment.CenterVertically){
-                            offer.match?.takeIf{it in 0..100}?.let{TalentMatchArc(it,motionEnabled)}
-                            Text(copy("Compatibilité","Match"),Modifier.weight(1f),style=MaterialTheme.typography.labelLarge)
-                            Text(NativeTalentHomeContract.percent(offer.match),style=MaterialTheme.typography.titleMedium)
+                        offer.match?.takeIf { it in 0..100 }?.let { score ->
+                            val caption=copy("Compatibilité","Match")
+                            val value=NativeTalentHomeContract.percent(score)
+                            Row(Modifier.fillMaxWidth().padding(top=6.dp)
+                                .clearAndSetSemantics { contentDescription="$caption $value" },
+                                horizontalArrangement=Arrangement.spacedBy(8.dp),verticalAlignment=Alignment.CenterVertically){
+                                TalentMatchArc(score,motionEnabled)
+                                if(narrowScreen || density.fontScale>=1.35f){
+                                    Column(Modifier.weight(1f)){
+                                        Text(caption,style=MaterialTheme.typography.labelLarge)
+                                        Text(value,style=MaterialTheme.typography.titleMedium)
+                                    }
+                                }else{
+                                    Text(caption,Modifier.weight(1f),style=MaterialTheme.typography.labelLarge)
+                                    Text(value,style=MaterialTheme.typography.titleMedium)
+                                }
+                            }
                         }
                     }
                 }

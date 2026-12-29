@@ -153,7 +153,7 @@ internal fun talentProfileCompletion(data:JSONObject):Int? {
             model=model.copy(applications=count)
         }
         launch{
-            model=model.copy(portraitLoading=true,portraitFailed=false)
+            model=model.copy(portrait=null,cutout=false,portraitLoading=true,portraitFailed=false)
             val profile=read(Desk.PROFILE)?:run{model=model.copy(portraitLoading=false,portraitFailed=true);return@launch}
             model=model.copy(completion=talentProfileCompletion(profile))
             val user=profile.optJSONObject("user")?:run{model=model.copy(portraitLoading=false,portraitFailed=true);return@launch}
@@ -216,7 +216,7 @@ internal fun talentProfileCompletion(data:JSONObject):Int? {
                 }finally{dismissing=false}
             }
         }
-    },onRetry={model=model.copy(loading=true);attempt++},
+    },onRetry={model=model.copy(loading=true,portrait=null,cutout=false,portraitLoading=true,portraitFailed=false);attempt++},
     modifier=Modifier.safeDrawingPadding().imePadding().clipToBounds().testTag("native-talent-direct"),onClose=showAll,
     motion=android.os.Build.VERSION.SDK_INT>=26 && android.animation.ValueAnimator.areAnimatorsEnabled())
 }
