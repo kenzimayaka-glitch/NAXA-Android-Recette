@@ -1,0 +1,384 @@
+{
+  "state": "HOLD",
+  "maySign": false,
+  "mayDistribute": false,
+  "repository": "kenzimayaka-glitch/NAXA-Android-Recette",
+  "archiveCommit": "c9482a0c0ee8eae076165355b8e4a3909c440e0a",
+  "unsignedTree": "dfaf4bf28b8ffb8a7a67e73c2a271a1e85f4a10f",
+  "candidate": {
+    "status": "unsigned-internal-qualification-only",
+    "distribution": false,
+    "installation": false,
+    "source": "822a974882206e15978826c429d381135eaf1305",
+    "run": 52520362985,
+    "packageId": "cm.naxa.mynaxa.nativeqa",
+    "versionName": "0.3.8",
+    "versionCode": 12,
+    "sha256": "6fd5901d14faef830c8ef514abac498f12c237f05f917e7f37d002cd95bb59b6",
+    "bytes": 10999351,
+    "androidManifestSha256": "2f12180d5ae0a156e17387dc9b4c7f59a43a58863a33c70231a2116bb089f91f",
+    "parts": [
+      {
+        "path": "payload/part00.bin",
+        "sha": "6f8c328ccaab2cc1317d24c05abaf57b12050f43",
+        "size": 516096
+      },
+      {
+        "path": "payload/part01.bin",
+        "sha": "fcda60c3dbd9e8d8d5ea5263bca4e874310c9c13",
+        "size": 516096
+      },
+      {
+        "path": "payload/part02.bin",
+        "sha": "d28cb95fe303407cb1b60e2482dc7e0a80b6f5f4",
+        "size": 516096
+      },
+      {
+        "path": "payload/part03.bin",
+        "sha": "0b0c28a6070a87eaaacd96e6b089732066ddb753",
+        "size": 516096
+      },
+      {
+        "path": "payload/part04.bin",
+        "sha": "f6198f31b1ffec3af7ebf9f8011a8dab6848fa50",
+        "size": 516096
+      },
+      {
+        "path": "payload/part05.bin",
+        "sha": "eb98febd03bbb8b73fc31dd5b496180bdb023fb5",
+        "size": 516096
+      },
+      {
+        "path": "payload/part06.bin",
+        "sha": "5fa5c1214b6cb67885256cc809273f23136bcebd",
+        "size": 516096
+      },
+      {
+        "path": "payload/part07.bin",
+        "sha": "a99a581e77ceb1b8a04e46a604da36d07fb8583d",
+        "size": 516096
+      },
+      {
+        "path": "payload/part08.bin",
+        "sha": "031410d96b3b5594e23d5e6e3eb57791ec1a2304",
+        "size": 516096
+      },
+      {
+        "path": "payload/part09.bin",
+        "sha": "a98831cbe5f81f0dc81e86b801ae2c8a6b0ab874",
+        "size": 516096
+      },
+      {
+        "path": "payload/part10.bin",
+        "sha": "09ccedc4d1802f4300e8bf58e617e448a72fd990",
+        "size": 516096
+      },
+      {
+        "path": "payload/part11.bin",
+        "sha": "29aa70d96791ba7a1ec33fe62d538c34cca7c7f0",
+        "size": 516096
+      },
+      {
+        "path": "payload/part12.bin",
+        "sha": "eba8b50d7ec39e8ec6eab5f09748974684f00efc",
+        "size": 516096
+      },
+      {
+        "path": "payload/part13.bin",
+        "sha": "15b288119bd48324e564b21b6caf4668e00c1a9c",
+        "size": 516096
+      },
+      {
+        "path": "payload/part14.bin",
+        "sha": "1f2c277c1299dde42538238ba6090fc419f43fba",
+        "size": 516096
+      },
+      {
+        "path": "payload/part15.bin",
+        "sha": "fb8f89aa2fda2d82c0a8ffe6680c7730b7426678",
+        "size": 516096
+      },
+      {
+        "path": "payload/part16.bin",
+        "sha": "6a2a3380c688e46d8571812279081c9cf1262abc",
+        "size": 516096
+      },
+      {
+        "path": "payload/part17.bin",
+        "sha": "b874c7348730b4d8b3aed2faf0540cbb2780e9f4",
+        "size": 516096
+      },
+      {
+        "path": "payload/part18.bin",
+        "sha": "472a25e845bac802c2121203e798481873f0e54a",
+        "size": 516096
+      },
+      {
+        "path": "payload/part19.bin",
+        "sha": "dbc67eed0bbe7fe8e4042b1c051989dc930b7478",
+        "size": 516096
+      },
+      {
+        "path": "payload/part20.bin",
+        "sha": "ab82d51c0cf460d55b20632e481c137c96af6d0e",
+        "size": 516096
+      },
+      {
+        "path": "payload/part21.bin",
+        "sha": "cde7fa4bcd0633e6c323a64e71b8607c216496d9",
+        "size": 161335
+      }
+    ],
+    "requiredCertificateSha256": "efab8f4986bb36824b4f45679ef995bdf01aa7c618e0c0ba4e960213de9206d6"
+  },
+  "prior": {
+    "name": "My-NAXA-0.3.7-11-529bfb52.apk",
+    "storage": "payload/",
+    "bytes": 10573627,
+    "apk_sha256": "b4a038fc51faa2b1d6513158223bb3d05d650f7f6274d7028204ba5eaa88b5a9",
+    "certificate_sha256": "efab8f4986bb36824b4f45679ef995bdf01aa7c618e0c0ba4e960213de9206d6",
+    "package": "cm.naxa.mynaxa.nativeqa",
+    "launcher": "cm.naxa.mynaxa.MainActivity",
+    "versionCode": 11,
+    "versionName": "0.3.7",
+    "minSdk": 26,
+    "targetSdk": 35
+  },
+  "priorProof": {
+    "repository": "kenzimayaka-glitch/NAXA",
+    "run": 52399026149,
+    "build_job": 162082437522,
+    "sign_job": 162084789469,
+    "delivery_job": 162084902810,
+    "signers": 1,
+    "signing_scheme": "v2"
+  },
+  "android": {
+    "minSdk": 26,
+    "targetSdk": 35,
+    "signers": 1,
+    "launcher": "cm.naxa.mynaxa.MainActivity"
+  },
+  "sourceBlobs": {
+    "build.gradle.kts": "de2621ccbeeccad60c26185fc4009567142b81b8",
+    "gradle.properties": "5bac8ac504623a676070370da81ec518639e4829",
+    "settings.gradle.kts": "6a35264f70d9e30c1e4ba18a1a4a7aa115e603cd",
+    "src/androidTest/java/cm/naxa/mynaxa/Desk360Lab.kt": "77965180769e089fcb673360534a4215017731b8",
+    "src/androidTest/java/cm/naxa/mynaxa/FixtureToken.kt": "643063a255c998eb102ae67b9df92439507f5856",
+    "src/androidTest/java/cm/naxa/mynaxa/ReceiptActionsTest.kt": "30be47701a86e7e52af962f2d95e7a399e373dc6",
+    "src/androidTest/java/cm/naxa/mynaxa/ReceiptBoundaryTest.kt": "a9d48598bff36aaa24a33f33574e729fe138cfc0",
+    "src/androidTest/java/cm/naxa/mynaxa/ReceiptTransport.kt": "82f99d65bcfae110b01589fb337b3dd850b6b527",
+    "src/main/AndroidManifest.xml": "7bb2bbe85becc86545510615add879087746909d",
+    "src/main/java/cm/naxa/mynaxa/ArabicStaff.kt": "b660b05e00551a3db6fbf4b1e2d34459b151f3c2",
+    "src/main/java/cm/naxa/mynaxa/AssignmentEditor.kt": "cba092b5c76d2cf7372a45e3105ca0b89b6fe2d9",
+    "src/main/java/cm/naxa/mynaxa/ClientReview.kt": "c6c7af7b8b4329becdcfbc6ecf05a655871aa871",
+    "src/main/java/cm/naxa/mynaxa/ClientReviewPanel.kt": "76abfaa1afad6fa83ae978dc584f69a8f1b7f5f4",
+    "src/main/java/cm/naxa/mynaxa/DeskMark.kt": "03843a75e2a5703e2e959ee30c66deaf8323175a",
+    "src/main/java/cm/naxa/mynaxa/EntryForm.kt": "09ed7e6e1e3c1767cf9c76c91dc283a0dd9129ea",
+    "src/main/java/cm/naxa/mynaxa/GrantCalendar.kt": "3f953215f2e75b0089a7c4b173961518c71ac55c",
+    "src/main/java/cm/naxa/mynaxa/KycEvidence.kt": "abdf8728817b7e0d755d412a2661067d86ea59ad",
+    "src/main/java/cm/naxa/mynaxa/KycProcedure.kt": "85934a5aa0ab39bea26a8d46ff229bfe50e1cc83",
+    "src/main/java/cm/naxa/mynaxa/KycReview.kt": "67d6a06680786ca1930548dbcb95893850967954",
+    "src/main/java/cm/naxa/mynaxa/KycReviewPanel.kt": "82bbad782dafa38d5dea837a5e8c4712e043efa6",
+    "src/main/java/cm/naxa/mynaxa/LiquidLogin.kt": "4f1a30861aac8074c354a5acb1bc039b22db92d0",
+    "src/main/java/cm/naxa/mynaxa/MainActivity.kt": "71551cf776c1598eb75061d298f6a53e9b7d1db1",
+    "src/main/java/cm/naxa/mynaxa/N360Panel.kt": "8e90d256c98750de10b710e11bef8d823a46b7c9",
+    "src/main/java/cm/naxa/mynaxa/N360Provision.kt": "0145b1242896f7020826c85615cf080b08a243d0",
+    "src/main/java/cm/naxa/mynaxa/PrivateHandover.kt": "b62a49e8a89833401ac0d42e7222c021f5615391",
+    "src/main/java/cm/naxa/mynaxa/ServicesPanel.kt": "4278f41ccc51abc6806d7125f1787f5ff27738a5",
+    "src/main/java/cm/naxa/mynaxa/ServicesProvision.kt": "0f1f28b82527826cbfd2666fad7ccb590594a2b0",
+    "src/main/java/cm/naxa/mynaxa/StaffAccess.kt": "c598d546c4c7557e823181f6484260f5304a710c",
+    "src/main/java/cm/naxa/mynaxa/StaffAccessMetrics.kt": "cf9684e857d6076002ac906870c483f98a343b68",
+    "src/main/java/cm/naxa/mynaxa/StaffAccessibility.kt": "6c61017b0ff3f58fff48526141f9dc87ab1ddaa0",
+    "src/main/java/cm/naxa/mynaxa/StaffApi.kt": "0c64ea548593d45c517ebdd79074714c65dc6597",
+    "src/main/java/cm/naxa/mynaxa/StaffAppearance.kt": "ae341c99607ba5e930c3c8ebdd9ac3c2242ef5bb",
+    "src/main/java/cm/naxa/mynaxa/StaffAssignment.kt": "ef06178102bf94783580d82ce416b00b4c8452bb",
+    "src/main/java/cm/naxa/mynaxa/StaffCaseRows.kt": "49864cc18196785d24411cb2bb9817e1e4330bf9",
+    "src/main/java/cm/naxa/mynaxa/StaffComparison.kt": "b5c81bc77d0cbdb26af6813477a991db2d624dc7",
+    "src/main/java/cm/naxa/mynaxa/StaffData.kt": "7e19aaed8fdf15e8d5e682e5be3ffa466b1ef0b4",
+    "src/main/java/cm/naxa/mynaxa/StaffDirectory.kt": "57ca9d262c3b81d44002fde35a4b3537d770f541",
+    "src/main/java/cm/naxa/mynaxa/StaffEntitlements.kt": "7614592d139bfa925243919051d4bef05f138862",
+    "src/main/java/cm/naxa/mynaxa/StaffEntitlementsPanel.kt": "245e052f3373b349578105973d254d10a9a5d6a0",
+    "src/main/java/cm/naxa/mynaxa/StaffInventory.kt": "b0309a8ee0cf1e1414238c84e1c5811f8d182e17",
+    "src/main/java/cm/naxa/mynaxa/StaffIsolationDashboard.kt": "749bf5413ae74a4ab41c66f0ce226975aa549625",
+    "src/main/java/cm/naxa/mynaxa/StaffKyc.kt": "802089681c942b4c20e958c879775eddeac7f93d",
+    "src/main/java/cm/naxa/mynaxa/StaffOperations.kt": "acf5a9d89d2c437e642b3063e55a04793ee3daa3",
+    "src/main/java/cm/naxa/mynaxa/StaffOverview.kt": "b02e6cae04a5461f234709239f9e729980b86ae1",
+    "src/main/java/cm/naxa/mynaxa/StaffPanels.kt": "c59dca036117272650d7ac0a1bc17043b40c759b",
+    "src/main/java/cm/naxa/mynaxa/StaffPassword.kt": "31f6543fe5f7540fd10457a78f44f14159487427",
+    "src/main/java/cm/naxa/mynaxa/StaffPasswordForm.kt": "417c2cc62001655c61319a80a93200a37abdc448",
+    "src/main/java/cm/naxa/mynaxa/StaffPolicy.kt": "1e33af4eeaf0c30563ee526ea6fe137c3dbcbc5c",
+    "src/main/java/cm/naxa/mynaxa/StaffProductDirectory.kt": "bf7d35eb111dd44998c9d4be422a6d3e68a8064f",
+    "src/main/java/cm/naxa/mynaxa/StaffReadState.java": "7e1797e06b653705627ea56b3019e55af545f231",
+    "src/main/java/cm/naxa/mynaxa/StaffRequestDraft.kt": "d03f6ed67ebe9cf41cb23794375edfebff9fd4c4",
+    "src/main/java/cm/naxa/mynaxa/StaffRequestPanel.kt": "087357cb31afe20016aee7bc0fa9a78be1858716",
+    "src/main/java/cm/naxa/mynaxa/StaffResume.kt": "526a1efb261726e50fb9c910d599d61bb2a1836c",
+    "src/main/java/cm/naxa/mynaxa/StaffSalesPolicy.kt": "b09bd150df398e463d484f067f287a7f77b38141",
+    "src/main/java/cm/naxa/mynaxa/StaffSalesTargets.kt": "ea2f5de4401d209a4e97b9b386644aaa17712787",
+    "src/main/java/cm/naxa/mynaxa/StaffScopeReadCoordinator.java": "f3c61124a8b34dd50a2d00c2cd3667e6c6085834",
+    "src/main/java/cm/naxa/mynaxa/StaffSubscriptionRevenue.kt": "72c32d6ae84207ab9f7c1fce6ac2f1e684a22a73",
+    "src/main/java/cm/naxa/mynaxa/StaffSupportHandoff.kt": "4e50f05dcc653b8ce4e72da25f9471b767bf5403",
+    "src/main/java/cm/naxa/mynaxa/StaffSupportHandoffPanel.kt": "fc9b60e24cadb6e8a49604f1d16bcca2ad32d9d6",
+    "src/main/java/cm/naxa/mynaxa/StaffWorkspace.kt": "3c947b8e8da7107f51171a4cedaa49f3370949d3",
+    "src/main/java/cm/naxa/mynaxa/StaffWorkspaceRead.java": "4c8ceccda4dace1402369de998e9f47c54285162",
+    "src/main/java/cm/naxa/mynaxa/Start01.kt": "10498c3516862718cd12224d6bf5378fdbb2a392",
+    "src/main/java/cm/naxa/mynaxa/TvMandateEditor.kt": "95e3fc14b07ce241456d21beed21f7ea3be1787c",
+    "src/main/java/cm/naxa/session/AccessForm.kt": "c3e8e06c79f3f40bf9cd7a07f44db5a47815550c",
+    "src/main/java/cm/naxa/session/PublicEndpoint.kt": "48b73aeb1d049a2fa5f45b9f1986b72815252ad6",
+    "src/main/java/cm/naxa/session/ServerTime.kt": "af30c08d4803b191fe1f63bc287a954db2cee746",
+    "src/main/res/drawable-nodpi/my_naxa_official.png": "6504ed8ec6761491d0598b07ce2779f148994422",
+    "src/main/res/drawable-nodpi/staff_briefing.png": "53cce4c82d2899289814fbe3a4193328c7739d95",
+    "src/main/res/drawable-nodpi/staff_start_family.webp": "a54e2b7c8cd85098c8a33ac305d950849d1b249a",
+    "src/main/res/drawable-nodpi/staff_start_jour.webp": "42ef7bc07231a4d9041b5ad9f511687993f6f239",
+    "src/main/res/drawable-nodpi/staff_start_nuit.webp": "a841a0b7fc6501a376bbdf2f5992764a70f55966",
+    "src/main/res/mipmap-anydpi-v26/my_naxa.xml": "a4ed4b2e719ba59330c7cf1a4d8a41fe29e58ea7",
+    "src/main/res/values/strings.xml": "62560313fa06e8ca0091120374664ad0303b33bd"
+  },
+  "payloadTree": "29ca00a8df0cbc34c82495643c545bf536907571",
+  "folder": "preparations/my-naxa/0.3.8-12-822a9748",
+  "priorArchive": "b66cb79c18396d815d9f7c63bc0cc39d93f02609",
+  "priorParts": [
+    {
+      "n": 516096,
+      "sha": "95f72207a37ba93d02e4a7eac411b66ab767962c7870e7fdf320481d74ff3279",
+      "blob": "6ce05f7c51b9d03589d16bd2077885c7f0bb9522",
+      "path": "payload/part00.bin"
+    },
+    {
+      "n": 516096,
+      "sha": "c0399eb061cae64f569cee527be9a82d21b3408adc583ec06b613a06af6e6450",
+      "blob": "a3bbad3514b6773a9fd6ddb6e3457df6ae16709b",
+      "path": "payload/part01.bin"
+    },
+    {
+      "n": 516096,
+      "sha": "0ed746c8b0a847c81afd7d7af53877df03a47f9eb73af25a58fef7158ca77908",
+      "blob": "e6e380805b765d7286c1b1555d5a107c5b2a6c66",
+      "path": "payload/part02.bin"
+    },
+    {
+      "n": 516096,
+      "sha": "f6a385c44ebf3a6fade37d0e0b29f2e547927ffb384e1b7439ce22ceb6964aa5",
+      "blob": "92fe91bc119bb18b66a33056d1b1ebe953606701",
+      "path": "payload/part03.bin"
+    },
+    {
+      "n": 516096,
+      "sha": "5c1c4a160179294c2b43c8c0a8b7ce7b1e6f96ba18165795e9c6398ec1070544",
+      "blob": "95836783d8e38a329282be5f9a9a4856472d254b",
+      "path": "payload/part04.bin"
+    },
+    {
+      "n": 516096,
+      "sha": "80f64e919eaceb212b57c53837f8a205ffad22945fe124238163bed719f9178c",
+      "blob": "a2297fa45ae7736108c1371912f49811e39381d1",
+      "path": "payload/part05.bin"
+    },
+    {
+      "n": 516096,
+      "sha": "7d311a0911eafa3985d0b781df66f049605c27680705ed26ac4142d6595db9fb",
+      "blob": "953e716e17c48ae4dcb79c618ff2eb2bab0684bd",
+      "path": "payload/part06.bin"
+    },
+    {
+      "n": 516096,
+      "sha": "07eb0275b42db4b19b7a116081c42d859485b79b94c396ce15a3033a92a116d7",
+      "blob": "c71e33764c7902ac36f34c8275b8709d6bbd3199",
+      "path": "payload/part07.bin"
+    },
+    {
+      "n": 516096,
+      "sha": "6765c9f502582f4f8a44e98e269211764057d849ae8db43de7f95961967d35d8",
+      "blob": "59a12d9c81817f6fa02fc453a7b0df1da963479f",
+      "path": "payload/part08.bin"
+    },
+    {
+      "n": 516096,
+      "sha": "9428332cc489d528bd6a239c5808235b955846c196eaa1eee8a949f531eb7e6b",
+      "blob": "8faa640ad2036d895a5611550bab4f508d402618",
+      "path": "payload/part09.bin"
+    },
+    {
+      "n": 516096,
+      "sha": "6203c5c5658e18175bd70f28df4235c19705a79a609fcffef941ecfc32e70c54",
+      "blob": "5685d1cf20fec1a3bd1f6cafc456dedaaf2625a5",
+      "path": "payload/part10.bin"
+    },
+    {
+      "n": 516096,
+      "sha": "0c976f417d77eb1f5dd0ce129dd1a6a0d943ad56610847f2463dcca3f61ecf03",
+      "blob": "8e1ee690a5e9fe7f56304cc28d170e57f0b97c54",
+      "path": "payload/part11.bin"
+    },
+    {
+      "n": 516096,
+      "sha": "5e33d05d80c10eaca75e550c846cd885d0a6415ee36d416716df18d5ae4d377c",
+      "blob": "31ec51dfca076b08fe2f1ed0b842be088b7704b1",
+      "path": "payload/part12.bin"
+    },
+    {
+      "n": 516096,
+      "sha": "cde3c690d10eef37c93dd00c092ec8a90d3f6dd2ff8d1665b54df6655fb1b6c6",
+      "blob": "873e5e5f9072ad9946a0243972a0c98b58481e36",
+      "path": "payload/part13.bin"
+    },
+    {
+      "n": 516096,
+      "sha": "9698f4ba4ec3adf1e09cd748b9d71ca459d6d5809c296a6961fc13affc030d10",
+      "blob": "31a4f69ad69a48a12b7fdaa3d4cc117f859e068c",
+      "path": "payload/part14.bin"
+    },
+    {
+      "n": 516096,
+      "sha": "bf0ca6a63f204499cb8ee7820a3d2762369b55c6634d8b90fb6106d66ce99f47",
+      "blob": "b40ba075c0fedd0d2ca12bc6ebd376ef4e885e9b",
+      "path": "payload/part15.bin"
+    },
+    {
+      "n": 516096,
+      "sha": "5a27a95b55bc285b5140ef95ff15cbbf8dc6023558ccdaec931a40f58992b5e4",
+      "blob": "ada8d42fde637f88fa08297aa146e9f1671c4678",
+      "path": "payload/part16.bin"
+    },
+    {
+      "n": 516096,
+      "sha": "2325da5fe0f20a56970f285cf3ee3e5dff11deb088139f291549ab666868297b",
+      "blob": "633753ac48c6759d19f5560993da5ebb793b41a9",
+      "path": "payload/part17.bin"
+    },
+    {
+      "n": 516096,
+      "sha": "4e35296531bc13a1bc8ad3d6385be54ad2281951f82443923de3c27d23777b5f",
+      "blob": "c7ae2ecb526417453f8926518ac82360a53ddd78",
+      "path": "payload/part18.bin"
+    },
+    {
+      "n": 516096,
+      "sha": "5b4084fd8e24183a244603015e93bb32a8eeebc4572d72934115125e3478394e",
+      "blob": "d6a172f6459bd0642a6dba7dd7bc025f3cb4df29",
+      "path": "payload/part19.bin"
+    },
+    {
+      "n": 251707,
+      "sha": "7afafaf832240358cf57e670453e555d0ef59309fdaff97f6ce56b75af8d0b3c",
+      "blob": "bb37827d70c8a949a56fe37a4a42cbff955b8a3e",
+      "path": "payload/part20.bin"
+    }
+  ],
+  "encryptedCiTransfer": {
+    "run": 52520362985,
+    "sha": "898f4c86e226c26ff920c5f597774d01bf5b3c3b",
+    "id": 18144666407,
+    "hash": "sha256:c97f230f92f737fd609f5e0733426d7d17cf32c6e1a84bc0e16981a3da5aab2d",
+    "size": 10999553
+  },
+  "readback": {
+    "bytes": 10999351,
+    "zipEntries": 124,
+    "parts": 22,
+    "sha256": "6fd5901d14faef830c8ef514abac498f12c237f05f917e7f37d002cd95bb59b6",
+    "manifest": "2f12180d5ae0a156e17387dc9b4c7f59a43a58863a33c70231a2116bb089f91f",
+    "markers": 4,
+    "labMarkers": 0
+  }
+}
