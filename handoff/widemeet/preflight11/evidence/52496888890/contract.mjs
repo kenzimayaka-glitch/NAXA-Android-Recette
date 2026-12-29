@@ -1,0 +1,24 @@
+import assert from "node:assert/strict";
+import fs from "node:fs";
+import {sendPush,FIREBASE_PROJECT_ID} from "./delivery.mjs";
+const src=fs.readFileSync("delivery.mjs","utf8");
+const client=fs.readFileSync("PushPreferences.kt","utf8");
+assert.match(src,/sendPush\(\{project,access,token,id:row.id,fetcher,sessionBound:true\}\)/);
+for(const marker of ['Notification.VISIBILITY_PRIVATE','PendingIntent.FLAG_IMMUTABLE','message.from==BuildConfig.WM_FIREBASE_SENDER_ID','data["app_id"]!="WIDEMEET"','data["notification_id"]','ttl !in 1..120','scopeKey(session)'])assert.ok(client.includes(marker));
+globalThis.fetch=()=>{throw Error("external transport blocked")};
+let requests=0;
+const id="73081e05-b69c-498f-94d0-3b51dbf4cead";
+const capture=async (_url,opts)=>{
+ const {message}=JSON.parse(opts.body);
+ assert.deepEqual(message.data,{app_id:"WIDEMEET",notification_id:id});
+ assert.deepEqual(message.android,{ttl:"120s"});
+ assert.ok(!("notification" in message));
+ requests++;
+ return {ok:false,json:async()=>({error:{status:"UNREGISTERED"}})};
+};
+const input={project:FIREBASE_PROJECT_ID,access:"offline",token:"s".repeat(40),id,fetcher:capture,sessionBound:true};
+const response=await sendPush(input);
+assert.equal(requests,1);assert.equal(response.status,"rejected");assert.equal(response.revoke,true);
+await assert.rejects(()=>sendPush({...input,project:"INVALID_OFFLINE"}));
+assert.equal(requests,1);
+console.log("WM_OFFLINE_CONTRACT_OK");

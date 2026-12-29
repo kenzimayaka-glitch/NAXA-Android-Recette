@@ -1,0 +1,6 @@
+{
+  "worker.mjs": "scripts/widemeet/live-caption-worker.mjs",
+  "engine.mjs": "packages/media-core/widemeet-live-captions.mjs",
+  "delivery.mjs": "packages/widemeet-domain/push-delivery.mjs",
+  "PushPreferences.kt": "apps/android/widemeet/src/main/java/cm/naxa/widemeet/PushPreferences.kt"
+}
