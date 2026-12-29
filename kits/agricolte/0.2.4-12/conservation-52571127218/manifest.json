@@ -1,0 +1,75 @@
+{
+  "usage": "Conservation privée chiffrée uniquement. Aucun accès aux clés. Toute reprise exige une autorisation distincte et le circuit de production protégé. Vérifier chaque fragment puis le ZIP intégral et la provenance Jobly avant tout usage.",
+  "run": 52571127218,
+  "job": 162666641817,
+  "attempt": 1,
+  "source": "7a528ccd72aa4ebfc3adddf034cd8bbbcc02bec7",
+  "workflow_sha": "ff7e312c107c2d0eb46325a04d1d106ef8397032",
+  "artifact": 18166287023,
+  "bytes": 19071507,
+  "zip_sha256": "cbf730d352e526f7af07719789075bbd5a2d32210548f630ddbb18e831acb348",
+  "cms_sha256": "fbb4c4d5ed443275c1c629d54dc71c68087b940507d3e586cc50458df106542d",
+  "apk_sha256": "74d032a69a9fb759e6a95bbf3d40c791b89e465d472aa8b9449646f2b879c881",
+  "parts": [
+    {
+      "name": "protected-agricolte-52571127218.zip.part01",
+      "git": "83aa065de78433f3375cd405aa06f73adc986957",
+      "bytes": 1950000,
+      "sha256": "11c9cd0161039751c65129ee8c7428985d162a8ca960d237a4de3cbdfd020d83"
+    },
+    {
+      "name": "protected-agricolte-52571127218.zip.part02",
+      "git": "a79980262c101855e5dfd636aade390cbefe9a40",
+      "bytes": 1950000,
+      "sha256": "57e032ca8567e26adf9a1c5f7dd57a688dcc6a292307364bd2a524323b3951ab"
+    },
+    {
+      "name": "protected-agricolte-52571127218.zip.part03",
+      "git": "5025e36262e924a1c4f4e04b9d845edc3f429eeb",
+      "bytes": 1950000,
+      "sha256": "590fd74c0dd659df063b3243d9e02b3ef40f50116909d12d59c68e8e39898426"
+    },
+    {
+      "name": "protected-agricolte-52571127218.zip.part04",
+      "git": "17b982c1e00c11c33c06adacc24903b12c30f240",
+      "bytes": 1950000,
+      "sha256": "7b45730badbfdcd87b50fa4f549d2e8a979555a9823a7a365ae1b316be1506b6"
+    },
+    {
+      "name": "protected-agricolte-52571127218.zip.part05",
+      "git": "e3e51e807dcf61caf6c73f36b6143bf43d4a8243",
+      "bytes": 1950000,
+      "sha256": "202108992ad5eb447101929ad69b62895bd694e281686cdb9695c3f2bac576c4"
+    },
+    {
+      "name": "protected-agricolte-52571127218.zip.part06",
+      "git": "aef0023575f42a8b6195ff16f50e4adae1e22de6",
+      "bytes": 1950000,
+      "sha256": "08dfdc1f62d02a0e1a573e670634dc8673984821c965aa89e65eab88496b0663"
+    },
+    {
+      "name": "protected-agricolte-52571127218.zip.part07",
+      "git": "436c88ddfa8c6cad5723a75f78ba740f46ae7d19",
+      "bytes": 1950000,
+      "sha256": "de4dd5f6b01b62ce1bba22c0ab33352a9dda30ed4cfc8e1f0868359d31e8231b"
+    },
+    {
+      "name": "protected-agricolte-52571127218.zip.part08",
+      "git": "b6a02044567c8582f889060cf6f98ea2ba9575f5",
+      "bytes": 1950000,
+      "sha256": "d01fa514564456d2ffe5ef4dc600bb085e44dab055fed570ba92084a6bbc461f"
+    },
+    {
+      "name": "protected-agricolte-52571127218.zip.part09",
+      "git": "ad4ec1c62053f830e5bb470b76982434c1798bdf",
+      "bytes": 1950000,
+      "sha256": "e9edfacc95dc8222959623046d4bda293a38985213800bf102004f6bf4d9f0f8"
+    },
+    {
+      "name": "protected-agricolte-52571127218.zip.part10",
+      "git": "0a297e0f277a53bab56aefee9bfa4990fc3f02e0",
+      "bytes": 1521507,
+      "sha256": "35dfb148a45459b0483d6cda2dc3d3c1ee577c3112e3343846014635d4234654"
+    }
+  ]
+}
