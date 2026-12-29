@@ -27,7 +27,7 @@ class Probe:Activity(){
     private fun attempt(block:()->Unit){
         try{block()}catch(e:Throwable){
             val loc=e.stackTrace.firstOrNull{it.className.startsWith("cm.naxa")||it.className.startsWith("invalid.lab")}
-            signal("failed_"+(loc?.fileName?:"unknown")+"_"+(loc?.lineNumber?:0))
+            signal("failed_"+e.javaClass.simpleName+"_"+(loc?.fileName?:"unknown")+"_"+(loc?.lineNumber?:0))
         }
     }
     override fun onCreate(state:Bundle?){
@@ -36,12 +36,7 @@ class Probe:Activity(){
         setContentView(TextView(this).also{it.text="WideMeet • local"})
         val mode=intent.getStringExtra("mode")
         attempt{
-            if(mode=="replay"){
-                check(Adapter.reads==1 && Adapter.loads==2)
-                val pending=checkNotNull(last)
-                signal("waiting")
-                window.decorView.postDelayed({attempt{pending.send()}},300)
-            }else if(mode=="start"){
+            if(mode=="start"||mode=="route"){
                 signal("waiting")
                 if(Build.VERSION.SDK_INT>=33 && checkSelfPermission(POST_NOTIFICATIONS)!=PackageManager.PERMISSION_GRANTED){
                     requestPermissions(arrayOf(POST_NOTIFICATIONS),5)
@@ -55,12 +50,14 @@ class Probe:Activity(){
             window.decorView.postDelayed({attempt{runLab()}},300)}
     }
     private fun runLab(){
+        if(intent.getStringExtra("mode")!="route"){
         if(Build.VERSION.SDK_INT==26){
             invalid.lab.drive.verifyKiosko()
             signal("kiosko_ok")
         }
         invalid.lab.plus.verifyPlus()
         signal("plus_ok")
+        }
         manager.createNotificationChannel(NotificationChannel("widemeet-notices","WideMeet",NotificationManager.IMPORTANCE_DEFAULT))
         // Baseline: two real service presentation calls in the reconstructed receiver.
         fun original(who:String,pos:Int):PendingIntent{
@@ -69,12 +66,14 @@ class Probe:Activity(){
             postPrivateNotice(this,mapOf("app_id" to "WIDEMEET","notification_id" to e.id),e.sent,e.ttl)
             return single(e.id)
         }
+        if(intent.getStringExtra("mode")!="route"){
         val old=original("A",0)
         drain()
         val next=original("B",1)
         check(old==next)
         drain()
         signal("generic_handle_reused")
+        }
         Adapter.bind(this,"A")
         val a=Adapter.register(this,0)
         check(!Adapter.post(this,a.copy(pkg="invalid.lab.other")))
@@ -84,6 +83,7 @@ class Probe:Activity(){
         check(!Adapter.post(this,a.copy(ttl=121)))
         check(Adapter.post(this,a) && !Adapter.post(this,a))
         val stale=single(a.id)
+        val earlier=Adapter.testCopy(this,a)
         drain()
         Adapter.bind(this,"B")
         val b=Adapter.register(this,1)
@@ -96,7 +96,17 @@ class Probe:Activity(){
         check(stale!=last)
         signal("distinct_handles")
         // Deliberately exercise the stale PendingIntent after the replacement notice.
-        window.decorView.postDelayed({attempt{stale.send()}},350)
+        window.decorView.postDelayed({attempt{
+            try {
+                stale.send()
+                signal("previous_action_dispatched")
+            } catch(cancelled:PendingIntent.CanceledException) {
+                // Even if Android cancelled the handle, the adapter must independently
+                // reject a duplicate of the private delivery intent in this test app.
+                signal("previous_action_cancelled")
+                startActivity(earlier)
+            }
+        }},350)
     }
     companion object { private var last:PendingIntent?=null }
 }

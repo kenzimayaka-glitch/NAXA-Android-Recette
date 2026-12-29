@@ -83,6 +83,12 @@ internal object Adapter {
         postBoundNotice(localAction,c,mapOf("app_id" to "WIDEMEET","notification_id" to e.id),e.sent,e.ttl)
         return true
     }
+    // Probe-only copy. Nothing is persisted, exported or logged.
+    @Synchronized fun testCopy(c:Context,e:Delivery):Intent {
+        val key=actions.entries.single { it.value.event==e }.key
+        return Intent(c,MainActivity::class.java).setAction(key)
+            .addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP)
+    }
     @Synchronized fun claim(c:Context,intent:Intent):Permit? {
         if(intent.data!=null||intent.extras?.isEmpty==false||intent.component?.className!=MainActivity::class.java.name)return null
         val permit=actions.remove(intent.action?:return null)?:return null

@@ -28,6 +28,7 @@ def until(label):
             print("MN_ANDROID",api,label,flush=True)
             return
         time.sleep(.2)
+    print("MN_STATE",api,[s for s in states() if re.fullmatch("[a-z_]+",s)],flush=True)
     expect(False,"timeout_"+label)
 def tap(label,predicate):
     path="/data/local/tmp/mn-synthetic.xml"
@@ -45,20 +46,28 @@ def tap(label,predicate):
             adb("input","tap",str((x+w)//2),str((y+h)//2))
             return
     expect(False,label)
-start("start")
+route_only=sys.argv[2:]==["route"]
+start("route" if route_only else "start")
 if int(api)>=33:
     # Only the permission prompt for this disposable package on a new emulator.
     tap("opt_in",lambda n:n.get("package") in ("com.android.permissioncontroller","com.google.android.permissioncontroller")
         and n["resource-id"].endswith(":id/permission_allow_button") and n["text"].lower()=="allow")
-if api=="26":until("kiosko_ok")
-for test in ("plus_ok","generic_handle_reused","distinct_handles","stale_refused"):until(test)
+if not route_only:
+    if api=="26":until("kiosko_ok")
+    for test in ("plus_ok","generic_handle_reused"):until(test)
+until("distinct_handles")
+until("stale_refused")
+prior=[s for s in states() if s in ("previous_action_dispatched","previous_action_cancelled")]
+expect(len(prior)==1,"old_notification")
+print("MN_ANDROID",api,prior[0],flush=True)
 time.sleep(.5)
 adb("cmd","statusbar","expand-notifications")
 tap("wide_title",lambda n:n["text"]=="WideMeet" and n["resource-id"].endswith(":id/title"))
 until("inbox_no_read")
 tap("open_explicit",lambda n:n["package"]==pkg and n["text"]=="Open")
 until("task_authorized")
-start("replay")
+tap("replay_explicit",lambda n:n["package"]==pkg and n["text"]=="Replay")
+until("replay_dispatched")
 until("replay_refused")
 expect(states().count("task_authorized")==1 and states().count("inbox_no_read")==1,"repeat")
 print("MN_PILOT_OK",api)

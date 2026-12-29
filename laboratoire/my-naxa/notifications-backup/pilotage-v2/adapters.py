@@ -152,4 +152,5 @@ def backup():
 
 if __name__=="__main__":
     send()
-    backup()
+    import sys
+    if "--route-only" not in sys.argv: backup()

@@ -42,6 +42,7 @@ class MainActivity:ComponentActivity() {
     private fun display(next:Intent){
         val p=Adapter.claim(this,next)
         if(p==null){
+            check(next.action?.startsWith("invalid.lab.widemeet.open.")==true)
             signal(if(Adapter.reads==0 && Adapter.loads==0 && Adapter.permits==0) "stale_refused"
                 else if(Adapter.reads==1 && Adapter.loads==2 && Adapter.permits==1) "replay_refused" else "guard_failed")
             finish()
@@ -56,7 +57,18 @@ class MainActivity:ComponentActivity() {
         setContent {
             MaterialTheme {
                 if(nav.stacks[nav.selected].last()==menuFr[6]){
-                    Text(menuFr[6])
+                    Column {
+                        Text(menuFr[6])
+                        // Independent of system PendingIntent cancellation and task reuse.
+                        TextButton(onClick={
+                            val action=checkNotNull(next.action)
+                            val duplicate=Intent(this@MainActivity,MainActivity::class.java)
+                                .setAction(action)
+                                .addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP)
+                            signal("replay_dispatched")
+                            startActivity(duplicate)
+                        }) { Text("Replay") }
+                    }
                     LaunchedEffect(Unit){
                         check(Adapter.valid(this@MainActivity,p)&&Adapter.reads==1&&Adapter.loads==2&&Adapter.permits==1)
                         signal("task_authorized")

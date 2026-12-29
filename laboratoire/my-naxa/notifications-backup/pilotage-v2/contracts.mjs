@@ -28,6 +28,7 @@ const folder="mobile/src/main/assets"
 mkdirSync(folder,{recursive:true})
 writeFileSync(folder+"/notices.json",JSON.stringify(out))
 console.log("MN_CONTRACT delivery_data_only_120s")
+if(!process.argv.includes("--route-only")){
 const authority={org:"lab-org",site:"lab-site",actor:"lab-owner"}
 for(const [version,names] of [[1,archiveBase],[2,archiveV2],[3,archiveV3]]){
     const tables=Object.fromEntries(names.map(x=>[x,[]]))
@@ -45,4 +46,6 @@ for(const [version,names] of [[1,archiveBase],[2,archiveV2],[3,archiveV3]]){
     protectedData.ciphertext=(protectedData.ciphertext[0]==="A"?"B":"A")+protectedData.ciphertext.slice(1)
     await assert.rejects(verifyPrevious(JSON.stringify(protectedData),password,authority))
     console.log("MN_DRIVE verified_grillad_v"+version,names.length)
+}
+
 }
