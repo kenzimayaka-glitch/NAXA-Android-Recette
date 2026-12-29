@@ -312,7 +312,8 @@ class Variants16Test {
         val field=ui.onNodeWithTag("talent-query")
         field.performScrollTo().performTextReplacement("x".repeat(199)+"🚀")
         field.assertTextContains("x".repeat(199))
-        field.performClick().performTextReplacement("   achats  ").performImeAction()
+        field.performClick().performTextReplacement("   achats  ")
+        field.performImeAction()
         ui.runOnIdle{assertEquals(listOf("achats"),submitted)}
         field.assertIsNotFocused()
         val card=ui.onNodeWithTag("home-recommendation")
@@ -343,6 +344,7 @@ class Variants16Test {
         ui.onNode(hasScrollToIndexAction()).performScrollToIndex(9)
         ui.onNodeWithText("9. Contact et identité du responsable").assertIsDisplayed()
         ui.onNodeWithText("العودة إلى JOBLY →").performClick()
+        ui.onNodeWithText("العودة إلى JOBLY →").assertDoesNotExist()
         ui.runOnIdle{assertTrue(closed);lang.value="en";scale.value=1f;dark.value=false;closed=false}
         ui.onNodeWithText("Privacy policy").assertIsDisplayed()
         ui.onNodeWithText("سياسة الخصوصية متاحة هنا بالفرنسية.").assertDoesNotExist()

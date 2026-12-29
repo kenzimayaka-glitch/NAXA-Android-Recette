@@ -38,6 +38,7 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.stateDescription
+import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
@@ -73,6 +74,11 @@ internal object NativeTalentHomeContract {
     var menu by remember { mutableStateOf(false) }
     var drawer by remember { mutableStateOf(false) }
     var query by remember { mutableStateOf("") }
+    val menuState:(Boolean)->String={expanded->when(lang){
+        "ar"->if(expanded)"مفتوحة" else "مغلقة"
+        "en"->if(expanded)"Expanded" else "Collapsed"
+        else->if(expanded)"Ouvert" else "Fermé"
+    }}
     val menuState:(Boolean)->String={expanded->when(lang){
         "ar"->if(expanded)"مفتوحة" else "مغلقة"
         "en"->if(expanded)"Expanded" else "Collapsed"
@@ -120,7 +126,7 @@ internal object NativeTalentHomeContract {
         Row(Modifier.fillMaxWidth(),verticalAlignment=Alignment.CenterVertically){
             Box{
                 IconButton(onClick={drawer=true},modifier=Modifier.size(48.dp)
-                    .semantics{stateDescription=menuState(drawer);contentDescription=copy("Ouvrir la navigation","Open navigation")}){
+                    .semantics{stateDescription=menuState(drawer);stateDescription=menuState(drawer);contentDescription=copy("Ouvrir la navigation","Open navigation")}){
                     val ink=LocalContentColor.current
                     Canvas(Modifier.size(24.dp)){
                         val start=if(layoutDirection==LayoutDirection.Rtl) size.width-2.dp.toPx() else 2.dp.toPx()
@@ -149,7 +155,7 @@ internal object NativeTalentHomeContract {
             IconButton(onClick={navigate("/notifications")},modifier=Modifier.size(48.dp).semantics{contentDescription=copy("Notifications","Notifications")}){TalentBell()}
             Box{
                 IconButton(onClick={menu=true},modifier=Modifier.size(48.dp)
-                    .semantics { stateDescription=menuState(menu);contentDescription=copy("Autres options","More options") }) {
+                    .semantics { stateDescription=menuState(menu);stateDescription=menuState(menu);contentDescription=copy("Autres options","More options") }) {
                     Box(Modifier.size(40.dp).background(AlphaDesign.Canary,RoundedCornerShape(14.dp)),contentAlignment=Alignment.Center){
                         Canvas(Modifier.size(22.dp,12.dp)) {
                             for(i in 0..2) drawCircle(AlphaDesign.Ink,2.dp.toPx(),androidx.compose.ui.geometry.Offset((3+8*i).dp.toPx(),center.y))
@@ -252,6 +258,7 @@ internal object NativeTalentHomeContract {
             Text(copy("Chargement…","Loading…"),Modifier.semantics{liveRegion=LiveRegionMode.Polite})
             return@Column
         }
+        val searchFocus=androidx.compose.ui.platform.LocalFocusManager.current
         val searchFocus=androidx.compose.ui.platform.LocalFocusManager.current
         val searchOptions=KeyboardOptions(imeAction=ImeAction.Search)
         val submitSearch:()->Unit={searchFocus.clearFocus();onSearch(query.trim())}
