@@ -1,0 +1,324 @@
+{
+  "schema": 1,
+  "applicationId": "cm.naxa.finance",
+  "versionName": "0.34",
+  "versionCode": 34,
+  "minSdk": 26,
+  "targetSdk": 36,
+  "source": {
+    "repository": "audreymendomo23-netizen/FAMILLE-NAXA",
+    "commit": "65c20dbadad4e3a706756fe760e4c0bcdae0c7f5",
+    "financeTree": "1ec9b909bdcc518c1d6b6807ea332bc687137123"
+  },
+  "status": "inactive-private-bridge-preflight",
+  "activation": false,
+  "adb": false,
+  "published": false,
+  "apk": null,
+  "signature": null,
+  "sha256": null,
+  "bytes": null,
+  "expectedSignerSha256": "bf466e564929e349de80e889dc774a18ca724d6b2da1866d16f2acf8d6ed0559",
+  "previous": {
+    "versionName": "0.31",
+    "versionCode": 31,
+    "sha256": "2d46a61a139cf00f8c17c27522bf981ecfd35e3a4e45123aab053deebca053fb",
+    "bytes": 54908135,
+    "library": "libfile_00d9c0edf5b88191b9fb45381da91f2d",
+    "filename": "NAXA-Finance-0.31-31-Audrey.apk",
+    "source": "9a1d873d141edd7d7593acf1b7f285f76831d5e9"
+  },
+  "prequalification": {
+    "variant": "unsigned-control-without-organisation",
+    "run": 52504523331,
+    "job": 162434617416,
+    "workflowCommit": "92a89d913ac8eda3a82131b8e1d8b66ee1501a88",
+    "testsCommit": "4a2cfa3f40d01b4821e5d458b23d022b4776744d",
+    "transferSha256": "9956d9ecc428ba53d11d9090548fef3f6f17e1f1b98ebc67189c540542423629",
+    "sha256": "3df1bcbc49454c5631f510c6fe2d11279fb3cb954573faa1c26a9878771e7f8d",
+    "bytes": 55288643,
+    "manifestSha256": "258290f6669f94bd762623010159b934d89b81e2c2a9e1853af50db9e0353732"
+  },
+  "approval": null,
+  "channel": {
+    "decision": "private-only",
+    "firstStep": "owner-delivery-31-to-34-in-place",
+    "requiresStrictIncrease": true,
+    "enabled": false,
+    "service": null,
+    "clientGrants": [],
+    "officialNotice": null,
+    "proof": null,
+    "offlineVerifierBlob": "f8e39c83f29ea0dc854ae478f8c8b8c0ef231499",
+    "verifierSha256": "9d82c4acd457a850a14a7be576c18cd1350dfa7440901eb5d3991515c88888eb",
+    "integratedClientFrom": 33
+  },
+  "qualification": {
+    "reportPath": "docs/apps/naxa-finance/recensement/QUALIFICATION_UI_034.md",
+    "tracePath": "docs/apps/naxa-finance/recensement/TRACES_JOBLY_034.tsv",
+    "metricsPath": "docs/apps/naxa-finance/recensement/MESURES_GRAPHIQUES_034.tsv",
+    "uiComplete": false,
+    "physical": false,
+    "previousKitRevision": "4c84b448466a3fa6858c208de344a4dfc51b6348",
+    "priorJvmRun": 52494414657,
+    "priorJvmPassed": 25,
+    "pending": [
+      "First animated sequence P95 on API 35 remains elevated",
+      "Role variants and human accessibility assessment",
+      "Explicit protected slot with accepted organisation profile and owner provenance",
+      "Private signed replacement of 31 by 34 and business retention",
+      "Separately authorised service, admission and private update to a higher official version"
+    ],
+    "reportRevision": "26aaadae929575054d87fc281e27b350d646be58",
+    "runs": [
+      {
+        "lot": "R1",
+        "run": 52499965721,
+        "job": 162419050302,
+        "joblySha": "962da9fa852701f31815bf05dc26c2a0cc582880",
+        "source": "df6d9827a2df10fa3f92158b4105e8fe2f2fa67a",
+        "tests": "d411eb14cc59fdd2ef0e1f9929ee642158f0f0be",
+        "zip": "f42620fe53ca0d716994c6fa09ae1d4f4721d86c97124efd9a30792e80fd87e8",
+        "status": "success",
+        "androidPasses": 1,
+        "cases": [
+          "Passed 35 FinanceCost34DeviceTest#profile"
+        ],
+        "apk": [
+          "8837dd57f979addf654d72f3011ce5bf0a41223c53cef8bf7c4b9b69687cc77c"
+        ]
+      },
+      {
+        "lot": "R2",
+        "run": 52501530691,
+        "job": 162424396696,
+        "joblySha": "cf9651836a86c2b14973f84f9c4f29a4bf71389c",
+        "source": "020c49b1d614fbdc138368c1c2a94d5cea373238",
+        "tests": "819ab6576175dd229469d2fb5bb7e21ac4611ba9",
+        "zip": "82758c0e68d0a42dcf82943987918d910ec164a991ee4a82f4515c8977bcd8db",
+        "status": "failure",
+        "androidPasses": 4,
+        "cases": [
+          "Passed 35 FinanceBudget34DeviceTest#refusalAndEvidence",
+          "Failure 35 FinanceContrast34DeviceTest#gestureScaleOne",
+          "Failure 35 FinanceContrast34DeviceTest#gestureScaleZero",
+          "Passed 35 FinanceOverview34DeviceTest#ledgersToOrigin",
+          "Passed 26 FinanceBudget34DeviceTest#refusalAndEvidence",
+          "Failure 26 FinanceContrast34DeviceTest#gestureScaleOne",
+          "Failure 26 FinanceContrast34DeviceTest#gestureScaleZero",
+          "Passed 26 FinanceOverview34DeviceTest#ledgersToOrigin"
+        ],
+        "apk": [
+          "3de9945f5633b4c36b2e10427db534b2a3a644537a4352b8edad25afa3898122"
+        ]
+      },
+      {
+        "lot": "R3",
+        "run": 52501731561,
+        "job": 162425075619,
+        "joblySha": "cd878943d8922bf5907fa299f40537d3ef1335e7",
+        "source": "020c49b1d614fbdc138368c1c2a94d5cea373238",
+        "tests": "819ab6576175dd229469d2fb5bb7e21ac4611ba9",
+        "zip": "e01702f2d8f7d173c40e270c8038e28b90e8f45e8e59706f3a995ebdde22b6d7",
+        "status": "failure",
+        "androidPasses": 6,
+        "cases": [
+          "Passed 35 readFr",
+          "Passed 35 readEn",
+          "Passed 35 readAr",
+          "Passed 35 readDarkFr",
+          "Passed 35 readDarkEn",
+          "Passed 35 readDarkAr",
+          "Failure 26 readFr",
+          "Failure 26 readEn",
+          "Failure 26 readAr",
+          "Failure 26 readDarkFr",
+          "Failure 26 readDarkEn",
+          "Failure 26 readDarkAr"
+        ],
+        "apk": [
+          "0672c86a307197f04782711275b5a1d7501ec82a89c904d3137c883089f59b9e",
+          "ca1fe26b5f05e6e3fcc882609786f676aefcbe9f07f6ce546455d915e0d38c6a"
+        ]
+      },
+      {
+        "lot": "R4",
+        "run": 52501959059,
+        "job": 162425845289,
+        "joblySha": "ded9703f976c227a28face5f3edd9b7ff5ac6328",
+        "source": "020c49b1d614fbdc138368c1c2a94d5cea373238",
+        "tests": "2d6fab3763643ead2d0d3ca799c1d23f16624f47",
+        "zip": "30f46b5ad3910cedb9dee9b7a8f08faccf8ef71aedf23843f7163bc2b0aed017",
+        "status": "success",
+        "androidPasses": 1,
+        "cases": [
+          "Passed 35 FinanceRepeat34DeviceTest#profile"
+        ],
+        "apk": [
+          "2197ae1a716a36833dab795d22fe1739c51da85b5fdcafce87fd93a535381908"
+        ]
+      },
+      {
+        "lot": "R5",
+        "run": 52503992902,
+        "job": 162432783135,
+        "joblySha": "35a9c8e0b993d1c7ac3c20422252b94c88c411b0",
+        "source": "020c49b1d614fbdc138368c1c2a94d5cea373238",
+        "tests": "2d6fab3763643ead2d0d3ca799c1d23f16624f47",
+        "zip": "e01702f2d8f7d173c40e270c8038e28b90e8f45e8e59706f3a995ebdde22b6d7",
+        "status": "failure",
+        "androidPasses": 0,
+        "cases": [
+          "Failure 26 readFr"
+        ],
+        "apk": [
+          "4617cb911da0e2be6427247f97987279e9505f1673bed2b9ffd4d81a82381381",
+          "ccc62890a18d747b97ec03fbc1b01f9cc91340e08a83cb6464af2a7c498bdbe7"
+        ]
+      },
+      {
+        "lot": "R6",
+        "run": 52504334268,
+        "job": 162433976878,
+        "joblySha": "c31b963480893a71c436f98045789c4612d51dab",
+        "source": "65c20dbadad4e3a706756fe760e4c0bcdae0c7f5",
+        "tests": "4a2cfa3f40d01b4821e5d458b23d022b4776744d",
+        "zip": "7f6fcb05fa0168558c69bd564b14ac36dbaf963c62b508eae0ad4381eef4b7a8",
+        "status": "failure",
+        "androidPasses": 6,
+        "cases": [
+          "Passed 35 FinanceBudget34DeviceTest#refusalAndEvidence",
+          "Passed 35 FinanceContrast34DeviceTest#gestureScaleOne",
+          "Failure 35 FinanceContrast34DeviceTest#gestureScaleZero",
+          "Passed 35 FinanceOverview34DeviceTest#ledgersToOrigin",
+          "Passed 26 FinanceBudget34DeviceTest#refusalAndEvidence",
+          "Passed 26 FinanceContrast34DeviceTest#gestureScaleOne",
+          "Failure 26 FinanceContrast34DeviceTest#gestureScaleZero",
+          "Passed 26 FinanceOverview34DeviceTest#ledgersToOrigin"
+        ],
+        "apk": [
+          "6577e303a0516e9f94e21cc9323ced9904bc87f616fe5d37b1bb6d6cec9788f3"
+        ]
+      },
+      {
+        "lot": "R7",
+        "run": 52504523331,
+        "job": 162434617416,
+        "joblySha": "92a89d913ac8eda3a82131b8e1d8b66ee1501a88",
+        "source": "65c20dbadad4e3a706756fe760e4c0bcdae0c7f5",
+        "tests": "4a2cfa3f40d01b4821e5d458b23d022b4776744d",
+        "zip": "9956d9ecc428ba53d11d9090548fef3f6f17e1f1b98ebc67189c540542423629",
+        "status": "success",
+        "androidPasses": 1,
+        "cases": [
+          "Passed 35 FinanceRepeat34DeviceTest#profile"
+        ],
+        "apk": [
+          "9f29b8b9ef9621a6edd23e2f2b77533abe8a3c3e351626a24a5277f08e0aa90e"
+        ]
+      },
+      {
+        "lot": "R8",
+        "run": 52505855160,
+        "job": 162439174612,
+        "joblySha": "16a657fd97effa459eca26f11bd7a82ffa17dbf0",
+        "source": "65c20dbadad4e3a706756fe760e4c0bcdae0c7f5",
+        "tests": "4a2cfa3f40d01b4821e5d458b23d022b4776744d",
+        "zip": "d3f7ef657560d7ae056405e7dace41b5e47f60c47c65ab58dc789a42433db0f2",
+        "status": "success",
+        "androidPasses": 6,
+        "cases": [
+          "Passed 26 readFr",
+          "Passed 26 readEn",
+          "Passed 26 readAr",
+          "Passed 26 readDarkFr",
+          "Passed 26 readDarkEn",
+          "Passed 26 readDarkAr"
+        ],
+        "apk": [
+          "286af369cb297bf7521866df40610e23251f64af413ba47eb877560a171298d5",
+          "d9a35e19107059118151037647c7b347289b53fa463717e5f24db0588c7f2dc0"
+        ]
+      },
+      {
+        "lot": "R9",
+        "run": 52506359951,
+        "job": 162440843705,
+        "joblySha": "7fddf95b98009c900c4bf36a5867ca589f659378",
+        "source": "65c20dbadad4e3a706756fe760e4c0bcdae0c7f5",
+        "tests": "44f61ee5eb10b3fe804bc13edfde9ba884261e91",
+        "zip": "59597848564bd1551865416be5e59b5ed268842f128329cea519d40a3186106c",
+        "status": "failure",
+        "androidPasses": 2,
+        "cases": [
+          "Failure 35 FinanceSystem34DeviceTest#nativeZero",
+          "Passed 35 FinanceContrast34DeviceTest#gestureScaleZero",
+          "Failure 26 FinanceSystem34DeviceTest#nativeZero",
+          "Passed 26 FinanceContrast34DeviceTest#gestureScaleZero"
+        ],
+        "apk": [
+          "41ce6d31c113404065b530f6465cd29d8ecfe57d6a54c85bbbb2c5245d2bc19c"
+        ]
+      },
+      {
+        "lot": "R10",
+        "run": 52507056962,
+        "job": 162443160581,
+        "joblySha": "6e68bad0b971a3325f38249124969a227ebd2861",
+        "source": "65c20dbadad4e3a706756fe760e4c0bcdae0c7f5",
+        "tests": "44f61ee5eb10b3fe804bc13edfde9ba884261e91",
+        "zip": "d3f7ef657560d7ae056405e7dace41b5e47f60c47c65ab58dc789a42433db0f2",
+        "status": "failure",
+        "androidPasses": 0,
+        "cases": [],
+        "apk": [
+          "ccb59df51c395446db48ae987af6b28c7fb60138b5534f38ef31d7f90552439e",
+          "ef26d43211674f6faa9d1464b15550d9d6ef8fc045c179d7d9a88a9d3e8e366c"
+        ]
+      },
+      {
+        "lot": "R11",
+        "run": 52508097451,
+        "job": 162446610808,
+        "joblySha": "4609d1149b424d89ded0c4f4e88564cd43f74571",
+        "source": "65c20dbadad4e3a706756fe760e4c0bcdae0c7f5",
+        "tests": "03660e142aeb9b90ede3f4514e1c6d00294d99d7",
+        "zip": "2c051fb6d7dcac7e91a3232166201a740c84164989d637dd919cda0e573b1335",
+        "status": "success",
+        "androidPasses": 2,
+        "cases": [
+          "Passed 35 FinanceSystem34DeviceTest#nativeZero",
+          "Passed 26 FinanceSystem34DeviceTest#nativeZero"
+        ],
+        "apk": [
+          "749f47b2edb8285d64c1f0aee875b001d0281173c66b4c5b9cc394ffe604eb80"
+        ]
+      },
+      {
+        "lot": "R12",
+        "run": 52508823414,
+        "job": 162449063288,
+        "joblySha": "4e70d9d91f09dffd1fc765b495c7961d2aeac5ad",
+        "source": "65c20dbadad4e3a706756fe760e4c0bcdae0c7f5",
+        "tests": "03660e142aeb9b90ede3f4514e1c6d00294d99d7",
+        "zip": "d3f7ef657560d7ae056405e7dace41b5e47f60c47c65ab58dc789a42433db0f2",
+        "status": "success",
+        "androidPasses": 6,
+        "cases": [
+          "Passed 35 readFr",
+          "Passed 35 readEn",
+          "Passed 35 readAr",
+          "Passed 35 readDarkFr",
+          "Passed 35 readDarkEn",
+          "Passed 35 readDarkAr"
+        ],
+        "apk": [
+          "038be02838e01ff9c7ec2f4cf64655c7bd6380d2cb3a2bd67b645456395bc338",
+          "7b56d2fc8432bf03bf8ef6a91d521002d861a9cb3812f0d76717fd207954e353"
+        ]
+      }
+    ],
+    "branchAfterCleanup": "9b556a73fa998629d4cf2d54d43a7e858ed14ee9",
+    "reader": "TalkBack 16.2, silent TTS checks for budget denial and graph selection. R8 API 26 compatibility adaptation in open-source reader on test bench only, R12 API 35. Six cases per API. No human listening."
+  }
+}
