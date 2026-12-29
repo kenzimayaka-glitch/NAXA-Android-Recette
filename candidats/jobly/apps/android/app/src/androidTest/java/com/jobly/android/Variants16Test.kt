@@ -1013,4 +1013,143 @@ class Variants16Test {
             check(reads.count{it=="/profile"}==1 && reads.count{it=="/applications"}==1)
         }
     }
+
+    private fun pairedTape():JSONObject{
+        val assets=androidx.test.platform.app.InstrumentationRegistry.getInstrumentation().context.assets
+        return assets.open("paired.json").bufferedReader().use{JSONObject(it.readText())}
+    }
+
+    private fun account(role:String,reply:(String,JSONObject?)->JSONObject):JoblySession{
+        val wire=object:JoblyTransport{
+            override suspend fun request(path:String,method:String,body:JSONObject?,bearer:String):JSONObject{
+                if(path=="/auth/username/login")return JSONObject().put("access_token","demo")
+                check(bearer=="demo")
+                if(path=="/me")return JSONObject().put("user",JSONObject().put("authUserId","qa-"+role).put("role",role).put("firstName","QA"))
+                return reply(path,body)
+            }
+        }
+        return JoblySession(wire).also{runBlocking{it.login("fixture","local",role)}}
+    }
+
+    @Test fun twoHistories(){
+        val tape=pairedTape()
+        val paths=mutableListOf<String>()
+        val get:(String,JSONObject?)->JSONObject={path,_->paths.add(path);tape.getJSONObject(path)}
+        val talent=account("talent",get)
+        val recruiter=account("recruiter",get)
+        val files=runBlocking{talent.readDesk(Desk.FILES)}
+        val inbox=runBlocking{recruiter.readDesk(Desk.INBOX)}
+        val ids=setOf("north","south").map{tape.getJSONObject("/jobs/"+it+"/apply").getString("reference")}.toSet()
+        check(ids.size==2 && talentSentCount(files)==2)
+        for(result in listOf(files,inbox)){
+            val rows=result.rows("applications")
+            check(rows.size==2 && rows.map{it.field("id")}.toSet()==ids)
+            check(rows.all{it.field("status")=="SUBMITTED" && it.isNull("viewedAt")})
+        }
+        check(inbox.rows("applications").all{it.optBoolean("directCvAvailable")})
+        runBlocking{
+            check(runCatching{talent.readDesk(Desk.INBOX)}.isFailure)
+            check(runCatching{recruiter.readDesk(Desk.FILES)}.isFailure)
+        }
+        check(paths==listOf("/applications","/recruiter/applications?markViewed=0"))
+    }
+
+    @Test fun subscriptionIntegrity(){
+        val tape=pairedTape()
+        val fid="A".repeat(22)
+        check(JoblyPush.noticeBound("qa",fid,fid))
+        check(!JoblyPush.noticeBound("",fid,fid) && !JoblyPush.noticeBound("qa",fid,"B".repeat(22)))
+        check(!JoblyPush.noticeBound("qa",null,null))
+        check(listOf("fr","en","ar").map{JoblyPush.noticeCopy(it)}.distinct().size==3)
+        for(product in listOf("TALENT","RECRUITER")){
+            val other=if(product=="TALENT")"RECRUITER" else "TALENT"
+            val key="/subscription?productType="+product
+            val original=tape.getJSONObject(key)
+            val plans=checkNotNull(renewalQuotes(original,product))
+            check(plans.size==3 && renewalQuotes(original,other)==null)
+            for(value in listOf<Any>("1000",1000.75,0,1)){
+                val broken=JSONObject(original.toString())
+                broken.getJSONArray("options").getJSONObject(0).put("monthly",value)
+                check(renewalQuotes(broken,product)==null)
+            }
+            for(row in plans)for(period in listOf("MONTHLY","ANNUAL")){
+                val name=row.field("code")
+                val amount=row.getInt(period.lowercase(java.util.Locale.ROOT))
+                val result=tape.getJSONObject(key+"/"+name+"/"+period)
+                check(checkedCheckout(result,amount,product).getInt("amount")==amount)
+                check(pendingTalentPayment(result,other)==null && !result.getBoolean("entitlementGranted"))
+                val active=JSONObject(result.getJSONObject("subscription").toString()).put("status","ACTIVE").put("plan",name)
+                val payment=JSONObject(result.getJSONObject("payment").toString()).put("status","SUCCESSFUL").put("smsMerchantAccount","fixture")
+                val status=JSONObject().put("accepted",true).put("matched",true).put("payment",payment)
+                val fresh=JSONObject().put("subscription",active)
+                check(!talentPaymentConfirmed(result,status,result,product))
+                check(talentPaymentConfirmed(result,status,fresh,product))
+                active.put("productType",other)
+                check(!talentPaymentConfirmed(result,status,fresh,product))
+                active.put("productType",product)
+                payment.put("amount",amount+1)
+                check(!talentPaymentConfirmed(result,status,fresh,product))
+            }
+            check(pendingTalentPayment(tape.getJSONObject(key+"/historical"),product)?.amount==(if(product=="TALENT")25800 else 100000))
+            val session=account(product.lowercase(java.util.Locale.ROOT)){_,_->error("unexpected")}
+            session.billingTicket(product)
+            check(runCatching{session.billingTicket(other)}.isFailure)
+            session.close()
+            check(runCatching{session.billingTicket(product)}.isFailure)
+        }
+    }
+
+    private fun quoteJourney(product:String,locale:String,offline:Boolean=false){
+        val root="/subscription?productType="+product
+        val tape=pairedTape()
+        val writes=mutableListOf<Int>()
+        val session=account(product.lowercase(java.util.Locale.ROOT)){path,body->
+            if(body==null){
+                check(path==root)
+                tape.getJSONObject(root+if(offline)"/offline" else "")
+            }else{
+                check(path=="/subscription" && !offline && body.field("productType")==product && body.field("interval")=="ANNUAL")
+                check(body.field("provider")=="SMS_MTN" && body.field("plan")=="PREMIUM")
+                java.util.UUID.fromString(body.field("requestId"))
+                writes.add(body.getInt("quotedXaf"))
+                tape.getJSONObject(root+"/PREMIUM/ANNUAL")
+            }
+        }
+        move.value=false;lang.value=locale;dark.value=product=="RECRUITER"
+        if(offline)scale.value=2f
+        ui.setContent{Scene{t->
+            Column(Modifier.fillMaxSize().safeDrawingPadding().verticalScroll(rememberScrollState()).padding(16.dp),verticalArrangement=Arrangement.spacedBy(10.dp)){
+                TalentRenewal(session,t,{error("unexpected expiry")})
+            }
+        }}
+        fun tap(tag:String){ui.onNodeWithTag(tag).performScrollTo().assertIsDisplayed().performClick()}
+        tap("subscription-load")
+        val amounts=if(product=="TALENT")listOf(1000,4000,5000) else listOf(2000,10000,15000)
+        val labels=listOf("START","PREMIUM","PRO")
+        fun prices(mult:Int){
+            for(i in labels.indices){
+                ui.onNodeWithTag("quote-"+labels[i]).performScrollTo().assertIsDisplayed().assertTextContains((amounts[i]*mult).toString()+" FCFA",substring=true)
+            }
+        }
+        prices(1);tap("year");prices(10)
+        check(writes.isEmpty())
+        if(offline){
+            ui.onNodeWithTag("no-checkout").performScrollTo().assertIsDisplayed()
+            ui.onNodeWithTag("payer").assertDoesNotExist()
+            return
+        }
+        tap("quote-PREMIUM")
+        ui.onNodeWithText("MTN MoMo").performScrollTo().performClick()
+        ui.onNodeWithTag("payer").performScrollTo().performTextInput("600000000")
+        val prepare=ui.onNodeWithText(if(locale=="fr")"Préparer le paiement" else "Prepare payment")
+        prepare.performScrollTo().performClick()
+        check(writes.isEmpty())
+        ui.onNodeWithText(if(locale=="fr")"Confirmer" else "Confirm").performClick()
+        ui.onNodeWithText("LAB-"+amounts[1]*10,substring=true).performScrollTo().assertIsDisplayed()
+        check(writes==listOf(amounts[1]*10))
+        ui.onNodeWithTag("payer").assertDoesNotExist()
+    }
+    @Test fun quoteTalent(){quoteJourney("TALENT","fr")}
+    @Test fun quoteRecruiter(){quoteJourney("RECRUITER","en")}
+    @Test fun quoteRtl(){quoteJourney("RECRUITER","ar",true)}
 }

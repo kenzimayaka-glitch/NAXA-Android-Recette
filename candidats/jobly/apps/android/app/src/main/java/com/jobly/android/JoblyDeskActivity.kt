@@ -1647,7 +1647,14 @@ internal fun acceptsJoblyPdf(job:JSONObject):Boolean{
                 Text(profile?.strings("targetRoles")?.joinToString(" · ").orEmpty())
                 if(data.optJSONArray("experiences")!=null)data.rows("experiences").forEach{Text(it.field("title")+" · "+it.field("company"))}
             }
-            Desk.COMPANY->data.optJSONObject("profile")?.let{EditProfile(true,it,t,session,busy,write)}?:Text(missing)
+            Desk.COMPANY->data.optJSONObject("profile")?.let{
+                if(session.role=="recruiter" && !session.institutionOnly){
+                    Text(t.talentText("Abonnement Recruteur","Recruiter subscription","اشتراك مسؤول التوظيف"),style=MaterialTheme.typography.titleMedium)
+                    TalentRenewal(session,t,expired)
+                    HorizontalDivider()
+                }
+                EditProfile(true,it,t,session,busy,write)
+            }?:Text(missing)
             Desk.GMAIL->{
                 val linked=data.opt("connected") as? Boolean
                 val browserReturn=rememberGmailReturn(session,refresh)

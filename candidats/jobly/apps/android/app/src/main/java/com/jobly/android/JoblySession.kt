@@ -486,6 +486,11 @@ internal class JoblySession(private val transport:JoblyTransport=JoblyApi){
         check(generation==ticket)
         return value
     }
+    fun billingTicket(product:String):Long {
+        check(!institutionOnly && owner.isNotBlank() && bearer.isNotBlank())
+        check((role=="talent" && product=="TALENT") || (role=="recruiter" && product=="RECRUITER"))
+        return generation
+    }
     fun photoTicket():Long{
         check(role=="talent" && !institutionOnly && owner.isNotBlank() && bearer.isNotBlank())
         return generation

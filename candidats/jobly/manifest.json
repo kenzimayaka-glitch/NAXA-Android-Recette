@@ -1,6 +1,6 @@
 {
-  "apps/android/app/src/main/java/com/jobly/android/JoblySession.kt": "9ee292f41dcd11629ec432b2e77ae48beafd79ce756a31faf6f782901d99a732",
-  "apps/android/app/src/main/java/com/jobly/android/JoblyDeskActivity.kt": "038f0de0ef595ecc0404f3524d94f9cd7a71a6fe4ee1888c73f4b6b7c55e1f82",
+  "apps/android/app/src/main/java/com/jobly/android/JoblySession.kt": "d40f4f6be194f5485dd2d331fa432c6a54b20889e7a4df84733f7c8692245b4e",
+  "apps/android/app/src/main/java/com/jobly/android/JoblyDeskActivity.kt": "c2b3ffa982684eb9cf77d00802d8ee675ab008f49cf6ebac00b36b4a6edea860",
   "apps/android/app/src/main/java/com/jobly/android/TalentChoices.kt": "89d31464d54d4ade0b360036a5fc4626fceb0a0d4f21e8e22fcca54b825deae8",
   "apps/android/app/src/main/java/com/jobly/android/NativeAuthHero.kt": "20cae087cf04676445864a042e2fb22b05215e0aad8711118dcedead40cf73e2",
   "apps/android/app/src/main/java/com/jobly/android/EntrySheet.kt": "0ca684cc422b53a52e4115594088a0ea01af0d83b7b7b411fb36809ce621df0c",
@@ -32,7 +32,7 @@
   "apps/android/app/src/androidTest/java/com/jobly/android/DirectJoblyTest.kt": "3738e27889ddb986abd95d6fe3b71b736ba4fe62d16b2d781e3c3cac2fdda138",
   "apps/android/app/src/androidTest/java/com/jobly/android/JoblyTwoRoleCycleTest.kt": "622757323982a4f90b5ff02edb911f8a1a62ec395b3598545cc5ffbfa7f069a8",
   "apps/android/app/src/androidTest/java/com/jobly/android/Focus16Test.kt": "0e67acb6c192e5cdda45f715947b709121b4987f610a73af7f898872ef0d62fe",
-  "apps/android/app/src/androidTest/java/com/jobly/android/Variants16Test.kt": "c590a896d83538ee75eec1a86c688385964f57f46baf277079cd019cf518bee6",
+  "apps/android/app/src/androidTest/java/com/jobly/android/Variants16Test.kt": "7685f145bf78a092eb65024310da148bb4fbb2ee4c695ac5f9d05fd626d5d0e7",
   "apps/android/app/src/main/java/com/jobly/android/NativePublicPages.kt": "5e4aef5646a6de8f2deb2e54bfe201549b8c308827b2a02252541044f7da9569",
   "apps/android/app/src/main/java/com/jobly/android/DeskRecruitmentActions.kt": "37224194b9b8e0dd0a602bbe012026112726020b0b8519ce88c51af8b4afea85",
   "app/api/jobs/route.ts": "de871f1e57d87a994f74a748e5648fe68e6877a82da0525d7fffcebabb373d25",
@@ -46,5 +46,10 @@
   "qa/jobly/local-contract.mjs": "d0d1dc301afd1226bd9d30f241694ed1a8c8911ae535906802209493f991657a",
   "lib/joblyPublisherFeed.ts": "841888d646b56ca98c9fac42a645c0a61a3ffe8a965a51d565faf9c582f4fb93",
   "lib/jobLanguage.ts": "ca73104f7c9d0a1452202543ea501c219ecede2ecac41a1c53ccc8f885de7fd6",
-  "qa/jobly/af2-contract.mjs": "6071b075686cf074bdc9e7173a643192972e3f376f791cd1b4cbf9b469de1bb0"
+  "qa/jobly/af2-contract.mjs": "6071b075686cf074bdc9e7173a643192972e3f376f791cd1b4cbf9b469de1bb0",
+  "lib/billingCatalog.ts": "c2f279de6c23f2ca259522d69f18c4cb8e9c535f34497769aaac4ac4255f383b",
+  "app/abonnement/page.tsx": "0a93a736b3ed8e9efc3048ced611f12fb8fc562aa45f8148890405992a479606",
+  "apps/android/app/src/main/java/com/jobly/android/TalentRenewal.kt": "5cc31dfdd4ae0a377016953117fa6be3957c2b44a6ecced6c68424fe9b1fd6db",
+  "apps/android/app/src/main/java/com/jobly/android/JoblyPush.kt": "b40b31da1c14202a57a547a143163c1e039f7cdfc0e1cd8bd304130bd6cccd55",
+  "qa/jobly/paired-contract.mjs": "4fa59fb39a486d7c98ccf3517d67fe0dad6a063ee8576285b292d1b1cb0ffb54"
 }
