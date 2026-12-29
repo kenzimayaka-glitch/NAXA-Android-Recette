@@ -119,13 +119,17 @@ public class Lab extends Activity {
             Bridge.change(this);
             empty();
             resend(old);
-        } else if ("blocked".equals(cmd)) {
+        } else if ("rebind".equals(cmd)) {
             require(state.edit().putBoolean("owner",true).commit());
             require(allowed());
-            manager.createNotificationChannel(new NotificationChannel(channel,brand,NotificationManager.IMPORTANCE_NONE));
+            Bridge.setup(this,local);
+            report("ready_channel");
+        } else if ("blocked".equals(cmd)) {
             require(manager.getNotificationChannel(channel).getImportance()==NotificationManager.IMPORTANCE_NONE);
             JSONObject fresh=new JSONObject(data.toString()).put(brand.equals("Kiosko")?"delivery":"notification_id",UUID.randomUUID().toString());
             require(audience(local,fresh) && !allowed() && !post(local,fresh));
+            Bridge.post(this,fresh);
+            Thread.sleep(450);
             empty();
             report("channel_denied");
         } else throw new IllegalStateException();

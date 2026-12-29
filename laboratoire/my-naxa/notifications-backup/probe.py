@@ -47,11 +47,40 @@ def tap(name):
     focus=adb("dumpsys","activity","activities")
     demand(any("ResumedActivity" in l and "invalid.lab."+name+"/cm.naxa."+name+".MainActivity" in l for l in focus.splitlines()),"destination_"+name)
 
+def block_channel(name):
+    pkg="invalid.lab."+name
+    channel={"kiosko":"kiosko_attention","widemeet":"widemeet-notices"}[name]
+    command(name,"rebind","ready_channel")
+    adb("am","start","-W","-a","android.settings.CHANNEL_NOTIFICATION_SETTINGS",
+        "--es","android.provider.extra.APP_PACKAGE",pkg,"--es","android.provider.extra.CHANNEL_ID",channel)
+    time.sleep(1)
+    path="/data/local/tmp/qa-hub-channel.xml"
+    adb("uiautomator","dump",path)
+    raw=adb("cat",path)
+    adb("rm","-f",path)
+    nodes=[n.attrib for n in ET.fromstring(raw).iter("node")]
+    settings=[n for n in nodes if n.get("package")=="com.android.settings"]
+    switches=[n for n in settings if n.get("class")=="android.widget.Switch" and n.get("checked")=="true" and n.get("enabled")=="true"]
+    primary=[n for n in switches if n.get("resource-id","").startswith("com.android.settings:id/")]
+    if len(primary)==1: switches=primary
+    expected=targets[name][0].casefold()
+    labels=[n.get("text","").casefold() for n in settings]
+    print("MN_SETTINGS",name,len(settings),len(switches),any(expected in label for label in labels),flush=True)
+    demand(len(switches)==1 and any(expected in label for label in labels),"channel_settings_"+name)
+    x,y,w,h=map(int,re.findall(r"\d+",switches[0]["bounds"]))
+    adb("input","tap",str((x+w)//2),str((y+h)//2))
+    time.sleep(.6)
+    adb("input","keyevent","BACK")
+    time.sleep(.4)
+
 for name,(_,icon,_) in targets.items():
     command(name,"start","permission_denied" if int(api)>=33 else "posted_"+icon)
 if api=="26":
     for name in targets: tap(name)
     for name in targets:
-        for op,out in [("replay","reject_replay"),("switch","reject_account"),("blocked","channel_denied")]:
+        for op,out in [("replay","reject_replay"),("switch","reject_account")]:
             command(name,op,out)
+    for name in targets:
+        block_channel(name)
+        command(name,"blocked","channel_denied")
 print("MN_MOBILE_OK",api)
