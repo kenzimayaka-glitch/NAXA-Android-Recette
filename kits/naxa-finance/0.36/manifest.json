@@ -1,0 +1,237 @@
+{
+  "schema": 1,
+  "applicationId": "cm.naxa.finance",
+  "versionName": "0.36",
+  "versionCode": 36,
+  "minSdk": 26,
+  "targetSdk": 36,
+  "source": {
+    "repository": "audreymendomo23-netizen/FAMILLE-NAXA",
+    "commit": "67a38965e922203d91dd931d8429a044c7dfc299",
+    "financeTree": "6eff94bd571db00793700093bba9b87bfc1f5187"
+  },
+  "status": "inactive-private-bridge-preflight",
+  "activation": false,
+  "adb": false,
+  "published": false,
+  "apk": null,
+  "signature": null,
+  "sha256": null,
+  "bytes": null,
+  "expectedSignerSha256": "bf466e564929e349de80e889dc774a18ca724d6b2da1866d16f2acf8d6ed0559",
+  "previous": {
+    "versionName": "0.31",
+    "versionCode": 31,
+    "sha256": "2d46a61a139cf00f8c17c27522bf981ecfd35e3a4e45123aab053deebca053fb",
+    "bytes": 54908135,
+    "library": "libfile_00d9c0edf5b88191b9fb45381da91f2d",
+    "filename": "NAXA-Finance-0.31-31-Audrey.apk",
+    "source": "9a1d873d141edd7d7593acf1b7f285f76831d5e9"
+  },
+  "prequalification": {
+    "variant": "unsigned-configured-historical-organisation-offline",
+    "run": 52540278316,
+    "job": 162556002439,
+    "workflowCommit": "a5a0aa9c3f2c674a383cbc53df1d42946e60ded5",
+    "transferSha256": "bb56e4e276a9084cd74ce0b54b0564ca3d4f70915174af1295cd162cb9cb3a1c",
+    "manifestSha256": "6084f3013709b3ac913453f32f2fb3900b5fc675876a24dd2c512b6d347775b9",
+    "bytes": 55337791,
+    "sha256": "424114b2d740e7c21da25b85a409f05d76546302ef4881d72cad4568fa359713",
+    "profileCheckedInDex": true,
+    "liveServiceChecked": false,
+    "apkRetained": false
+  },
+  "approval": null,
+  "channel": {
+    "decision": "private-only",
+    "firstStep": "owner-delivery-31-to-36-in-place",
+    "requiresStrictIncrease": true,
+    "enabled": false,
+    "service": null,
+    "clientGrants": [],
+    "officialNotice": null,
+    "proof": null,
+    "offlineVerifierBlob": "94c588918d6f4686bc339687b6e162d180813aed",
+    "verifierSha256": "d38cf6d4944af3376d92c8e0921aa886c77ae520e7d24cde6813e43b1226b9d0",
+    "integratedClientFrom": 33
+  },
+  "qualification": {
+    "uiComplete": false,
+    "physical": false,
+    "previousKitRevision": "ad5614a46fb9f9e2b131ffaedfab39ffb0259792",
+    "reportPath": "docs/apps/naxa-finance/recensement/QUALIFICATION_036.md",
+    "tracePath": "docs/apps/naxa-finance/recensement/TRACES_JOBLY_036.tsv",
+    "admissionPath": "docs/apps/naxa-finance/recensement/REGISTRE_ADMISSION_036.tsv",
+    "pending": [
+      "M: P078 P085-P087 validate protected XLSX and appendices from organisation data, P110 P127 link the complete archive and correction history",
+      "U: incomplete integrated state, role and navigation observations in ECARTS_UI_036.tsv. Hardware timing separately deferred.",
+      "I: P098-P101 P114 P119 P120 end-to-end service scope, P115-P116 private register and later successor",
+      "P: protected intake, source and recipient verification by the central pilot",
+      "S: P117 P121 coordinated signing after admission, 31 to 36 in-place and private reread"
+    ],
+    "reportRevision": "265edcd6535e5eb9da6ac189521b6147933fb2b8",
+    "branchAfterCleanup": "a690ba0c4b86a05c133b4c44a7f89bdb1ad75e67",
+    "runs": [
+      {
+        "lot": "V1",
+        "run": 52536543741,
+        "job": 162543149109,
+        "joblySha": "42ba99c33b12c736adc88dc9f0e0480e039b683b",
+        "source": "7bac94f6ee47dbba349b579cc10124ad87a6cbca",
+        "tests": "ce2566c944433a016bf48e0b644542d11003289d",
+        "zip": "5ce271a0a89a8e5cebc0403c5dda2e2e95441e51ed7ab31ec630e726a23f9032",
+        "status": "failure",
+        "androidPasses": 0,
+        "cases": [],
+        "apk": []
+      },
+      {
+        "lot": "V2",
+        "run": 52538013823,
+        "job": 162548210398,
+        "joblySha": "167d69c7b070dddaa5c1147a49d71be4feb5bcf3",
+        "source": "f25d31d9bcf4fa39530e9f09a43fbe83c3b10bf4",
+        "tests": "f25d31d9bcf4fa39530e9f09a43fbe83c3b10bf4",
+        "zip": "bb56d6f689638e2a14512b0f14b9e0b3bf809cc998306cf8912b18385e631e6f",
+        "status": "success",
+        "androidPasses": 0,
+        "cases": [],
+        "apk": [
+          "59465cfe77d21d4496bc88d97f46e1bc0c7992ea7d256430188f792fad7557bb"
+        ]
+      },
+      {
+        "lot": "V3",
+        "run": 52537724893,
+        "job": 162547204584,
+        "joblySha": "55c6c7275dbb1f1733200383f7e758e92dec0d08",
+        "source": "f25d31d9bcf4fa39530e9f09a43fbe83c3b10bf4",
+        "tests": "3a7188a4235cf7e7ad8e489901def73074b72cb1",
+        "zip": "3f4fc81d7af604b6c08b525435baca52895ae0672d8bfae4397b27f68319fefa",
+        "status": "failure",
+        "androidPasses": 6,
+        "cases": [
+          "Passed 35 FinanceOrganisation36Test#invalidFeedAndRecovery",
+          "Passed 35 FinanceOrganisation36Test#catalogueReduced",
+          "Passed 35 FinanceOrganisation36Test#companyControl",
+          "Failure 35 FinanceOrganisation36Test#cellsAndSourcesReduced",
+          "Passed 26 FinanceOrganisation36Test#invalidFeedAndRecovery",
+          "Passed 26 FinanceOrganisation36Test#catalogueReduced",
+          "Passed 26 FinanceOrganisation36Test#companyControl",
+          "Failure 26 FinanceOrganisation36Test#cellsAndSourcesReduced"
+        ],
+        "apk": [
+          "95c8e3cad3de13ac3c6607158a5515291d47da77183bc596b19f95838a13817b"
+        ]
+      },
+      {
+        "lot": "V4",
+        "run": 52539037661,
+        "job": 162551724563,
+        "joblySha": "5d231925778701873365e00619134bc265c0147d",
+        "source": "f25d31d9bcf4fa39530e9f09a43fbe83c3b10bf4",
+        "tests": "a35f01482467fafc5ae753d0968b37911dfa820e",
+        "zip": "cc8e6e8f81c65d899888dc3cf36a94baa4f80e7c3cad3469f211f73be4b117c2",
+        "status": "success",
+        "androidPasses": 0,
+        "cases": [
+          "Gate 13 sources 26 reviews 117 invalid payloads 13 unknown sources 13 revocations pass"
+        ],
+        "apk": []
+      },
+      {
+        "lot": "V5",
+        "run": 52539851651,
+        "job": 162554552719,
+        "joblySha": "5416106ea01965d85c92fd094ec7a56829443e9c",
+        "source": "67a38965e922203d91dd931d8429a044c7dfc299",
+        "tests": "67a38965e922203d91dd931d8429a044c7dfc299",
+        "zip": "d9ad5ef79d925c9b6b3670f01890ebb7448f0010898a595ac84c2d089021c502",
+        "status": "success",
+        "androidPasses": 2,
+        "cases": [
+          "Passed 35 FinanceOrganisation36Test#cellsAndSourcesReduced",
+          "Passed 26 FinanceOrganisation36Test#cellsAndSourcesReduced"
+        ],
+        "apk": [
+          "5df5a181e3334b0fec974dfb476f0c631e665cace4b806aefb2e8f9271c914d7"
+        ]
+      },
+      {
+        "lot": "V6",
+        "run": 52540278316,
+        "job": 162556002439,
+        "joblySha": "a5a0aa9c3f2c674a383cbc53df1d42946e60ded5",
+        "source": "67a38965e922203d91dd931d8429a044c7dfc299",
+        "tests": "67a38965e922203d91dd931d8429a044c7dfc299",
+        "zip": "bb56e4e276a9084cd74ce0b54b0564ca3d4f70915174af1295cd162cb9cb3a1c",
+        "status": "success",
+        "androidPasses": 0,
+        "cases": [],
+        "apk": [
+          "424114b2d740e7c21da25b85a409f05d76546302ef4881d72cad4568fa359713"
+        ]
+      },
+      {
+        "lot": "V7",
+        "run": 52540160229,
+        "job": 162555595890,
+        "joblySha": "56fde9c5289398a9e0e21b8824d4f621446e6dc2",
+        "source": "67a38965e922203d91dd931d8429a044c7dfc299",
+        "tests": "d8fbeebbd4dedf4ba4c32f8d8a7f0f232a710312",
+        "zip": "5aa7aab536febe0e680b43aafa739bf8a86cedaccc29d4aa5e5e8efd2d9522d8",
+        "status": "failure",
+        "androidPasses": 0,
+        "cases": [],
+        "apk": []
+      },
+      {
+        "lot": "V8",
+        "run": 52540594701,
+        "job": 162557078647,
+        "joblySha": "75bb715a6376775749c8d13f6e1aff5bc2365171",
+        "source": "67a38965e922203d91dd931d8429a044c7dfc299",
+        "tests": "6178404665a25bc11993ebd1e09e9443918c7409",
+        "zip": "ba7078da9ae0c053f2f6e53dc643f525918305773088d39dea266cc8c8e690a3",
+        "status": "success",
+        "androidPasses": 0,
+        "cases": [
+          "Gate 6 roles 18 plans 36 scopes 36 cross-site 36 stale 36 revoked 18 tampered pass"
+        ],
+        "apk": []
+      },
+      {
+        "lot": "V9",
+        "run": 52541146647,
+        "job": 162558987060,
+        "joblySha": "e0a5f01e08f991bf46cc6b660381ff9fe3ac1ba3",
+        "source": "67a38965e922203d91dd931d8429a044c7dfc299",
+        "tests": "465536fda1356fe6c3452321864d8ba2730a9001",
+        "zip": "4aaf0167ab6458f2ba0d7aa4a63d7a409b2f9cc5e80ccb1fbaa0247a19bc519c",
+        "status": "success",
+        "androidPasses": 0,
+        "cases": [
+          "Gate 2 vault receipts 5 source families 8 denials 1 tracked rights change pass"
+        ],
+        "apk": []
+      }
+    ],
+    "sharedRule": "3aabc92e17f161addb741d380876a590e257f0f0"
+  },
+  "reviewOnly": {
+    "locked": true,
+    "executable": false,
+    "admission": null,
+    "templateSha256": "14eb1415c195670baebfbf6d6c902b0d246b2f5c657307ade1290c6bd6c5ce61",
+    "gateSha256": "e2c173d04de2d64ae582e23454cafae277fa97af00560e69e2d059162d546c58",
+    "baseJobly": "b7bdfe55ed82aad7d5a1c9738dc272732bb1a39d",
+    "historicRun": 52435303240,
+    "historicWorkflow": "8aa4883849eab42d8c05d973b4b3be45804ea636",
+    "transferSha256": "3a17af42d1a22af2134f5e54c4994c0ede4f4f991531d38ea2d4ac37e0bd9f19",
+    "transferBytes": 1108464,
+    "files": 518,
+    "registryBlob": "9ed324fc4f94ae63dec9baa3872711ec65312e44",
+    "releaseBlob": "621d6906561b6fa5c08cd0effc226b4ae7552d45",
+    "recipient": null
+  }
+}

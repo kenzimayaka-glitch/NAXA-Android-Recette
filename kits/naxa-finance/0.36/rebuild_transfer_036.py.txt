@@ -1,0 +1,58 @@
+"""Offline admission inventory only. Read from an isolated, clean export of the pinned Git objects.
+Accept the original public client profile via stdin (single JSON object, no file output).
+Never submit administrative keys or sessions. No network, signing or deployment.
+"""
+import base64, hashlib, json, lzma, pathlib, re, sys, uuid
+def required(ok):
+    if not ok: raise SystemExit("Admission rejected")
+def blob(raw):
+    return hashlib.sha1(b"blob "+str(len(raw)).encode()+bytes([0])+raw).hexdigest()
+def enc(obj):
+    return json.dumps(obj,sort_keys=True,ensure_ascii=False,separators=(",",":"))
+def main():
+    root=pathlib.Path(sys.argv[1]).resolve(strict=True)
+    profile=json.load(sys.stdin)
+    required(set(profile)=={"bootstrap","project","publishable"})
+    required(re.fullmatch(r"[a-z0-9]{20}",profile["project"]))
+    required(re.fullmatch(r"sb_publishable_[a-zA-Z0-9_-]{16,160}",profile["publishable"]))
+    required(str(uuid.uuid5(uuid.NAMESPACE_URL,"https://"+profile["project"]+".supabase.co/cm.naxa.finance"))==profile["bootstrap"])
+    files={}
+    app="apps/android/naxa-finance/"
+    for f in (root/app).rglob("*"):
+        required(not f.is_symlink())
+        if f.is_dir():continue
+        required(f.is_file() and f.resolve().is_relative_to(root))
+        name=f.relative_to(root).as_posix()
+        data=f.read_bytes()
+        if name==app+"app/src/main/res/drawable-nodpi/brand.png":
+            required(blob(data)=="4c1ef88b3e950d3d39756a86da0676966c7f3947")
+            val=None
+        elif f.suffix in (".webp",".png"):
+            val=base64.b64encode(data).decode("ascii")
+        else:val=data.decode("utf-8")
+        files[name]=["100644",blob(data),val]
+    required(len(files)==515)
+    folder="scripts/qualification-naxa-six/"
+    for file,origin,expected,mode in (("release.sh","63a35a8467c552d27fa5505667dca9affa9bfa90","621d6906561b6fa5c08cd0effc226b4ae7552d45","100755"),
+                                     ("sources.tsv","69da0a4580c816ce91c5e578f5581d3f1816aff7","9ed324fc4f94ae63dec9baa3872711ec65312e44","100644")):
+        f=root/folder/file
+        required(f.resolve().is_relative_to(root) and not f.is_symlink())
+        data=f.read_bytes()
+        required(blob(data)==origin)
+        t=data.decode("utf-8")
+        if file=="sources.tsv":t=t.replace("5c9be0165ba4f0a04946a9cb6eb2fa24a7d96c9b","6eff94bd571db00793700093bba9b87bfc1f5187")
+        else:
+            t=t.replace('("cm.naxa.finance",24,36)','("cm.naxa.finance",36,36)')
+            t=t.replace('expected={8:', 'expected="0.36" if app=="naxa-finance" else {8:')
+        required(blob(t.encode())==expected)
+        files[folder+file]=[mode,expected,t]
+    prof=enc(profile)+"\n"
+    files[folder+"mobile-public.json"]=["100644",blob(prof.encode()),prof]
+    payload=lzma.compress(enc(files).encode(),preset=8)
+    result=hashlib.sha256(payload).hexdigest()
+    required(len(payload)==1108464 and result=="3a17af42d1a22af2134f5e54c4994c0ede4f4f991531d38ea2d4ac37e0bd9f19")
+    print("FINANCE_036_TRANSFER_OK",len(files),len(payload),result)
+if __name__=="__main__":
+    sys.tracebacklimit=0
+    try:main()
+    except Exception:raise SystemExit("Admission rejected")
