@@ -1,0 +1,16 @@
+{
+  "synthetic": true,
+  "namespace": "VIGIL-TEST-ONLY",
+  "ticket": "VIGIL-TEST-52508402540-01",
+  "phase": "consume",
+  "winner": "lab-b",
+  "base": "ecdbc4d44bb66c98c0223511ab865689a629368a",
+  "claimant": "lab-a",
+  "archiveSHA256": "c9b4cc6f71bb54904852274d748c1bd45562c869e0278f21c22c28ce1a5f6915",
+  "probeRun": 52508402540,
+  "subject": "synthetic-recipient",
+  "target": "fixture-only",
+  "commercialReceipt": false,
+  "productionAuthorized": false,
+  "realIdentityDecision": "HOLD"
+}
