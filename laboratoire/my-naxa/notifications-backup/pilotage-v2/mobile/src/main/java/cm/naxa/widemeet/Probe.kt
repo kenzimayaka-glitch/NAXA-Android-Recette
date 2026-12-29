@@ -37,17 +37,23 @@ class Probe:Activity(){
         val mode=intent.getStringExtra("mode")
         attempt{
             if(mode=="start"||mode=="route"){
+                // Android 8 can recreate the probe in response to configuration
+                // changes. The process must not generate either event twice.
+                if(!entered.compareAndSet(false,true)){
+                    signal("probe_recreated")
+                    return@attempt
+                }
                 signal("waiting")
                 if(Build.VERSION.SDK_INT>=33 && checkSelfPermission(POST_NOTIFICATIONS)!=PackageManager.PERMISSION_GRANTED){
                     requestPermissions(arrayOf(POST_NOTIFICATIONS),5)
-                }else window.decorView.postDelayed({attempt{runLab()}},300)
+                }else Handler(android.os.Looper.getMainLooper()).postDelayed({attempt{runLab()}},300)
             }else error("mode")
         }
     }
     override fun onRequestPermissionsResult(code:Int,permissions:Array<out String>,out:IntArray){
         super.onRequestPermissionsResult(code,permissions,out)
         attempt{check(code==5 && out.single()==PackageManager.PERMISSION_GRANTED)
-            window.decorView.postDelayed({attempt{runLab()}},300)}
+            Handler(android.os.Looper.getMainLooper()).postDelayed({attempt{runLab()}},300)}
     }
     private fun runLab(){
         if(intent.getStringExtra("mode")!="route"){
@@ -96,7 +102,7 @@ class Probe:Activity(){
         check(stale!=last)
         signal("distinct_handles")
         // Deliberately exercise the stale PendingIntent after the replacement notice.
-        window.decorView.postDelayed({attempt{
+        Handler(android.os.Looper.getMainLooper()).postDelayed({attempt{
             try {
                 stale.send()
                 signal("previous_action_dispatched")
@@ -108,5 +114,8 @@ class Probe:Activity(){
             }
         }},350)
     }
-    companion object { private var last:PendingIntent?=null }
+    companion object {
+        private var last:PendingIntent?=null
+        private val entered=java.util.concurrent.atomic.AtomicBoolean()
+    }
 }
