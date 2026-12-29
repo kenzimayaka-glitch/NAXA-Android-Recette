@@ -1,0 +1,145 @@
+{
+  "as_of": "2026-12-29T16:01:40Z",
+  "source": "29b7d34d6ade184a6a15ab0b528bfd8ce13226dd",
+  "hashes_sha256": {
+    "360.zip": "a0be5e2f42049a496feb3ab10361ade44b35ff863d590394368faab66675f237",
+    "360.sha256": "74767d29eda86c3cb7d86c357b6b07145bbbd7c04ca26067f6b697b8b04747ba",
+    "gate.py": "86206477bca0aa3d99ce52c6aba3ead392fe41bf0ec6bc47737c1003373147ab",
+    "deploy.yml.in": "bfea49e77c8e9d9bfb1e38ccf26750e19df2584bc11daa5798b519b73e238137",
+    "prepare.py": "748b6c3a772a083f64ab2601eb125b87917fdb3fc97764b1ae140b46fd614ed0",
+    "seal.py": "832f239bff99786ae7858e248c654bb0f4e84e8d7f11c263c7d60f6bb2103fd5",
+    "test_dispatch.py": "1b0bdd4ad601511d082a78cfc56010c81352ba44d11faae7f7836bbba0e5329c"
+  },
+  "tests": "Hors ligne. Cloudflare, Supabase et le lanceur Wrangler simulés. Fichiers, capsule, Python et runner réels.",
+  "result": [
+    {
+      "job": 162617828340,
+      "id": 52558100034,
+      "head": "173e54fa5ba18f75da6168a49897828085617a53",
+      "kit": "39ada152601c2c2080a5959e1db1d3209b51dac4",
+      "conclusion": "success",
+      "completed": "2026-12-29T15:58:11Z",
+      "markers": [
+        "MN_RECEIVED",
+        "MN_PASS workflow_contract_and_source",
+        "MN_PASS approved_360_archive_35",
+        "MN_PASS archive_index_integrity",
+        "MN_PASS both_domains_34_each",
+        "MN_PASS redirect_and_stale_cache",
+        "MN_PASS p0_read_only_paginated_rollback",
+        "MN_PASS busy_page_two",
+        "MN_PASS no_baseline",
+        "MN_PASS wrong_commit_or_branch",
+        "MN_PASS previous_target_stops",
+        "MN_PASS stage_race",
+        "MN_PASS scope_and_expected_id",
+        "MN_PASS publish_once_and_receive",
+        "MN_PASS lost_ack_no_repeat",
+        "MN_PASS rollback_after_corrupt_response",
+        "MN_PASS no_rollback_of_other_release",
+        "MN_PASS manual_rollback_fixed_destination",
+        "MN_PASS unstable_pagination",
+        "MN_PASS staff_signed_out_web_native",
+        "MN_PASS reject_cors_or_jwt_regression",
+        "MN_PASS staff_receipt_11_drift_guards",
+        "MN_PASS pinned_api_target",
+        "MN_PASS wrangler_args_and_correlation",
+        "MN_TESTS_OK 23"
+      ],
+      "steps": [
+        [
+          "Set up job",
+          "success"
+        ],
+        [
+          "Récepteur à usage unique",
+          "success"
+        ],
+        [
+          "Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02",
+          "success"
+        ],
+        [
+          "Vérifier la capsule",
+          "success"
+        ],
+        [
+          "Éprouver les gardes hors production",
+          "success"
+        ],
+        [
+          "Nettoyage",
+          "success"
+        ],
+        [
+          "Complete job",
+          "success"
+        ]
+      ],
+      "restored": "87505bfdd0f620a769eda72703fd21a90e2e4a69"
+    },
+    {
+      "job": 162620116346,
+      "id": 52558769900,
+      "head": "f2f018d51aa0633f30bade24e1e95336e88f0207",
+      "kit": "29b7d34d6ade184a6a15ab0b528bfd8ce13226dd",
+      "conclusion": "success",
+      "completed": "2026-12-29T16:01:40Z",
+      "markers": [
+        "MN_RECEIVED",
+        "MN_PASS actual_runtime_read_only",
+        "MN_PASS rerun_scope_parent",
+        "MN_PASS prepare_provenance_and_staff_drift",
+        "MN_PASS receive_omits_archive",
+        "MN_PASS sender_binary_framing",
+        "MN_PASS receiver_rejects_wrong_sender",
+        "MN_PASS receiver_exact_bytes",
+        "MN_PASS dispatch_head_bound",
+        "MN_PASS dispatch_chain_to_verified_mock",
+        "MN_TESTS_OK 9"
+      ],
+      "steps": [
+        [
+          "Set up job",
+          "success"
+        ],
+        [
+          "Récepteur à usage unique",
+          "success"
+        ],
+        [
+          "Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02",
+          "success"
+        ],
+        [
+          "Vérifier la capsule",
+          "success"
+        ],
+        [
+          "Éprouver les gardes hors production",
+          "success"
+        ],
+        [
+          "Nettoyage",
+          "success"
+        ],
+        [
+          "Complete job",
+          "success"
+        ]
+      ],
+      "restored": "78e45abef75d4a592f66d2c2936441298545c27c"
+    }
+  ],
+  "tree_after_each_run": "36e026b0187519488d3cf44f4e8ef201c1d7438f",
+  "scope": {
+    "project": "naxa-control",
+    "source": "eb418275cd06aae4fcde83e35237b438b9049216",
+    "rollback": "e2362440-c5e8-4c81-9356-f3bcd98552d8",
+    "expected_files": 35
+  },
+  "state": "WAIT_CENTRAL_SLOT",
+  "main_changed": false,
+  "production_called": false,
+  "hosted_result": null
+}
