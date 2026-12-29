@@ -1,0 +1,98 @@
+{
+  "schema": 1,
+  "artifact": {
+    "filename": "NAXA-Logistics-0.40-40-ui-unsigned.apk",
+    "applicationId": "cm.naxa.logistics",
+    "versionCode": 40,
+    "versionName": "0.40",
+    "minSdk": 26,
+    "targetSdk": 36,
+    "bytes": 13104907,
+    "sha256": "5f0aefdfb4932f1b18b3850e3976f93553e27bc4a9e10d85148824ce941b7daa",
+    "manifestBinarySHA256": "830d9378c0af1fcea5049cc8f6d84f0b4489227f7da5c17bb6b3e179a6b94b8e",
+    "entries": 533,
+    "dex": 3,
+    "zipalign4": true,
+    "signed": false,
+    "installable": false,
+    "distribution": false
+  },
+  "source": {
+    "repository": "audreymendomo23-netizen/FAMILLE-NAXA",
+    "commit": "99e18da9576f1e521c70ed6f0f1c0fd732ed3be7",
+    "androidModuleTree": "13ef06545831e73c86be71c199ab8bbfc1801188",
+    "manifest": "MANIFESTE_UI_040.tsv"
+  },
+  "jobly": {
+    "repository": "kenzimayaka-glitch/NAXA",
+    "archiveRun": 52475625086,
+    "encryptedArtifactId": 18126610181,
+    "encryptedSha256": "16e535324ec201e68d66dd8cabfc7e76be502265d334ecb1d5711819104150b7",
+    "inspectionRun": 52478438658,
+    "inspectionStep": "Archived Release manifest and payload",
+    "dexRun": 52480948493,
+    "dexStep": "Identify local target references",
+    "bothStepsSucceeded": true,
+    "bothRunsFailedOtherSteps": true
+  },
+  "checks": {
+    "mainActivity": "cm.naxa.logistics.MainActivity",
+    "debuggable": false,
+    "cleartextOptIn": false,
+    "labNetworkConfig": false,
+    "fixtureFile": false,
+    "runnerJson": false,
+    "consentJson": false,
+    "exampleInvalid": false,
+    "launchStageActivity": false,
+    "terrain40": false,
+    "silent40": false,
+    "localhostLiteralCount": 0,
+    "emulatorGatewayLiteralCount": 0,
+    "loopbackLiteralCount": 1,
+    "loopbackReferences": 2,
+    "zeroLoopback": false,
+    "location": "classes3.dex · Workspace.kt L284, L337",
+    "risk": "Repli de recette compilé. Deux lectures. Configuration de site absente sur cette archive. Accès invité, aucune preuve de connexion hébergée.",
+    "next": "Réserver les littéraux au jeu de sources du laboratoire lors d’une prochaine modification autorisée. Contrôler les DEX du futur binaire avant distribution."
+  },
+  "instrumentation": {
+    "target": "cm.naxa.logistics.lab",
+    "releaseExercised": false,
+    "notes": "Tests instrumentés sur variante de laboratoire de même source. Aucune installation de cette archive non signée."
+  },
+  "evidence": [
+    {
+      "run": 52478438658,
+      "job": 162346779047,
+      "status": "failure",
+      "workflow": "03319548668dc01b55ef9b5889c7da285bb569ed",
+      "harness": "ef4148980a61bed4099ce23a53879df4601ee16c",
+      "successes": 14
+    },
+    {
+      "run": 52480948493,
+      "job": 162355076551,
+      "status": "failure",
+      "workflow": "a62debd4e71eba1fdfb6d995458c0bef11ea5b99",
+      "harness": "3d94c704e9233a14c08617cba67b38a103997ed8",
+      "successes": 51
+    },
+    {
+      "run": 52484397928,
+      "job": 162366648141,
+      "status": "failure",
+      "workflow": "3116e3990bc8c0d8c091f54180d07d80c3403d2a",
+      "harness": "af2ff6f2a70af607eca20ead4ec117a57dbdbaef",
+      "successes": 2
+    },
+    {
+      "run": 52486671824,
+      "job": 162374340853,
+      "status": "success",
+      "workflow": "e3b42d5cd3748c8b05a3678ad3937d4a87f5b954",
+      "harness": "8318fe0ef13f395c533f67dd6193dd5abf787ca2",
+      "successes": 3
+    }
+  ]
+}
