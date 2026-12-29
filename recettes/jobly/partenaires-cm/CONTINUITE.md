@@ -1,5 +1,31 @@
 # Continuité Jobly · 29 décembre 2026 · Liens partenaires CM
 
+## 29 décembre 2026 · J-073 et J-072 · Intégration Android isolée
+
+**8/8 scénarios réussis sur émulateur** dans [Jobly Actions 52436627441](https://github.com/kenzimayaka-glitch/Jobly/actions/runs/52436627441/job/162209207438). [Révision privée des sources et des tests](https://github.com/kenzimayaka-glitch/NAXA-Android-Recette/tree/e6891bc34a9a5acf9983cf0bae37cda43f1f34bd/recettes/jobly/partenaires-cm/androidTest) `e6891bc34a9a5acf9983cf0bae37cda43f1f34bd`. Base Jobly `2fe020b17c219b71614be083064020414c8f6d7b`. [Détail des parcours et périmètre](androidTest/README.md) · [12 empreintes de rendu](androidTest/RENDUS.tsv).
+
+| Appareil virtuel | FR clair | EN sombre | AR clair et RTL | Retrait et expiration | Surface Compose capturée |
+| --- | --- | --- | --- | --- | --- |
+| Android 8, API 26 | Réussi | Réussi | Réussi | Réussi | 1080 × 1944 px |
+| Android 15, API 35 | Réussi | Réussi | Réussi | Réussi | 1080 × 2160 px |
+
+Le banc a traité en mémoire six images par API après vérification de l’absence de protection de capture sur l’activité de test. Vérifications automatiques des états, textes, sens de lecture, actions, dimensions et diversité de pixels. Les 12 SHA-256 distincts sont ceux des PNG de liste et de fiche. Les images ne sont pas archivées et aucune comparaison artistique humaine n’est revendiquée.
+
+Les journaux attestent `JOBLY_ROUTES=117`, `JOBLY_MAIN_UNCHANGED`, `JOBLY_OFFLINE_APK`, `JOBLY_ANDROID_OK 35 4` et `JOBLY_ANDROID_OK 26 4`. Le registre et les sources de production sont préservés. Les 117 parcours et les 16 scénarios JVM antérieurs n’ont pas été rejoués. La compilation de contrôle debug est réservée aux émulateurs. Aucune signature de distribution.
+
+Empreintes SHA-256 contrôlées avant intégration dans le banc
+
+- `PartnerDisplay.kt` — `78b5dc24c95d512b1c359eb003d012d073b05b61d4e88c2256cd74cf775981a7`
+- `PartnerCatalog.kt` — `cc3f11591ad34fd2b37d4287cef97ba78a2480c2575dc9a06a405ce7e2e6ba94`
+- `PartnerIntegrationTest.kt` — `8528efaabf130b8fed4130e915510edb5c69eab7fff79d30200d5fdc5d4b7594`
+
+Le [workflow ciblé](https://github.com/kenzimayaka-glitch/Jobly/blob/ce43aef41165cef24fce0ca986effaccbdda1072/.github/workflows/jobly-display-envelope.yml) a utilisé le canal éphémère chiffré déjà documenté. [Retrait de la capsule](https://github.com/kenzimayaka-glitch/Jobly/commit/10e11a8a0417a89184cda3b838cf386f0804e3ab) puis [retrait du workflow](https://github.com/kenzimayaka-glitch/Jobly/commit/bbc5086887aafb11a7be5e5b84474dd03158a29d). Arbre Git public vérifié identique à celui de la base. L’historique conserve le chiffré.
+
+L’intégration est limitée aux fixtures et aux états de présentation. Aucun flux réel, enregistrement interne, compte, achat, changement du planificateur, publication, activation ni accès au Honor. Les autorisations de présentation ne valent pas droit d’ingestion. Le choix pour J’IA reste en attente.
+
+## Banc JVM initial · preuve conservée
+
+
 **Résultat — 16 scénarios synthétiques réussis sur JVM. Activation non autorisée par cette preuve.** Le module ne contient aucun client de flux, écran, accès production ou tâche planifiée. Aucun nombre d’offres réelles n’a été observé. [Règles et plan de validation](README.md).
 
 - [Source privée des deux fichiers Kotlin](https://github.com/kenzimayaka-glitch/NAXA-Android-Recette/tree/6f08fe0a6a0c653d379c9d1c3697798bf59933cd/recettes/jobly/partenaires-cm/) à la révision `6f08fe0a6a0c653d379c9d1c3697798bf59933cd`.
