@@ -77,8 +77,11 @@ private fun clean(s:String,max:Int)=s.isNotBlank() && s==s.trim() && s.length<=2
     s.toByteArray(Charsets.UTF_8).toString(Charsets.UTF_8)==s
 private fun allowsCM(v:Any?):Boolean {
     val countries=v as? List<*> ?:return false
-    return countries.size in 1..250 && countries.all{it is String && it.length in 2..96} &&
-        countries.any{it=="CM" || it=="Cameroon" || it=="Cameroun"}
+    // Reduced CM projection. Mixed lists must use normalized country codes.
+    // Reject free-text exclusions, regions and worldwide fallback even alongside CM.
+    return countries.size in 1..250 && countries.all{
+        it=="Cameroon" || it=="Cameroun" || (it is String && it.length==2 && it.all{ch->ch in 'A'..'Z'})
+    } && countries.any{it=="CM" || it=="Cameroon" || it=="Cameroun"}
 }
 private class Entry(val source:Source,val id:String,val ref:Pair<String,String>?,val card:PartnerCard)
 private fun project(source:Source,raw:Map<String,Any>,limit:Long,now:Long):Entry?{

@@ -16,17 +16,17 @@ private fun row(s:Source,n:Int=1):Map<String,Any>{
     val m=mutableMapOf<String,Any>("title" to "Poste témoin $n","company" to "Organisation fictive",
         "kind" to "EMPLOI","state" to "OPEN","mode" to "REMOTE","id" to "test-$n")
     when(s){
-        H->{
+        Source.HIMALAYAS->{
             m["applicationLink"]="https://himalayas.app/companies/test/jobs/fixture-$n?utm_source=api"
             m["locationRestrictions"]=listOf("Cameroon")
             m["expiresAt"]=BASE+7200000L
         }
-        R->{
+        Source.REMOWORK->{
             m["link"]="https://remowork.life/jobs/demo$n/role%20demo?utm_source=test"
             m["where"]=listOf("CM")
             m["summary"]="Extrait synthétique"
         }
-        W->{
+        Source.WWR->{
             m["link"]="https://weworkremotely.com/remote-jobs/fixture-$n"
             m["region"]=listOf("Cameroun")
         }
@@ -75,8 +75,10 @@ fun main(){
     trial("geography and remote employment only"){
         for((s,key) in listOf(H to "locationRestrictions",R to "where",W to "region")){
             for(v in listOf<Any>(emptyList<String>(),"CM",listOf("Worldwide"),listOf("Africa"),
-                listOf("Not Cameroon"),listOf("SN"),listOf("CM",1)))update(s,row(s)+(key to v)).none()
+                listOf("Not Cameroon"),listOf("CM","Not Cameroon"),listOf("CM","Worldwide"),listOf("SN"),listOf("CM",1)))update(s,row(s)+(key to v)).none()
             update(s,row(s)-key).none()
+            check(update(s,row(s)+(key to listOf("SN","CM"))).remoteVisible==1)
+            update(s).none()
             for(v in listOf("kind" to "STAGE","mode" to "HYBRID","mode" to "LOCAL","state" to "CLOSED"))
                 update(s,row(s)+v).none()
         }
