@@ -1,4 +1,4 @@
-import hashlib, http.client, json, os, re, time, sys, zipfile, pathlib, subprocess, tempfile, io
+import hashlib, http.client as https_client, json, os, re, time, sys, zipfile, pathlib, subprocess, tempfile, io
 from contextlib import closing
 from urllib.parse import urlsplit
 
@@ -47,7 +47,7 @@ def unpack(blob,manifest,folder):
             with path.open("xb") as f:f.write(raw)
     return idx
 def http(host,method,path,headers):
-    with closing(http.client.HTTPSConnection(host,timeout=12)) as c:
+    with closing(https_client.HTTPSConnection(host,timeout=12)) as c:
         c.request(method,path,body=b"{}" if host==PORT and method=="POST" else None,headers=headers)
         r=c.getresponse()
         data=r.read(8000001)
@@ -91,8 +91,25 @@ def canon(project):
     need(a[2]=="success" and a[3]==BRANCH,"CANONICAL")
     need((a[0]==BASE and a[1]==OLD) or (a[0]!=BASE and a[1]==NEW and not a[0].startswith("c9af0bef")),"DRIFT")
     return a
-def snapshot(read):
+def skipped_by_commit(row):
+    stage=row.get("latest_stage") or {}
+    return (row.get("is_skipped") is True and row.get("skip_reason")=="commit_message"
+        and stage.get("name")=="queued" and stage.get("status")=="idle"
+        and stage.get("ended_on") is None and isinstance(row.get("stages"),list)
+        and all(isinstance(part,dict) and part.get("status") in ("idle","skipped") for part in row["stages"]))
+def test_skip():
+    row=dict(is_skipped=True,skip_reason="commit_message",latest_stage=dict(name="queued",status="idle"),stages=[dict(status="idle")])
+    need(skipped_by_commit(row),"SKIP_TEST")
+    for change in (dict(is_skipped=False),dict(skip_reason=None),dict(latest_stage=dict(name="build",status="idle")),
+            dict(latest_stage=dict(name="queued",status="active")),dict(stages=[dict(status="active")]),
+            dict(stages=None),dict(stages=[dict(status="unknown")])):
+        need(not skipped_by_commit(dict(row,**change)),"SKIP_TEST")
+    emit("SKIP_RULE_8_OK")
+def snapshot(read,diagnose=False):
     current=canon(read("")["result"])
+    blocked={}
+    excluded=0
+    if diagnose:emit("CANON_BASE" if current[0]==BASE else "CANON_TARGET")
     seen={}
     total=None
     for page in range(1,101):
@@ -107,11 +124,32 @@ def snapshot(read):
         for item in rows:
             uid,commit,state,ref=info(item)
             need(uid not in seen,"PAGE_DRIFT")
-            need(state in ("success","failure","canceled","skipped"),"BUSY")
+            if skipped_by_commit(item):
+                state="skipped"
+                excluded+=1
+            if state not in ("success","failure","canceled","skipped"):
+                need(diagnose,"BUSY")
+                name=item["latest_stage"].get("name")
+                reason=item.get("skip_reason")
+                kind=state if state in ("idle","active") else "unknown"
+                name=name if name in ("queued","initialize","clone_repo","build","deploy") else "unknown"
+                reason=reason if reason in ("commit_message","production_deployments_disabled","path_config","branch_config","pages_to_workers_conversion","superseded_queued_build") else "unspecified"
+                flags=[kind,name,reason,"skipped" if item.get("is_skipped") is True else "unconfirmed",
+                       "ended" if item["latest_stage"].get("ended_on") else "no_end",
+                       "active" if any(x.get("status")=="active" for x in item.get("stages") or []) else "no_active",
+                       "target" if commit==NEW else "other"]
+                marker="_".join(flags).upper()
+                blocked[marker]=blocked.get(marker,0)+1
             seen[uid]=(commit,state,ref)
         if not rows or (total is not None and len(seen)==total):break
     else:raise Stop("PAGINATION")
     need(total is None or len(seen)==total,"INCOMPLETE")
+    if diagnose:
+        emit("EXPLICIT_SKIPS_"+str(excluded))
+        emit("HISTORY_"+str(len(seen)))
+        if any(v[0]==NEW for v in seen.values()):emit("TARGET_IN_PRODUCTION_HISTORY")
+        for marker,n in sorted(blocked.items()):emit("REVIEW_"+marker+"_"+str(n))
+        need(not blocked,"BUSY")
     need(seen.get(current[0])==current[1:] and seen.get(BASE)==(OLD,"success",BRANCH),"RESTORE")
     need(canon(read("")["result"])==current,"RACE")
     return current[0],seen
@@ -119,11 +157,13 @@ def no_repeat(seen):
     need(not any(v[0]==NEW for v in seen.values()),"PRIOR_TARGET")
 def flow(action,expected,read,stage,publish,revert,index,verify=static,cors=staff):
     need(action in ("inspect","receive","publish-360","restore-360"),"MODE")
-    uid,history=snapshot(read)
+    if action=="inspect":test_skip()
+    uid,history=snapshot(read,action=='inspect')
     emit("BASE_ACTIVE" if uid==BASE else "TARGET_ACTIVE_"+uid)
     if action=="inspect":
         if uid==BASE and any(v[0]==NEW for v in history.values()):emit("PRIOR_TARGET")
         emit("P0_STABLE")
+        if uid==BASE:check_paths(read)
         return
     need(uid==expected,"STALE")
     def restore(target):
@@ -164,9 +204,41 @@ def flow(action,expected,read,stage,publish,revert,index,verify=static,cors=staf
     need(snapshot(read)[0]==after,"RACE")
     emit("WEB_RECEIVED_"+after)
 
+def check_paths(read):
+    for alias,host,expected_sha in (("PROD",DOMAIN,PRIOR[MANIFEST]),("VERSION",BASE[:8]+"."+DOMAIN,PRIOR[MANIFEST]),("PREVIEW","c9af0bef."+DOMAIN,STATIC),("ALIAS","controle-mn360-eb418275."+DOMAIN,STATIC)):
+        status,h,data=http(host,"GET","/"+MANIFEST,{"Cache-Control":"no-cache","Accept-Encoding":"identity"})
+        if status==200 and sha(data)==expected_sha:
+            emit(alias+"_MANIFEST_VERIFIED")
+        elif status in (301,302,303,307,308) and (urlsplit(h.get("location","")).hostname or "").endswith(".cloudflareaccess.com"):
+            emit(alias+"_ACCESS_LOGIN")
+        elif status in (401,403):
+            emit(alias+"_PRIVATE")
+        else:
+            emit(alias+"_UNVERIFIED_"+str(status))
+    count=0
+    match=None
+    for num in range(1,101):
+        result=read("/deployments?env=preview&page=%d&per_page=25"%num)
+        rows=result["result"]
+        meta=result.get("result_info") or {}
+        need(meta.get("page",num)==num,"PREVIEW_PAGE")
+        if not rows:break
+        for row in rows:
+            count+=1
+            if row.get("id","").startswith("c9af0bef-") and row.get("environment")=="preview":
+                match=row
+                break
+        if match or count==meta.get("total_count"):break
+    emit("PREVIEW_ROWS_"+str(count))
+    need(match is not None and match["latest_stage"]["status"]=="success","PREVIEW_UNCONFIRMED")
+    trigger=match["deployment_trigger"]["metadata"]
+    emit("PREVIEW_FOUND")
+    emit("PREVIEW_COMMIT_EXACT" if trigger.get("commit_hash")==NEW else "PREVIEW_HASH_REQUIRES_STATIC_PROOF")
+    emit("PREVIEW_ALIAS_EXACT" if "controle-mn360-eb418275."+DOMAIN in (match.get("aliases") or []) else "PREVIEW_ALIAS_UNCONFIRMED")
+    need(canon(read("")["result"])[0]==BASE,"RACE")
 def api_call(account,token,suffix,method="GET"):
     need(re.fullmatch("[0-9a-fA-F]{32}",account or "") and token,"NO_ACCESS")
-    need((method=="GET" and (not suffix or re.fullmatch(r"/deployments\?env=production&page=[1-9][0-9]{0,2}&per_page=25",suffix))) or
+    need((method=="GET" and (not suffix or re.fullmatch(r"/deployments\?env=(?:production|preview)&page=[1-9][0-9]{0,2}&per_page=25",suffix))) or
          (method=="POST" and suffix=="/deployments/"+BASE+"/rollback"),"NOT_ALLOWED")
     status,_,data=http("api.cloudflare.com",method,"/client/v4/accounts/"+account+"/pages/projects/"+ROOT+suffix,{"Authorization":"Bearer "+token,"Accept":"application/json"})
     need(status==200,"CF_API_"+str(status))
