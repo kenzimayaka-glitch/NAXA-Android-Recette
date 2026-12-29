@@ -1,0 +1,9 @@
+outsideStageDifferences 0
+R1
+palmRects 429,505,555,651 and 858,505,986,651 red>140 red-blue>45
+palmSample 12878 medianY 211.8 P95Y 224.9 above225 562
+eyesROI 650,447,773,482 P05Y P95Y [71.6, 213.3]
+R2
+palmRects 429,505,555,651 and 858,505,986,651 red>140 red-blue>45
+palmSample 14387 medianY 173.1 P95Y 200.3 above225 0
+eyesROI 650,447,773,482 P05Y P95Y [34.3, 168.7]
