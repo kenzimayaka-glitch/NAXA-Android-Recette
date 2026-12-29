@@ -1,0 +1,265 @@
+{
+  "source": "3bf6ac6bc239b16e3ea9bcac0d0145edb697b03c",
+  "tree": "7675b07161f8ba1f4c974b4f7a73648cc9d0444f",
+  "admission": "636f79a02ea8ba093385ac02730c699f9a329694",
+  "authority": "6e0ae44de811400b267e1a8a9ff68a9b1aeb0126",
+  "protocol": "collect-membership-v1 + collect-release-v1",
+  "kind": "emulator-debug-synthetic-only",
+  "jobly": [
+    {
+      "api": 35,
+      "overlaySha256": "3570acfe16cb6216877c3b3921f65aeb1649d91426aa2bfc46a2e2ee08d9952e",
+      "workflow": "07ba97eec9b1c29c96351b87d8b5eb99c820bb4e",
+      "removeTransfer": "3153bf167d80ba37c14fe003fb787714300183ac",
+      "id": 52510197768,
+      "job": 162453765184,
+      "head": "07ba97eec9b1c29c96351b87d8b5eb99c820bb4e",
+      "status": "completed",
+      "result": "success",
+      "steps": [
+        [
+          "Set up job",
+          "success",
+          4
+        ],
+        [
+          "Run actions/checkout@v4",
+          "success",
+          2
+        ],
+        [
+          "Session",
+          "success",
+          0
+        ],
+        [
+          "Run actions/upload-artifact@v4",
+          "success",
+          1
+        ],
+        [
+          "Verify Collect",
+          "success",
+          42
+        ],
+        [
+          "Run actions/setup-java@v4",
+          "success",
+          0
+        ],
+        [
+          "Run gradle/actions/setup-gradle@v4",
+          "success",
+          14
+        ],
+        [
+          "Prepare instrumented harness",
+          "success",
+          0
+        ],
+        [
+          "Compile Android",
+          "success",
+          249
+        ],
+        [
+          "KVM",
+          "success",
+          1
+        ],
+        [
+          "Private routes API 35",
+          "success",
+          79
+        ],
+        [
+          "Remove local lab",
+          "success",
+          0
+        ],
+        [
+          "Post Run gradle/actions/setup-gradle@v4",
+          "success",
+          1
+        ],
+        [
+          "Post Run actions/setup-java@v4",
+          "success",
+          0
+        ],
+        [
+          "Post Run actions/checkout@v4",
+          "success",
+          0
+        ],
+        [
+          "Complete job",
+          "success",
+          0
+        ]
+      ],
+      "observed": [
+        "Verified 3bf6ac6bc239b16e3ea9bcac0d0145edb697b03c 7675b07161f8ba1f4c974b4f7a73648cc9d0444f",
+        "BridgeStage signer_separation",
+        "BridgeStage local_mtls",
+        "BridgeStage approved",
+        "BridgeStage private_transport_withdrawn_before_block_two",
+        "BridgeStage withdrawn",
+        "LaunchSample BridgeTest private_no_cert",
+        "LaunchSample BridgeTest private_notice_before_join",
+        "LaunchSample BridgeTest authority_pending_android",
+        "LaunchSample BridgeTest authority_login_only",
+        "LaunchSample BridgeTest status_after_restart",
+        "LaunchSample BridgeTest foreign_and_spoof_refused",
+        "LaunchSample BridgeTest independent_notice_key",
+        "LaunchSample BridgeTest notice_signed_partial_and_access_revoked",
+        "LaunchSample BridgeTest authority_withdrawn_android",
+        "LaunchSample BridgeTest retracted_during_range",
+        "BridgeTest passed",
+        "BridgeStage thirteen_private_route_denials",
+        "BridgeStage four_join_four_notices_one_interrupted",
+        "BridgeStage purged",
+        "BridgeStage disposed",
+        "Collect ephemeral lab removed"
+      ]
+    },
+    {
+      "api": 26,
+      "overlaySha256": "df31470c131382962163627947224ff1b6d13d07e219f978efe86d8b9fd825bc",
+      "workflow": "7df43657b31a5d6a41e89d1f7576f11a0d70f97d",
+      "removeTransfer": "f5f08f9c8bcc101b5b227193e3bde79bf1d1a93b",
+      "id": 52510476809,
+      "job": 162454698880,
+      "head": "7df43657b31a5d6a41e89d1f7576f11a0d70f97d",
+      "status": "completed",
+      "result": "success",
+      "steps": [
+        [
+          "Set up job",
+          "success",
+          2
+        ],
+        [
+          "Run actions/checkout@v4",
+          "success",
+          1
+        ],
+        [
+          "Session",
+          "success",
+          0
+        ],
+        [
+          "Run actions/upload-artifact@v4",
+          "success",
+          2
+        ],
+        [
+          "Verify Collect",
+          "success",
+          26
+        ],
+        [
+          "Run actions/setup-java@v4",
+          "success",
+          0
+        ],
+        [
+          "Run gradle/actions/setup-gradle@v4",
+          "success",
+          3
+        ],
+        [
+          "Prepare instrumented harness",
+          "success",
+          0
+        ],
+        [
+          "Compile Android",
+          "success",
+          222
+        ],
+        [
+          "KVM",
+          "success",
+          0
+        ],
+        [
+          "Private routes API 26",
+          "success",
+          89
+        ],
+        [
+          "Remove local lab",
+          "success",
+          1
+        ],
+        [
+          "Post Run gradle/actions/setup-gradle@v4",
+          "success",
+          0
+        ],
+        [
+          "Post Run actions/setup-java@v4",
+          "success",
+          0
+        ],
+        [
+          "Post Run actions/checkout@v4",
+          "success",
+          1
+        ],
+        [
+          "Complete job",
+          "success",
+          0
+        ]
+      ],
+      "observed": [
+        "Verified 3bf6ac6bc239b16e3ea9bcac0d0145edb697b03c 7675b07161f8ba1f4c974b4f7a73648cc9d0444f",
+        "BridgeStage signer_separation",
+        "BridgeStage local_mtls",
+        "BridgeStage approved",
+        "BridgeStage private_transport_withdrawn_before_block_two",
+        "BridgeStage withdrawn",
+        "LaunchSample BridgeTest private_no_cert",
+        "LaunchSample BridgeTest private_notice_before_join",
+        "LaunchSample BridgeTest authority_pending_android",
+        "LaunchSample BridgeTest authority_login_only",
+        "LaunchSample BridgeTest status_after_restart",
+        "LaunchSample BridgeTest foreign_and_spoof_refused",
+        "LaunchSample BridgeTest independent_notice_key",
+        "LaunchSample BridgeTest notice_signed_partial_and_access_revoked",
+        "LaunchSample BridgeTest authority_withdrawn_android",
+        "LaunchSample BridgeTest retracted_during_range",
+        "BridgeTest passed",
+        "BridgeStage thirteen_private_route_denials",
+        "BridgeStage four_join_four_notices_one_interrupted",
+        "BridgeStage purged",
+        "BridgeStage disposed",
+        "Collect ephemeral lab removed"
+      ]
+    }
+  ],
+  "incidents": [
+    {
+      "id": 52508589746,
+      "result": "failure",
+      "reason": "six raw resources referenced, archive values null",
+      "change": "three immutable base images plus three original START assets, blob and complete tree verification",
+      "clean": "ad68c9568b03a584c8d8f9db54993f08605c222a"
+    },
+    {
+      "id": 52509038964,
+      "result": "failure",
+      "reason": "probe expected valid notice after private grant was withdrawn",
+      "change": "same signed notice before withdrawal, three mandatory denials after withdrawal and again after JOIN revocation",
+      "clean": "1480d0566d9ce3252cef2e2137b82d7164f65761"
+    }
+  ],
+  "release": false,
+  "signature": false,
+  "realAccount": false,
+  "hosting": false,
+  "upgrade": false
+}

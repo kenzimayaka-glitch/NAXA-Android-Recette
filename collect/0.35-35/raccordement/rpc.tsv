@@ -1,0 +1,52 @@
+fonction	methode_android	garde_locale_observee	lots_sources	catalogue_public	arguments_catalogue	anon_execute	authenticated_execute
+collect_access_check	verifyAccess	voir appelant	003	present	s uuid	false	true
+collect_application	application	organisation ou debug	038	present	s uuid, op text, payload jsonb	false	true
+collect_booklet	booklet	voir appelant	024	absent	—	—	—
+collect_candidate	candidate	voir appelant	009,014	absent	—	—	—
+collect_care	care	voir appelant	010,014	absent	—	—	—
+collect_checked_file	creditFile	DEBUG + LAB	047	absent	—	—	—
+collect_closure	closure	voir appelant	036	absent	—	—	—
+collect_conflict	conflict	DEBUG + LAB	032	absent	—	—	—
+collect_continue	confirmLogin	voir appelant	003,008	present	s uuid, edition_id text	false	true
+collect_contract	contract	organisation ou debug	039	present	s uuid, op text, payload jsonb	false	true
+collect_credit_file	creditFile	hors branche DEBUG + LAB	021	absent	—	—	—
+collect_desk	desk	DEBUG + LAB	044	absent	—	—	—
+collect_device	device	voir appelant	008,014	absent	—	—	—
+collect_device_list	otherDevices	voir appelant	008,014	absent	—	—	—
+collect_directory	directory	DEBUG + LAB	028	absent	—	—	—
+collect_document_check	documentCheck	organisation ou debug	041	present	s uuid, op text, payload jsonb	false	true
+collect_evidence	evidence	voir appelant	016	absent	—	—	—
+collect_exchange	exchange	voir appelant	026	absent	—	—	—
+collect_followup	followup	voir appelant	023	absent	—	—	—
+collect_handoff	handoff	voir appelant	018	absent	—	—	—
+collect_hierarchy	hierarchy	voir appelant	015	absent	—	—	—
+collect_institution	institution	voir appelant	007,014,015	absent	—	—	—
+collect_link	deliverVerified	voir appelant	002,014	present	s uuid, d uuid, v integer, k text, n integer, b jsonb	false	true
+collect_mandate	mandate	voir appelant	017	absent	—	—	—
+collect_new_space	rpc	voir appelant	existant hors série	present		false	true
+collect_originals	verifyOriginals	DEBUG + LAB	033	absent	—	—	—
+collect_payment	payment	voir appelant	022	absent	—	—	—
+collect_period_export	periodExport	DEBUG + LAB	031	absent	—	—	—
+collect_period_review	periodReview	DEBUG + LAB	030	absent	—	—	—
+collect_positions	positions	DEBUG + LAB	048	absent	—	—	—
+collect_purpose	purpose	organisation ou debug	043	absent	—	—	—
+collect_reading	reading	organisation ou debug	037	present	s uuid, op text, payload jsonb	false	true
+collect_receipt_status	receiptStatus	organisation ou debug	042	absent	—	—	—
+collect_record	syncBook	voir appelant	004,014	present	s uuid, d uuid, n integer, b jsonb	false	true
+collect_rehearsal	rehearsal	voir appelant	027	absent	—	—	—
+collect_representative	representative	voir appelant	020	absent	—	—	—
+collect_restricted	restricted	voir appelant	013	absent	—	—	—
+collect_review	reviewCase	voir appelant	005,008,014	present	s uuid, c uuid, e uuid, action_name text, details jsonb	false	true
+collect_review_context	reviewContext	voir appelant	006,008,014	present	s uuid	false	true
+collect_review_queue	reviewQueue	voir appelant	005,008,014	present	s uuid	false	true
+collect_review_status	reviewStatus	organisation ou debug	040	present	s uuid, op text, payload jsonb	false	true
+collect_revoke_clearance	revokeClearance	voir appelant	013	absent	—	—	—
+collect_round	round	voir appelant	012,014	absent	—	—	—
+collect_round_window	roundWindow	DEBUG + LAB	029	absent	—	—	—
+collect_route_files	routeFiles	DEBUG + LAB	034	absent	—	—	—
+collect_savings	savings	voir appelant	019	absent	—	—	—
+collect_service	service	voir appelant	025	absent	—	—	—
+collect_sites	rpc	voir appelant	existant hors série	present		false	true
+collect_submit	submit	voir appelant	001,014	present	s uuid, e uuid, d uuid, v integer, b jsonb	false	true
+collect_trace	allocationTrace	DEBUG + LAB	035	absent	—	—	—
+collect_workpaper	call	voir appelant	003,008,014	present	s uuid, k text, r text, item jsonb	false	true

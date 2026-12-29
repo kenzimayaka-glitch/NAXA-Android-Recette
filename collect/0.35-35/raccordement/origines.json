@@ -1,0 +1,419 @@
+{
+  "type": "collect-035-private-routing-review",
+  "activated": false,
+  "candidate": "3bf6ac6bc239b16e3ea9bcac0d0145edb697b03c",
+  "tree": "7675b07161f8ba1f4c974b4f7a73648cc9d0444f",
+  "myNaxa": {
+    "authority": "6e0ae44de811400b267e1a8a9ff68a9b1aeb0126",
+    "boundary": "636f79a02ea8ba093385ac02730c699f9a329694",
+    "admissionBlob": "1ca59da30c42061ce1aab7d08fea23669fd47a13"
+  },
+  "observed": {
+    "purpose": "catalogue et HTTPS de base uniquement, aucune autorisation pour les paramètres",
+    "catalogueUtc": "2026-12-29 11:19:27 UTC",
+    "projects": [
+      {
+        "publicOrigin": "https://idupfjbkwjcavyisxteo.supabase.co",
+        "functions": [
+          {
+            "slug": "my-naxa-delivery-f4d9578a",
+            "status": "ACTIVE",
+            "version": 2,
+            "verify_jwt": true,
+            "contractMarkers": {
+              "membership": false,
+              "route": false,
+              "notices": false,
+              "sign": false,
+              "app": false,
+              "params": false,
+              "publicKey": false
+            }
+          },
+          {
+            "slug": "my-naxa-delivery-0905a499",
+            "status": "ACTIVE",
+            "version": 2,
+            "verify_jwt": true,
+            "contractMarkers": {
+              "membership": false,
+              "route": false,
+              "notices": false,
+              "sign": false,
+              "app": false,
+              "params": false,
+              "publicKey": false
+            }
+          },
+          {
+            "slug": "naxa-control-client-provision",
+            "status": "ACTIVE",
+            "version": 11,
+            "verify_jwt": true,
+            "contractMarkers": {
+              "membership": false,
+              "route": false,
+              "notices": false,
+              "sign": false,
+              "app": false,
+              "params": false,
+              "publicKey": false
+            }
+          },
+          {
+            "slug": "naxa-control-password",
+            "status": "ACTIVE",
+            "version": 6,
+            "verify_jwt": true,
+            "contractMarkers": {
+              "membership": false,
+              "route": false,
+              "notices": false,
+              "sign": false,
+              "app": false,
+              "params": false,
+              "publicKey": false
+            }
+          },
+          {
+            "slug": "my-naxa-delivery-d20f6f42",
+            "status": "ACTIVE",
+            "version": 2,
+            "verify_jwt": true,
+            "contractMarkers": {
+              "membership": false,
+              "route": false,
+              "notices": false,
+              "sign": false,
+              "app": false,
+              "params": false,
+              "publicKey": false
+            }
+          },
+          {
+            "slug": "my-naxa-delivery-f432f23c",
+            "status": "ACTIVE",
+            "version": 2,
+            "verify_jwt": true,
+            "contractMarkers": {
+              "membership": false,
+              "route": false,
+              "notices": false,
+              "sign": false,
+              "app": false,
+              "params": false,
+              "publicKey": false
+            }
+          }
+        ]
+      },
+      {
+        "publicOrigin": "https://eouwtuusnsuxaejsxknf.supabase.co",
+        "functions": [
+          {
+            "slug": "my-naxa-source",
+            "status": "ACTIVE",
+            "version": 2,
+            "verify_jwt": false,
+            "contractMarkers": {
+              "membership": false,
+              "route": false,
+              "notices": false,
+              "sign": false,
+              "app": false,
+              "params": false,
+              "publicKey": false
+            }
+          }
+        ]
+      }
+    ],
+    "markers": {
+      "membership": "collect-membership-v1",
+      "route": "/collect/v1/membership",
+      "notices": "/collect/v1/notice OR collect-release-v1",
+      "sign": "X-Collect-Signature",
+      "app": "cm.naxa.collect OR naxa-collect",
+      "params": "NAXA_COLLECT_(JOIN|NOTICE)_(HOST|SPKI)",
+      "publicKey": "spki OR .well-known/key or jwks OR PUBLIC_KEY"
+    },
+    "catalogue": [
+      {
+        "name": "collect_access_check",
+        "parameters": "s uuid",
+        "result_type": "boolean",
+        "definer": true,
+        "anon_execute": false,
+        "auth_execute": true
+      },
+      {
+        "name": "collect_sites",
+        "parameters": "",
+        "result_type": "jsonb",
+        "definer": true,
+        "anon_execute": false,
+        "auth_execute": true
+      }
+    ],
+    "webConsole": {
+      "url": "https://naxa-control.pages.dev",
+      "source": "2f70733bf225de4efe87470375015e46e57c0989",
+      "verifiedAsCollectOrigin": false
+    },
+    "cloudflareControlPlane": "lecture refusée. Routes privées, politiques et clés non établies",
+    "privateRelations": [
+      {
+        "relation": "collect_access",
+        "rls": true,
+        "forced": false,
+        "anon_direct": false,
+        "authenticated_direct": false
+      },
+      {
+        "relation": "collect_application_forms",
+        "rls": true,
+        "forced": false,
+        "anon_direct": false,
+        "authenticated_direct": false
+      },
+      {
+        "relation": "collect_application_receipts",
+        "rls": true,
+        "forced": false,
+        "anon_direct": false,
+        "authenticated_direct": false
+      },
+      {
+        "relation": "collect_cash_sessions",
+        "rls": true,
+        "forced": false,
+        "anon_direct": false,
+        "authenticated_direct": false
+      },
+      {
+        "relation": "collect_checks",
+        "rls": true,
+        "forced": false,
+        "anon_direct": false,
+        "authenticated_direct": false
+      },
+      {
+        "relation": "collect_closing_proofs",
+        "rls": true,
+        "forced": false,
+        "anon_direct": false,
+        "authenticated_direct": false
+      },
+      {
+        "relation": "collect_contracts",
+        "rls": true,
+        "forced": false,
+        "anon_direct": false,
+        "authenticated_direct": false
+      },
+      {
+        "relation": "collect_options",
+        "rls": true,
+        "forced": false,
+        "anon_direct": false,
+        "authenticated_direct": false
+      },
+      {
+        "relation": "collect_price_checks",
+        "rls": true,
+        "forced": false,
+        "anon_direct": false,
+        "authenticated_direct": false
+      },
+      {
+        "relation": "collect_reading_audit",
+        "rls": true,
+        "forced": false,
+        "anon_direct": false,
+        "authenticated_direct": false
+      },
+      {
+        "relation": "collect_readings",
+        "rls": true,
+        "forced": false,
+        "anon_direct": false,
+        "authenticated_direct": false
+      },
+      {
+        "relation": "collect_review_answers",
+        "rls": true,
+        "forced": false,
+        "anon_direct": false,
+        "authenticated_direct": false
+      },
+      {
+        "relation": "collect_review_cases",
+        "rls": true,
+        "forced": false,
+        "anon_direct": false,
+        "authenticated_direct": false
+      },
+      {
+        "relation": "collect_review_log",
+        "rls": true,
+        "forced": false,
+        "anon_direct": false,
+        "authenticated_direct": false
+      },
+      {
+        "relation": "collect_review_requests",
+        "rls": true,
+        "forced": false,
+        "anon_direct": false,
+        "authenticated_direct": false
+      },
+      {
+        "relation": "collect_review_rights",
+        "rls": true,
+        "forced": false,
+        "anon_direct": false,
+        "authenticated_direct": false
+      },
+      {
+        "relation": "collect_supervisors",
+        "rls": true,
+        "forced": false,
+        "anon_direct": false,
+        "authenticated_direct": false
+      },
+      {
+        "relation": "collect_term_reviews",
+        "rls": true,
+        "forced": false,
+        "anon_direct": false,
+        "authenticated_direct": false
+      },
+      {
+        "relation": "collect_terms",
+        "rls": true,
+        "forced": false,
+        "anon_direct": false,
+        "authenticated_direct": false
+      },
+      {
+        "relation": "collect_workpapers",
+        "rls": true,
+        "forced": false,
+        "anon_direct": false,
+        "authenticated_direct": false
+      }
+    ],
+    "catalogueSources": [
+      {
+        "path": "app/src/main/java/DraftSession.kt",
+        "sha": "ef05b9edf77fef01f5af3a724b9ae18ed2c76c5b"
+      },
+      {
+        "path": "database/044_collect_desk.sql",
+        "sha": "1b62107f81dbedbc5905633b67d5d0fc2e4ebab9"
+      },
+      {
+        "path": "database/045_collect_retained_records.sql",
+        "sha": "173eea67abc1569de47849c9191fd3cbfddb84af"
+      },
+      {
+        "path": "database/046_collect_channel_evidence.sql",
+        "sha": "280fa88fde8d519b32775a609d0a8e9385547570"
+      }
+    ],
+    "dependencies": [
+      "private.collect_branches",
+      "private.collect_care_history",
+      "private.collect_care_immutable()",
+      "private.collect_institutions",
+      "private.collect_lab_finance",
+      "private.collect_members",
+      "private.collect_payment_files",
+      "private.collect_payment_journal",
+      "private.collect_regions",
+      "private.collect_reserved(uuid)",
+      "private.collect_tills"
+    ],
+    "indexExceptionsExcludingProductPrefix": {
+      "sharedJournalPresent": true,
+      "modified": false
+    }
+  },
+  "config": {
+    "firstJoin": true,
+    "releaseParameters": {
+      "NAXA_COLLECT_JOIN_HOST": null,
+      "NAXA_COLLECT_JOIN_SPKI": null,
+      "NAXA_COLLECT_NOTICE_HOST": null,
+      "NAXA_COLLECT_NOTICE_SPKI": null
+    },
+    "immutableEmpty": [
+      "NAXA_COLLECT_ORG_PROJECT",
+      "NAXA_COLLECT_ORG_PUBLISHABLE_KEY",
+      "NAXA_COLLECT_ORG_SITE",
+      "NAXA_COLLECT_PILOT_PROJECT",
+      "NAXA_COLLECT_PILOT_PUBLISHABLE_KEY",
+      "NAXA_COLLECT_PILOT_SITE"
+    ],
+    "profileDigest": null,
+    "approved": false
+  },
+  "routing": [
+    {
+      "purpose": "JOIN",
+      "method": "POST",
+      "path": "/collect/v1/membership",
+      "contract": "collect-membership-v1",
+      "origin": null,
+      "ingressIdentityEvidence": null,
+      "decision": null,
+      "vaultPublicVersion": null,
+      "approvedSPKISha256": null,
+      "expiresAt": null,
+      "serviceBinding": null,
+      "directAccess": false,
+      "noStore": true,
+      "redirect": false
+    },
+    {
+      "purpose": "NOTICE",
+      "method": "GET",
+      "path": "/collect/v1/notice?challenge={uuid4}",
+      "contract": "collect-release-v1",
+      "origin": null,
+      "ingressIdentityEvidence": null,
+      "decision": null,
+      "vaultPublicVersion": null,
+      "approvedSPKISha256": null,
+      "expiresAt": null,
+      "serviceBinding": null,
+      "directAccess": false,
+      "noStore": true,
+      "redirect": false
+    },
+    {
+      "purpose": "NOTICE",
+      "method": "GET",
+      "path": "/collect/v1/{code}.apk",
+      "contract": "private range + signed metadata",
+      "origin": null,
+      "ingressIdentityEvidence": null,
+      "decision": null,
+      "vaultPublicVersion": null,
+      "approvedSPKISha256": null,
+      "expiresAt": null,
+      "serviceBinding": null,
+      "directAccess": false,
+      "noStore": true,
+      "redirect": false
+    }
+  ],
+  "release": {
+    "releaseBuildAuthorized": false,
+    "upgradeVerified": false,
+    "historicalVersion": 21,
+    "previousAPK": "acc4a27959933fd9bc43b30fe38fb602c3b5f82597af86c27ae12c7f47307c2b",
+    "signer": "edd24d6f2d638d471cfee2d303810985ee42581c2c7996307940a766850a1f9b",
+    "reviewDigestNotForDistribution": "0408abf6776065112a92489083a26d1f03f3f9c6e6aa1ee281194a664f0670ef"
+  }
+}
