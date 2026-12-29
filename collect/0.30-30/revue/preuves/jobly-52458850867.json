@@ -1,0 +1,106 @@
+{
+  "id": 52458850867,
+  "wc": "d2ae99a3024f6eed9b4f5adabf6b8e93c5ab8037",
+  "sha": "f6ed55e45e44d4845092cb9296234720b30a0f5f",
+  "tree": "f4971d46875b01f6b70c2e7db68a6e5fa72a9301",
+  "cases": [
+    "LedgerScreensTest"
+  ],
+  "job": 162282581265,
+  "result": "success",
+  "withdrawal": "4672bef10973cb8cda914c63ea5cc9f06baaa1d9",
+  "url": "https://github.com/kenzimayaka-glitch/NAXA/actions/runs/52458850867/job/162282581265",
+  "frames": [
+    "Render30 LedgerScreensTest S044:320:600:176:4376ed756a6ecdc47380f601abe6b0fd6274c1fd14c4b031a25d50b61e1b1ba2",
+    "Render30 LedgerScreensTest S046:320:640:171:c507a25268e29bda3a8369906f78aa694467f6abb8823c594bcbd0196f3098a4",
+    "Render30 LedgerScreensTest S053:320:640:179:4cc645d1e501019726c9b5dec6d2b2a7b9b725ac6fcb55ef728c2362bb134227",
+    "Render30 LedgerScreensTest S064:320:640:175:b6409e4967786e8896b78fad05800d68716267e7b76087f490ace897ba8cd0c3",
+    "Render30 LedgerScreensTest S070:320:640:199:db5324c8f09b5707e30d814e55d5c17307ab828badc984cc33dfd60e7a4e084b",
+    "Render30 LedgerScreensTest S068:320:640:168:e7d19b3d6dded40ccdac3f787f58b5b3bf288914f7ced766958ee7216606e377"
+  ],
+  "trees": [
+    "Tree30 LedgerScreensTest S044:31:13:3:0",
+    "Tree30 LedgerScreensTest S046:33:17:2:0",
+    "Tree30 LedgerScreensTest S053:33:17:2:0",
+    "Tree30 LedgerScreensTest S064:32:16:2:0",
+    "Tree30 LedgerScreensTest S070:32:16:2:0",
+    "Tree30 LedgerScreensTest S068:33:18:1:0"
+  ],
+  "marks": [
+    "Verified f6ed55e45e44d4845092cb9296234720b30a0f5f f4971d46875b01f6b70c2e7db68a6e5fa72a9301",
+    "Collect local 047 verified",
+    "TalkBackNotDetected",
+    "LedgerScreensTest passed",
+    "Collect ephemeral lab removed"
+  ],
+  "steps": [
+    [
+      "Set up job",
+      "success"
+    ],
+    [
+      "Run actions/checkout@v4",
+      "success"
+    ],
+    [
+      "Session",
+      "success"
+    ],
+    [
+      "Run actions/upload-artifact@v4",
+      "success"
+    ],
+    [
+      "Verify Collect",
+      "success"
+    ],
+    [
+      "Run actions/setup-java@v4",
+      "success"
+    ],
+    [
+      "Run gradle/actions/setup-gradle@v4",
+      "success"
+    ],
+    [
+      "Run supabase/setup-cli@v1",
+      "success"
+    ],
+    [
+      "Prepare isolated database",
+      "success"
+    ],
+    [
+      "Compile Android",
+      "success"
+    ],
+    [
+      "KVM",
+      "success"
+    ],
+    [
+      "Collect API 35",
+      "success"
+    ],
+    [
+      "Close local database",
+      "success"
+    ],
+    [
+      "Post Run gradle/actions/setup-gradle@v4",
+      "success"
+    ],
+    [
+      "Post Run actions/setup-java@v4",
+      "success"
+    ],
+    [
+      "Post Run actions/checkout@v4",
+      "success"
+    ],
+    [
+      "Complete job",
+      "success"
+    ]
+  ]
+}
