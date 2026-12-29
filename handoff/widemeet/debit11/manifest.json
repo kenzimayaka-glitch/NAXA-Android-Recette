@@ -1,0 +1,32 @@
+{
+  "source": "0eec0d5f7708018e6dae69442320ff35ea60e093",
+  "production": {
+    "offline/packages/media-core/widemeet-live-captions.mjs": "1b4afac7df7bf4585ca70a11cb1542780e63186e",
+    "offline/packages/media-core/widemeet-transcription.mjs": "409e8e05e1dbb37dd15ad3dda9448e6a6e164513",
+    "offline/scripts/widemeet/live-caption-worker.mjs": "6a9882dd2248d0914d50274e7a96d92a56aab30d",
+    "offline/scripts/widemeet/live-caption-model.mjs": "643fd9502a874ae55cf65da6ce2b0c8e48a39542",
+    "offline/scripts/widemeet/local-asr.py": "aa1be5d8f0f03298a7334f269d34e68a9f47d3df"
+  },
+  "baseline": "cdf6ee2769fccbcc18098e1697daf186f88572c2",
+  "restored": "c8cda3b897ac27240a98069bdc8a891c73c0e560",
+  "jobs": [
+    {
+      "id": 52498896389,
+      "job": 162415450026,
+      "workflow": "d12e44f0f77f0ef7f3663d1d57643cc7f8355980",
+      "withdrawn": "067e1c2c5464ae68b6bbcbde1aca4c8591cee618",
+      "conclusion": "success",
+      "files": {
+        "offline/packages/media-core/widemeet-live-captions.mjs": "1b4afac7df7bf4585ca70a11cb1542780e63186e",
+        "offline/packages/media-core/widemeet-transcription.mjs": "409e8e05e1dbb37dd15ad3dda9448e6a6e164513",
+        "offline/scripts/widemeet/live-caption-worker.mjs": "6a9882dd2248d0914d50274e7a96d92a56aab30d",
+        "offline/scripts/widemeet/live-caption-model.mjs": "643fd9502a874ae55cf65da6ce2b0c8e48a39542",
+        "offline/scripts/widemeet/local-asr.py": "aa1be5d8f0f03298a7334f269d34e68a9f47d3df",
+        "offline/cpu.py": "03b58e119a1f120c393a6cd510a4e34d3f95fd68",
+        "offline/lab.mjs": "c6d9c7cf64931cc6b509c9500069e1d23970d0f8",
+        "offline/pacing.mjs": "87574d446f9fc9385cb3b8afcc940de6bccad5f9"
+      },
+      "measurements": "1918e83bc7f7d738ec8ffd324f90092428cb8a647648f713dd5635b3769ea00b"
+    }
+  ]
+}
