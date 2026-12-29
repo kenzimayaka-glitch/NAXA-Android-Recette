@@ -1,0 +1,404 @@
+{
+  "base": "2ef63570e262854c6e7c2cf6b16086da6560c7fe",
+  "handoff": {
+    "repo": "kenzimayaka-glitch/NAXA-Android-Recette",
+    "path": "handoff/widemeet/candidate12/RETOUR_MY_NAXA.md",
+    "ref": "6863fbaefe927b425ec3882c71f03b1fc55b00c9",
+    "source": "9a4955274b4382d074eef8bf0f58a3417aca5bad"
+  },
+  "source_metadata": {
+    "Services": {
+      "ref": "fe114f829a7f56a130f7f37b8ced46ba59e9cf3e",
+      "b": "qa/services-039-ime-reader-20261229",
+      "date": "2026-12-29T09:31:11Z",
+      "controls": [
+        {
+          "source": "https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/blob/fe114f829a7f56a130f7f37b8ced46ba59e9cf3e/apps/android/naxa-services/build.gradle.kts#L37",
+          "lines": [
+            37,
+            43
+          ]
+        },
+        {
+          "source": "https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/blob/fe114f829a7f56a130f7f37b8ced46ba59e9cf3e/apps/android/naxa-services/src/main/java/cm/naxa/naxaservices/NaxaServicesFirebaseMessagingService.kt#L10",
+          "lines": [
+            10,
+            11
+          ]
+        },
+        {
+          "source": "https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/blob/fe114f829a7f56a130f7f37b8ced46ba59e9cf3e/supabase/functions/naxa-services-notifications/notification_contract.ts#L58",
+          "lines": [
+            58,
+            73,
+            74,
+            78
+          ]
+        }
+      ],
+      "prior_records": [
+        "https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/blob/fe114f829a7f56a130f7f37b8ced46ba59e9cf3e/docs/naxa-services/NAXA_SERVICES_CONTINUITY_2026-11-21.md#L1616-L1661"
+      ]
+    },
+    "WideMeet": {
+      "ref": "9a4955274b4382d074eef8bf0f58a3417aca5bad",
+      "b": "qa/widemeet-action-0eec0d5f",
+      "date": "2026-12-29T10:54:32Z",
+      "controls": [
+        {
+          "source": "https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/blob/9a4955274b4382d074eef8bf0f58a3417aca5bad/apps/android/widemeet/build.gradle.kts#L2",
+          "lines": [
+            2
+          ]
+        },
+        {
+          "source": "https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/blob/9a4955274b4382d074eef8bf0f58a3417aca5bad/apps/android/widemeet/src/main/java/cm/naxa/widemeet/PushPreferences.kt#L51",
+          "lines": [
+            51,
+            55,
+            56
+          ]
+        },
+        {
+          "source": "https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/blob/9a4955274b4382d074eef8bf0f58a3417aca5bad/packages/widemeet-domain/push-delivery.mjs#L4",
+          "lines": [
+            4,
+            25,
+            26,
+            30,
+            38,
+            43,
+            60
+          ]
+        }
+      ],
+      "prior_records": [
+        "https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/blob/d36515a1dcc3e53fc40d4c1a8a33268e3fa6d3e4/docs/widemeet/CONTINUITE_WIDEMEET.md#L434-L442"
+      ]
+    },
+    "Jobly": {
+      "ref": "cfce8385cc1e2058f31c321216923a815ea9dcc9",
+      "b": "qa/jobly-c01-offline-20261229",
+      "date": "2026-12-29T11:17:46Z",
+      "controls": [
+        {
+          "source": "https://github.com/kenzimayaka-glitch/Jobly/blob/cfce8385cc1e2058f31c321216923a815ea9dcc9/apps/android/app/build.gradle.kts#L34",
+          "lines": [
+            34
+          ]
+        },
+        {
+          "source": "https://github.com/kenzimayaka-glitch/Jobly/blob/cfce8385cc1e2058f31c321216923a815ea9dcc9/apps/android/app/src/main/java/com/jobly/android/JoblyPush.kt#L84",
+          "lines": [
+            84
+          ]
+        },
+        {
+          "source": "https://github.com/kenzimayaka-glitch/Jobly/blob/cfce8385cc1e2058f31c321216923a815ea9dcc9/docs/design/JOBLY-FCM-FEDERATION.md#L3",
+          "lines": [
+            3,
+            22,
+            29,
+            41,
+            50,
+            70
+          ]
+        }
+      ],
+      "prior_records": [
+        "https://github.com/kenzimayaka-glitch/Jobly/blob/c8089e0e44470a74216fb117c07c55b3adb11e3d/docs/design/JOBLY-NOTIFICATIONS-360-20261224.md#L5-L51",
+        "https://github.com/kenzimayaka-glitch/Jobly/blob/c8089e0e44470a74216fb117c07c55b3adb11e3d/docs/design/JOBLY-FCM-FEDERATION.md#L41-L77"
+      ]
+    },
+    "BootiK": {
+      "ref": "10a243c18b64d396e40b12b0dda5a96b021d898c",
+      "b": "work/bootik-ui-apres13-20261229",
+      "date": "2026-12-29T10:17:40Z",
+      "controls": [
+        {
+          "source": "https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/blob/10a243c18b64d396e40b12b0dda5a96b021d898c/apps/android/bootik/build.gradle.kts#L37",
+          "lines": [
+            37
+          ]
+        },
+        {
+          "source": "https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/blob/10a243c18b64d396e40b12b0dda5a96b021d898c/apps/android/bootik/src/main/java/cm/naxa/bootik/BootikFirebasePilot.kt#L50",
+          "lines": [
+            50,
+            54
+          ]
+        },
+        {
+          "source": "https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/blob/10a243c18b64d396e40b12b0dda5a96b021d898c/supabase/functions/bootik-order-push/index.ts#L34",
+          "lines": [
+            34,
+            35,
+            43
+          ]
+        }
+      ],
+      "prior_records": [
+        "https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/blob/fe27e12610f05b4dd4895242877c6e178939b864/docs/BOOTIK_CONTINUITE.md#L249",
+        "https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/blob/fe27e12610f05b4dd4895242877c6e178939b864/docs/bootik-n0/order-push.md#L7-L31"
+      ]
+    },
+    "NAXA+": {
+      "ref": "35869b8281719d21945bfe3fc12ed01164229388",
+      "b": "android/naxa-plus-16-qualification-signee-945fce31",
+      "date": "2026-12-29T10:53:16Z",
+      "controls": [
+        {
+          "source": "https://github.com/audreymendomo23-netizen/NAXA/blob/35869b8281719d21945bfe3fc12ed01164229388/android/app/build.gradle.kts#L18",
+          "lines": [
+            18,
+            53
+          ]
+        },
+        {
+          "source": "https://github.com/audreymendomo23-netizen/NAXA/blob/35869b8281719d21945bfe3fc12ed01164229388/android/app/src/main/java/cm/naxa/app/NaxaFirebaseMessagingService.kt#L19",
+          "lines": [
+            19,
+            20
+          ]
+        },
+        {
+          "source": "https://github.com/audreymendomo23-netizen/NAXA/blob/35869b8281719d21945bfe3fc12ed01164229388/android/app/src/main/java/cm/naxa/app/NaxaBackupDrive.kt#L20",
+          "lines": [
+            20
+          ]
+        },
+        {
+          "source": "https://github.com/audreymendomo23-netizen/NAXA/blob/35869b8281719d21945bfe3fc12ed01164229388/android/app/src/main/java/cm/naxa/app/NaxaPersonalArchive.kt#L106",
+          "lines": [
+            106,
+            107
+          ]
+        }
+      ],
+      "prior_records": [
+        "https://github.com/audreymendomo23-netizen/NAXA/blob/945fce31ea8d3e494e8af861e7fed27e775fab58/docs/CONTINUITE_IA_NAXA.md#L743",
+        "https://github.com/audreymendomo23-netizen/NAXA/blob/945fce31ea8d3e494e8af861e7fed27e775fab58/docs/CONTINUITE_IA_NAXA.md#L788",
+        "https://github.com/audreymendomo23-netizen/NAXA/blob/945fce31ea8d3e494e8af861e7fed27e775fab58/docs/CONTINUITE_IA_NAXA.md#L1213-L1215"
+      ]
+    },
+    "Loyable": {
+      "ref": "71836c7147de8d2d6173095f500d70f9cd1d8002",
+      "b": "qa/loyable-17-lisibilite-9b856f55",
+      "date": "2026-12-29T10:52:03Z",
+      "controls": [
+        {
+          "source": "https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/blob/71836c7147de8d2d6173095f500d70f9cd1d8002/apps/android/loyable/build.gradle.kts#L14",
+          "lines": [
+            14,
+            67
+          ]
+        },
+        {
+          "source": "https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/blob/71836c7147de8d2d6173095f500d70f9cd1d8002/apps/android/loyable/src/main/java/cm/naxa/loyable/LoyablePushService.kt#L236",
+          "lines": [
+            236
+          ]
+        },
+        {
+          "source": "https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/blob/71836c7147de8d2d6173095f500d70f9cd1d8002/apps/android/loyable/src/main/java/cm/naxa/loyable/OwnerDrive.kt#L17",
+          "lines": [
+            17
+          ]
+        },
+        {
+          "source": "https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/blob/71836c7147de8d2d6173095f500d70f9cd1d8002/apps/android/loyable/src/main/java/cm/naxa/loyable/OwnerBackupPanel.kt#L40",
+          "lines": [
+            40,
+            41
+          ]
+        }
+      ],
+      "prior_records": [
+        "https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/blob/97ba615030607d4a7de3dae0c61bf153a8c41a36/docs/loyable/LOYABLE_ANDROID_LIVING_CONTINUITE.md#L233",
+        "https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/blob/97ba615030607d4a7de3dae0c61bf153a8c41a36/docs/loyable/LOYABLE_ANDROID_LIVING_CONTINUITE.md#L530"
+      ]
+    },
+    "Kiosko": {
+      "ref": "0c37d1ab0a54c42c8d00db9e765861dde23ec8e6",
+      "b": "qa/kiosko-16-fluidite-20261228",
+      "date": "2026-12-29T11:09:29Z",
+      "controls": [
+        {
+          "source": "https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/blob/0c37d1ab0a54c42c8d00db9e765861dde23ec8e6/apps/android/kiosko/build.gradle.kts",
+          "lines": []
+        },
+        {
+          "source": "https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/blob/0c37d1ab0a54c42c8d00db9e765861dde23ec8e6/apps/android/kiosko/src/firebase/java/cm/naxa/kiosko/KioskoPushTransport.kt#L19",
+          "lines": [
+            19,
+            22,
+            47
+          ]
+        },
+        {
+          "source": "https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/blob/0c37d1ab0a54c42c8d00db9e765861dde23ec8e6/apps/android/kiosko/src/main/java/cm/naxa/kiosko/KioskoDriveClient.kt#L15",
+          "lines": [
+            15
+          ]
+        },
+        {
+          "source": "https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/blob/0c37d1ab0a54c42c8d00db9e765861dde23ec8e6/apps/android/kiosko/src/main/java/cm/naxa/kiosko/PortableRecovery.kt#L147",
+          "lines": [
+            147,
+            149,
+            159,
+            161
+          ]
+        },
+        {
+          "source": "https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/blob/0c37d1ab0a54c42c8d00db9e765861dde23ec8e6/supabase/functions/kiosko-push/index.ts#L2",
+          "lines": [
+            2,
+            16,
+            22
+          ]
+        },
+        {
+          "source": "https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/blob/0c37d1ab0a54c42c8d00db9e765861dde23ec8e6/supabase/functions/kiosko-push/vault-config.mjs#L3",
+          "lines": [
+            3,
+            4
+          ]
+        }
+      ],
+      "prior_records": [
+        "https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/blob/63fc2cdbcd50c50486ee6eee7f7007de87bce45d/docs/apps/kiosko/CONTINUITE_KIOSKO.md#L270",
+        "https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/blob/63fc2cdbcd50c50486ee6eee7f7007de87bce45d/docs/apps/kiosko/RECETTE_DRIVE_20261228.md#L26"
+      ]
+    },
+    "GrillaD": {
+      "ref": "8a611ddfc77fcf2c9317ee9fe8743f8b75bfcaef",
+      "b": "qa/grillad-15-immersif-20261229",
+      "date": "2026-12-29T11:09:52Z",
+      "controls": [
+        {
+          "source": "https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/blob/8a611ddfc77fcf2c9317ee9fe8743f8b75bfcaef/apps/android/grillad/build.gradle.kts#L14",
+          "lines": [
+            14,
+            19
+          ]
+        },
+        {
+          "source": "https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/blob/8a611ddfc77fcf2c9317ee9fe8743f8b75bfcaef/apps/android/grillad/src/main/java/cm/naxa/grillad/GrilladPush.kt#L18",
+          "lines": [
+            18,
+            34
+          ]
+        },
+        {
+          "source": "https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/blob/8a611ddfc77fcf2c9317ee9fe8743f8b75bfcaef/apps/android/grillad/src/main/java/cm/naxa/grillad/GrilladBackupSchedule.kt#L79",
+          "lines": [
+            79
+          ]
+        },
+        {
+          "source": "https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/blob/8a611ddfc77fcf2c9317ee9fe8743f8b75bfcaef/supabase/functions/grillad-push/worker.mjs#L9",
+          "lines": [
+            9,
+            16
+          ]
+        },
+        {
+          "source": "https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/blob/8a611ddfc77fcf2c9317ee9fe8743f8b75bfcaef/scripts/grillad/edge-v31/drive-worker.mjs#L1",
+          "lines": [
+            1
+          ]
+        },
+        {
+          "source": "https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/blob/8a611ddfc77fcf2c9317ee9fe8743f8b75bfcaef/apps/android/grillad/src/main/java/cm/naxa/grillad/GrilladBackupCenter.kt#L25",
+          "lines": [
+            25,
+            36
+          ]
+        }
+      ],
+      "prior_records": [
+        "https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/blob/02bc7c9c17b7042a08ccd843c84963be1ec89e48/docs/grillad/FIREBASE_CONTINUITY.md#L6-L17",
+        "https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/blob/02bc7c9c17b7042a08ccd843c84963be1ec89e48/docs/grillad/android-1.0.4/signature-et-drive.md#L53-L58"
+      ]
+    }
+  },
+  "ci_metadata": {
+    "51923826157": {
+      "repo": "kenzimayaka-glitch/NAXA",
+      "sha": "409f6c0c803ce4e3dd06e21aafb0beeeb6da0294",
+      "result": "success",
+      "attempt": 1
+    },
+    "52501670227": {
+      "repo": "kenzimayaka-glitch/NAXA",
+      "sha": "6fe1ae720bff7b0e4039ef12e99c67954646a2e9",
+      "result": "failure",
+      "attempt": 1
+    },
+    "52502702035": {
+      "repo": "kenzimayaka-glitch/NAXA",
+      "sha": "4471bb4dec46329a4b789fb2917f4bd1a264e3ca",
+      "result": "failure",
+      "attempt": 1
+    },
+    "52503737479": {
+      "repo": "kenzimayaka-glitch/NAXA",
+      "sha": "69d1cfb3349aafbf980eacdac914cc026b91e729",
+      "result": "success",
+      "attempt": 1
+    },
+    "51810688696": {
+      "repo": "kenzimayaka-glitch/NAXA",
+      "sha": "47c80e06dccae0677f7519ebd8282ef097122fa6",
+      "result": "success",
+      "attempt": 1
+    },
+    "52211546869": {
+      "repo": "kenzimayaka-glitch/NAXA",
+      "sha": "6e039460b18c1387cb9baa1d0d4e34d30657d747",
+      "result": "success",
+      "attempt": 1
+    },
+    "51880393563": {
+      "repo": "kenzimayaka-glitch/NAXA",
+      "sha": "ff42a6741a28968e99ae06ac32aa6940185bcddf",
+      "result": "success",
+      "attempt": 1
+    },
+    "51878741227": {
+      "repo": "kenzimayaka-glitch/NAXA",
+      "sha": "20af741ead5e2b4d60a4bda4430ffa31e2e2e9b0",
+      "result": "success",
+      "attempt": 1
+    },
+    "52505945429": {
+      "repo": "kenzimayaka-glitch/NAXA",
+      "sha": "7d2e0a59148f6694abcc61caacfc3210faaeca98",
+      "result": "failure",
+      "attempt": 1
+    },
+    "52508164675": {
+      "repo": "kenzimayaka-glitch/NAXA",
+      "sha": "2512559cafdeedee03bee48db1119864deca3506",
+      "result": "success",
+      "attempt": 1
+    },
+    "52508376205": {
+      "repo": "kenzimayaka-glitch/NAXA",
+      "sha": "b942571c6d5dd31052412bd34a4b5378325b0720",
+      "result": "success",
+      "attempt": 1
+    }
+  },
+  "google_documentation": [
+    "https://firebase.google.com/docs/cloud-messaging/send/v1-api",
+    "https://docs.cloud.google.com/iam/docs/roles-permissions/firebasecloudmessaging",
+    "https://developers.google.com/workspace/drive/api/guides/api-specific-auth",
+    "https://cloud.google.com/iam/docs/workload-identity-federation",
+    "https://firebase.google.com/docs/projects/dev-workflows/general-best-practices"
+  ],
+  "direct_google_iam": "browser_origin_not_authorized_before_navigation",
+  "audit_mode": "repository_metadata_only_no_logs_no_credentials",
+  "as_of": "2026-12-29"
+}

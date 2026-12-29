@@ -1,0 +1,127 @@
+{
+  "version": 1,
+  "mode": "metadata_only",
+  "sender": {
+    "project": null,
+    "service_account": null,
+    "effective_iam": null,
+    "workload_binding": null,
+    "scope": "https://www.googleapis.com/auth/firebase.messaging",
+    "target_permission": "cloudmessaging.messages.create",
+    "delivery_enabled": false
+  },
+  "products": [
+    {
+      "app": "Services",
+      "project": "naxa-services",
+      "android": "cm.naxa.naxaservices",
+      "guard": "dedicated-project",
+      "historical": "validation_20261126",
+      "pinned_principal": null,
+      "central_binding": null,
+      "current_registration": null,
+      "drive": null
+    },
+    {
+      "app": "WideMeet",
+      "project": "naxameet",
+      "android": "cm.naxa.widemeet",
+      "guard": "dedicated-project",
+      "historical": "prior_delivery_api35_live_process",
+      "pinned_principal": null,
+      "central_binding": null,
+      "current_registration": null,
+      "drive": null
+    },
+    {
+      "app": "Jobly",
+      "project": "jobly-276db",
+      "android": "com.jobly.android",
+      "guard": "same-project-wif-lab",
+      "historical": "configured_android_build",
+      "pinned_principal": null,
+      "central_binding": null,
+      "current_registration": null,
+      "drive": null
+    },
+    {
+      "app": "BootiK",
+      "project": "bootik-819ae",
+      "android": "cm.naxa.bootik",
+      "guard": "dedicated-project",
+      "historical": "configured_android_build_closed_pilot",
+      "pinned_principal": null,
+      "central_binding": null,
+      "current_registration": null,
+      "drive": null
+    },
+    {
+      "app": "NAXA+",
+      "project": "naxatechnologie",
+      "android": "cm.naxa.app",
+      "guard": "legacy-server-validation",
+      "historical": "validation_only_153535242608",
+      "pinned_principal": null,
+      "central_binding": null,
+      "current_registration": null,
+      "drive": {
+        "scope": "https://www.googleapis.com/auth/drive.file",
+        "evidence": "android_certificate_historical",
+        "oauth_client_verified_now": null,
+        "user_consent_verified_now": null,
+        "transfer_enabled": false
+      }
+    },
+    {
+      "app": "Loyable",
+      "project": "loyable-5a66e",
+      "android": "cm.naxa.loyable",
+      "guard": "not_attested",
+      "historical": "conditional_client",
+      "pinned_principal": null,
+      "central_binding": null,
+      "current_registration": null,
+      "drive": {
+        "scope": "https://www.googleapis.com/auth/drive.file",
+        "evidence": "android_client_unconfirmed",
+        "oauth_client_verified_now": null,
+        "user_consent_verified_now": null,
+        "transfer_enabled": false
+      }
+    },
+    {
+      "app": "Kiosko",
+      "project": "kiosko-675fb",
+      "android": "cm.naxa.kiosko",
+      "guard": "pinned-project-and-principal",
+      "historical": "validation_only_dispatcher_closed",
+      "pinned_principal": "kiosko-fcm-sender@kiosko-675fb.iam.gserviceaccount.com",
+      "central_binding": null,
+      "current_registration": null,
+      "drive": {
+        "scope": "https://www.googleapis.com/auth/drive.file",
+        "evidence": "android_pilot_declared",
+        "oauth_client_verified_now": null,
+        "user_consent_verified_now": null,
+        "transfer_enabled": false
+      }
+    },
+    {
+      "app": "GrillaD",
+      "project": "grillad",
+      "android": "cm.naxa.grillad",
+      "guard": "dedicated-project",
+      "historical": "validation_20261128",
+      "pinned_principal": null,
+      "central_binding": null,
+      "current_registration": null,
+      "drive": {
+        "scope": "https://www.googleapis.com/auth/drive.file",
+        "evidence": "web_pkce_gate_403",
+        "oauth_client_verified_now": null,
+        "user_consent_verified_now": null,
+        "transfer_enabled": false
+      }
+    }
+  ]
+}
