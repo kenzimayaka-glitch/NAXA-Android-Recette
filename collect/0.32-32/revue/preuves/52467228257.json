@@ -1,0 +1,106 @@
+{
+  "id": 52467228257,
+  "wc": "c522ba8c021124dad7ee8fb87b5773008f45c2aa",
+  "sha": "9552d7a8081095214663f585a23585dc41311226",
+  "tree": "3189e24b7e961b7cf912a970100d1bd4359cf5da",
+  "hash": "ae154b294803b22f83daf6e235c12a6146f9a46faff6b8d6d515c3ea0474fa59",
+  "job": 162310067035,
+  "result": "success",
+  "withdrawal": "4069b606ea904916b3c32c58e142f0ccb536ad27",
+  "url": "https://github.com/kenzimayaka-glitch/NAXA/actions/runs/52467228257/job/162310067035",
+  "marks": [
+    "Verified 9552d7a8081095214663f585a23585dc41311226 3189e24b7e961b7cf912a970100d1bd4359cf5da",
+    "Spoken LocalHttpsTest https_ok",
+    "Spoken LocalHttpsTest https_tamper",
+    "Spoken LocalHttpsTest https_unsigned",
+    "Spoken LocalHttpsTest https_otherkey",
+    "Spoken LocalHttpsTest https_replay",
+    "Spoken LocalHttpsTest https_withdrawn",
+    "Spoken LocalHttpsTest https_inconsistent",
+    "Spoken LocalHttpsTest https_redirect",
+    "Spoken LocalHttpsTest https_expired",
+    "LocalHttpsTest passed",
+    "Spoken ChartMotionTest baseline",
+    "Spoken ChartMotionTest exact_during",
+    "Spoken ChartMotionTest counter_motion",
+    "Spoken ChartMotionTest plot_motion",
+    "Spoken ChartMotionTest limit_and_interrupt",
+    "Spoken ChartMotionTest short_drag",
+    "Spoken ChartMotionTest detail_returns_to_selection",
+    "ChartMotionTest passed",
+    "Spoken ChartRecoveryTest loading_hidden",
+    "Spoken ChartRecoveryTest fault_no_stale_total",
+    "Spoken ChartRecoveryTest retry_empty",
+    "ChartRecoveryTest passed",
+    "Spoken ChartRtlTest rtl_earlier",
+    "Spoken ChartRtlTest rtl_later",
+    "ChartRtlTest passed",
+    "Spoken StartSlotTest warm_workspace",
+    "Spoken StartSlotTest route_with_marks",
+    "Spoken StartSlotTest reduced_no_replay",
+    "StartSlotTest passed",
+    "Collect ephemeral lab removed"
+  ],
+  "steps": [
+    [
+      "Set up job",
+      "success"
+    ],
+    [
+      "Run actions/checkout@v4",
+      "success"
+    ],
+    [
+      "Session",
+      "success"
+    ],
+    [
+      "Run actions/upload-artifact@v4",
+      "success"
+    ],
+    [
+      "Verify Collect",
+      "success"
+    ],
+    [
+      "Run actions/setup-java@v4",
+      "success"
+    ],
+    [
+      "Run gradle/actions/setup-gradle@v4",
+      "success"
+    ],
+    [
+      "Compile Android",
+      "success"
+    ],
+    [
+      "KVM",
+      "success"
+    ],
+    [
+      "Collect API 35",
+      "success"
+    ],
+    [
+      "Remove local lab",
+      "success"
+    ],
+    [
+      "Post Run gradle/actions/setup-gradle@v4",
+      "success"
+    ],
+    [
+      "Post Run actions/setup-java@v4",
+      "success"
+    ],
+    [
+      "Post Run actions/checkout@v4",
+      "success"
+    ],
+    [
+      "Complete job",
+      "success"
+    ]
+  ]
+}

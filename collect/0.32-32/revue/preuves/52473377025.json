@@ -1,0 +1,132 @@
+{
+  "id": 52473377025,
+  "wc": "fd89bf2343e94d71e519f75b0a4c126fff91f1b1",
+  "sha": "16a28676bf14ac6aa328c5f9a724d20c155e8644",
+  "tree": "532c491d92623a288ab6b51068877d4c617cbe3a",
+  "hash": "d2a2b6df352971ae3d7c9621012a07101bdd1aa83f8047e7f374a606b2258c7d",
+  "job": 162330166376,
+  "result": "success",
+  "withdrawal": "54ba898bd02d30286e91a57227890a6085316388",
+  "url": "https://github.com/kenzimayaka-glitch/NAXA/actions/runs/52473377025/job/162330166376",
+  "marks": [
+    "Verified 16a28676bf14ac6aa328c5f9a724d20c155e8644 532c491d92623a288ab6b51068877d4c617cbe3a",
+    "Reader verified 229212fdf5842191d0a93fc95d9ca1423b346866",
+    "Verified reader APK 83963ba436d32db0702389fe286eecd78f2eccb1ad5c83bfeafe9de13d214604",
+    "Spoken ReaderfrTest bound",
+    "Spoken ReaderfrTest opened",
+    "Spoken ReaderfrTest start_fr_dark",
+    "Spoken ReaderfrTest focus_fr_dark",
+    "Spoken ReaderfrTest tts_fr_dark",
+    "Spoken ReaderfrTest action_fr_dark",
+    "Spoken ReaderfrTest applied_fr_changed",
+    "Spoken ReaderfrTest saved_fr_changed",
+    "Spoken ReaderfrTest stayed_fr_changed",
+    "Spoken ReaderfrTest has_state_fr_changed",
+    "Spoken ReaderfrTest received_fr_changed",
+    "Spoken ReaderfrTest next_fr_changed",
+    "Spoken ReaderfrTest announced_fr_changed",
+    "Spoken ReaderfrTest held_fr_changed",
+    "Spoken ReaderfrTest next_focused",
+    "ReaderfrTest passed",
+    "Spoken ReaderenTest bound",
+    "Spoken ReaderenTest opened",
+    "Spoken ReaderenTest start_en_dark",
+    "Spoken ReaderenTest focus_en_dark",
+    "Spoken ReaderenTest tts_en_dark",
+    "Spoken ReaderenTest action_en_dark",
+    "Spoken ReaderenTest applied_en_changed",
+    "Spoken ReaderenTest saved_en_changed",
+    "Spoken ReaderenTest stayed_en_changed",
+    "Spoken ReaderenTest has_state_en_changed",
+    "Spoken ReaderenTest received_en_changed",
+    "Spoken ReaderenTest next_en_changed",
+    "Spoken ReaderenTest announced_en_changed",
+    "Spoken ReaderenTest held_en_changed",
+    "Spoken ReaderenTest next_focused",
+    "ReaderenTest passed",
+    "Spoken ReaderarTest bound",
+    "Spoken ReaderarTest opened",
+    "Spoken ReaderarTest start_ar_dark",
+    "Spoken ReaderarTest focus_ar_dark",
+    "Spoken ReaderarTest tts_ar_dark",
+    "Spoken ReaderarTest action_ar_dark",
+    "Spoken ReaderarTest applied_ar_changed",
+    "Spoken ReaderarTest saved_ar_changed",
+    "Spoken ReaderarTest stayed_ar_changed",
+    "Spoken ReaderarTest has_state_ar_changed",
+    "Spoken ReaderarTest received_ar_changed",
+    "Spoken ReaderarTest next_ar_changed",
+    "Spoken ReaderarTest announced_ar_changed",
+    "Spoken ReaderarTest held_ar_changed",
+    "Spoken ReaderarTest next_focused",
+    "ReaderarTest passed",
+    "Collect ephemeral lab removed"
+  ],
+  "steps": [
+    [
+      "Set up job",
+      "success"
+    ],
+    [
+      "Run actions/checkout@v4",
+      "success"
+    ],
+    [
+      "Session",
+      "success"
+    ],
+    [
+      "Run actions/upload-artifact@v4",
+      "success"
+    ],
+    [
+      "Verify Collect",
+      "success"
+    ],
+    [
+      "Run actions/setup-java@v4",
+      "success"
+    ],
+    [
+      "Run gradle/actions/setup-gradle@v4",
+      "success"
+    ],
+    [
+      "Google TalkBack 16.2",
+      "success"
+    ],
+    [
+      "Compile Android",
+      "success"
+    ],
+    [
+      "KVM",
+      "success"
+    ],
+    [
+      "Collect API 35",
+      "success"
+    ],
+    [
+      "Remove local lab",
+      "success"
+    ],
+    [
+      "Post Run gradle/actions/setup-gradle@v4",
+      "success"
+    ],
+    [
+      "Post Run actions/setup-java@v4",
+      "success"
+    ],
+    [
+      "Post Run actions/checkout@v4",
+      "success"
+    ],
+    [
+      "Complete job",
+      "success"
+    ]
+  ],
+  "firstFragmentRemoval": "1469377e62084142ac27d48dee7d9d13aa8c4b1f"
+}

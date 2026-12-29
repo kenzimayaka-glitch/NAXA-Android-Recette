@@ -1,0 +1,119 @@
+{
+  "id": 52466875647,
+  "wc": "ad0c5ed130c94d9b4adb9b014d8317ece0053b20",
+  "sha": "9552d7a8081095214663f585a23585dc41311226",
+  "tree": "3189e24b7e961b7cf912a970100d1bd4359cf5da",
+  "hash": "d4e8f184d0032e9df2426fe0638136341d59d16a36dd98b291e86434f6755b8e",
+  "job": 162308913238,
+  "result": "failure",
+  "withdrawal": "12a93314464fe8d0b368f699ce964e23faf79d3d",
+  "url": "https://github.com/kenzimayaka-glitch/NAXA/actions/runs/52466875647/job/162308913238",
+  "marks": [
+    "Verified 9552d7a8081095214663f585a23585dc41311226 3189e24b7e961b7cf912a970100d1bd4359cf5da",
+    "Reader verified 229212fdf5842191d0a93fc95d9ca1423b346866",
+    "Verified reader APK 702a6c3c463d29b87d265b88339c6ae710c7071fca782b669b5e54d70587b2e7",
+    "Spoken ReaderfrTest bound",
+    "Spoken ReaderfrTest start_fr_dark",
+    "Spoken ReaderfrTest focus_fr_dark",
+    "Spoken ReaderfrTest tts_fr_dark",
+    "Spoken ReaderfrTest action_fr_dark",
+    "ReaderfrTest failed",
+    "IllegalStateException",
+    "CollectSpoken.kt:73",
+    "ReaderfrTest.kt:20",
+    "IllegalStateException",
+    "CollectSpoken.kt:73",
+    "ReaderfrTest.kt:20",
+    "Spoken ReaderenTest bound",
+    "Spoken ReaderenTest start_en_dark",
+    "Spoken ReaderenTest focus_en_dark",
+    "Spoken ReaderenTest tts_en_dark",
+    "Spoken ReaderenTest action_en_dark",
+    "ReaderenTest failed",
+    "IllegalStateException",
+    "CollectSpoken.kt:73",
+    "ReaderenTest.kt:20",
+    "IllegalStateException",
+    "CollectSpoken.kt:73",
+    "ReaderenTest.kt:20",
+    "Spoken ReaderarTest bound",
+    "Spoken ReaderarTest start_ar_dark",
+    "Spoken ReaderarTest focus_ar_dark",
+    "Spoken ReaderarTest tts_ar_dark",
+    "Spoken ReaderarTest action_ar_dark",
+    "ReaderarTest failed",
+    "IllegalStateException",
+    "CollectSpoken.kt:73",
+    "ReaderarTest.kt:20",
+    "IllegalStateException",
+    "CollectSpoken.kt:73",
+    "ReaderarTest.kt:20",
+    "Collect ephemeral lab removed"
+  ],
+  "steps": [
+    [
+      "Set up job",
+      "success"
+    ],
+    [
+      "Run actions/checkout@v4",
+      "success"
+    ],
+    [
+      "Session",
+      "success"
+    ],
+    [
+      "Run actions/upload-artifact@v4",
+      "success"
+    ],
+    [
+      "Verify Collect",
+      "success"
+    ],
+    [
+      "Run actions/setup-java@v4",
+      "success"
+    ],
+    [
+      "Run gradle/actions/setup-gradle@v4",
+      "success"
+    ],
+    [
+      "Google TalkBack 16.2",
+      "success"
+    ],
+    [
+      "Compile Android",
+      "success"
+    ],
+    [
+      "KVM",
+      "success"
+    ],
+    [
+      "Collect API 35",
+      "failure"
+    ],
+    [
+      "Remove local lab",
+      "success"
+    ],
+    [
+      "Post Run gradle/actions/setup-gradle@v4",
+      "success"
+    ],
+    [
+      "Post Run actions/setup-java@v4",
+      "success"
+    ],
+    [
+      "Post Run actions/checkout@v4",
+      "success"
+    ],
+    [
+      "Complete job",
+      "success"
+    ]
+  ]
+}

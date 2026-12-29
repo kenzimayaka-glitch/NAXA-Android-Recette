@@ -1,0 +1,91 @@
+{
+  "reference": "f6ed55e45e44d4845092cb9296234720b30a0f5f",
+  "candidate": "16a28676bf14ac6aa328c5f9a724d20c155e8644",
+  "tree": "532c491d92623a288ab6b51068877d4c617cbe3a",
+  "version": "0.32",
+  "code": 32,
+  "pilot": "fb0df3e9444d60040b1b999cf3c91d03ced23cec",
+  "assets": [
+    {
+      "path": "app/src/main/res/drawable-nodpi/collect_start_family.webp",
+      "from": "apps/android/kiosko/src/main/res/drawable-nodpi/kiosko_start_family.webp",
+      "sha": "a54e2b7c8cd85098c8a33ac305d950849d1b249a"
+    },
+    {
+      "path": "app/src/main/res/drawable-nodpi/collect_start_jour.webp",
+      "from": "apps/android/kiosko/src/main/res/drawable-nodpi/kiosko_start_jour.webp",
+      "sha": "42ef7bc07231a4d9041b5ad9f511687993f6f239"
+    },
+    {
+      "path": "app/src/main/res/drawable-nodpi/collect_start_nuit.webp",
+      "from": "apps/android/kiosko/src/main/res/drawable-nodpi/kiosko_start_nuit.webp",
+      "sha": "a841a0b7fc6501a376bbdf2f5992764a70f55966"
+    }
+  ],
+  "applicationId": "cm.naxa.collect",
+  "activation": false,
+  "distribution": false,
+  "admission": false,
+  "changes": [
+    [
+      "app/build.gradle.kts",
+      "800f33190df65ed934a02c1e5713d2afa15c808b"
+    ],
+    [
+      "app/src/androidTest/java/LegacyOpening.kt",
+      "3228aadbc413afa6a50c5c0ad014996813a99b32"
+    ],
+    [
+      "app/src/androidTest/java/LocaleOpeningTest.kt",
+      "e84047a91b270c640b7af12ecd762a34de0c3062"
+    ],
+    [
+      "app/src/main/java/AccessEnvelope.kt",
+      "c5ad7c897b74ca45cb698cc4f3651db850a27729"
+    ],
+    [
+      "app/src/main/java/CollectFamilyLaunch.kt",
+      "e0c45472272699fd258e5203ae65479d678094e4"
+    ],
+    [
+      "app/src/main/java/CollectOpening.kt",
+      "9a530b35f2050e18e86f3230f89eea6d4d596ed7"
+    ],
+    [
+      "app/src/main/java/FieldCharts.kt",
+      "0679dcd4daefca5b1626655757ac72450db3a880"
+    ],
+    [
+      "app/src/main/java/MainActivity.kt",
+      "4243c08aa8550e668d0cc842479e456c09e553a4"
+    ],
+    [
+      "app/src/main/java/ReleaseChannel.kt",
+      "95fedc00f3b54dfaf8983c56da4e19e85fc79202"
+    ],
+    [
+      "app/src/main/java/Workspace.kt",
+      "21a847d774219af1fe6471b262fd675a8f4e3269"
+    ],
+    [
+      "app/src/main/res/drawable-nodpi/collect_start_family.webp",
+      "a54e2b7c8cd85098c8a33ac305d950849d1b249a"
+    ],
+    [
+      "app/src/main/res/drawable-nodpi/collect_start_jour.webp",
+      "42ef7bc07231a4d9041b5ad9f511687993f6f239"
+    ],
+    [
+      "app/src/main/res/drawable-nodpi/collect_start_nuit.webp",
+      "a841a0b7fc6501a376bbdf2f5992764a70f55966"
+    ],
+    [
+      "app/src/receiptTest/java/DepositReviewTraceTest.kt",
+      "eeea3ec9622a2f120e7597bca6843c2fd0b52c98"
+    ],
+    [
+      "tests/check_distribution.py",
+      "5b805dd9dbc7520e45c0a6d4d6dfa20e9b7bd85b"
+    ]
+  ]
+}

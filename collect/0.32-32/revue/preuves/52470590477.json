@@ -1,0 +1,137 @@
+{
+  "id": 52470590477,
+  "wc": "a1864bcc2172a45a4d3c653acf6d578b161919dc",
+  "sha": "16a28676bf14ac6aa328c5f9a724d20c155e8644",
+  "tree": "532c491d92623a288ab6b51068877d4c617cbe3a",
+  "hash": "52ca760f907a7900814619e99afca8be513f707cbf369d44d13ff02d706b8178",
+  "job": 162321038639,
+  "result": "failure",
+  "withdrawal": "11d15fbba21c501534544b78f050df4df797958e",
+  "url": "https://github.com/kenzimayaka-glitch/NAXA/actions/runs/52470590477/job/162321038639",
+  "marks": [
+    "Verified 16a28676bf14ac6aa328c5f9a724d20c155e8644 532c491d92623a288ab6b51068877d4c617cbe3a",
+    "LaunchApk 35 be74ea49b7a081367735ef9566691e909b6d5bb7455ebbd309300cea319aae3f",
+    "LaunchWall 35 cold TotalTime 2038",
+    "LaunchWall 35 cold WaitTime 2042",
+    "LaunchWall 35 hot TotalTime 0",
+    "LaunchWall 35 hot WaitTime 8",
+    "LaunchWall 35 resume TotalTime 44",
+    "LaunchWall 35 resume WaitTime 45",
+    "LaunchPid 35 stable",
+    "LaunchSample StartFramesTest atlas_alpha",
+    "LaunchSample StartFramesTest sample_35_fr_day_parent_e7eb521d7a1b00cf142a213b6435b8108695e6304d05b346d7b3e6d059814a71",
+    "LaunchSample StartFramesTest sample_35_fr_day_orbit_d0c1f3f2733ee5ffca553fa1dafe5f190813cf07f1857b2a7ced1227d4384c1c",
+    "LaunchSample StartFramesTest sample_35_fr_day_focus_62f2f480bd71f9642a543920023ec15a24233a341d5ed1f9b60fe1e6255166dc",
+    "LaunchSample StartFramesTest sample_35_fr_day_photo_68c82374956e7313afd22fee77a1c794a8d40ac41311c6e6794854c30c0a43f3",
+    "LaunchSample StartFramesTest sample_35_fr_day_land_b4da33723d991d9541a4805375795554b43b061d9eebf94f7aed53f59a78764d",
+    "LaunchSample StartFramesTest fr_day_complete",
+    "LaunchSample StartFramesTest sample_35_fr_night_parent_ade0abdd24962f3b5f6db3c04ed59cc2632018bfd7e0d33e6e138c6355f30e03",
+    "LaunchSample StartFramesTest sample_35_fr_night_orbit_7b20ebaf0d8c4064d43cf5aba92048685bdd405d92d2d2eb820f065ca1df5b6c",
+    "LaunchSample StartFramesTest sample_35_fr_night_focus_ff2651a9ac3045b8e8814f2f6d8dbffa5c95b629e0c00e915420c5298243122a",
+    "LaunchSample StartFramesTest sample_35_fr_night_photo_6375fd713f83f845029889131401fbca9dcf8505982eb5894d2f4979d1def29f",
+    "LaunchSample StartFramesTest sample_35_fr_night_land_b4da33723d991d9541a4805375795554b43b061d9eebf94f7aed53f59a78764d",
+    "LaunchSample StartFramesTest fr_night_complete",
+    "LaunchSample StartFramesTest sample_35_en_day_parent_e7eb521d7a1b00cf142a213b6435b8108695e6304d05b346d7b3e6d059814a71",
+    "LaunchSample StartFramesTest sample_35_en_day_orbit_d0c1f3f2733ee5ffca553fa1dafe5f190813cf07f1857b2a7ced1227d4384c1c",
+    "LaunchSample StartFramesTest sample_35_en_day_focus_62f2f480bd71f9642a543920023ec15a24233a341d5ed1f9b60fe1e6255166dc",
+    "LaunchSample StartFramesTest sample_35_en_day_photo_68c82374956e7313afd22fee77a1c794a8d40ac41311c6e6794854c30c0a43f3",
+    "LaunchSample StartFramesTest sample_35_en_day_land_b4da33723d991d9541a4805375795554b43b061d9eebf94f7aed53f59a78764d",
+    "LaunchSample StartFramesTest en_day_complete",
+    "LaunchSample StartFramesTest sample_35_en_night_parent_ade0abdd24962f3b5f6db3c04ed59cc2632018bfd7e0d33e6e138c6355f30e03",
+    "LaunchSample StartFramesTest sample_35_en_night_orbit_7b20ebaf0d8c4064d43cf5aba92048685bdd405d92d2d2eb820f065ca1df5b6c",
+    "LaunchSample StartFramesTest sample_35_en_night_focus_ff2651a9ac3045b8e8814f2f6d8dbffa5c95b629e0c00e915420c5298243122a",
+    "LaunchSample StartFramesTest sample_35_en_night_photo_6375fd713f83f845029889131401fbca9dcf8505982eb5894d2f4979d1def29f",
+    "LaunchSample StartFramesTest sample_35_en_night_land_b4da33723d991d9541a4805375795554b43b061d9eebf94f7aed53f59a78764d",
+    "LaunchSample StartFramesTest en_night_complete",
+    "LaunchSample StartFramesTest sample_35_ar_day_parent_e7eb521d7a1b00cf142a213b6435b8108695e6304d05b346d7b3e6d059814a71",
+    "LaunchSample StartFramesTest sample_35_ar_day_orbit_d0c1f3f2733ee5ffca553fa1dafe5f190813cf07f1857b2a7ced1227d4384c1c",
+    "LaunchSample StartFramesTest sample_35_ar_day_focus_62f2f480bd71f9642a543920023ec15a24233a341d5ed1f9b60fe1e6255166dc",
+    "LaunchSample StartFramesTest sample_35_ar_day_photo_e6bd34628b04f8ae643ed0ff0ad0351362e7710e25195900c3ad6426146d73b9",
+    "LaunchSample StartFramesTest sample_35_ar_day_land_c8d98b95f67ba02cced884323cfeb1a55c68ec2e7b68ba6feb7c74e4fedc2de1",
+    "LaunchSample StartFramesTest ar_day_complete",
+    "LaunchSample StartFramesTest sample_35_ar_night_parent_ade0abdd24962f3b5f6db3c04ed59cc2632018bfd7e0d33e6e138c6355f30e03",
+    "LaunchSample StartFramesTest sample_35_ar_night_orbit_7b20ebaf0d8c4064d43cf5aba92048685bdd405d92d2d2eb820f065ca1df5b6c",
+    "LaunchSample StartFramesTest sample_35_ar_night_focus_ff2651a9ac3045b8e8814f2f6d8dbffa5c95b629e0c00e915420c5298243122a",
+    "LaunchSample StartFramesTest sample_35_ar_night_photo_0ab84b81656509410ff3c7d1451ce770b594ed4c7a295026a2c7d14946c35d0b",
+    "LaunchSample StartFramesTest sample_35_ar_night_land_c8d98b95f67ba02cced884323cfeb1a55c68ec2e7b68ba6feb7c74e4fedc2de1",
+    "LaunchSample StartFramesTest ar_night_complete",
+    "LaunchSample StartFramesTest tap_delivered",
+    "LaunchSample StartFramesTest pause_interrupt",
+    "LaunchSample StartFramesTest fast_exit",
+    "StartFramesTest passed",
+    "LaunchSample StartEntryTest ready_secure",
+    "LaunchSample StartEntryTest resume_recreate",
+    "LaunchSample StartEntryTest recovery_no_replay",
+    "StartEntryTest passed",
+    "LaunchSample StartQuietTest reduced_immediate",
+    "StartQuietTest passed",
+    "Collect ephemeral lab removed"
+  ],
+  "steps": [
+    [
+      "Set up job",
+      "success"
+    ],
+    [
+      "Run actions/checkout@v4",
+      "success"
+    ],
+    [
+      "Session",
+      "success"
+    ],
+    [
+      "Run actions/upload-artifact@v4",
+      "success"
+    ],
+    [
+      "Verify Collect",
+      "success"
+    ],
+    [
+      "Run actions/setup-java@v4",
+      "success"
+    ],
+    [
+      "Run gradle/actions/setup-gradle@v4",
+      "success"
+    ],
+    [
+      "Compile Android",
+      "success"
+    ],
+    [
+      "KVM",
+      "success"
+    ],
+    [
+      "START API 26",
+      "failure"
+    ],
+    [
+      "START API 35",
+      "success"
+    ],
+    [
+      "Remove local lab",
+      "success"
+    ],
+    [
+      "Post Run gradle/actions/setup-gradle@v4",
+      "success"
+    ],
+    [
+      "Post Run actions/setup-java@v4",
+      "success"
+    ],
+    [
+      "Post Run actions/checkout@v4",
+      "success"
+    ],
+    [
+      "Complete job",
+      "success"
+    ]
+  ],
+  "firstFragmentRemoval": "985d0dcea18b4abfc2a785fa0803eb0105070ae9"
+}

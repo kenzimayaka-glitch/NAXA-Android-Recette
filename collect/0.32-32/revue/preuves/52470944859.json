@@ -1,0 +1,129 @@
+{
+  "id": 52470944859,
+  "wc": "a70571b9ade051a2289ab5ad74378e0a624f8e40",
+  "sha": "16a28676bf14ac6aa328c5f9a724d20c155e8644",
+  "tree": "532c491d92623a288ab6b51068877d4c617cbe3a",
+  "hash": "126fb4c967b2f2302a3c2a47961a05d3bef4694c5e4eb234f6e5a9e19312c271",
+  "job": 162322198707,
+  "result": "failure",
+  "withdrawal": "0a058f558c48153eff01e6749817a1fa1748975d",
+  "url": "https://github.com/kenzimayaka-glitch/NAXA/actions/runs/52470944859/job/162322198707",
+  "marks": [
+    "Verified 16a28676bf14ac6aa328c5f9a724d20c155e8644 532c491d92623a288ab6b51068877d4c617cbe3a",
+    "Reader verified 229212fdf5842191d0a93fc95d9ca1423b346866",
+    "Verified reader APK 541cd84107b30b4d413d2dc6aa64a6053a422607e776662bd087b1f0cbb34762",
+    "Spoken ReaderfrTest bound",
+    "Spoken ReaderfrTest start_fr_dark",
+    "Spoken ReaderfrTest focus_fr_dark",
+    "Spoken ReaderfrTest tts_fr_dark",
+    "Spoken ReaderfrTest action_fr_dark",
+    "Spoken ReaderfrTest stayed_fr_changed",
+    "Spoken ReaderfrTest has_state_fr_changed",
+    "Spoken ReaderfrTest received_fr_changed",
+    "ReaderfrTest failed",
+    "IllegalStateException",
+    "CollectSpoken.kt:79",
+    "ReaderfrTest.kt:20",
+    "IllegalStateException",
+    "CollectSpoken.kt:79",
+    "ReaderfrTest.kt:20",
+    "Spoken ReaderenTest bound",
+    "Spoken ReaderenTest start_en_dark",
+    "Spoken ReaderenTest focus_en_dark",
+    "Spoken ReaderenTest tts_en_dark",
+    "Spoken ReaderenTest action_en_dark",
+    "Spoken ReaderenTest stayed_en_changed",
+    "Spoken ReaderenTest has_state_en_changed",
+    "Spoken ReaderenTest received_en_changed",
+    "ReaderenTest failed",
+    "IllegalStateException",
+    "CollectSpoken.kt:79",
+    "ReaderenTest.kt:20",
+    "IllegalStateException",
+    "CollectSpoken.kt:79",
+    "ReaderenTest.kt:20",
+    "Spoken ReaderarTest bound",
+    "Spoken ReaderarTest start_ar_dark",
+    "Spoken ReaderarTest focus_ar_dark",
+    "Spoken ReaderarTest tts_ar_dark",
+    "Spoken ReaderarTest action_ar_dark",
+    "Spoken ReaderarTest stayed_ar_changed",
+    "Spoken ReaderarTest has_state_ar_changed",
+    "Spoken ReaderarTest received_ar_changed",
+    "ReaderarTest failed",
+    "IllegalStateException",
+    "CollectSpoken.kt:79",
+    "ReaderarTest.kt:20",
+    "IllegalStateException",
+    "CollectSpoken.kt:79",
+    "ReaderarTest.kt:20",
+    "Collect ephemeral lab removed"
+  ],
+  "steps": [
+    [
+      "Set up job",
+      "success"
+    ],
+    [
+      "Run actions/checkout@v4",
+      "success"
+    ],
+    [
+      "Session",
+      "success"
+    ],
+    [
+      "Run actions/upload-artifact@v4",
+      "success"
+    ],
+    [
+      "Verify Collect",
+      "success"
+    ],
+    [
+      "Run actions/setup-java@v4",
+      "success"
+    ],
+    [
+      "Run gradle/actions/setup-gradle@v4",
+      "success"
+    ],
+    [
+      "Google TalkBack 16.2",
+      "success"
+    ],
+    [
+      "Compile Android",
+      "success"
+    ],
+    [
+      "KVM",
+      "success"
+    ],
+    [
+      "Collect API 35",
+      "failure"
+    ],
+    [
+      "Remove local lab",
+      "success"
+    ],
+    [
+      "Post Run gradle/actions/setup-gradle@v4",
+      "success"
+    ],
+    [
+      "Post Run actions/setup-java@v4",
+      "success"
+    ],
+    [
+      "Post Run actions/checkout@v4",
+      "success"
+    ],
+    [
+      "Complete job",
+      "success"
+    ]
+  ],
+  "firstFragmentRemoval": "1146a5451e96ba670f8e31c47cf01b5df6d631d8"
+}
