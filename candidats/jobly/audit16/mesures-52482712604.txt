@@ -1,0 +1,181 @@
+SOURCE c9b33041964cb3c8f4c25d4f86ac711c105af1b3
+ARCHIVE_ROUTE cases=12 synthetic in-memory transport
+R2_EYES 27de08815669a03de9af8502dc8daeaada8e7a09d6a907fbbd839e46815db6c1 4590852 48 48
+LAUNCHER release JoblyDeskActivity native noReceiveSms notDebuggable
+RELEASE release 121011418 35f020711b28c33485b8194041b022e2301190fc365e04000924cd0f3e1eb3ea version16 unsigned originOK noLab
+LAUNCHER nativeRc JoblyDeskActivity native noReceiveSms notDebuggable
+RELEASE nativeRc 121011418 21cc3c0310f56d623d692c62e0284112d3c78d5c55733309026b2eb523c76e11 version16 unsigned originOK noLab
+f0e96a21107876aeb13001414cb8cc2b68dbcbf8e77a4c1367c8a80f8ff84ada  /home/runner/work/_temp/current-test.apk
+828758f9517ba81e53931b41da56780617940ff42a69f20278da7238ba75c11a  /home/runner/work/_temp/current.apk
+CASE current focus
+OK (1 test)
+12-29 08:45:36.414  2311  2326 I JiaQa   : JU_FOCUS roles version reference duplicateKey ok
+12-29 08:45:37.756  2311  2326 I JiaQa   : JU_FOCUS read FILES
+12-29 08:45:38.753  2311  2326 I JiaQa   : JU_FOCUS read INBOX
+12-29 08:45:41.736  2311  2326 I JiaQa   : JU_FOCUS mask scroll 0.0 2450.0 0.0
+CASE current decision
+AssertionError
+Focus16Test.kt:178
+AssertionError
+Focus16Test.kt:178
+AssertionError
+Focus16Test.kt:178
+12-29 08:45:36.414  2311  2326 I JiaQa   : JU_FOCUS roles version reference duplicateKey ok
+12-29 08:45:37.756  2311  2326 I JiaQa   : JU_FOCUS read FILES
+12-29 08:45:38.753  2311  2326 I JiaQa   : JU_FOCUS read INBOX
+12-29 08:45:41.736  2311  2326 I JiaQa   : JU_FOCUS mask scroll 0.0 2450.0 0.0
+12-29 08:45:47.258  2388  2403 I JiaQa   : JU_FOCUS unchanged stale candidate conflict rejected
+CASE current favorite
+OK (1 test)
+12-29 08:45:36.414  2311  2326 I JiaQa   : JU_FOCUS roles version reference duplicateKey ok
+12-29 08:45:37.756  2311  2326 I JiaQa   : JU_FOCUS read FILES
+12-29 08:45:38.753  2311  2326 I JiaQa   : JU_FOCUS read INBOX
+12-29 08:45:41.736  2311  2326 I JiaQa   : JU_FOCUS mask scroll 0.0 2450.0 0.0
+12-29 08:45:47.258  2388  2403 I JiaQa   : JU_FOCUS unchanged stale candidate conflict rejected
+12-29 08:45:57.534  2446  2463 I JiaQa   : JU_FOCUS favorite rtl selected cleared motion-off no-submit
+CASE current adviser
+OK (1 test)
+12-29 08:45:36.414  2311  2326 I JiaQa   : JU_FOCUS roles version reference duplicateKey ok
+12-29 08:45:37.756  2311  2326 I JiaQa   : JU_FOCUS read FILES
+12-29 08:45:38.753  2311  2326 I JiaQa   : JU_FOCUS read INBOX
+12-29 08:45:41.736  2311  2326 I JiaQa   : JU_FOCUS mask scroll 0.0 2450.0 0.0
+12-29 08:45:47.258  2388  2403 I JiaQa   : JU_FOCUS unchanged stale candidate conflict rejected
+12-29 08:45:57.534  2446  2463 I JiaQa   : JU_FOCUS favorite rtl selected cleared motion-off no-submit
+12-29 08:46:09.364  2501  2517 I JiaQa   : JU_FOCUS recruiter frames=44 buffers=5 colors=3607 clear=5149
+CASE current rejectMismatchedAcknowledgements
+OK (1 test)
+12-29 08:45:36.414  2311  2326 I JiaQa   : JU_FOCUS roles version reference duplicateKey ok
+12-29 08:45:37.756  2311  2326 I JiaQa   : JU_FOCUS read FILES
+12-29 08:45:38.753  2311  2326 I JiaQa   : JU_FOCUS read INBOX
+12-29 08:45:41.736  2311  2326 I JiaQa   : JU_FOCUS mask scroll 0.0 2450.0 0.0
+12-29 08:45:47.258  2388  2403 I JiaQa   : JU_FOCUS unchanged stale candidate conflict rejected
+12-29 08:45:57.534  2446  2463 I JiaQa   : JU_FOCUS favorite rtl selected cleared motion-off no-submit
+12-29 08:46:09.364  2501  2517 I JiaQa   : JU_FOCUS recruiter frames=44 buffers=5 colors=3607 clear=5149
+CASE current publishedOfferToInterview
+IllegalStateException
+JoblyTwoRoleCycleTest.kt:91
+JoblyTwoRoleCycleTest.kt:11
+JoblyTwoRoleCycleTest.kt:106
+JoblyTwoRoleCycleTest.kt:10
+JoblyTwoRoleCycleTest.kt:142
+JoblyTwoRoleCycleTest.kt:142
+IllegalStateException
+JoblyTwoRoleCycleTest.kt:91
+JoblyTwoRoleCycleTest.kt:11
+12-29 08:45:36.414  2311  2326 I JiaQa   : JU_FOCUS roles version reference duplicateKey ok
+12-29 08:45:37.756  2311  2326 I JiaQa   : JU_FOCUS read FILES
+12-29 08:45:38.753  2311  2326 I JiaQa   : JU_FOCUS read INBOX
+12-29 08:45:41.736  2311  2326 I JiaQa   : JU_FOCUS mask scroll 0.0 2450.0 0.0
+12-29 08:45:47.258  2388  2403 I JiaQa   : JU_FOCUS unchanged stale candidate conflict rejected
+12-29 08:45:57.534  2446  2463 I JiaQa   : JU_FOCUS favorite rtl selected cleared motion-off no-submit
+12-29 08:46:09.364  2501  2517 I JiaQa   : JU_FOCUS recruiter frames=44 buffers=5 colors=3607 clear=5149
+CASE current refusalAndCrossRoleIsolation
+IllegalStateException
+JoblyTwoRoleCycleTest.kt:91
+JoblyTwoRoleCycleTest.kt:11
+JoblyTwoRoleCycleTest.kt:106
+JoblyTwoRoleCycleTest.kt:10
+JoblyTwoRoleCycleTest.kt:143
+JoblyTwoRoleCycleTest.kt:143
+IllegalStateException
+JoblyTwoRoleCycleTest.kt:91
+JoblyTwoRoleCycleTest.kt:11
+12-29 08:45:36.414  2311  2326 I JiaQa   : JU_FOCUS roles version reference duplicateKey ok
+12-29 08:45:37.756  2311  2326 I JiaQa   : JU_FOCUS read FILES
+12-29 08:45:38.753  2311  2326 I JiaQa   : JU_FOCUS read INBOX
+12-29 08:45:41.736  2311  2326 I JiaQa   : JU_FOCUS mask scroll 0.0 2450.0 0.0
+12-29 08:45:47.258  2388  2403 I JiaQa   : JU_FOCUS unchanged stale candidate conflict rejected
+12-29 08:45:57.534  2446  2463 I JiaQa   : JU_FOCUS favorite rtl selected cleared motion-off no-submit
+12-29 08:46:09.364  2501  2517 I JiaQa   : JU_FOCUS recruiter frames=44 buffers=5 colors=3607 clear=5149
+CASE current focus
+OK (1 test)
+12-29 08:48:05.117  3150  3168 I JiaQa   : JU_FOCUS roles version reference duplicateKey ok
+12-29 08:48:06.115  3150  3168 I JiaQa   : JU_FOCUS read FILES
+12-29 08:48:07.014  3150  3168 I JiaQa   : JU_FOCUS read INBOX
+12-29 08:48:10.031  3150  3168 I JiaQa   : JU_FOCUS mask scroll 0.0 2657.0 0.0
+CASE current decision
+AssertionError
+Focus16Test.kt:178
+AssertionError
+Focus16Test.kt:178
+AssertionError
+Focus16Test.kt:178
+12-29 08:48:05.117  3150  3168 I JiaQa   : JU_FOCUS roles version reference duplicateKey ok
+12-29 08:48:06.115  3150  3168 I JiaQa   : JU_FOCUS read FILES
+12-29 08:48:07.014  3150  3168 I JiaQa   : JU_FOCUS read INBOX
+12-29 08:48:10.031  3150  3168 I JiaQa   : JU_FOCUS mask scroll 0.0 2657.0 0.0
+12-29 08:48:11.523  3216  3234 I JiaQa   : JU_FOCUS unchanged stale candidate conflict rejected
+CASE current favorite
+OK (1 test)
+12-29 08:48:05.117  3150  3168 I JiaQa   : JU_FOCUS roles version reference duplicateKey ok
+12-29 08:48:06.115  3150  3168 I JiaQa   : JU_FOCUS read FILES
+12-29 08:48:07.014  3150  3168 I JiaQa   : JU_FOCUS read INBOX
+12-29 08:48:10.031  3150  3168 I JiaQa   : JU_FOCUS mask scroll 0.0 2657.0 0.0
+12-29 08:48:11.523  3216  3234 I JiaQa   : JU_FOCUS unchanged stale candidate conflict rejected
+12-29 08:48:17.874  3262  3282 I JiaQa   : JU_FOCUS favorite rtl selected cleared motion-off no-submit
+CASE current adviser
+OK (1 test)
+12-29 08:48:05.117  3150  3168 I JiaQa   : JU_FOCUS roles version reference duplicateKey ok
+12-29 08:48:06.115  3150  3168 I JiaQa   : JU_FOCUS read FILES
+12-29 08:48:07.014  3150  3168 I JiaQa   : JU_FOCUS read INBOX
+12-29 08:48:10.031  3150  3168 I JiaQa   : JU_FOCUS mask scroll 0.0 2657.0 0.0
+12-29 08:48:11.523  3216  3234 I JiaQa   : JU_FOCUS unchanged stale candidate conflict rejected
+12-29 08:48:17.874  3262  3282 I JiaQa   : JU_FOCUS favorite rtl selected cleared motion-off no-submit
+12-29 08:48:24.073  3309  3327 I JiaQa   : JU_FOCUS recruiter frames=53 buffers=5 colors=3587 clear=5152
+CASE current rejectMismatchedAcknowledgements
+OK (1 test)
+12-29 08:48:05.117  3150  3168 I JiaQa   : JU_FOCUS roles version reference duplicateKey ok
+12-29 08:48:06.115  3150  3168 I JiaQa   : JU_FOCUS read FILES
+12-29 08:48:07.014  3150  3168 I JiaQa   : JU_FOCUS read INBOX
+12-29 08:48:10.031  3150  3168 I JiaQa   : JU_FOCUS mask scroll 0.0 2657.0 0.0
+12-29 08:48:11.523  3216  3234 I JiaQa   : JU_FOCUS unchanged stale candidate conflict rejected
+12-29 08:48:17.874  3262  3282 I JiaQa   : JU_FOCUS favorite rtl selected cleared motion-off no-submit
+12-29 08:48:24.073  3309  3327 I JiaQa   : JU_FOCUS recruiter frames=53 buffers=5 colors=3587 clear=5152
+CASE current publishedOfferToInterview
+IllegalStateException
+JoblyTwoRoleCycleTest.kt:91
+JoblyTwoRoleCycleTest.kt:11
+JoblyTwoRoleCycleTest.kt:106
+JoblyTwoRoleCycleTest.kt:10
+JoblyTwoRoleCycleTest.kt:142
+JoblyTwoRoleCycleTest.kt:142
+IllegalStateException
+JoblyTwoRoleCycleTest.kt:91
+JoblyTwoRoleCycleTest.kt:11
+12-29 08:48:05.117  3150  3168 I JiaQa   : JU_FOCUS roles version reference duplicateKey ok
+12-29 08:48:06.115  3150  3168 I JiaQa   : JU_FOCUS read FILES
+12-29 08:48:07.014  3150  3168 I JiaQa   : JU_FOCUS read INBOX
+12-29 08:48:10.031  3150  3168 I JiaQa   : JU_FOCUS mask scroll 0.0 2657.0 0.0
+12-29 08:48:11.523  3216  3234 I JiaQa   : JU_FOCUS unchanged stale candidate conflict rejected
+12-29 08:48:17.874  3262  3282 I JiaQa   : JU_FOCUS favorite rtl selected cleared motion-off no-submit
+12-29 08:48:24.073  3309  3327 I JiaQa   : JU_FOCUS recruiter frames=53 buffers=5 colors=3587 clear=5152
+CASE current refusalAndCrossRoleIsolation
+IllegalStateException
+JoblyTwoRoleCycleTest.kt:91
+JoblyTwoRoleCycleTest.kt:11
+JoblyTwoRoleCycleTest.kt:106
+JoblyTwoRoleCycleTest.kt:10
+JoblyTwoRoleCycleTest.kt:143
+JoblyTwoRoleCycleTest.kt:143
+IllegalStateException
+JoblyTwoRoleCycleTest.kt:91
+JoblyTwoRoleCycleTest.kt:11
+12-29 08:48:05.117  3150  3168 I JiaQa   : JU_FOCUS roles version reference duplicateKey ok
+12-29 08:48:06.115  3150  3168 I JiaQa   : JU_FOCUS read FILES
+12-29 08:48:07.014  3150  3168 I JiaQa   : JU_FOCUS read INBOX
+12-29 08:48:10.031  3150  3168 I JiaQa   : JU_FOCUS mask scroll 0.0 2657.0 0.0
+12-29 08:48:11.523  3216  3234 I JiaQa   : JU_FOCUS unchanged stale candidate conflict rejected
+12-29 08:48:17.874  3262  3282 I JiaQa   : JU_FOCUS favorite rtl selected cleared motion-off no-submit
+12-29 08:48:24.073  3309  3327 I JiaQa   : JU_FOCUS recruiter frames=53 buffers=5 colors=3587 clear=5152
+IMAGE_CHECK history-26 1080 2160 PHOTO
+JU_TRANSFER history-26 ANDROID 99259 df555158bcc3a3feb2fe2cebc350bdb82b00b37b8e8db5766cbe804db2b38017 8ea0a220b6aa35018d21ebe89c3b217c015f4e87415c87f5373c231d54b0cdde
+IMAGE_CHECK history-35 1080 2160 PHOTO
+JU_TRANSFER history-35 ANDROID 98418 92f279eb8bc8454e4aea0ea9c70ecf1f8f4038f02fabfb47601bb61e4833f165 1e463355e0fa1b0a7f191a4ca5fcf2a7d0ccbf1de538362d204babe78cea9ecd
+IMAGE_CHECK inbox-26 1080 2160 PHOTO
+JU_TRANSFER inbox-26 ANDROID 98457 874465c8d669b1212a9d340226c72253cd7dba900143f940400a5696b683c32f 3faee04d60ad0cfa9efb00f1bfd29a1b698c06c1d1fde93828fb5190413ca039
+IMAGE_CHECK inbox-35 1080 2160 PHOTO
+JU_TRANSFER inbox-35 ANDROID 98028 b17a8338a3992b2f26b05bfdef1f78379266a80c141a4f0d7a13484d2b22bfcd 3d890e82acb3c525d9407a54e14b4ab16c45804f1ed091240416401f55ebe245
+IMAGE_CHECK recruit-26 1080 2160 PHOTO
+JU_TRANSFER recruit-26 ANDROID 331923 3b7f05c00e13e3c12ca5808da4cf2dd1f6399ae885de52003b9a26a95e66103c 94e0078fdb639840aecffc8ad904ff2fca0d29607a2d0cfc119dd6fa533e009a
+IMAGE_CHECK recruit-35 1080 2160 PHOTO
+JU_TRANSFER recruit-35 ANDROID 376897 33b337d123edfbfcac35f9b845ebed11c008a3c13278ac20c406b7b6b19f6dd0 aed25bbfa42cd18ff9eaa1e2337eacf4532a9762a767bfc96854cee00babd5e4

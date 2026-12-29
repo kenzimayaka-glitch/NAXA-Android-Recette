@@ -68,3 +68,7 @@ Le workflow temporaire et les six fragments chiffrés ont été retirés. [Arbre
 [Android 15 sombre](banc/C01-35.png) · [clair](banc/light-35.png) · [mesures](banc/contours-35.json). La première paire à 432 pixels est stable. Aucun écart périphérique sur 15 408 pixels. Résidu au 95e centile de 0,78. [Méthode de calcul](banc/contours.py). Les quatre prises de repos sont issues de l’activité isolée au repère 2 400 ms. Elles montrent les deux fonds, sans remplacer les contrôles instrumentés du regard.
 
 [Quatre originaux de référence](originals.json) à conserver séparément. Les fichiers de la fiche sont des captures comparatives antérieures du même contenu synthétique. Aucune image n’a été retouchée.
+
+## Suite du code 16 · branche privée
+
+La section M2 précédente est historique. Le dernier [rapport de préparation](audit16/README.md) décrit les 33 fichiers du manifeste cumulatif, le lancement natif des deux variantes sous joblyPublicDistribution=true et les empreintes correspondantes. Les commandes du montage restent valides. Aucun fichier à distribuer.

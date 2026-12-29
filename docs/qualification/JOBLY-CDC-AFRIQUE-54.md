@@ -57,3 +57,10 @@ Demandes de Mayak de 07 h 44 et de 07 h 47. Le présent addendum complète les e
 La version de travail 0.1.15 (16) réunit les routes de candidature, les écrans natifs, le démarrage et l’évolution de J’IA dans une source privée unique, avec base applicative immuable et manifeste par fichier. Une archive de compilation non signée ne vaut ni distribution ni installation. Exclure du produit les données synthétiques, le modèle en revue, le réseau local de test et les ressources non qualifiées. Établir séparément les preuves de l’archive et celles de l’instrumentation hors réseau.
 
 L’expérience Cameroun reste réservée aux données autorisées du banc. Le témoin garde 120 caractères et une échéance prouvée. L’option de seuil court accepte 60 caractères inclus sous preuves du métier, de l’employeur et de la mission. L’option d’échéance inconnue exige une absence réellement vérifiée, une date de publication réelle et la confirmation de l’ouverture. Les deux options sont indépendantes et réversibles. Maintenir la règle de la PR 192, l’exclusion des doublons et des clôtures et les licences par usage. [Conditions de bascule, mesures et retour arrière](../../candidats/jobly/DECOUVERTE.md). Ni activation ni nouvelle collecte par ce lot.
+
+
+## Suivi après dépôt et conditions de diffusion · 29 décembre 2026
+
+Conserver l’identifiant d’origine du reçu et utiliser l’horodatage complet de la version lue pour toute décision native. Ne pas réutiliser une date locale d’affichage comme version. Refuser la décision après retrait, même depuis un ancien écran, et protéger la mise à jour concurrente. Distinguer les états du suivi de candidature de ceux du module Recruitment360. Un favori local ne doit pas modifier les volumes envoyés ou reçus.
+
+[Registre des cinq flux documentés et restrictions par usage](../../candidats/jobly/audit16/sources-CM.md). Les droits de diffusion d’une annonce, l’éligibilité explicite au Cameroun, le droit d’utiliser une identité visuelle et l’habilitation à candidater sont indépendants. Aucun flux activé. Les seuils de laboratoire demeurent sans effet en production.

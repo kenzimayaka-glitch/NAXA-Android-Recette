@@ -1,0 +1,31 @@
+SOURCE c1b7a6508a7dcc9f35d6fb9bcc1175aa06793d8d
+4f35b46d71fa0001e9411e624ad88c02f8fae68857367c59b0bffa12369d91e4  /home/runner/work/_temp/current-test.apk
+fb913d116683a00033cdfb44958e42d0a299e843e065bddf106d30fbf72244fe  /home/runner/work/_temp/current.apk
+CASE current decision
+OK (1 test)
+12-29 08:56:49.085  2331  2346 I JiaQa   : JU_FOCUS unchanged stale candidate conflict rejected
+12-29 08:56:53.763  2331  2346 I JiaQa   : JU_FOCUS recruiter canceled=0 validated=1 confirmed refreshed
+CASE current publishedOfferToInterview
+OK (1 test)
+12-29 08:56:49.085  2331  2346 I JiaQa   : JU_FOCUS unchanged stale candidate conflict rejected
+12-29 08:56:53.763  2331  2346 I JiaQa   : JU_FOCUS recruiter canceled=0 validated=1 confirmed refreshed
+CASE current refusalAndCrossRoleIsolation
+OK (1 test)
+12-29 08:56:49.085  2331  2346 I JiaQa   : JU_FOCUS unchanged stale candidate conflict rejected
+12-29 08:56:53.763  2331  2346 I JiaQa   : JU_FOCUS recruiter canceled=0 validated=1 confirmed refreshed
+CASE current decision
+OK (1 test)
+12-29 08:58:38.769  3148  3165 I JiaQa   : JU_FOCUS unchanged stale candidate conflict rejected
+12-29 08:58:42.728  3148  3165 I JiaQa   : JU_FOCUS recruiter canceled=0 validated=1 confirmed refreshed
+CASE current publishedOfferToInterview
+OK (1 test)
+12-29 08:58:38.769  3148  3165 I JiaQa   : JU_FOCUS unchanged stale candidate conflict rejected
+12-29 08:58:42.728  3148  3165 I JiaQa   : JU_FOCUS recruiter canceled=0 validated=1 confirmed refreshed
+CASE current refusalAndCrossRoleIsolation
+OK (1 test)
+12-29 08:58:38.769  3148  3165 I JiaQa   : JU_FOCUS unchanged stale candidate conflict rejected
+12-29 08:58:42.728  3148  3165 I JiaQa   : JU_FOCUS recruiter canceled=0 validated=1 confirmed refreshed
+IMAGE_CHECK decision-26 1080 2160 PHOTO
+JU_TRANSFER decision-26 ANDROID 62380 16fa8000e7459c01cd988838fb26339ceeef2ed401f1f9755331b08fc59fb94b 95a3f5bd0af82379329691cffabd2e78e1902064471dac0556eb3818b18847c0
+IMAGE_CHECK decision-35 1080 2160 PHOTO
+JU_TRANSFER decision-35 ANDROID 62702 53c50325d3258cb3b44c0f816751d0da9ce6718581401c408bd09e9e5cb939b3 bbebb1e42643e0b6bc9e96855f32e4117d147f6ffd7a4c4b1484b7c3545ccb82
