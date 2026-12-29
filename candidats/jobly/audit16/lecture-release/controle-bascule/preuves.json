@@ -1,0 +1,126 @@
+{
+  "production": {
+    "at": "2026-12-29 11:47:35 UTC",
+    "id": "dpl_HKpSLy5vZ3Y13tyG5s6r595RMS8K",
+    "sha": "bcae09566a22b1ff059bb1913c1cae5d20bafc8e",
+    "state": "READY",
+    "project": "prj_7B3nK76wDdgQbHK4WFz59DsKKYJQ"
+  },
+  "productionChanged": false,
+  "ownerScope": "GET /api/jobs only",
+  "patchBundle": "3e5dd40f83d2627af995b49a234113527ad1e5ab",
+  "candidate": "b37b330bc6458861cf7101b0aa0ba45dc07ad496",
+  "planAndDigestsMatched": true,
+  "file": "app/api/jobs/route.ts",
+  "preimage": "b5558514d8ce52752ae42df5fc48fb04925c806f74efbeb05bd3f273eb64b2d2",
+  "postimage": "10160a665cec4ea3681c4c5b9c81ca5674042fec1dcf3638a8edb6709df579c8",
+  "sha256": {
+    "lecture.patch": "129099a56927da196e61bdddd2b11e4cf32995b9ed04915ce03b91ae62e2d70f",
+    "retrait.patch": "879b327d5fb36ef3be0750b8eac4db0ec40eb4b672583a5d10215159dc620806",
+    "compat.mjs": "bfe62420520b5d93f697c361468f713d64f9cc4d8ff7f9a09ef5748e12d489a8"
+  },
+  "preexistingAnonymousCheck": {
+    "path": "/api/jobs?page=1&limit=1&localCountry=CM",
+    "status": 401
+  },
+  "syntheticChecks": {
+    "url": "https://github.com/kenzimayaka-glitch/Jobly/actions/runs/52513831345",
+    "conclusion": "success",
+    "workflow": "698da79bc3c08bc8096b3025aa28ee19599c3e31",
+    "retired": "95bcac1f8fb74b0ba7121ca75b470a44f0397e45",
+    "observed": [
+      "AREA verified single-file 10160a665cec4ea3681c4c5b9c81ca5674042fec1dcf3638a8edb6709df579c8",
+      "SOURCE b37b330bc6458861cf7101b0aa0ba45dc07ad496",
+      "v24.22.3",
+      "AREA legacy15 old=602 new=0 selectionRequired=true",
+      "AREA web old=602 new=0 selectionRequired=true",
+      "JOBLY_CHECK {\"compare\":27,\"selection\":20,\"cards\":15} recognized=same-ids unknown=selection-required local=20+4 no-network",
+      "STEP_COUNT {\"compare\":27,\"selection\":20,\"cards\":15} 272 ms",
+      "AREA exact-revert b5558514d8ce52752ae42df5fc48fb04925c806f74efbeb05bd3f273eb64b2d2"
+    ]
+  },
+  "catalogue": {
+    "query": "with h as (select \"jobId\",min(\"discoveredAt\") hd from public.\"JobHarvestCapture\" where \"jobId\" is not null group by 1), j as (select \"isActive\" as active, \"countryCode\" as cc, \"sourcePublishedAt\" as pub, \"createdAt\" as born,\"lastSeenAt\" as seen, \"deadline\" as ends, \"normalizedContent\" is not null as norm, \"applicationReady\" as ready,\"sourceKey\" as source_key, coalesce(\"sourcePublishedAt\",hd,\"createdAt\") dt,coalesce(nullif(lower(split_part(split_part(trim(\"sourceUrl\"),'#',1),'?',1)),''),'id:'||id::text) as path_key, nullif(trim(\"sourceUrl\"),'') as url, nullif(\"contentHash\",'') as fingerprint, case when nullif(\"externalId\",'') is not null and \"sourceKey\" is not null then 'ext:'||\"sourceKey\"||':'||\"externalId\" else coalesce(nullif(trim(\"sourceUrl\"),''),'id:'||id::text) end as tech, id from public.\"Job\" left join h on id::text=h.\"jobId\"::text where \"opportunityType\"='EMPLOI' or \"opportunityType\" is null), t as (select statement_timestamp() as atime), d as (select *,case when dt is null then 'missing' when ends<atime then 'deadline' when dt>atime then 'future' when pub is not null and ((pub at time zone 'UTC')+interval '2 months') at time zone 'UTC'<atime then 'source_old' when pub is null and dt+interval '720 hours'<atime then 'estimate_old' else 'within' end as age from j cross join t), a as (select *,active and age='within' as fresh from d),z as (select * from a where cc='CM'), cut as (select cc from public.\"Job\" x join lateral (select x.\"countryCode\" as cc) k on true where x.\"isActive\" order by x.\"createdAt\" desc limit 600) select now() as observed, count(*) as cm,count(*) filter(where active) as active,count(*) filter(where fresh) as fresh,count(*) filter(where fresh and ready) as ready,count(*) filter(where fresh and ends is null) as no_deadline,count(*) filter(where fresh and pub is null) as no_date,count(*) filter(where fresh and pub>atime-interval '720 hours') as new_dated,count(*) filter(where born>atime-interval '720 hours') as created30,(select count(*) from cut where cc='CM') as in600,(select count(*) from a where fresh) as fresh_all,(select count(*) from public.\"JobHarvestCapture\" where \"discoveredAt\">=date_trunc('day',now())) as capture_today,(select count(*) from public.\"DiscoveryRun\" where \"createdat\">=date_trunc('day',now())) as discover_today,(select count(*) from information_schema.columns where table_schema='public' and table_name='RecruiterJob' and column_name='countryCode') as recruiter_country, (select to_regprocedure('public.jobly_discovery_take(text,text[],integer,boolean)') is not null) as windows_rpc from z",
+    "data": [
+      {
+        "observed": "2026-12-29 11:47:35.877836+00",
+        "cm": 489,
+        "active": 105,
+        "fresh": 11,
+        "ready": 5,
+        "no_deadline": 10,
+        "no_date": 0,
+        "new_dated": 0,
+        "created30": 0,
+        "in600": 0,
+        "fresh_all": 737,
+        "capture_today": 0,
+        "discover_today": 0,
+        "recruiter_country": 1,
+        "windows_rpc": false
+      }
+    ]
+  },
+  "sources": {
+    "query": "with h as (select \"jobId\",min(\"discoveredAt\") hd from public.\"JobHarvestCapture\" where \"jobId\" is not null group by 1), j as (select \"isActive\" as active, \"countryCode\" as cc, \"sourcePublishedAt\" as pub, \"createdAt\" as born,\"lastSeenAt\" as seen, \"deadline\" as ends, \"normalizedContent\" is not null as norm, \"applicationReady\" as ready,\"sourceKey\" as source_key, coalesce(\"sourcePublishedAt\",hd,\"createdAt\") dt,coalesce(nullif(lower(split_part(split_part(trim(\"sourceUrl\"),'#',1),'?',1)),''),'id:'||id::text) as path_key, nullif(trim(\"sourceUrl\"),'') as url, nullif(\"contentHash\",'') as fingerprint, case when nullif(\"externalId\",'') is not null and \"sourceKey\" is not null then 'ext:'||\"sourceKey\"||':'||\"externalId\" else coalesce(nullif(trim(\"sourceUrl\"),''),'id:'||id::text) end as tech, id from public.\"Job\" left join h on id::text=h.\"jobId\"::text where \"opportunityType\"='EMPLOI' or \"opportunityType\" is null), t as (select statement_timestamp() as atime), d as (select *,case when dt is null then 'missing' when ends<atime then 'deadline' when dt>atime then 'future' when pub is not null and ((pub at time zone 'UTC')+interval '2 months') at time zone 'UTC'<atime then 'source_old' when pub is null and dt+interval '720 hours'<atime then 'estimate_old' else 'within' end as age from j cross join t), a as (select *,active and age='within' as fresh from d),z as (select * from a where cc='CM'), cut as (select cc from public.\"Job\" x join lateral (select x.\"countryCode\" as cc) k on true where x.\"isActive\" order by x.\"createdAt\" desc limit 600) select case when source_key in ('emplois_cameroun','jobinfocamer','africarrieres','fne','minajobs_rss') then source_key else 'autres' end as source, count(*) filter(where fresh) fresh,count(*) filter(where fresh and ready) ready,count(*) filter(where fresh and ends is null) without_deadline, count(distinct url) filter(where fresh) as unique_urls, count(*) filter(where fresh and pub>atime-interval '720 hours') as new_dated from z group by 1 order by 1",
+    "data": [
+      {
+        "source": "africarrieres",
+        "fresh": 1,
+        "ready": 0,
+        "without_deadline": 0,
+        "unique_urls": 1,
+        "new_dated": 0
+      },
+      {
+        "source": "autres",
+        "fresh": 0,
+        "ready": 0,
+        "without_deadline": 0,
+        "unique_urls": 0,
+        "new_dated": 0
+      },
+      {
+        "source": "emplois_cameroun",
+        "fresh": 9,
+        "ready": 5,
+        "without_deadline": 9,
+        "unique_urls": 9,
+        "new_dated": 0
+      },
+      {
+        "source": "fne",
+        "fresh": 0,
+        "ready": 0,
+        "without_deadline": 0,
+        "unique_urls": 0,
+        "new_dated": 0
+      },
+      {
+        "source": "jobinfocamer",
+        "fresh": 1,
+        "ready": 0,
+        "without_deadline": 1,
+        "unique_urls": 1,
+        "new_dated": 0
+      },
+      {
+        "source": "minajobs_rss",
+        "fresh": 0,
+        "ready": 0,
+        "without_deadline": 0,
+        "unique_urls": 0,
+        "new_dated": 0
+      }
+    ]
+  },
+  "agreementCounts": {
+    "query": "select count(*) as named_agreements, count(*) filter(where \"acceptedAt\" is not null) as named_accepted from public.\"PartnerAgreement\" where \"partnerName\" ~* '(emplois?[. _-]*(cameroun|cameroon)|job[. _-]*info[. _-]*camer|afri[. _-]*carri)'",
+    "data": [
+      {
+        "named_agreements": 0,
+        "named_accepted": 0
+      }
+    ]
+  }
+}
