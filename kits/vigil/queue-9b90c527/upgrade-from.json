@@ -1,0 +1,11 @@
+{
+  "release": 501061728,
+  "id": 959228955,
+  "name": "Vigil-by-Naxa-0.1.3-4.apk",
+  "sha256": "1a3f79c5c5488b2c7986e2cfaf6d53435f3c6c0bde7ae4b5d8fb9c469a2e0781",
+  "size": 11512657,
+  "previousVersion": 4,
+  "nextVersion": 5,
+  "protectedWorkflow": ".github/workflows/audrey-famille-vigil-by-naxa-prod1.yml",
+  "protectedBlob": "cb095921f1db9e7365ca4355734a611d438619bb"
+}
