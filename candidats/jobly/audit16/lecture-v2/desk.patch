@@ -1,0 +1,18 @@
+--- a/apps/android/app/src/main/java/com/jobly/android/Desk.kt
++++ b/apps/android/app/src/main/java/com/jobly/android/Desk.kt
+@@ -166,6 +166,7 @@
+     if(tab.api.isBlank())return JSONObject()
+     val suffix=when{
+         tab==Desk.JOBS->jobFeedQuery(page,talentSearch,jobScope,jobCountries)+
++            (if(jobScope=="local")"&marketProtocol=local-v2" else "")+
+             if(role=="talent" && page==1 && jobScope=="local" && jobCountries.isEmpty() && talentSearch.isBlank())"&remoteCard=af2" else ""
+         tab==Desk.ACCOUNTS->"?nativePage=$page"
+         tab==Desk.PEOPLE->"?nativePage=$page"+if(talentSearch.isBlank())"" else "&search="+java.net.URLEncoder.encode(talentSearch,"UTF-8")
+@@ -177,6 +178,7 @@
+     }
+     val data=try{call(tab.api+suffix)}catch(e:JoblyFailure){if(tab==Desk.STATUS && e.status==404)JSONObject().put("empty",true) else throw e}
+     if(!data.optBoolean("available",true))throw JoblyFailure(503)
++    if(tab==Desk.JOBS && jobScope=="local" && data.optString("marketProtocol")!="local-v2")throw JoblyFailure(503)
+     if(tab==Desk.JOBS)projectJobFeed(data,page,jobScope,jobCountries)
+     if(tab in providerPages){
+         val me=call(Desk.PROVIDER.api)

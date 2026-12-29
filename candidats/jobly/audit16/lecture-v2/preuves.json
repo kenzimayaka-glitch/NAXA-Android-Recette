@@ -1,0 +1,94 @@
+{
+  "previous": "a7be35f3a3b3b58e01f59d44297aa0015f8b0ab9",
+  "clientBase": "b37b330bc6458861cf7101b0aa0ba45dc07ad496",
+  "server": {
+    "id": "dpl_HKpSLy5vZ3Y13tyG5s6r595RMS8K",
+    "sha": "bcae09566a22b1ff059bb1913c1cae5d20bafc8e",
+    "state": "READY",
+    "time": "2026-12-29 11:59:13 UTC"
+  },
+  "branch": "jobly/cumulatif-native-20261229",
+  "run": [
+    {
+      "id": 52515264298,
+      "workflow": "360d6515833948e10babca3cd948e19ec4a1011c",
+      "retired": "ef19c8584a33adc290cb7b9d45aa4175d2a16d6a",
+      "log": [
+        "AREA verified v2 checkout bcae09566a22b1ff059bb1913c1cae5d20bafc8e",
+        "SOURCE b37b330bc6458861cf7101b0aa0ba45dc07ad496",
+        "v24.22.3",
+        "CHECK_FAILED SyntaxError  - - -",
+        "AREA exact-revert bcae09566a22b1ff059bb1913c1cae5d20bafc8e"
+      ]
+    },
+    {
+      "id": 52515473194,
+      "workflow": "2506b3e40a0ee30df10239929ea33d832069373c",
+      "retired": "f028e35d79c41cc2fe16a92ad0017217b2a38f2e",
+      "log": [
+        "AREA verified v2 checkout bcae09566a22b1ff059bb1913c1cae5d20bafc8e",
+        "SOURCE b37b330bc6458861cf7101b0aa0ba45dc07ad496",
+        "v24.22.3",
+        "JOBLY_CHECK {\"v2\":48,\"rights\":40,\"paging\":26,\"hybrid\":28} v2=choice legacy=blocked known=same-ids rights=deny-default zero-fetch",
+        "STEP_COUNT {\"v2\":48,\"rights\":40,\"paging\":26,\"hybrid\":28} 507 ms",
+        "AREA exact-revert bcae09566a22b1ff059bb1913c1cae5d20bafc8e"
+      ]
+    }
+  ],
+  "isolated": true,
+  "productionChanged": false,
+  "clientChanged": false,
+  "approval": "none for v2",
+  "preimages": {
+    "app/api/jobs/route.ts": "b5558514d8ce52752ae42df5fc48fb04925c806f74efbeb05bd3f273eb64b2d2",
+    "app/api/jobs/[id]/route.ts": "ca0b6450a4c26c52029230aa02bc9a0a9cf7463015fc961fed4a8ea1cb28c8e8",
+    "apps/android/app/src/main/java/com/jobly/android/Desk.kt": "e3525e85805c0aca3a9a7b4e774cd5581da6c933829376c5d70c7eb3676c49d7",
+    "lib/joblyReadPolicy.ts": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "components/JoblyOfferFeed.tsx": "9e0764b219effebc703181b8b0cf52e3b334fdb166ff39408aaaefd540c41258"
+  },
+  "after": {
+    "app/api/jobs/route.ts": "fec74c97b8b33be80976bdb03021c53bf19336ef12d2d561e85b490b6f2cf54a",
+    "app/api/jobs/[id]/route.ts": "b8237b9a0086d255576046976a020409ebd8683f8e47a6786b50c52e32244eed",
+    "apps/android/app/src/main/java/com/jobly/android/Desk.kt": "f4afd56d0742143039061f7cd2a5fcb95d54c0dea62afe0fdd8387789d470c64",
+    "lib/joblyReadPolicy.ts": "7fba50f66707fb76e289d221bb6bc833847c96ee735eb601077185f2063e8786",
+    "components/JoblyOfferFeed.tsx": "92c02ae2f79a323df3248cd5aebded3260fa46b28c167f1743134e983d6b4282"
+  },
+  "inputs": {
+    "compat.mjs": "99d1a198984a49d40e72afba5f37e89b3cbeb4ea1268517d0f5d09810453dd61",
+    "lecture.patch": "37e2d3b3692f2f354f5290683e9793ae2bbc1d864c7c069c6353314b56454b1f",
+    "retrait.patch": "6e02aba5b638a671b110e2dd044cf4d319aa37d2bb23fdf42149719c7bb9d8b8",
+    "desk.patch": "86fa722733ac21437b639dcde0b21a0682439b27dda2226297fa6c6b4e4b8881",
+    "Desk.kt": "e3525e85805c0aca3a9a7b4e774cd5581da6c933829376c5d70c7eb3676c49d7"
+  },
+  "postUnchanged": true,
+  "sourceDecisions": {
+    "emplois_cameroun": {
+      "fresh": 9,
+      "permitted": 0
+    },
+    "jobinfocamer": {
+      "fresh": 1,
+      "permitted": 0
+    },
+    "africarrieres": {
+      "fresh": 1,
+      "permitted": 0
+    }
+  },
+  "library": {
+    "titleSearchMatches": 0,
+    "contractSearch": {
+      "files": 100,
+      "matching": 0,
+      "more": false
+    }
+  },
+  "guards": {
+    "canPromote": false,
+    "legacyUnknown": "409 MARKET_CLIENT_UPGRADE only on bench",
+    "v2Unknown": "200 LOCAL_COUNTRY_REQUIRED",
+    "commercialRightsVerifiedForCM11": false,
+    "androidCompiled": false,
+    "webBuilt": false
+  }
+}
