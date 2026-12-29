@@ -1,0 +1,226 @@
+{
+  "mode": "P0_READ_ONLY",
+  "jobly": {
+    "initial": "b372702732a087353159e33b381aa7a773b83ced",
+    "main": "cf246c6f3a8a5ca0f5a5b851516ae429f9a5925c",
+    "path": ".github/workflows/my-naxa-gate.yml",
+    "hashes": {
+      "deploy.yml.in": "9cde65c3c8cc403f322ac06337ccd8c73254afdcfc998a2b50dec47524c020f2",
+      "gate.py": "a8d7504776146135b258343571752878cce5c7e4411b4bd281beae623321fcc2",
+      "my-naxa-gate.yml": "3cc216211f2361ca1b918218b8cbda28599453177749d01530d23d49874a5b1b"
+    },
+    "history": [
+      {
+        "run": 52560011192,
+        "job": 162624450547,
+        "completion": "2026-12-29T16:07:58Z",
+        "conclusion": "failure",
+        "marks": [
+          "MN_STOP_STATE_UNKNOWN",
+          "##[error]Process completed with exit code 1."
+        ]
+      },
+      {
+        "run": 52560250023,
+        "job": 162625299367,
+        "completion": "2026-12-29T16:09:13Z",
+        "conclusion": "failure",
+        "marks": [
+          "MN_STOP_BUSY",
+          "##[error]Process completed with exit code 1."
+        ]
+      },
+      {
+        "run": 52560433929,
+        "job": 162625948681,
+        "completion": "2026-12-29T16:10:24Z",
+        "conclusion": "failure",
+        "marks": [
+          "MN_CANON_BASE",
+          "MN_HISTORY_527",
+          "MN_REVIEW_IDLE_QUEUED_COMMIT_MESSAGE_SKIPPED_NO_END_NO_ACTIVE_OTHER_448",
+          "MN_STOP_BUSY",
+          "##[error]Process completed with exit code 1."
+        ]
+      },
+      {
+        "run": 52560831523,
+        "job": 162627318590,
+        "completion": "2026-12-29T16:12:36Z",
+        "conclusion": "failure",
+        "marks": [
+          "MN_SKIP_RULE_8_OK",
+          "MN_CANON_BASE",
+          "MN_EXPLICIT_SKIPS_448",
+          "MN_HISTORY_527",
+          "MN_BASE_ACTIVE",
+          "MN_P0_STABLE",
+          "MN_STOP_PREVIEW_UNCONFIRMED",
+          "##[error]Process completed with exit code 1."
+        ]
+      },
+      {
+        "run": 52561028050,
+        "job": 162628000493,
+        "completion": "2026-12-29T16:13:38Z",
+        "conclusion": "success",
+        "marks": [
+          "MN_SKIP_RULE_8_OK",
+          "MN_CANON_BASE",
+          "MN_EXPLICIT_SKIPS_448",
+          "MN_HISTORY_527",
+          "MN_BASE_ACTIVE",
+          "MN_P0_STABLE",
+          "MN_PROD_MANIFEST_VERIFIED",
+          "MN_VERSION_ACCESS_LOGIN",
+          "MN_PREVIEW_ACCESS_LOGIN",
+          "MN_ALIAS_ACCESS_LOGIN",
+          "MN_PREVIEW_ROWS_427",
+          "MN_PREVIEW_FOUND",
+          "MN_PREVIEW_COMMIT_EXACT",
+          "MN_PREVIEW_ALIAS_UNCONFIRMED"
+        ]
+      }
+    ]
+  },
+  "snapshot": {
+    "deployment": "e2362440-c5e8-4c81-9356-f3bcd98552d8",
+    "selector": "c9af0bef",
+    "previewExactCommit": true,
+    "aliasVerified": false,
+    "publishedThisPass": false,
+    "writeScopeProved": false,
+    "requestedOperations": [
+      "GET"
+    ],
+    "accessSessionAttached": false
+  },
+  "supabase": {
+    "edge": [
+      {
+        "slug": "naxa-control-360",
+        "status": "ACTIVE",
+        "verify_jwt": true,
+        "version": 5,
+        "ezbr_sha256": "c90f36f2f9e16cea2d555a94f7258bfc0244311debdbe96822730f49e4c4bf7f"
+      },
+      {
+        "slug": "naxa-services-auth",
+        "status": "ACTIVE",
+        "verify_jwt": false,
+        "version": 60,
+        "ezbr_sha256": "0c430c15ca019e14db0f87475f49298d705f843a4e9e1c0878d494d8bdf2b78e"
+      },
+      {
+        "slug": "naxa-control-client-provision",
+        "status": "ACTIVE",
+        "verify_jwt": true,
+        "version": 11,
+        "ezbr_sha256": "15a50562c62d3a64d2b087d9d526b22650c20a008ae4646b58c6f6bad850009b"
+      },
+      {
+        "slug": "naxa360-access",
+        "status": "ACTIVE",
+        "verify_jwt": false,
+        "version": 1,
+        "ezbr_sha256": "61c80f0bb5ed1385ef23aa3c072b7d246e0722dbe7dd25e34f2ff67fb01612f7"
+      }
+    ],
+    "control360": {
+      "observed": "2026-12-29 16:10:19.207596+00",
+      "events_since_approval": 0,
+      "windows": 0,
+      "orders": 2,
+      "enabled": 0,
+      "requests": 2,
+      "revoked": 2,
+      "pending_material": 0,
+      "attached_actors": 0
+    },
+    "rls360": {
+      "observed": "2026-12-29 16:13:43.200122+00",
+      "tables": 7,
+      "restricted": 7
+    },
+    "services": {
+      "functions": 6,
+      "locked_functions": true,
+      "bodies": {
+        "finish_code": "166e0b59369a8aee11e639c7e60c162eb51832fb458c1c464c05687a25c9cccb",
+        "activation_step": "c1789bd47b42f3d7dee8835af8f4309d3dc9e01ede9bd963c2f83bd4e6b5312a",
+        "personal_login_step": "c7b87f91eaa9651a4ed925ec7aa52fcae960c7d686baf30572a85222b471fbbb",
+        "ns_personal_login_step": "8be24787202a00e75d84d3b1b7290d54bbfc2b086b176bc8dcb396a51841825f",
+        "ns_control_promoter_activation": "26cead4c45a2e597a1f35530ce27593d09f8b4aeff345c9e2bac35b49462ee86",
+        "ns_control_promoter_finish_code": "b0cab2813441d769df06d9c53f328d98cac65952a9ed25a923a24708d179081a"
+      },
+      "tables": 3,
+      "private_tables": true,
+      "locales": 1,
+      "projections": 4
+    },
+    "metadata": {
+      "observed": "2026-12-29 16:12:35.619144+00",
+      "logistics": 29,
+      "anon": 0,
+      "named_collect": 0,
+      "privateLogistics": {
+        "observed": "2026-12-29 16:13:17.058797+00",
+        "total": 51,
+        "restricted": 51
+      }
+    },
+    "mutations": 0
+  },
+  "isolated": {
+    "job": 162630078722,
+    "id": 52561630687,
+    "head": "2cd672388f6a2dde41d21498f8d916ca5379a9b9",
+    "kit": "229e03429076c68472add93c7c14478f447851a7",
+    "conclusion": "success",
+    "completed": "2026-12-29T16:16:36Z",
+    "markers": [
+      "MN_RECEIVED",
+      "MN_PASS protected_static_34_cache4",
+      "MN_PASS stop_login",
+      "MN_PASS stop_drift",
+      "MN_PASS stop_cached",
+      "MN_PASS stop_changed",
+      "MN_PASS reject_wrong_stage_and_index",
+      "MN_PASS both_targets_dispose",
+      "MN_TESTS_OK 7"
+    ],
+    "steps": [
+      [
+        "Set up job",
+        "success"
+      ],
+      [
+        "Récepteur à usage unique",
+        "success"
+      ],
+      [
+        "Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02",
+        "success"
+      ],
+      [
+        "Vérifier la capsule",
+        "success"
+      ],
+      [
+        "Éprouver les gardes hors production",
+        "success"
+      ],
+      [
+        "Nettoyage",
+        "success"
+      ],
+      [
+        "Complete job",
+        "success"
+      ]
+    ],
+    "restored": "f3a96155bea353485fee77886040ba5c70894b09",
+    "tree": "36e026b0187519488d3cf44f4e8ef201c1d7438f",
+    "scope": "New reader. Approved archive, simulated browser, HTTP and deployment IDs. No sign-in."
+  }
+}
