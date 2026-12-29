@@ -18,5 +18,5 @@
   "apps/android/app/src/main/res/drawable-nodpi/jobly_start_jour.webp": "eef83c2248fc9f3d4e0bff58a9b1db8d0ddcbcdd90096875b06611f11f01b24f",
   "apps/android/app/src/main/res/drawable-nodpi/jobly_start_nuit.webp": "887f927267295dd30e1044eab91507a591c73ef95371805c443b4a6ab8312657",
   "qa/jobly/r2eyes.py": "1d769fe01446304ebe47d387077e8eeca009817b9535b22c56ac8aafa37f12f4",
-  "qa/jobly/reference.py": "10fb0abf283dc9ccc698687a96e82ca3d72028c81a54d896fd0770a93f0b9070"
+  "qa/jobly/approved.glb": "f9b669ecb1442fbccdc9f6f9c02a5d522b0dd17f928ce5a1bf10b5425d1c8958"
 }
