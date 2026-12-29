@@ -1,0 +1,27 @@
+begin;
+select lab.check_it(lab.staff(1,'activate')='{"ok":true,"revision":23}');
+select lab.check_it(lab.staff(1,'activate')='{"ok":false}');
+select lab.check_it((select count(*)=1 from naxa_control_private.account_decisions where actor=lab.id(1) and decision='granted' and user_id=lab.id(401) and app_id=lab.id(100)));
+select lab.check_it((select count(*)=2 from private.finance_status_rights where revoked is null));
+select lab.check_it(lab.staff(2,'plan')='{"ok":true,"revision":23,"plan":"ACCESS","monthly_base_xaf":7500,"allowance":2}');
+select lab.check_it(lab.staff(3,'health')='{"ok":true,"revision":23,"candidate":37,"free":5,"queued":8,"excess":3,"incidents":1,"failures":0}');
+select lab.check_it(lab.staff(4,'support')='{"ok":true,"revision":23,"state":"ACTIVE"}');
+select lab.check_it(lab.staff(i,op)='{"ok":false}') from generate_series(1,6)i cross join unnest(array['plan','health','support'])op
+ where (i,op) not in ((2,'plan'),(3,'health'),(4,'support'));
+select lab.check_it(lab.staff(2,'plan',23,151)='{"ok":false}');
+select lab.check_it(lab.staff(2,'withdraw')='{"ok":false}');
+update naxa_control_private.operator_territories set territory='restricted' where user_id=lab.id(2);
+select lab.check_it(lab.staff(2,'plan')='{"ok":false}');
+update naxa_control_private.operator_territories set territory=null where user_id=lab.id(2);
+update naxa_control_private.operator_app_scopes set revoked_at=now() where user_id=lab.id(3);
+select lab.check_it(lab.staff(3,'health')='{"ok":false}');
+update private.finance_control_viewers set revoked=now() where staff=lab.id(4);
+select lab.check_it(lab.staff(4,'support')='{"ok":false}');
+update famille_core.subscriptions set ends_at=now()-interval '1 second';
+select lab.check_it(lab.read_denied());
+update famille_core.subscriptions set ends_at=now()+interval '2 hours';
+select lab.check_it(lab.staff(2,'plan')->>'plan'='ACCESS');
+select lab.check_it((naxa_control_private.staff_dashboard(lab.id(100))->'plans')=jsonb_build_array(jsonb_build_object('id',lab.id(130),'app_id',lab.id(100),'name','ACCESS','amount_fcfa',7500,'billing_period','monthly','status','active')));
+select lab.check_it(jsonb_array_length(naxa_control_private.staff_dashboard(lab.id(100))->'subscriptions')=1);
+select lab.check_it(naxa_control_private.staff_dashboard(lab.id(100))->'payments'='[]');
+commit;

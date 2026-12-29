@@ -1,0 +1,42 @@
+{
+  "bridge37.sql": [
+    "docs/apps/naxa-finance/recensement/recette_hote_20261228/organisation/bridge37.sql",
+    "387ce613a830636471cac80f6672d00593674313",
+    "768a141760fa27527d1891c60868ce54fc8a860b"
+  ],
+  "dossier_rpc.sql": [
+    "docs/apps/naxa-finance/recensement/recette_hote_20261228/organisation/dossier_rpc.sql",
+    "9db1152ff6ebc01bf94246ac032f1589aa828970",
+    "768a141760fa27527d1891c60868ce54fc8a860b"
+  ],
+  "v1": [
+    "supabase/drafts/naxa_control_v1.sql",
+    "e506d4fc01bc47a28fe4c5311d02931830c681a2",
+    "ec1837a7ffef4017286f295eacb72c23e61a1cb2"
+  ],
+  "staff_lifecycle_v3": [
+    "supabase/drafts/naxa_control_staff_lifecycle_v3.sql",
+    "1116323a8c2360c8f7a02911874a3e4dd26b36c9",
+    "ec1837a7ffef4017286f295eacb72c23e61a1cb2"
+  ],
+  "staff_password_v13": [
+    "supabase/drafts/naxa_control_staff_password_v13.sql",
+    "50a80418a5234a97fe1b2bc0ea0d738e7db3492a",
+    "ec1837a7ffef4017286f295eacb72c23e61a1cb2"
+  ],
+  "pv8": [
+    "supabase/drafts/naxa_control_staff_password_only_v8.sql",
+    "458f2df8679ba091cee93c061218b18dc2353103",
+    "ec1837a7ffef4017286f295eacb72c23e61a1cb2"
+  ],
+  "scope_boundary_v1": [
+    "supabase/drafts/naxa_control_scope_boundary_v1.sql",
+    "650d38f07cb6d10ce85ef9d7444a2587c7fc3b43",
+    "ec1837a7ffef4017286f295eacb72c23e61a1cb2"
+  ],
+  "staff_mn01_v17": [
+    "supabase/drafts/naxa_control_staff_mn01_v17.sql",
+    "a0bc1f3364832f0b4d2cc9469bac9a7e8b534be1",
+    "ec1837a7ffef4017286f295eacb72c23e61a1cb2"
+  ]
+}
