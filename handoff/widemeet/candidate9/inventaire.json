@@ -1,0 +1,1130 @@
+[
+ {
+  "path": "apps/android/widemeet/build.gradle.kts",
+  "git_blob": "ce749fd5e48256839ba617b5e1d3a995fb84ad75",
+  "size": 4564,
+  "scope": "release",
+  "base": "changed",
+  "transfer": "encrypted_delta"
+ },
+ {
+  "path": "apps/android/widemeet/src/androidTest/assets/b2-synthetic-silence.m4a",
+  "git_blob": "b995c8686e26b03d85be78d4f4844cd98b5ecf5e",
+  "size": 847,
+  "scope": "instrumentation",
+  "base": "same",
+  "transfer": "base"
+ },
+ {
+  "path": "apps/android/widemeet/src/androidTest/java/cm/naxa/widemeet/ArabicEntryTest.kt",
+  "git_blob": "017fa4ce58f659d32de0fd96a2307083120a5fc1",
+  "size": 2503,
+  "scope": "instrumentation",
+  "base": "same",
+  "transfer": "encrypted_delta"
+ },
+ {
+  "path": "apps/android/widemeet/src/androidTest/java/cm/naxa/widemeet/B2CommunicationInstrumentedTest.kt",
+  "git_blob": "f589313c102b5b7b7528641dc0665f73d933983e",
+  "size": 22345,
+  "scope": "instrumentation",
+  "base": "same",
+  "transfer": "encrypted_delta"
+ },
+ {
+  "path": "apps/android/widemeet/src/androidTest/java/cm/naxa/widemeet/B6SecureWindowTest.kt",
+  "git_blob": "535596328347d893f5833926e17b2426ce58568d",
+  "size": 2829,
+  "scope": "instrumentation",
+  "base": "same",
+  "transfer": "encrypted_delta"
+ },
+ {
+  "path": "apps/android/widemeet/src/androidTest/java/cm/naxa/widemeet/EntryProfileTest.kt",
+  "git_blob": "cf77d2c4b4d37dc22a052eac7b7601945daecb48",
+  "size": 5417,
+  "scope": "instrumentation",
+  "base": "same",
+  "transfer": "encrypted_delta"
+ },
+ {
+  "path": "apps/android/widemeet/src/androidTest/java/cm/naxa/widemeet/FixedEntryTest.kt",
+  "git_blob": "e84b68c535e92098513026da767410127b97ae63",
+  "size": 2013,
+  "scope": "instrumentation",
+  "base": "same",
+  "transfer": "encrypted_delta"
+ },
+ {
+  "path": "apps/android/widemeet/src/androidTest/java/cm/naxa/widemeet/FoundationInstrumentedTest.kt",
+  "git_blob": "38c42f356bdda63bc0153250a28294d1c439d4e8",
+  "size": 6210,
+  "scope": "instrumentation",
+  "base": "same",
+  "transfer": "base"
+ },
+ {
+  "path": "apps/android/widemeet/src/androidTest/java/cm/naxa/widemeet/GestureChecksTest.kt",
+  "git_blob": "2b047ce9b35a2f67664bf8fd1df65d7933288ff3",
+  "size": 5737,
+  "scope": "instrumentation",
+  "base": "same",
+  "transfer": "encrypted_delta"
+ },
+ {
+  "path": "apps/android/widemeet/src/androidTest/java/cm/naxa/widemeet/InternalMailComposeTest.kt",
+  "git_blob": "d85225299c4fb6ee3ac88393e6cd07c02ea77e09",
+  "size": 16548,
+  "scope": "instrumentation",
+  "base": "same",
+  "transfer": "encrypted_delta"
+ },
+ {
+  "path": "apps/android/widemeet/src/androidTest/java/cm/naxa/widemeet/LegacyPanelsTest.kt",
+  "git_blob": "2b86f6ee1a2b2c0f434937d3ac792f93e6630621",
+  "size": 8503,
+  "scope": "instrumentation",
+  "base": "same",
+  "transfer": "encrypted_delta"
+ },
+ {
+  "path": "apps/android/widemeet/src/androidTest/java/cm/naxa/widemeet/LegacyTwoBrands.kt",
+  "git_blob": "efcf83535b446bd7c1b6985b8866c10d6332e1d5",
+  "size": 99211,
+  "scope": "instrumentation",
+  "base": "added",
+  "transfer": "encrypted_delta"
+ },
+ {
+  "path": "apps/android/widemeet/src/androidTest/java/cm/naxa/widemeet/LiquidAccessTest.kt",
+  "git_blob": "a8d8a6c5b793d9fcd6db434ce37f44233440b35d",
+  "size": 4828,
+  "scope": "instrumentation",
+  "base": "same",
+  "transfer": "encrypted_delta"
+ },
+ {
+  "path": "apps/android/widemeet/src/androidTest/java/cm/naxa/widemeet/LiveFcmInstrumentedTest.kt",
+  "git_blob": "0e3265ab1dd7b98f07cbb39e59ffb7e215ab4d71",
+  "size": 8165,
+  "scope": "instrumentation",
+  "base": "same",
+  "transfer": "encrypted_delta"
+ },
+ {
+  "path": "apps/android/widemeet/src/androidTest/java/cm/naxa/widemeet/MeetingFiltersComposeTest.kt",
+  "git_blob": "8950fbec09e0e466b2298a8ac316de12d0ad1e9b",
+  "size": 3200,
+  "scope": "instrumentation",
+  "base": "same",
+  "transfer": "base"
+ },
+ {
+  "path": "apps/android/widemeet/src/androidTest/java/cm/naxa/widemeet/MeetingMotionTest.kt",
+  "git_blob": "8ad92d0b1568bcf8139b0ec70d75512177d86c32",
+  "size": 5739,
+  "scope": "instrumentation",
+  "base": "same",
+  "transfer": "encrypted_delta"
+ },
+ {
+  "path": "apps/android/widemeet/src/androidTest/java/cm/naxa/widemeet/NoticeScopeComposeTest.kt",
+  "git_blob": "88d3c64a1fba5c79d4dbf913935792db646674df",
+  "size": 7811,
+  "scope": "instrumentation",
+  "base": "same",
+  "transfer": "encrypted_delta"
+ },
+ {
+  "path": "apps/android/widemeet/src/androidTest/java/cm/naxa/widemeet/PrivatePushLeaseTest.kt",
+  "git_blob": "803a68e4c56959ee2af604eba1fe9182ce195800",
+  "size": 6686,
+  "scope": "instrumentation",
+  "base": "same",
+  "transfer": "encrypted_delta"
+ },
+ {
+  "path": "apps/android/widemeet/src/androidTest/java/cm/naxa/widemeet/PublicSystemBackNavigationTest.kt",
+  "git_blob": "6900d9a16994147f7c99c50dca25c61bee038304",
+  "size": 7286,
+  "scope": "instrumentation",
+  "base": "same",
+  "transfer": "encrypted_delta"
+ },
+ {
+  "path": "apps/android/widemeet/src/androidTest/java/cm/naxa/widemeet/RoomRecoveryComposeTest.kt",
+  "git_blob": "4373580ee2966f34ff6304134f66cfed833d58c7",
+  "size": 3602,
+  "scope": "instrumentation",
+  "base": "same",
+  "transfer": "encrypted_delta"
+ },
+ {
+  "path": "apps/android/widemeet/src/androidTest/java/cm/naxa/widemeet/SessionClockDeltaTest.kt",
+  "git_blob": "e9228f73173049fc6acaf2bcb30553649569f204",
+  "size": 3465,
+  "scope": "instrumentation",
+  "base": "same",
+  "transfer": "encrypted_delta"
+ },
+ {
+  "path": "apps/android/widemeet/src/androidTest/java/cm/naxa/widemeet/SharedDocumentsComposeTest.kt",
+  "git_blob": "6d13e962d97d240ce29c3f34a8737e2c57c56465",
+  "size": 8666,
+  "scope": "instrumentation",
+  "base": "same",
+  "transfer": "encrypted_delta"
+ },
+ {
+  "path": "apps/android/widemeet/src/androidTest/java/cm/naxa/widemeet/SignupTermsTest.kt",
+  "git_blob": "78132ce6705345ccb3ff789a0537365243be566f",
+  "size": 2364,
+  "scope": "instrumentation",
+  "base": "same",
+  "transfer": "encrypted_delta"
+ },
+ {
+  "path": "apps/android/widemeet/src/androidTest/java/cm/naxa/widemeet/TwoBrandsTest.kt",
+  "git_blob": "43f104a5b9cca7a354c68248db417750e002efec",
+  "size": 770,
+  "scope": "instrumentation",
+  "base": "same",
+  "transfer": "encrypted_delta"
+ },
+ {
+  "path": "apps/android/widemeet/src/androidTest/java/cm/naxa/widemeet/WideMeetAdaptiveTest.kt",
+  "git_blob": "bf0c92b020e963c08f20c6673114690df11fbfaa",
+  "size": 13484,
+  "scope": "instrumentation",
+  "base": "same",
+  "transfer": "encrypted_delta"
+ },
+ {
+  "path": "apps/android/widemeet/src/androidTest/java/cm/naxa/widemeet/WideMeetCaptionBridgeTest.kt",
+  "git_blob": "9a88ce6ee95e5f828884cb42ccbd319fed12e65e",
+  "size": 3912,
+  "scope": "instrumentation",
+  "base": "same",
+  "transfer": "encrypted_delta"
+ },
+ {
+  "path": "apps/android/widemeet/src/androidTest/java/cm/naxa/widemeet/WideMeetCommerceTest.kt",
+  "git_blob": "d4e9daaa5a16857313ab025963b4b9d63b2a62dd",
+  "size": 6535,
+  "scope": "instrumentation",
+  "base": "same",
+  "transfer": "encrypted_delta"
+ },
+ {
+  "path": "apps/android/widemeet/src/androidTest/java/cm/naxa/widemeet/WideMeetCredentialDeltaTest.kt",
+  "git_blob": "a7dea1dfa8ede1dcccaaac5b82b8d8fe99b6514d",
+  "size": 7703,
+  "scope": "instrumentation",
+  "base": "same",
+  "transfer": "encrypted_delta"
+ },
+ {
+  "path": "apps/android/widemeet/src/androidTest/java/cm/naxa/widemeet/WideMeetDeltaTest.kt",
+  "git_blob": "279fae0e677679cfd86713cd4e33087ba512b007",
+  "size": 4443,
+  "scope": "instrumentation",
+  "base": "same",
+  "transfer": "encrypted_delta"
+ },
+ {
+  "path": "apps/android/widemeet/src/androidTest/java/cm/naxa/widemeet/WideMeetDeviceTest.kt",
+  "git_blob": "567cf8101ad2069f890eed21f758c9b7803b490b",
+  "size": 5537,
+  "scope": "instrumentation",
+  "base": "same",
+  "transfer": "encrypted_delta"
+ },
+ {
+  "path": "apps/android/widemeet/src/androidTest/java/cm/naxa/widemeet/WideMeetDiscoveryTest.kt",
+  "git_blob": "c9aad43257d58d394a788ecd5e8c446b0992750f",
+  "size": 4745,
+  "scope": "instrumentation",
+  "base": "same",
+  "transfer": "encrypted_delta"
+ },
+ {
+  "path": "apps/android/widemeet/src/androidTest/java/cm/naxa/widemeet/WideMeetEdgeTest.kt",
+  "git_blob": "085f476c3bf45029b55277e8c9dfa2fb0c68b672",
+  "size": 7542,
+  "scope": "instrumentation",
+  "base": "same",
+  "transfer": "encrypted_delta"
+ },
+ {
+  "path": "apps/android/widemeet/src/androidTest/java/cm/naxa/widemeet/WideMeetGalleryTest.kt",
+  "git_blob": "6f2af4122fccda2abe512cf43d19b1772d93d82a",
+  "size": 10493,
+  "scope": "instrumentation",
+  "base": "same",
+  "transfer": "encrypted_delta"
+ },
+ {
+  "path": "apps/android/widemeet/src/androidTest/java/cm/naxa/widemeet/WideMeetImeTest.kt",
+  "git_blob": "424a62b3c4c6289dc87f37e7018bbb79751e6f9a",
+  "size": 9489,
+  "scope": "instrumentation",
+  "base": "same",
+  "transfer": "encrypted_delta"
+ },
+ {
+  "path": "apps/android/widemeet/src/androidTest/java/cm/naxa/widemeet/WideMeetLocalMediaTest.kt",
+  "git_blob": "c40eb90b702427f2e2e305862e0a80839db0a148",
+  "size": 7457,
+  "scope": "instrumentation",
+  "base": "same",
+  "transfer": "encrypted_delta"
+ },
+ {
+  "path": "apps/android/widemeet/src/androidTest/java/cm/naxa/widemeet/WideMeetMeetingReviewTest.kt",
+  "git_blob": "a579210ebc524290c166b93d6f9ce6c67a906e6a",
+  "size": 5031,
+  "scope": "instrumentation",
+  "base": "same",
+  "transfer": "encrypted_delta"
+ },
+ {
+  "path": "apps/android/widemeet/src/androidTest/java/cm/naxa/widemeet/WideMeetPeerTest.kt",
+  "git_blob": "38ccd98201139f79b430c35816088cbd5278019f",
+  "size": 4639,
+  "scope": "instrumentation",
+  "base": "same",
+  "transfer": "encrypted_delta"
+ },
+ {
+  "path": "apps/android/widemeet/src/androidTest/java/cm/naxa/widemeet/WideMeetPrivacyTest.kt",
+  "git_blob": "d92a153d4586a4a41c69df75780643a59a42728c",
+  "size": 2238,
+  "scope": "instrumentation",
+  "base": "same",
+  "transfer": "encrypted_delta"
+ },
+ {
+  "path": "apps/android/widemeet/src/androidTest/java/cm/naxa/widemeet/WideMeetProjectionTest.kt",
+  "git_blob": "7118feb536c6cd65a0fa7fbac1e88c13d1a17f9b",
+  "size": 11393,
+  "scope": "instrumentation",
+  "base": "same",
+  "transfer": "encrypted_delta"
+ },
+ {
+  "path": "apps/android/widemeet/src/androidTest/java/cm/naxa/widemeet/WideMeetSpeechTest.kt",
+  "git_blob": "96dbf8c9728139f654c62fd3035ca1513bd5188a",
+  "size": 9287,
+  "scope": "instrumentation",
+  "base": "same",
+  "transfer": "encrypted_delta"
+ },
+ {
+  "path": "apps/android/widemeet/src/androidTest/java/cm/naxa/widemeet/WideMeetTabsTest.kt",
+  "git_blob": "3f0aca3c91da8860d1e0c84ff272f8a6239f3e24",
+  "size": 1535,
+  "scope": "instrumentation",
+  "base": "same",
+  "transfer": "encrypted_delta"
+ },
+ {
+  "path": "apps/android/widemeet/src/androidTest/java/cm/naxa/widemeet/WideMeetVisualTest.kt",
+  "git_blob": "7f725ba15124d73ac4e5ed5643c30c3c264db88a",
+  "size": 17957,
+  "scope": "instrumentation",
+  "base": "same",
+  "transfer": "encrypted_delta"
+ },
+ {
+  "path": "apps/android/widemeet/src/main/AndroidManifest.xml",
+  "git_blob": "32eaa7662f5c864c842fbdf13cf7a0961030b949",
+  "size": 1903,
+  "scope": "release",
+  "base": "same",
+  "transfer": "encrypted_delta"
+ },
+ {
+  "path": "apps/android/widemeet/src/main/assets/legal-commercial.json",
+  "git_blob": "e080d3975e23c14dddba8390453bfca6c82754c6",
+  "size": 8408,
+  "scope": "release",
+  "base": "same",
+  "transfer": "base"
+ },
+ {
+  "path": "apps/android/widemeet/src/main/assets/wm-photos/analysis.jpg",
+  "git_blob": "610a03bf9d2a41a0887b12d09c4565f7a96db40b",
+  "size": 38808,
+  "scope": "release",
+  "base": "same",
+  "transfer": "base"
+ },
+ {
+  "path": "apps/android/widemeet/src/main/assets/wm-photos/archive.jpg",
+  "git_blob": "790114ca4fdfedb896eceda6fb73325325dccf24",
+  "size": 47307,
+  "scope": "release",
+  "base": "same",
+  "transfer": "base"
+ },
+ {
+  "path": "apps/android/widemeet/src/main/assets/wm-photos/home.jpg",
+  "git_blob": "dd60aacad7cfbf97bc009d535050a83f4e83e3e3",
+  "size": 35449,
+  "scope": "release",
+  "base": "same",
+  "transfer": "base"
+ },
+ {
+  "path": "apps/android/widemeet/src/main/assets/wm-photos/join.jpg",
+  "git_blob": "9414f578864c653cd869c0fc6a3719bbaec60c34",
+  "size": 30724,
+  "scope": "release",
+  "base": "same",
+  "transfer": "base"
+ },
+ {
+  "path": "apps/android/widemeet/src/main/assets/wm-photos/meeting.jpg",
+  "git_blob": "63b62a392834a30ff67eeab2a344b001812d8b15",
+  "size": 37290,
+  "scope": "release",
+  "base": "same",
+  "transfer": "base"
+ },
+ {
+  "path": "apps/android/widemeet/src/main/assets/wm-photos/presentation.jpg",
+  "git_blob": "cd68163ebe1303ad36867db47aa00cea27134b5a",
+  "size": 47418,
+  "scope": "release",
+  "base": "same",
+  "transfer": "base"
+ },
+ {
+  "path": "apps/android/widemeet/src/main/assets/wm-photos/report.jpg",
+  "git_blob": "e7619799973334e286bbb0a7c5cabbd48059567e",
+  "size": 24662,
+  "scope": "release",
+  "base": "same",
+  "transfer": "base"
+ },
+ {
+  "path": "apps/android/widemeet/src/main/assets/wm-photos/schedule.jpg",
+  "git_blob": "dd6f888bc92b784c14e592730f972f54294ceea7",
+  "size": 33974,
+  "scope": "release",
+  "base": "same",
+  "transfer": "base"
+ },
+ {
+  "path": "apps/android/widemeet/src/main/assets/wm-photos/signin.jpg",
+  "git_blob": "65b62feee98000dd674942f58f93ad7eb1a66182",
+  "size": 26017,
+  "scope": "release",
+  "base": "same",
+  "transfer": "base"
+ },
+ {
+  "path": "apps/android/widemeet/src/main/java/cm/naxa/widemeet/ArabicBusiness.kt",
+  "git_blob": "0f7bb3f921b1cb71480b4b6316f1f756f4337de6",
+  "size": 1223,
+  "scope": "release",
+  "base": "same",
+  "transfer": "encrypted_delta"
+ },
+ {
+  "path": "apps/android/widemeet/src/main/java/cm/naxa/widemeet/ArchiveEvidence.kt",
+  "git_blob": "e322a528895b13415c0953461874fa9d9ff6bfa3",
+  "size": 7367,
+  "scope": "release",
+  "base": "same",
+  "transfer": "encrypted_delta"
+ },
+ {
+  "path": "apps/android/widemeet/src/main/java/cm/naxa/widemeet/ChatMediaPanel.kt",
+  "git_blob": "e86ea8f6a8a11c500914e35bc08a2241dd6cfda6",
+  "size": 16227,
+  "scope": "release",
+  "base": "same",
+  "transfer": "encrypted_delta"
+ },
+ {
+  "path": "apps/android/widemeet/src/main/java/cm/naxa/widemeet/CompanyFeed.kt",
+  "git_blob": "eba4cee70384c4cbeb4b3fb4b2fdac5a3834199f",
+  "size": 17320,
+  "scope": "release",
+  "base": "same",
+  "transfer": "encrypted_delta"
+ },
+ {
+  "path": "apps/android/widemeet/src/main/java/cm/naxa/widemeet/ConnectSource.kt",
+  "git_blob": "06a2dc868cf7d66c0558e46a49a7c1080098c8dc",
+  "size": 4755,
+  "scope": "release",
+  "base": "same",
+  "transfer": "encrypted_delta"
+ },
+ {
+  "path": "apps/android/widemeet/src/main/java/cm/naxa/widemeet/DirectCall.kt",
+  "git_blob": "fe70598307aafa528a161ca6199bda2c9474a5e5",
+  "size": 2519,
+  "scope": "release",
+  "base": "same",
+  "transfer": "encrypted_delta"
+ },
+ {
+  "path": "apps/android/widemeet/src/main/java/cm/naxa/widemeet/DirectCallPanel.kt",
+  "git_blob": "273014e000be384c810c09b4b74119b26080c7e4",
+  "size": 12570,
+  "scope": "release",
+  "base": "same",
+  "transfer": "encrypted_delta"
+ },
+ {
+  "path": "apps/android/widemeet/src/main/java/cm/naxa/widemeet/DirectMediaSession.kt",
+  "git_blob": "2bf793fb2943facc91f6de0fbe0014c09bf523f5",
+  "size": 15801,
+  "scope": "release",
+  "base": "same",
+  "transfer": "encrypted_delta"
+ },
+ {
+  "path": "apps/android/widemeet/src/main/java/cm/naxa/widemeet/ExternalInvite.kt",
+  "git_blob": "fa2f68768fd58543f2273e22db32d691a9e83d35",
+  "size": 5866,
+  "scope": "release",
+  "base": "same",
+  "transfer": "encrypted_delta"
+ },
+ {
+  "path": "apps/android/widemeet/src/main/java/cm/naxa/widemeet/GroupChat.kt",
+  "git_blob": "916b0f0e771616e78c5daf9e341e31aae8281456",
+  "size": 17035,
+  "scope": "release",
+  "base": "same",
+  "transfer": "encrypted_delta"
+ },
+ {
+  "path": "apps/android/widemeet/src/main/java/cm/naxa/widemeet/HelpCenter.kt",
+  "git_blob": "70de81aa945f0d4f161dd67fc0df488cd4987484",
+  "size": 7410,
+  "scope": "release",
+  "base": "same",
+  "transfer": "encrypted_delta"
+ },
+ {
+  "path": "apps/android/widemeet/src/main/java/cm/naxa/widemeet/IdentityPanel.kt",
+  "git_blob": "a1d2044e645a1bb72f4ba3a4359da5dcad56e1d0",
+  "size": 21672,
+  "scope": "release",
+  "base": "same",
+  "transfer": "encrypted_delta"
+ },
+ {
+  "path": "apps/android/widemeet/src/main/java/cm/naxa/widemeet/InternalMail.kt",
+  "git_blob": "8a0b1482d9ec1e72edf89c54edfe213144e5d44f",
+  "size": 4717,
+  "scope": "release",
+  "base": "same",
+  "transfer": "encrypted_delta"
+ },
+ {
+  "path": "apps/android/widemeet/src/main/java/cm/naxa/widemeet/InternalMailPanel.kt",
+  "git_blob": "2e576fc344f9354983f52286e9effdf886ca2631",
+  "size": 18654,
+  "scope": "release",
+  "base": "same",
+  "transfer": "encrypted_delta"
+ },
+ {
+  "path": "apps/android/widemeet/src/main/java/cm/naxa/widemeet/InternalMailService.kt",
+  "git_blob": "356fa2832562cea5df01e6493d5c8eb33f7c399b",
+  "size": 8054,
+  "scope": "release",
+  "base": "same",
+  "transfer": "encrypted_delta"
+ },
+ {
+  "path": "apps/android/widemeet/src/main/java/cm/naxa/widemeet/LanguageCenter.kt",
+  "git_blob": "74848a8dd34a057ead3c2edae0bced5666eb3656",
+  "size": 10086,
+  "scope": "release",
+  "base": "same",
+  "transfer": "encrypted_delta"
+ },
+ {
+  "path": "apps/android/widemeet/src/main/java/cm/naxa/widemeet/LiveListening.kt",
+  "git_blob": "072bd04b267b3b4ee21c13ff676a0ffd203f21e3",
+  "size": 8483,
+  "scope": "release",
+  "base": "same",
+  "transfer": "encrypted_delta"
+ },
+ {
+  "path": "apps/android/widemeet/src/main/java/cm/naxa/widemeet/LiveSpeechPolicy.kt",
+  "git_blob": "03efcc66c9b3b76261a62039d714cf6cca9d5df3",
+  "size": 863,
+  "scope": "release",
+  "base": "same",
+  "transfer": "encrypted_delta"
+ },
+ {
+  "path": "apps/android/widemeet/src/main/java/cm/naxa/widemeet/MainActivity.kt",
+  "git_blob": "c1879d6e8d430091c4b9f38c0931e57c3d776398",
+  "size": 29734,
+  "scope": "release",
+  "base": "changed",
+  "transfer": "encrypted_delta"
+ },
+ {
+  "path": "apps/android/widemeet/src/main/java/cm/naxa/widemeet/MediaReadmission.kt",
+  "git_blob": "be8c2a57625b6724cfb98e6690be2050d59f7247",
+  "size": 2584,
+  "scope": "release",
+  "base": "same",
+  "transfer": "encrypted_delta"
+ },
+ {
+  "path": "apps/android/widemeet/src/main/java/cm/naxa/widemeet/MeetReadingPane.kt",
+  "git_blob": "004c91c25363133cf4c51dd119bfc6eed2318714",
+  "size": 3334,
+  "scope": "release",
+  "base": "same",
+  "transfer": "encrypted_delta"
+ },
+ {
+  "path": "apps/android/widemeet/src/main/java/cm/naxa/widemeet/MeetingCaptionLine.kt",
+  "git_blob": "4ee38a2125dbc59811328cadf19b0a3a8916edd5",
+  "size": 4651,
+  "scope": "release",
+  "base": "added",
+  "transfer": "encrypted_delta"
+ },
+ {
+  "path": "apps/android/widemeet/src/main/java/cm/naxa/widemeet/MeetingClock.kt",
+  "git_blob": "b476ef796be1e4daaf2dea4be76af28139722425",
+  "size": 789,
+  "scope": "release",
+  "base": "same",
+  "transfer": "base"
+ },
+ {
+  "path": "apps/android/widemeet/src/main/java/cm/naxa/widemeet/MeetingDeadlineCard.kt",
+  "git_blob": "a33ddbc976e678a6d45da8e05351d8769ab3265a",
+  "size": 3790,
+  "scope": "release",
+  "base": "same",
+  "transfer": "encrypted_delta"
+ },
+ {
+  "path": "apps/android/widemeet/src/main/java/cm/naxa/widemeet/MeetingFeedback.kt",
+  "git_blob": "bef5260c6807a565e44d5583f5f9ed5f7aff9d2a",
+  "size": 5531,
+  "scope": "release",
+  "base": "same",
+  "transfer": "encrypted_delta"
+ },
+ {
+  "path": "apps/android/widemeet/src/main/java/cm/naxa/widemeet/MeetingFigure.kt",
+  "git_blob": "31b503c00ffeb563459fea5de4cb85ce2c3f1316",
+  "size": 4798,
+  "scope": "release",
+  "base": "same",
+  "transfer": "encrypted_delta"
+ },
+ {
+  "path": "apps/android/widemeet/src/main/java/cm/naxa/widemeet/MeetingInteraction.kt",
+  "git_blob": "6037a90abaca898c11cbf38997f1a89a5166e201",
+  "size": 8435,
+  "scope": "release",
+  "base": "same",
+  "transfer": "encrypted_delta"
+ },
+ {
+  "path": "apps/android/widemeet/src/main/java/cm/naxa/widemeet/MinutesPanel.kt",
+  "git_blob": "d7dff04bc3f75ef6487fa44a005720979907e842",
+  "size": 11300,
+  "scope": "release",
+  "base": "same",
+  "transfer": "encrypted_delta"
+ },
+ {
+  "path": "apps/android/widemeet/src/main/java/cm/naxa/widemeet/MinutesPdf.kt",
+  "git_blob": "05fa38bc8ffb35025d631eec0b90b5149378ace1",
+  "size": 4124,
+  "scope": "release",
+  "base": "same",
+  "transfer": "encrypted_delta"
+ },
+ {
+  "path": "apps/android/widemeet/src/main/java/cm/naxa/widemeet/NativeMediaPanel.kt",
+  "git_blob": "257ecacfff1f84009c5567521881da5b6754632b",
+  "size": 22548,
+  "scope": "release",
+  "base": "changed",
+  "transfer": "encrypted_delta"
+ },
+ {
+  "path": "apps/android/widemeet/src/main/java/cm/naxa/widemeet/NoticeInbox.kt",
+  "git_blob": "61f456e20147fc227c5ff55aa69a264800dcc3bf",
+  "size": 5689,
+  "scope": "release",
+  "base": "same",
+  "transfer": "encrypted_delta"
+ },
+ {
+  "path": "apps/android/widemeet/src/main/java/cm/naxa/widemeet/PresentationDisplayCard.kt",
+  "git_blob": "d65f09f7b74912868df9ca3da270e62ff7701146",
+  "size": 2241,
+  "scope": "release",
+  "base": "same",
+  "transfer": "encrypted_delta"
+ },
+ {
+  "path": "apps/android/widemeet/src/main/java/cm/naxa/widemeet/ProfilePhoto.kt",
+  "git_blob": "550c30bc37608d28add30dae4fda82b648d8edbd",
+  "size": 5127,
+  "scope": "release",
+  "base": "same",
+  "transfer": "encrypted_delta"
+ },
+ {
+  "path": "apps/android/widemeet/src/main/java/cm/naxa/widemeet/PushPreferences.kt",
+  "git_blob": "d58ee437f50d8a27fe01c984a4d69ae7d3bbce56",
+  "size": 11981,
+  "scope": "release",
+  "base": "same",
+  "transfer": "encrypted_delta"
+ },
+ {
+  "path": "apps/android/widemeet/src/main/java/cm/naxa/widemeet/RoomPanel.kt",
+  "git_blob": "8400b4be14f9fa0f7a08cd60dfa3bd497b17eeeb",
+  "size": 58516,
+  "scope": "release",
+  "base": "same",
+  "transfer": "encrypted_delta"
+ },
+ {
+  "path": "apps/android/widemeet/src/main/java/cm/naxa/widemeet/SharedDocumentService.kt",
+  "git_blob": "c2e9d0a81ccfeaf7ca11bc8096ddfe069a8ee550",
+  "size": 5829,
+  "scope": "release",
+  "base": "same",
+  "transfer": "encrypted_delta"
+ },
+ {
+  "path": "apps/android/widemeet/src/main/java/cm/naxa/widemeet/SharedDocuments.kt",
+  "git_blob": "454152793cdb783b177970e0afe39ed8f1914991",
+  "size": 4616,
+  "scope": "release",
+  "base": "same",
+  "transfer": "encrypted_delta"
+ },
+ {
+  "path": "apps/android/widemeet/src/main/java/cm/naxa/widemeet/SharedDocumentsPanel.kt",
+  "git_blob": "0367549874bdf5942bf95f96629445d67cae14b2",
+  "size": 14363,
+  "scope": "release",
+  "base": "same",
+  "transfer": "encrypted_delta"
+ },
+ {
+  "path": "apps/android/widemeet/src/main/java/cm/naxa/widemeet/SupportCenter.kt",
+  "git_blob": "5a34c01425cffb7f779c7dce7d37dc474e6e1976",
+  "size": 16427,
+  "scope": "release",
+  "base": "same",
+  "transfer": "encrypted_delta"
+ },
+ {
+  "path": "apps/android/widemeet/src/main/java/cm/naxa/widemeet/SupportFilters.kt",
+  "git_blob": "9f3e3bf4c587f69c88b4127f97ddb26c89e2ae68",
+  "size": 411,
+  "scope": "release",
+  "base": "same",
+  "transfer": "base"
+ },
+ {
+  "path": "apps/android/widemeet/src/main/java/cm/naxa/widemeet/SupportMediaPanel.kt",
+  "git_blob": "8b964e8e4e1c7a92f3c9692ac5f0d7070cd1ab12",
+  "size": 10700,
+  "scope": "release",
+  "base": "same",
+  "transfer": "encrypted_delta"
+ },
+ {
+  "path": "apps/android/widemeet/src/main/java/cm/naxa/widemeet/SupportRecoveryReview.kt",
+  "git_blob": "ee8f8206f7176dc96ed49219ec1d00c33da13c71",
+  "size": 4444,
+  "scope": "release",
+  "base": "same",
+  "transfer": "encrypted_delta"
+ },
+ {
+  "path": "apps/android/widemeet/src/main/java/cm/naxa/widemeet/TasksPanel.kt",
+  "git_blob": "3fbd5731d327a8416ff96ba79bce752055510380",
+  "size": 7986,
+  "scope": "release",
+  "base": "same",
+  "transfer": "encrypted_delta"
+ },
+ {
+  "path": "apps/android/widemeet/src/main/java/cm/naxa/widemeet/TranscriptionPanel.kt",
+  "git_blob": "fa47b8ecd215fb5100222b8ba1a10069c6372a8b",
+  "size": 24656,
+  "scope": "release",
+  "base": "same",
+  "transfer": "encrypted_delta"
+ },
+ {
+  "path": "apps/android/widemeet/src/main/java/cm/naxa/widemeet/WideMeetAppearance.kt",
+  "git_blob": "45157f4d84cb944453cf7d8fc7ff1752b2fc7ef0",
+  "size": 7875,
+  "scope": "release",
+  "base": "same",
+  "transfer": "encrypted_delta"
+ },
+ {
+  "path": "apps/android/widemeet/src/main/java/cm/naxa/widemeet/WideMeetDiscovery.kt",
+  "git_blob": "05f41c9e04659c093bfbdf89e0b4c60550cbf3ec",
+  "size": 12644,
+  "scope": "release",
+  "base": "same",
+  "transfer": "encrypted_delta"
+ },
+ {
+  "path": "apps/android/widemeet/src/main/java/cm/naxa/widemeet/WideMeetIntro.kt",
+  "git_blob": "0193ca734bc255f21506e744e1a3c9d09a1ab399",
+  "size": 8919,
+  "scope": "release",
+  "base": "changed",
+  "transfer": "encrypted_delta"
+ },
+ {
+  "path": "apps/android/widemeet/src/main/java/cm/naxa/widemeet/WideMeetNavigator.kt",
+  "git_blob": "e5d3e3512e476997920692ca19828f3452ef8918",
+  "size": 3571,
+  "scope": "release",
+  "base": "same",
+  "transfer": "encrypted_delta"
+ },
+ {
+  "path": "apps/android/widemeet/src/main/java/cm/naxa/widemeet/WideMeetPhoto.kt",
+  "git_blob": "bf70ead8f42a989bfc6e55c04d0413bac9d21b3c",
+  "size": 3514,
+  "scope": "release",
+  "base": "changed",
+  "transfer": "encrypted_delta"
+ },
+ {
+  "path": "apps/android/widemeet/src/main/java/cm/naxa/widemeet/WideMeetQuote.kt",
+  "git_blob": "d8cd0f023c9dcb9067bb7781f9ba4b5e5a3ba5a7",
+  "size": 10701,
+  "scope": "release",
+  "base": "same",
+  "transfer": "encrypted_delta"
+ },
+ {
+  "path": "apps/android/widemeet/src/main/java/cm/naxa/widemeet/WideMeetSessionTime.kt",
+  "git_blob": "33427b416c5cea69dbc55f7306d942900ecb9890",
+  "size": 592,
+  "scope": "release",
+  "base": "same",
+  "transfer": "encrypted_delta"
+ },
+ {
+  "path": "apps/android/widemeet/src/main/java/cm/naxa/widemeet/WideMeetTabs.kt",
+  "git_blob": "4a1cb60efd06e2eb1acacefc781a208a6a72d0d4",
+  "size": 6077,
+  "scope": "release",
+  "base": "same",
+  "transfer": "encrypted_delta"
+ },
+ {
+  "path": "apps/android/widemeet/src/main/java/cm/naxa/widemeet/WorkspaceCenters.kt",
+  "git_blob": "b79f53ab3a3e84a6d647d31f260fc10490c0e58f",
+  "size": 25097,
+  "scope": "release",
+  "base": "same",
+  "transfer": "encrypted_delta"
+ },
+ {
+  "path": "apps/android/widemeet/src/main/java/cm/naxa/widemeet/auth/AuthGateway.kt",
+  "git_blob": "65cdcb32ec0698e2300db8a9a70ad6247e2cd857",
+  "size": 13114,
+  "scope": "release",
+  "base": "same",
+  "transfer": "encrypted_delta"
+ },
+ {
+  "path": "apps/android/widemeet/src/main/java/cm/naxa/widemeet/auth/BiometricUnlock.kt",
+  "git_blob": "530d5be84cfa07683201d88ef1a5e431a40fc485",
+  "size": 4396,
+  "scope": "release",
+  "base": "same",
+  "transfer": "base"
+ },
+ {
+  "path": "apps/android/widemeet/src/main/java/cm/naxa/widemeet/auth/ChangePassword.kt",
+  "git_blob": "6e5874032c9d92faf88874924eafd66a2530f1c8",
+  "size": 2585,
+  "scope": "release",
+  "base": "same",
+  "transfer": "encrypted_delta"
+ },
+ {
+  "path": "apps/android/widemeet/src/main/java/cm/naxa/widemeet/auth/CommercialLegal.kt",
+  "git_blob": "242b5b812ffd152cbd0a1fd157307b06076b3481",
+  "size": 7468,
+  "scope": "release",
+  "base": "same",
+  "transfer": "encrypted_delta"
+ },
+ {
+  "path": "apps/android/widemeet/src/main/java/cm/naxa/widemeet/auth/LiquidAccess.kt",
+  "git_blob": "5d972b3461d8a8a51a4804b0c0be54f87d3f7410",
+  "size": 15036,
+  "scope": "release",
+  "base": "changed",
+  "transfer": "encrypted_delta"
+ },
+ {
+  "path": "apps/android/widemeet/src/main/java/cm/naxa/widemeet/auth/LocalUnlock.kt",
+  "git_blob": "fac4b313b5c3816186f305a73b5f19b84c1c24bf",
+  "size": 2751,
+  "scope": "release",
+  "base": "same",
+  "transfer": "base"
+ },
+ {
+  "path": "apps/android/widemeet/src/main/java/cm/naxa/widemeet/auth/RecoveryKey.kt",
+  "git_blob": "2de29134a64acb924ed20bfdc2fa76db4cbaa3a8",
+  "size": 7626,
+  "scope": "release",
+  "base": "same",
+  "transfer": "encrypted_delta"
+ },
+ {
+  "path": "apps/android/widemeet/src/main/java/cm/naxa/widemeet/auth/RoomGateway.kt",
+  "git_blob": "a63d62aa305fe1f16aa9ed7561d41c7e0a710dfe",
+  "size": 5060,
+  "scope": "release",
+  "base": "same",
+  "transfer": "encrypted_delta"
+ },
+ {
+  "path": "apps/android/widemeet/src/main/java/cm/naxa/widemeet/auth/SessionPolicy.kt",
+  "git_blob": "42be56006abc3f96644cda624c3381314f54e8c7",
+  "size": 2746,
+  "scope": "release",
+  "base": "same",
+  "transfer": "encrypted_delta"
+ },
+ {
+  "path": "apps/android/widemeet/src/main/java/cm/naxa/widemeet/auth/SessionVault.kt",
+  "git_blob": "80969d168de4b37e7179c84c1802f5d0a6bd2586",
+  "size": 3466,
+  "scope": "release",
+  "base": "same",
+  "transfer": "base"
+ },
+ {
+  "path": "apps/android/widemeet/src/main/java/cm/naxa/widemeet/auth/SignIn.kt",
+  "git_blob": "6cb0de8bb8270e11127cdef62caad3d34319e5d3",
+  "size": 20078,
+  "scope": "release",
+  "base": "same",
+  "transfer": "encrypted_delta"
+ },
+ {
+  "path": "apps/android/widemeet/src/main/java/cm/naxa/widemeet/auth/UnlockRemembered.kt",
+  "git_blob": "8070260cfd19d3b4876e7d809ed259331680b0ca",
+  "size": 4076,
+  "scope": "release",
+  "base": "same",
+  "transfer": "encrypted_delta"
+ },
+ {
+  "path": "apps/android/widemeet/src/main/java/cm/naxa/widemeet/auth/VaultSession.kt",
+  "git_blob": "d5a7dfec03f52824d042523589dd00b07745eb3a",
+  "size": 123,
+  "scope": "release",
+  "base": "same",
+  "transfer": "base"
+ },
+ {
+  "path": "apps/android/widemeet/src/main/res/drawable-nodpi/widemeet_logo.png",
+  "git_blob": "c6c21b9819efd8cdfc58244dff8d67d221cc2983",
+  "size": 2301,
+  "scope": "release",
+  "base": "same",
+  "transfer": "base"
+ },
+ {
+  "path": "apps/android/widemeet/src/main/res/drawable-nodpi/wm_start_family.webp",
+  "git_blob": "a54e2b7c8cd85098c8a33ac305d950849d1b249a",
+  "size": 400314,
+  "scope": "release",
+  "base": "added",
+  "transfer": "encrypted_delta"
+ },
+ {
+  "path": "apps/android/widemeet/src/main/res/drawable-nodpi/wm_start_jour.webp",
+  "git_blob": "42ef7bc07231a4d9041b5ad9f511687993f6f239",
+  "size": 12320,
+  "scope": "release",
+  "base": "added",
+  "transfer": "encrypted_delta"
+ },
+ {
+  "path": "apps/android/widemeet/src/main/res/drawable-nodpi/wm_start_nuit.webp",
+  "git_blob": "a841a0b7fc6501a376bbdf2f5992764a70f55966",
+  "size": 13244,
+  "scope": "release",
+  "base": "added",
+  "transfer": "encrypted_delta"
+ },
+ {
+  "path": "apps/android/widemeet/src/main/res/drawable/widemeet_icon.xml",
+  "git_blob": "daadeafd53dc162d66582890c6aab636f255930a",
+  "size": 716,
+  "scope": "release",
+  "base": "same",
+  "transfer": "base"
+ },
+ {
+  "path": "apps/android/widemeet/src/test/java/cm/naxa/widemeet/DirectCallTest.kt",
+  "git_blob": "5abba0b9f41cc39643ea333cb0db0af30f61b3f8",
+  "size": 3203,
+  "scope": "unit",
+  "base": "same",
+  "transfer": "encrypted_delta"
+ },
+ {
+  "path": "apps/android/widemeet/src/test/java/cm/naxa/widemeet/FoundationTest.kt",
+  "git_blob": "4b58b47d590e9a290d2891570387365ff69130af",
+  "size": 2030,
+  "scope": "unit",
+  "base": "same",
+  "transfer": "base"
+ },
+ {
+  "path": "apps/android/widemeet/src/test/java/cm/naxa/widemeet/InternalMailTest.kt",
+  "git_blob": "175ce8118e348700f27ed2aed02cdc7ff5285c1b",
+  "size": 5962,
+  "scope": "unit",
+  "base": "same",
+  "transfer": "encrypted_delta"
+ },
+ {
+  "path": "apps/android/widemeet/src/test/java/cm/naxa/widemeet/LiveSpeechPolicyTest.kt",
+  "git_blob": "02c4fa2c3012b148c1012cb2b5e067079cf1f6c2",
+  "size": 776,
+  "scope": "unit",
+  "base": "same",
+  "transfer": "base"
+ },
+ {
+  "path": "apps/android/widemeet/src/test/java/cm/naxa/widemeet/MediaReadmissionTest.kt",
+  "git_blob": "895b3f314d78047af7485b2e2be2322e3892eae2",
+  "size": 3880,
+  "scope": "unit",
+  "base": "same",
+  "transfer": "encrypted_delta"
+ },
+ {
+  "path": "apps/android/widemeet/src/test/java/cm/naxa/widemeet/RoomReloadReferenceTest.kt",
+  "git_blob": "82cd6c3db8d6b69093f0a7bb13f278617799169d",
+  "size": 499,
+  "scope": "unit",
+  "base": "same",
+  "transfer": "base"
+ },
+ {
+  "path": "apps/android/widemeet/src/test/java/cm/naxa/widemeet/SharedDocumentsTest.kt",
+  "git_blob": "e8f656711e62aadc231690e46eb0076dc86cb8c1",
+  "size": 4649,
+  "scope": "unit",
+  "base": "same",
+  "transfer": "encrypted_delta"
+ },
+ {
+  "path": "apps/android/widemeet/src/test/java/cm/naxa/widemeet/WideMeetNavigatorTest.kt",
+  "git_blob": "d2d5c27bde02488c3774a8087a6772c356d7396f",
+  "size": 1050,
+  "scope": "unit",
+  "base": "same",
+  "transfer": "encrypted_delta"
+ },
+ {
+  "path": "apps/android/widemeet/standalone/gradle.properties",
+  "git_blob": "2c9f54543ee41a7ff06c733fa5805d6f429f72a8",
+  "size": 85,
+  "scope": "release",
+  "base": "same",
+  "transfer": "encrypted_delta"
+ },
+ {
+  "path": "apps/android/widemeet/standalone/settings.gradle.kts",
+  "git_blob": "ed64feecd8082c831d4c2292e0afe4934b67af52",
+  "size": 856,
+  "scope": "release",
+  "base": "same",
+  "transfer": "encrypted_delta"
+ },
+ {
+  "path": "packages/core-android/build.gradle.kts",
+  "git_blob": "766ad50b1da1b4284dfa98a4780aa8e0a3ad7652",
+  "size": 593,
+  "scope": "release",
+  "base": "same",
+  "transfer": "base"
+ },
+ {
+  "path": "packages/core-android/src/main/AndroidManifest.xml",
+  "git_blob": "abe5f8c5e09df637512db5a9c5c2c94599a701e0",
+  "size": 151,
+  "scope": "release",
+  "base": "same",
+  "transfer": "base"
+ },
+ {
+  "path": "packages/core-android/src/main/java/cm/naxa/core/notifications/BriefingScheduler.kt",
+  "git_blob": "b2aabc5ff12e49abb4e0b8a0477d1424c255a5c9",
+  "size": 1135,
+  "scope": "release",
+  "base": "same",
+  "transfer": "base"
+ },
+ {
+  "path": "packages/core-android/src/main/java/cm/naxa/core/notifications/BriefingWorker.kt",
+  "git_blob": "6ba190ad9a3ecb28395fc1ac50720e36deacf91e",
+  "size": 806,
+  "scope": "release",
+  "base": "same",
+  "transfer": "base"
+ },
+ {
+  "path": "packages/core-android/src/main/java/cm/naxa/core/notifications/NotificationChannels.kt",
+  "git_blob": "db3bf1d6592d3b91b28014a85a4319d844519f1f",
+  "size": 1864,
+  "scope": "release",
+  "base": "same",
+  "transfer": "base"
+ },
+ {
+  "path": "packages/core-android/src/main/java/cm/naxa/core/security/BiometricGate.kt",
+  "git_blob": "8c04e42911b9f026b84afe5511aa37daf6c187a1",
+  "size": 1444,
+  "scope": "release",
+  "base": "same",
+  "transfer": "base"
+ },
+ {
+  "path": "packages/core-android/src/main/java/cm/naxa/core/security/LocalAppLock.kt",
+  "git_blob": "3c9c61874a84f46fb4c67ee6cc47aad01e05b5bf",
+  "size": 3194,
+  "scope": "release",
+  "base": "same",
+  "transfer": "base"
+ }
+]
