@@ -1,0 +1,7 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>
+    <application android:label="WideMeet" android:allowBackup="false" android:usesCleartextTraffic="false" android:theme="@android:style/Theme.Material.Light.NoActionBar">
+        <activity android:name="cm.naxa.widemeet.Probe" android:exported="true" />
+        <activity android:name="cm.naxa.widemeet.MainActivity" android:exported="false" />
+    </application>
+</manifest>
