@@ -1,0 +1,42 @@
+{
+  "authorityRevision": "6e0ae44de811400b267e1a8a9ff68a9b1aeb0126",
+  "client": "08f718f4d85093141798f268440ba2ef03475b91",
+  "tree": "dc6759aca8499be87c2fdd2dbb26441904c750ed",
+  "files": {
+    "authority.py": [
+      "dead78cd03f85c08f2cb2fe4c0a15e052636f30b",
+      "280feff49e50fead0a869ac271738d187b81bb49aaa2cfa0037e8f4718d03c62"
+    ],
+    "bench.py": [
+      "a6ef821b50a178e2d83569240f521802faa9047f",
+      "2320dea898ff78b3c15e357e157bfcdc5869e4885b1700dc27bba2cc902b77e3"
+    ],
+    "Cross.kt": [
+      "de6dbecb97f53c8d1cfe0044c9cce14cddfdbd5e",
+      "71e22556e9d9cfba374493588e0d8495e1d17213f54fdf03c885aab550e187ed"
+    ],
+    "Prefs.kt": [
+      "0389f0c2a17987a4aa71d21954d44fdde534f9cd",
+      "b71daf7beba5fb5d28c28130147be673feccdb55baef58b5e84c35c567b39cd6"
+    ],
+    "Clock.kt": [
+      "809fda4d1af363df69f2b544ff1fae376eef639e",
+      "ac7c1b909827b8a0f9bde00a1c688844fd06bca2a41b05941bf7f9f52defab95"
+    ],
+    "JoinService.kt": [
+      "42118aaf322305d0b49014949e71e1c806c8bf88",
+      "518c19b204a7f2418dff3da7761a2ba49890651ef232f5f783bb1eee0b7b2777"
+    ],
+    "Pilot.kt": [
+      "4a10328cbf5defa171d6df36212500fd3ababeb9",
+      "6fe0e6256c7fa13ddc3f034b9c42c0cd1ae7619f5e6926a452918127f174dfde"
+    ]
+  },
+  "run": 52488013372,
+  "retirement": [
+    "2438dc9ec9fd2c821fcdf28d27422acebf1957f3",
+    "fb1ba4e7d2cfbe42bd5faced2fdd57c5294cf49c"
+  ],
+  "activation": false,
+  "signature": false
+}

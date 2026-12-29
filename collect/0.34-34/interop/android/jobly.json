@@ -1,0 +1,88 @@
+{
+  "run": 52488013372,
+  "url": "https://github.com/kenzimayaka-glitch/NAXA/actions/runs/52488013372/job/162378801222",
+  "job": 162378801222,
+  "status": "success",
+  "sha": "20d8750e698d24a7e4df0210de4f9ba18635c177",
+  "steps": [
+    [
+      "Set up job",
+      "success"
+    ],
+    [
+      "Run actions/checkout@v4",
+      "success"
+    ],
+    [
+      "Session",
+      "success"
+    ],
+    [
+      "Run actions/upload-artifact@v4",
+      "success"
+    ],
+    [
+      "Verify Collect",
+      "success"
+    ],
+    [
+      "Run actions/setup-java@v4",
+      "success"
+    ],
+    [
+      "Run gradle/actions/setup-gradle@v4",
+      "success"
+    ],
+    [
+      "Compile Android",
+      "success"
+    ],
+    [
+      "KVM",
+      "success"
+    ],
+    [
+      "Adhesion and notices API 35",
+      "success"
+    ],
+    [
+      "Remove local lab",
+      "success"
+    ],
+    [
+      "Post Run gradle/actions/setup-gradle@v4",
+      "success"
+    ],
+    [
+      "Post Run actions/setup-java@v4",
+      "success"
+    ],
+    [
+      "Post Run actions/checkout@v4",
+      "success"
+    ],
+    [
+      "Complete job",
+      "success"
+    ]
+  ],
+  "marks": [
+    "Verified 08f718f4d85093141798f268440ba2ef03475b91 dc6759aca8499be87c2fdd2dbb26441904c750ed",
+    "BridgeStage local_mtls",
+    "BridgeStage approved",
+    "BridgeStage withdrawn",
+    "LaunchSample BridgeTest private_no_cert",
+    "LaunchSample BridgeTest authority_pending_android",
+    "LaunchSample BridgeTest authority_login_only",
+    "LaunchSample BridgeTest status_after_restart",
+    "LaunchSample BridgeTest authority_withdrawn_android",
+    "LaunchSample BridgeTest independent_notice_key",
+    "LaunchSample BridgeTest resume_206_exact_digest",
+    "LaunchSample BridgeTest notice_and_direct_withdrawn",
+    "BridgeTest passed",
+    "BridgeStage four_join_three_notices_two_chunks",
+    "BridgeStage purged",
+    "BridgeStage disposed",
+    "Collect ephemeral lab removed"
+  ]
+}
