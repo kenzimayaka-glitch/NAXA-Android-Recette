@@ -1,0 +1,70 @@
+{
+  "applicationId": "cm.naxa.finance",
+  "emulatorOnly": true,
+  "signedAgain": false,
+  "previous": {
+    "versionName": "0.21",
+    "versionCode": 21,
+    "sha256": "a696db2744c578660bf6d13264557f787863c642c13fb53cb30ab51aba182237",
+    "bytes": 9121128,
+    "library": "libfile_c632a8262a888191aa7e7b8bdc621e42"
+  },
+  "current": {
+    "versionName": "0.31",
+    "versionCode": 31,
+    "sha256": "2d46a61a139cf00f8c17c27522bf981ecfd35e3a4e45123aab053deebca053fb",
+    "bytes": 54908135,
+    "library": "libfile_00d9c0edf5b88191b9fb45381da91f2d",
+    "filename": "NAXA-Finance-0.31-31-Audrey.apk",
+    "source": "9a1d873d141edd7d7593acf1b7f285f76831d5e9"
+  },
+  "signerSha256": "bf466e564929e349de80e889dc774a18ca724d6b2da1866d16f2acf8d6ed0559",
+  "v2": true,
+  "v3": true,
+  "zipalign4": true,
+  "ci": [
+    {
+      "api": 35,
+      "run": 52437517727,
+      "job": 162212149082,
+      "step": "success",
+      "workflow": "failure",
+      "reason": "Échec initial de préparation API 26. Diffusion système refusée avant installation."
+    },
+    {
+      "api": 26,
+      "run": 52438558123,
+      "workflow": "failure",
+      "reason": "Sortie 137 pendant la préparation, avant installation."
+    },
+    {
+      "api": 26,
+      "run": 52439492200,
+      "job": 162218722739,
+      "step": "success",
+      "workflow": "success"
+    }
+  ],
+  "rechecked": [
+    "single historical signer",
+    "installed APK matches source bytes",
+    "uid",
+    "firstInstallTime",
+    "ceDataInode",
+    "synthetic external file",
+    "two cold restarts"
+  ],
+  "notChecked": [
+    "in-app download and consent",
+    "interruption",
+    "production accounts",
+    "migration of business records",
+    "physical device"
+  ],
+  "cleanup": {
+    "ref": "ci/naxa-finance-upgrade-031",
+    "from": "35ea5ff59654e0553cbf24a691edb6f733ec19db",
+    "to": "5f390fac2d50435bce2b32b78fd322f5c646fbb2",
+    "changedFiles": 0
+  }
+}
