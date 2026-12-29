@@ -1,0 +1,160 @@
+5d81d47c49fd3a5a6332d8aa9b2ed45d61532092551586028b68ec171bf4608c  native.diff
+87c6444c75a9e6b59c4ef13270b01d42fe2874f66002842bdcc9e20c46085136  ReviewApplications.kt
+6189afb6dd7879a708c29a11de872a8087087b9a8ec6834a6765bf5b4e5c4841  OfferLabTest.kt
+5969e484ca76fae9d39de5da244959516a684e497a106193e9dcf6baf86b4bfa  TalentOfferContent.kt
+471b5876359f5b9ffd8bd9dc4cc851d9954434d929f59cd7282fff56f8c7e138  TalentOfferReadingTest.kt
+b8aa60063b5705d2a1c8d45a7950ada9b704882e0fbd136c51850351e853cfb0  apply-lab.mjs
+6feaea4829ef0954c2e7de3144ed315da3a4f1b6b6744a17c34b65ef07c25dcd  offer-funnel.mjs
+d50868ae7c6b640409c516869d863de5f43d9758f6342117530a19df6be6987d  offer-funnel.test.mjs
+fcfc47738f2bdadd52ff4caaece3c69bc613d8cfb4baeefbc8a1ff224bc0b955  C01StudioTest.kt
+1f84c0328228480dbe3446d106e8636baec6c1acdcfb9064555ab61d2ff2f62f  JiaStage.kt
+6f05f94fe4d6aaf5a74325306291a644da74c0c262ce1649b9fe22acf0e36002  JiaPresence.kt
+SOURCE 44d7dbd0e653f238989f8e64f0d182be97a67eeb
+1beafad8c9861cbe8a6bc72c8b31c39563fbe6b629ce213fdfe501e7cabdc18d  /home/runner/work/_temp/isolated/server.patch
+/home/runner/work/_temp/isolated/db.out:{"lab":"node-sqlite","sha256":"dabed15fb406c6c6c69949d4ca117532fbd94dea8c7349ae42b65a24e257c064","passed":18,"checks":["consent-version-owner","single-receipt","private-cv","scoped-inbox","preflight-limits","downgrade","batch-two-of-three","close-after-prepare","replay","extra-docs-and-closed","external-no-submit","role-loss","missing-cv","transport-loss-after-commit","four-parallel-requests","rollback-and-retry","receipt-reconciliation","viewed-roundtrip"],"batch":{"selected":3,"created":2,"closed":1,"duplicates":0},"applications":6,"receipts":6,"talent":6,"recruiter":6,"db":"ok","postgres":false,"external":false}
+/home/runner/work/_temp/isolated/cm.out:CM_SYNTHETIC_ONLY {"before":{"lab":true,"total":38,"through":{"acquisition":35,"parse":20,"dedup":18,"publication":10,"lecture":8,"visible":8},"reasons":{"SOURCE_ONLY":7,"DIRECT":1,"NO_GRANT":1,"UNVERIFIED_SOURCE":1,"NOT_ACQUIRED":1,"GENERIC":1,"NOT_EMPLOYMENT":1,"OPEN_NOT_CONFIRMED":1,"REAL_PUBLICATION_REQUIRED":2,"BAD_DEADLINE":1,"SHORT":4,"NO_DEADLINE":3,"MARKET_UNPROVEN":1,"MISSING_LOCATION":1,"MARKET_CONFLICT":1,"LOCATION_REVIEW":1,"DUPLICATE":2,"PUBLICATION_DATE_IN_FUTURE":1,"SOURCE_PUBLICATION_OVER_2_MONTHS":1,"DEADLINE_PASSED":1,"INACTIVE_REVIEW":1,"PUBLICATION_CHANGED":1,"DEADLINE_EXTENSION_REVIEW":1,"FILTER":1,"ACCESS":1},"new30":7,"local30":6,"remote30":1,"matched50":1},"after":{"lab":true,"total":38,"through":{"acquisition":35,"parse":23,"dedup":21,"publication":13,"lecture":11,"visible":11},"reasons":{"SOURCE_ONLY":10,"DIRECT":1,"NO_GRANT":1,"UNVERIFIED_SOURCE":1,"NOT_ACQUIRED":1,"GENERIC":1,"NOT_EMPLOYMENT":1,"OPEN_NOT_CONFIRMED":1,"REAL_PUBLICATION_REQUIRED":2,"BAD_DEADLINE":1,"SHORT":2,"NO_DEADLINE":2,"MARKET_UNPROVEN":1,"MISSING_LOCATION":1,"MARKET_CONFLICT":1,"LOCATION_REVIEW":1,"DUPLICATE":2,"PUBLICATION_DATE_IN_FUTURE":1,"SOURCE_PUBLICATION_OVER_2_MONTHS":1,"DEADLINE_PASSED":1,"INACTIVE_REVIEW":1,"PUBLICATION_CHANGED":1,"DEADLINE_EXTENSION_REVIEW":1,"FILTER":1,"ACCESS":1},"new30":10,"local30":9,"remote30":1,"matched50":1}}
+/home/runner/work/_temp/isolated/cm.out:ℹ tests 7
+/home/runner/work/_temp/isolated/cm.out:ℹ pass 7
+/home/runner/work/_temp/isolated/cm.out:ℹ fail 0
+STUDY 4587888 f9b669ecb1442fbccdc9f6f9c02a5d522b0dd17f928ce5a1bf10b5425d1c8958 36395 63972 40 13
+467a2a57c1844992d9b7a4fea9e473a842cd9f05490632def643e99cbbb602c2  /home/runner/work/_temp/current-test.apk
+fe0e609df22ef42238249699572b751b2a36fb137f8ca33683affebde38decc5  /home/runner/work/_temp/current.apk
+OK (9 tests)
+OK (1 test)
+12-29 07:06:58.156  2350  2365 I OfferLab: STEP talent-offer-content
+12-29 07:06:58.745  2350  2365 I OfferLab: CAPTURE before 2026-12-29T07:06:58.619Z
+12-29 07:06:58.870  2350  2365 I OfferLab: STEP offer-headline
+12-29 07:06:59.425  2350  2365 I OfferLab: CAPTURE after 2026-12-29T07:06:59.319Z
+12-29 07:06:59.620  2350  2365 I OfferLab: STEP offer-more-description
+12-29 07:07:00.221  2350  2365 I OfferLab: STEP offer-headline
+12-29 07:07:00.771  2350  2365 I OfferLab: CAPTURE short 2026-12-29T07:07:00.669Z
+12-29 07:07:00.886  2350  2365 I OfferLab: STEP offer-headline
+12-29 07:07:01.450  2350  2365 I OfferLab: CAPTURE rtl 2026-12-29T07:07:01.336Z
+12-29 07:07:01.653  2350  2365 I OfferLab: STEP offer-headline
+12-29 07:07:01.803  2350  2365 I OfferLab: STEP offer-external-apply
+12-29 07:07:02.848  2350  2365 I OfferLab: VERIFIED twoSides=0
+12-29 07:07:03.161  2350  2365 I OfferLab: STEP desk-apply
+12-29 07:07:03.727  2350  2365 I OfferLab: CAPTURE solo 2026-12-29T07:07:03.619Z
+12-29 07:07:03.728  2350  2365 I OfferLab: STEP desk-apply
+12-29 07:07:05.386  2350  2365 I OfferLab: STEP confirm-apply
+12-29 07:07:05.404  2350  2365 I OfferLab: STEP confirm-apply
+12-29 07:07:05.639  2350  2365 I OfferLab: STEP application-receipt
+12-29 07:07:05.664  2350  2365 I OfferLab: VERIFIED twoSides=1
+12-29 07:07:05.664  2350  2365 I OfferLab: STEP offer-back
+12-29 07:07:05.819  2350  2365 I OfferLab: STEP list
+12-29 07:07:06.020  2350  2365 I OfferLab: STEP application-receipt
+12-29 07:07:06.203  2350  2365 I OfferLab: STEP desk-apply
+12-29 07:07:06.285  2350  2365 I OfferLab: STEP offer-back
+12-29 07:07:06.659  2350  2365 I OfferLab: STEP list
+12-29 07:07:06.819  2350  2365 I OfferLab: STEP desk-apply
+12-29 07:07:06.899  2350  2365 I OfferLab: STEP offer-back
+12-29 07:07:07.336  2350  2365 I OfferLab: STEP list
+12-29 07:07:07.514  2350  2365 I OfferLab: STEP desk-apply
+12-29 07:07:07.598  2350  2365 I OfferLab: STEP offer-back
+12-29 07:07:07.939  2350  2365 I OfferLab: STEP list
+12-29 07:07:08.003  2350  2365 I OfferLab: STEP job-choices
+12-29 07:07:09.110  2350  2365 I OfferLab: STEP review-selection
+12-29 07:07:09.174  2350  2365 I OfferLab: STEP confirm-apply
+12-29 07:07:09.788  2350  2365 I OfferLab: STEP confirm-apply
+12-29 07:07:10.119  2350  2365 I OfferLab: STEP review-finished
+12-29 07:07:10.137  2350  2365 I OfferLab: STEP result-first-RECEIVED
+12-29 07:07:10.154  2350  2365 I OfferLab: STEP result-second-RECEIVED
+12-29 07:07:10.169  2350  2365 I OfferLab: STEP result-third-CLOSED
+12-29 07:07:10.203  2350  2365 I OfferLab: VERIFIED twoSides=3
+12-29 07:07:10.402  2350  2365 I OfferLab: STEP result-third-CLOSED
+12-29 07:07:10.422  2350  2365 I OfferLab: STEP result-first-RECEIVED
+12-29 07:07:10.441  2350  2365 I OfferLab: STEP result-second-RECEIVED
+12-29 07:07:10.476  2350  2365 I OfferLab: VERIFIED twoSides=3
+12-29 07:07:10.554  2350  2365 I OfferLab: STEP result-classic-CLASSIC
+12-29 07:07:10.569  2350  2365 I OfferLab: STEP result-external-EXTERNAL
+12-29 07:07:10.676  2350  2365 I OfferLab: STEP confirm-apply
+12-29 07:07:10.842  2350  2365 I OfferLab: STEP review-finished
+12-29 07:07:10.859  2350  2365 I OfferLab: STEP confirm-apply
+12-29 07:07:10.902  2350  2365 I OfferLab: VERIFIED twoSides=4
+12-29 07:07:10.902  2350  2365 I OfferLab: STEP confirm-apply
+12-29 07:07:11.019  2350  2365 I OfferLab: STEP result-retry-RECEIVED
+12-29 07:07:11.051  2350  2365 I OfferLab: VERIFIED twoSides=4
+12-29 07:07:11.137  2350  2365 I OfferLab: STEP confirm-apply
+12-29 07:07:11.262  2350  2365 I OfferLab: STEP result-rights-DENIED
+12-29 07:07:11.286  2350  2365 I OfferLab: VERIFIED twoSides=4
+12-29 07:07:11.286  2350  2365 I OfferLab: VERIFIED success=4 closed=1 denied=1 externalSent=0 replaySent=0
+OK (1 test)
+12-29 07:08:34.935  3149  3149 I JiaQa   : JIA_PRESENT elapsed=3847 consumed=11 submitted=22
+12-29 07:08:34.997  3149  3167 I JiaQa   : JU_M1 interrupt=231 silent=3001 independentTarget=true iris=false
+12-29 07:08:37.107  3149  3149 I JiaQa   : JU_M1 pose=0 strength=0.0 jaw=0.0 blink=0.0 surface=19
+12-29 07:08:38.935  3149  3149 I JiaQa   : JU_M1 pose=430 strength=0.5 jaw=0.77 blink=0.0 surface=24
+12-29 07:08:41.370  3149  3149 I JiaQa   : JU_M1 pose=995 strength=1.0 jaw=0.36 blink=0.0 surface=31
+12-29 07:08:43.905  3149  3149 I JiaQa   : JU_M1 pose=1550 strength=0.82162356 jaw=0.0 blink=1.0 surface=38
+12-29 07:08:46.865  3149  3149 I JiaQa   : JU_M1 pose=1880 strength=0.27910393 jaw=0.0 blink=0.0 surface=45
+12-29 07:08:48.595  3149  3149 I JiaQa   : JU_M1 pose=2400 strength=0.0 jaw=0.0 blink=0.0 surface=50
+12-29 07:08:48.764  3149  3167 I JiaQa   : JU_M1 changed=4942 return=265 commandToSubmitMs=21 nextObservedBufferMs=313
+12-29 07:08:48.972  3149  3167 I JiaQa   : JU_M1 alpha idx=0 clear=36544 edge=1173 solid=27819 corners=0
+12-29 07:08:48.994  3149  3167 I JiaQa   : JU_M1 alpha idx=1 clear=36933 edge=1170 solid=27433 corners=0
+12-29 07:08:49.020  3149  3167 I JiaQa   : JU_M1 alpha idx=2 clear=36377 edge=1379 solid=27780 corners=0
+12-29 07:08:49.143  3149  3167 I JiaQa   : JU_M1 alpha idx=3 clear=36741 edge=1269 solid=27526 corners=0
+12-29 07:08:49.203  3149  3167 I JiaQa   : JU_M1 alpha idx=4 clear=36739 edge=1188 solid=27609 corners=0
+12-29 07:08:49.246  3149  3167 I JiaQa   : JU_M1 alpha idx=5 clear=36430 edge=1435 solid=27671 corners=0
+12-29 07:08:50.094  3149  3167 I JiaQa   : JU_WINDOW api=26 C01 2026-12-29T07:08:49.316Z x=449 y=282 w=583 h=583 bg=-16245965 adj=-16245965 far=-16245965
+12-29 07:08:52.555  3149  3167 I JiaQa   : JU_WINDOW api=26 light 2026-12-29T07:08:52.059Z x=449 y=282 w=583 h=583 bg=-657414 adj=-657414 far=-657414
+12-29 07:08:55.530  3149  3149 I JiaQa   : JU_M1 PSS before=35922 loaded=110731 after=107048 pauseFrames=0
+OK (9 tests)
+OK (1 test)
+12-29 07:08:58.886  3279  3297 I OfferLab: STEP talent-offer-content
+12-29 07:08:59.459  3279  3297 I OfferLab: CAPTURE before 2026-12-29T07:08:59.336Z
+12-29 07:08:59.591  3279  3297 I OfferLab: STEP offer-headline
+12-29 07:09:00.191  3279  3297 I OfferLab: CAPTURE after 2026-12-29T07:09:00.038Z
+12-29 07:09:00.420  3279  3297 I OfferLab: STEP offer-more-description
+12-29 07:09:00.720  3279  3297 I OfferLab: STEP offer-headline
+12-29 07:09:01.283  3279  3297 I OfferLab: CAPTURE short 2026-12-29T07:09:01.171Z
+12-29 07:09:01.353  3279  3297 I OfferLab: STEP offer-headline
+12-29 07:09:01.934  3279  3297 I OfferLab: CAPTURE rtl 2026-12-29T07:09:01.803Z
+12-29 07:09:02.120  3279  3297 I OfferLab: STEP offer-headline
+12-29 07:09:02.272  3279  3297 I OfferLab: STEP offer-external-apply
+12-29 07:09:03.187  3279  3297 I OfferLab: VERIFIED twoSides=0
+12-29 07:09:03.472  3279  3297 I OfferLab: STEP desk-apply
+12-29 07:09:04.051  3279  3297 I OfferLab: CAPTURE solo 2026-12-29T07:09:03.936Z
+12-29 07:09:04.051  3279  3297 I OfferLab: STEP desk-apply
+12-29 07:09:05.330  3279  3297 I OfferLab: STEP confirm-apply
+12-29 07:09:05.336  3279  3297 I OfferLab: STEP confirm-apply
+12-29 07:09:05.537  3279  3297 I OfferLab: STEP application-receipt
+12-29 07:09:05.567  3279  3297 I OfferLab: VERIFIED twoSides=1
+12-29 07:09:05.567  3279  3297 I OfferLab: STEP offer-back
+12-29 07:09:05.670  3279  3297 I OfferLab: STEP list
+12-29 07:09:05.917  3279  3297 I OfferLab: STEP application-receipt
+12-29 07:09:06.119  3279  3297 I OfferLab: STEP desk-apply
+12-29 07:09:06.213  3279  3297 I OfferLab: STEP offer-back
+12-29 07:09:06.470  3279  3297 I OfferLab: STEP list
+12-29 07:09:06.637  3279  3297 I OfferLab: STEP desk-apply
+12-29 07:09:06.720  3279  3297 I OfferLab: STEP offer-back
+12-29 07:09:06.967  3279  3297 I OfferLab: STEP list
+12-29 07:09:07.086  3279  3297 I OfferLab: STEP desk-apply
+12-29 07:09:07.182  3279  3297 I OfferLab: STEP offer-back
+12-29 07:09:07.395  3279  3297 I OfferLab: STEP list
+12-29 07:09:07.487  3279  3297 I OfferLab: STEP job-choices
+12-29 07:09:08.704  3279  3297 I OfferLab: STEP review-selection
+12-29 07:09:08.740  3279  3297 I OfferLab: STEP confirm-apply
+12-29 07:09:09.460  3279  3297 I OfferLab: STEP confirm-apply
+12-29 07:09:09.738  3279  3297 I OfferLab: STEP review-finished
+12-29 07:09:09.778  3279  3297 I OfferLab: STEP result-first-RECEIVED
+12-29 07:09:09.788  3279  3297 I OfferLab: STEP result-second-RECEIVED
+12-29 07:09:09.822  3279  3297 I OfferLab: STEP result-third-CLOSED
+12-29 07:09:09.843  3279  3297 I OfferLab: VERIFIED twoSides=3
+12-29 07:09:10.002  3279  3297 I OfferLab: STEP result-third-CLOSED
+12-29 07:09:10.035  3279  3297 I OfferLab: STEP result-first-RECEIVED
+12-29 07:09:10.036  3279  3297 I OfferLab: STEP result-second-RECEIVED
+12-29 07:09:10.084  3279  3297 I OfferLab: VERIFIED twoSides=3
+12-29 07:09:10.163  3279  3297 I OfferLab: STEP result-classic-CLASSIC
+12-29 07:09:10.177  3279  3297 I OfferLab: STEP result-external-EXTERNAL
+12-29 07:09:10.322  3279  3297 I OfferLab: STEP confirm-apply
+12-29 07:09:10.485  3279  3297 I OfferLab: STEP review-finished
+12-29 07:09:10.503  3279  3297 I OfferLab: STEP confirm-apply
+12-29 07:09:10.534  3279  3297 I OfferLab: VERIFIED twoSides=4
+12-29 07:09:10.534  3279  3297 I OfferLab: STEP confirm-apply
+12-29 07:09:10.636  3279  3297 I OfferLab: STEP result-retry-RECEIVED
+12-29 07:09:10.668  3279  3297 I OfferLab: VERIFIED twoSides=4
+12-29 07:09:10.769  3279  3297 I OfferLab: STEP confirm-apply
+12-29 07:09:10.870  3279  3297 I OfferLab: STEP result-rights-DENIED
+12-29 07:09:10.895  3279  3297 I OfferLab: VERIFIED twoSides=4
+12-29 07:09:10.895  3279  3297 I OfferLab: VERIFIED success=4 closed=1 denied=1 externalSent=0 replaySent=0
+JU_TRANSFER before-26 ANDROID 138248 23c5f2b2c238a0ba7101f39525c7483b9d12cc1f0231b164acd339c8935f76e1 61f17dd150ed58ea4f52a7c0bad3f6f6154074b99c864bcb6467989a2d665378
+JU_TRANSFER after-26 ANDROID 141120 537c301c940a7e5100b4f97f4c665229d58bd00602a455c20afcd3fd72d31f1f 779341eae7a54f6ec37546564e5e4f960b7488d39fed2e1ca28445d6bf7aa730
