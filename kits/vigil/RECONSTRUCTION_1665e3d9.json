@@ -1,0 +1,64 @@
+{
+  "status": "CONFIGURED_UNSIGNED_REFERENCE_ONLY",
+  "source": "1665e3d9d590f7773dab965de0872c68eceabbc9",
+  "applicationId": "cm.naxa.naxasecurity",
+  "versionName": "0.1.4",
+  "versionCode": 5,
+  "previousKit": {
+    "repository": "kenzimayaka-glitch/NAXA-Android-Recette",
+    "ref": "536c0a005304d77b1454a07b030fd887c831c3a9",
+    "path": "kits/vigil/Vigil-0.1.4-5-1665e3d9.zip",
+    "sha256": "97ad39112969d47163e07dbe62a15beed064be127900d433d8ec3a57650d49fc",
+    "bytes": 12335
+  },
+  "assembly": {
+    "inputs": 103,
+    "totalBytes": 1448947,
+    "manifestSHA256": "9825fb1c0c7e49d470a38f6c0e80d78c30959889206199106229669a7e4e61fe",
+    "compressedInputSHA256": "4773e490105905628005eb462e8266e441abf58f6a6fd7413863e83c3a7afff3",
+    "compressedInputBytes": 1031202,
+    "runner": "Jobly",
+    "workflow": ".github/workflows/vigil-android-22b01305.yml",
+    "commit": "fc09b8e2a1ca1a47cc8c37354c0c6a8163c81b1c",
+    "workflowBlob": "348c5cd0bcd38ac3f0fe30ed5aac8004e0176370",
+    "run": 52489167370,
+    "job": 162382668810,
+    "conclusion": "success",
+    "configurationPropertyNames": [
+      "securityPublishableKey",
+      "securityMediaOrigin"
+    ],
+    "markers": [
+      "CHECK EXACT_MANIFEST",
+      "CHECK PROPS_FORMAT_HOST",
+      "SOURCE_OK 103",
+      "CHECK GENERATED_FIELDS",
+      "CHECK PACKAGE unsigned",
+      "CHECK NO_SIGNATURE",
+      "CHECK CAMERA_DECLARED_QR",
+      "CHECK ZIP_CRC",
+      "CHECK RELEASE_FIELDS",
+      "CHECK UNSIGNED 12109762 211dd9f72a6ed4869567cfffe932c629e9adb67bb5c48e116071d5f706dbf8ba CLASS_COUNT 1549 INPUTS 103",
+      "CHECK RELEASE_ISOLATION",
+      "CHECK PRIVATE_CLEANUP"
+    ],
+    "apkBytes": 12109762,
+    "apkSha256": "211dd9f72a6ed4869567cfffe932c629e9adb67bb5c48e116071d5f706dbf8ba",
+    "apkRetained": false,
+    "encryptedInputRemoved": "d475a92ab40efc9d829004660a4ec943267aae9a"
+  },
+  "historicalCertificateSHA256": "364970e2214382222f03dd71d32ecb86fdb104c836b31b35554edce9235a0f6c",
+  "mainAtEntry": "71762403ec6d4b6dc1c5c579eb0e26d2070f23e9",
+  "historicalWorkflowBlob": "cb095921f1db9e7365ca4355734a611d438619bb",
+  "protectedReturn": {
+    "status": "ACTIVE",
+    "version": 72,
+    "jwt": true,
+    "closed": true
+  },
+  "signingRun": null,
+  "signedApkSha256": null,
+  "upgradeFrom4": null,
+  "physicalDeferred": "GPU measurement only. Threshold unchanged.",
+  "commercialApproval": false
+}
