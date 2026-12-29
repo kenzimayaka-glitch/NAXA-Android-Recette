@@ -1,0 +1,9 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+<queries><package android:name="com.android.talkback"/></queries>
+<application>
+<activity android:name="cm.naxa.widemeet.test.Wake" android:exported="true"/>
+<service android:name="cm.naxa.widemeet.test.LabSpeech" android:exported="true" android:label="Local silence">
+<intent-filter><action android:name="android.intent.action.TTS_SERVICE"/><category android:name="android.intent.category.DEFAULT"/></intent-filter>
+<meta-data android:name="android.speech.tts" android:resource="@xml/local_synth"/>
+</service>
+</application></manifest>

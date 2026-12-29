@@ -1,0 +1,8 @@
+# WideMeet · Contrôle du démarrage
+
+Ces fichiers complètent uniquement le répertoire src/androidTest de la révision [e41fcc89bb3f5ac7a459a7b4f45c1fb53429e3f2](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/commit/e41fcc89bb3f5ac7a459a7b4f45c1fb53429e3f2) sur un émulateur Jobly isolé. Conserver séparément le kit de signature et les sources des expériences précédentes. Aucun changement du manifeste de distribution. La passerelle de ce banc est limitée à la boucle locale sans service métier.
+
+* La classe StartSlotTest utilise la fenêtre sécurisée réelle. Elle ne réalise aucune capture. Le lancement système et le retour au premier plan sont chronométrés séparément par ActivityManager.
+* FamilyStartTest emploie une activité de démonstration non protégée, le canevas de production, les contrôles natifs et les photos locales de l’application. Le banc maintient la destination en attente pour permettre l’inspection de la chronologie. Il ne génère aucun délai de lancement dans MainActivity. La planche suit six instants de l’horloge de test et non une cadence physique.
+* ReaderWideTest vérifie le service actif sur API 35 à 200 %, le focus et l’action de changement de thème. Le service silencieux de l’APK de test reconnaît uniquement les neuf expressions attendues de TalkBack après vérification de l’UID. Il compte les correspondances sans consigner le texte reçu. Le moteur ne prononce aucun son.
+* Utiliser des exécutions séparées pour le lecteur avec son manifeste et pour l’observation des images sans lecteur. Les déclarations précédentes dans entree-salle appartiennent au diagnostic antérieur. Ne pas les superposer.
