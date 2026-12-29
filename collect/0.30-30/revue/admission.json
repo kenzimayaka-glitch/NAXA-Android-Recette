@@ -1,0 +1,63 @@
+{
+  "status": "INACTIVE_REVIEW",
+  "activation": false,
+  "product": "naxa-collect",
+  "version": "0.30",
+  "version_code": 30,
+  "source": "f6ed55e45e44d4845092cb9296234720b30a0f5f",
+  "tree": "f4971d46875b01f6b70c2e7db68a6e5fa72a9301",
+  "repo": "audreymendomo23-netizen/FAMILLE-NAXA",
+  "protected": {
+    "path": ".github/workflows/audrey-six-qualification.yml",
+    "reviewed_main": "d8f6329fa46e8e01eb7b8dfd30c156d3ce1eafed",
+    "blob": "a93d128aeb47f65abdfd1092b6e6c245032e3cc5",
+    "current_source": "2825ba4223083b64132edc445f8254c8ab53622e",
+    "shared_SOURCE_edit": false,
+    "environment": "production",
+    "event": "push",
+    "old_entry": {
+      "app": "naxa-collect",
+      "base": "657ba118a6b98a085bb47dcd1940ae8ea878021c",
+      "digest": "073f55760ab3aa221ef52c0ab18230c475839626561975fd1218d279b40ced3d",
+      "gradle": "8.14.3"
+    }
+  },
+  "proposal": {
+    "scope": "matrix.app == 'naxa-collect' only",
+    "entry": {
+      "app": "naxa-collect",
+      "base": "86fd55ef536d272f3ea61af9cfd166f73eb26d5c",
+      "gradle": "8.14.3",
+      "source": "f6ed55e45e44d4845092cb9296234720b30a0f5f",
+      "digest": null
+    },
+    "source_binding": "Collect-specific provenance binding required before dispatch. Reader must enforce the approved candidate commit as well as the digest. The existing shared SOURCE stays unchanged.",
+    "profile_binding": "private authenticated approval required",
+    "scripts": [
+      {
+        "file": "scripts/qualification-naxa-six/sources.tsv",
+        "base_blob": "89632b199b04e5bec6346cafd18aeb716b46c2f8",
+        "line": 2,
+        "from": "f313d57a9862b96614fc200d84b67ba655a77a8b\tapps/android/naxa-collect",
+        "to": "f4971d46875b01f6b70c2e7db68a6e5fa72a9301\tapps/android/naxa-collect"
+      },
+      {
+        "file": "scripts/qualification-naxa-six/release.sh",
+        "base_blob": "43d1cb686a407a8da8fa74b30b716f0dc86664de",
+        "line": 76,
+        "from": " \"naxa-collect\":(\"cm.naxa.collect\",25,36),",
+        "to": " \"naxa-collect\":(\"cm.naxa.collect\",30,36),"
+      },
+      {
+        "file": "scripts/qualification-naxa-six/release.sh",
+        "base_blob": "43d1cb686a407a8da8fa74b30b716f0dc86664de",
+        "line": 89,
+        "from": "expected=\"0.25\" if app==\"naxa-collect\" else {8:\"0.8.0\",9:\"0.9.0\",23:\"0.23\",24:\"0.24\"}[version]",
+        "to": "expected=\"0.30\" if app==\"naxa-collect\" else {8:\"0.8.0\",9:\"0.9.0\",23:\"0.23\",24:\"0.24\"}[version]"
+      }
+    ],
+    "payload": null,
+    "approved_run": null,
+    "signature": false
+  }
+}

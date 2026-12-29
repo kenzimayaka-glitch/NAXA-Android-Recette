@@ -1,0 +1,100 @@
+{
+  "diagnostics": [
+    "RTL29 CalendarProbeTest 0:280:48:280.0:48.0:2:280:2147483647:false:false:false:true:true:true:true:0.0:161.5:48.0",
+    "RTL29 CalendarProbeTest 1:280:48:280.0:48.0:2:280:2147483647:false:false:false:true:true:true:true:0.0:161.5:48.0",
+    "RTL29 CalendarProbeTest 2:280:126:280.0:126.0:3:280:2147483647:false:false:false:true:true:true:true:0.0:228.0:126.0",
+    "RTL29 CalendarProbeTest 3:280:126:280.0:126.0:3:280:2147483647:false:false:false:true:true:true:true:0.0:228.0:126.0"
+  ],
+  "id": 52433508688,
+  "wc": "89c9f919f4d4004c47934393ae471ee231097224",
+  "sha": "f6ed55e45e44d4845092cb9296234720b30a0f5f",
+  "tree": "f4971d46875b01f6b70c2e7db68a6e5fa72a9301",
+  "job": 162198716755,
+  "result": "success",
+  "withdrawal": "091f8b28176c625ac3d30e4cc524dad187a188db",
+  "url": "https://github.com/kenzimayaka-glitch/NAXA/actions/runs/52433508688/job/162198716755",
+  "frames": [
+    "Render29 CalendarProbeTest S147:320:640:117:03db644ed58ec6b2f7b8f21afa497935cd533744fd7fe121e293fd5f495aec02",
+    "Render29 CalendarProbeTest S147:320:640:120:069afd6de3e2cda5b394806a6981e6e5402feb269ea25aef5fc4cf2204129b0b",
+    "Render29 CalendarProbeTest S147:320:640:136:6513fe92d2e7e3ad87ba265f2b68fbad17d1d111a6374d9b95155f2b6b717089",
+    "Render29 CalendarProbeTest S147:320:640:135:196161e27e4792582700d68595aee5639c0c4cf4693cc9df7727285d5d8196df",
+    "Render29 SurfaceTest S078:320:640:92:fdbc987b16ce4aa7adf47caa78e11c9fc0a8e77724a6fc1ef138c231bb3815c4"
+  ],
+  "trees": [
+    "Tree29 CalendarProbeTest S147:53:18:6:0",
+    "Tree29 CalendarProbeTest S147:53:18:6:0",
+    "Tree29 CalendarProbeTest S147:53:18:6:0",
+    "Tree29 CalendarProbeTest S147:47:13:6:0",
+    "Tree29 SurfaceTest S078:51:14:7:0"
+  ],
+  "marks": [
+    "Verified f6ed55e45e44d4845092cb9296234720b30a0f5f f4971d46875b01f6b70c2e7db68a6e5fa72a9301",
+    "Collect profile offline 1 accepted 14 denied",
+    "TalkBackNotDetected",
+    "CalendarProbeTest passed",
+    "ArabicFieldTest passed",
+    "SurfaceTest passed"
+  ],
+  "steps": [
+    [
+      "Set up job",
+      "success"
+    ],
+    [
+      "Run actions/checkout@v4",
+      "success"
+    ],
+    [
+      "Session",
+      "success"
+    ],
+    [
+      "Run actions/upload-artifact@v4",
+      "success"
+    ],
+    [
+      "Verify Collect",
+      "success"
+    ],
+    [
+      "Profil Collect isolé",
+      "success"
+    ],
+    [
+      "Run actions/setup-java@v4",
+      "success"
+    ],
+    [
+      "Run gradle/actions/setup-gradle@v4",
+      "success"
+    ],
+    [
+      "Compile Android",
+      "success"
+    ],
+    [
+      "KVM",
+      "success"
+    ],
+    [
+      "Collect API 35",
+      "success"
+    ],
+    [
+      "Post Run gradle/actions/setup-gradle@v4",
+      "success"
+    ],
+    [
+      "Post Run actions/setup-java@v4",
+      "success"
+    ],
+    [
+      "Post Run actions/checkout@v4",
+      "success"
+    ],
+    [
+      "Complete job",
+      "success"
+    ]
+  ]
+}

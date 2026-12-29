@@ -1,0 +1,41 @@
+# Collect 0.30 code 30 · dossier privé d'examen
+
+**Inactif.** Aucun APK, aucune signature et aucune autorisation de publication dans cette archive. La source est f6ed55e45e44d4845092cb9296234720b30a0f5f et l'arbre est f4971d46875b01f6b70c2e7db68a6e5fa72a9301. L'ancienne révision reste conservée au parent bd07b139070b9dcfcde0fd16435d96abce663cbe. L'administrateur doit écarter le présent dossier en cas de nouvelle révision du candidat.
+
+## Vérifier la provenance
+
+1. Vérifier SHA256SUMS et la taille de 578 802 octets. Le lot de revue est reproductible, sans horodatage variable. Son empreinte ne peut servir à autoriser une diffusion. sources-review.json énumère les 357 objets Android avec modes et identifiants Git. Reconstituer les 354 textes UTF-8 seulement après vérification et lire les trois images par leurs objets Git à la base Collect indiquée. Refuser tout écart de chemin, de mode, d'empreinte ou d'arbre.
+2. Vérifier la matrice, les deux scripts et les blobs épinglés dans admission.json avant tout examen du diff. La proposition modifie la seule provenance de Collect et les vérifications spécifiques à cette entrée. Le champ partagé SOURCE doit conserver sa valeur. La liaison de la révision propre à Collect au consommateur et au vérificateur de provenance dépend du mainteneur. Si le lecteur reste global, arrêter. Aucun événement de signature ne peut être émis par ce dossier.
+3. Garder profile.json inactif. Les valeurs de l'organisation et du canal sont absentes. check_profile.py vérifie les octets d'un document futur avec une empreinte, un site, un projet, un hôte et une empreinte de clé reçus indépendamment par voie protégée. Le banc Jobly [52433508688](https://github.com/kenzimayaka-glitch/NAXA/actions/runs/52433508688/job/162198716755) a vérifié un vecteur recevable et quatorze refus. Le validateur vérifie des contraintes de structure et de liaison, sans qualifier un émetteur ou prouver l'autorité des valeurs. Ne jamais employer les valeurs de test.
+4. Après autorisation, projeter en mémoire uniquement les cinq valeurs ci-dessous vers une copie de profil éphémère, propre à Collect, et contrôler l'égalité avec les entrées approuvées. Ne modifier aucun profil commun. Les valeurs attendues COLLECT_APPROVED_NOTICE_DOMAIN et COLLECT_APPROVED_NOTICE_SPKI_SHA256 du diff doivent provenir du contrôle indépendant. Ne jamais rendre leurs valeurs dans les diagnostics.
+
+| Chemin dans le contrat | Champ de travail isolé | Propriété préfixée |
+|---|---|---|
+| organization.project | project | NAXA_COLLECT_ORG_PROJECT |
+| organization.publishable | publishable | NAXA_COLLECT_ORG_PUBLISHABLE_KEY |
+| organization.bootstrap | bootstrap | NAXA_COLLECT_ORG_SITE |
+| channel.host | notice_host | NAXA_COLLECT_NOTICE_HOST |
+| channel.spki_der_base64 | notice_spki | NAXA_COLLECT_NOTICE_SPKI |
+
+La projection dépend d'une approbation externe authentifiée. Ne pas substituer un hôte existant au canal d'annonces ni le certificat Android à sa clé RSA. Vérifier la compatibilité du canal privé sans accès anonyme, redirection ni jeton embarqué. Après revue complète du profil, du code et des preuves, calculer le digest du véritable lot au format attendu par le circuit officiel. Conserver l'environnement protégé, le certificat, la provenance et les droits. Le diff ne modifie pas le workflow. Aucune exécution du diff de production ou de signature n'est comprise dans les tests du parseur.
+
+## Contrat serveur
+
+Les deux scripts adapter.py et adapter_test.py sont des pièces de qualification, exclusivement sur un banc GitHub Actions Jobly éphémère isolé. L'adaptation exige le blob 044 exact et une base temporaire vierge 001–043 sans création de compte. La table des mandats demeure vide. Aucun rédacteur institutionnel n'est fourni. Le test utilise une transaction annulée, sans accès applicatif attribué. [Étape Contrat sans autorisation](https://github.com/kenzimayaka-glitch/NAXA/actions/runs/52429721841/job/162185872387) réussie sur 48 lignes adaptées, 14 déclencheurs et deux refus. L'étape Android de ce même job a échoué sur le contrôle de débordement en arabe. Garder cette distinction lors de la revue des résultats.
+
+## Continuité de la preuve
+
+Le seul delta applicatif est le libellé journalier sur FieldCharts. Les 52 objets de database sont identiques. Le prototype isolé de 0.29, les mesures historiques et l'échec initial de bornes ne sont pas réexécutés en bloc. Le profil 0.30 exige la nouvelle source, le nouvel arbre et le code 30. Seule la construction réelle du lot complet homologué permettra d'admettre une empreinte de signature. Vérifier l'autorisation auprès du mainteneur avant toute substitution. La branche de revue ne déclenche aucune signature.
+
+Le fichier sonde-code30.py fournit l'instrumentation jetable. Les identifiants de télémétrie Render29, Tree29 et RTL29 désignent le format hérité des observations, et le garde-fou interne exige le code 30. La source vérifiée par git write-tree et le journal du job font foi. Les résultats de mesure contiennent seulement des compteurs et empreintes. La présence d'un arbre de libellés ne démontre pas la restitution par TalkBack. L'outil de revue est sans accès au téléphone physique.
+
+[Jobly 52433508688](https://github.com/kenzimayaka-glitch/NAXA/actions/runs/52433508688/job/162198716755) a vérifié le commit `f6ed55e45e44d4845092cb9296234720b30a0f5f` et l'arbre `f4971d46875b01f6b70c2e7db68a6e5fa72a9301` avant application de la sonde. Android 35, émulateur isolé, compilation debug. CalendarProbeTest, ArabicFieldTest et SurfaceTest ont réussi. La ligne S147 conserve le mois et la date attendus, les chiffres alignés sur une seule ligne dans l'ordre de lecture, sans troncature ni dépassement du paragraphe. Le retour prédictif interrompu, la comparaison, les indicateurs et la conservation des données synthétiques ont été contrôlés. Le test de navigation confirme le libellé accessible du bouton central au format compact, les cibles, le tiroir, le titre de synchronisation S078, le contraste des paires de couleurs et la protection de la fenêtre.
+
+| Thème et texte | Largeur du composant avant et après | Largeur du paragraphe après | Hauteur après | Débordement après |
+|---|---|---|---|---|
+| Clair 100 % | 163 → 280 px | 280.0 px | 48 px | non |
+| Sombre 100 % | 163 → 280 px | 280.0 px | 48 px | non |
+| Clair 200 % | 280 → 280 px | 280.0 px | 126 px | non |
+| Sombre 200 % | 280 → 280 px | 280.0 px | 126 px | non |
+
+Les cinq mesures de la révision corrigée sont distinctes du relevé 0.29. TalkBack n'est pas détecté sur cette image. Aucune synthèse vocale ni validation physique n'est revendiquée.

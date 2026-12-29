@@ -1,0 +1,89 @@
+{
+  "diagnostics": [],
+  "id": 52432023111,
+  "wc": "72bece7e8519b849e3d678d1a5c85c749d4d52b4",
+  "sha": "99614ecb16079b47fc9d564033d42abd9fd3e669",
+  "tree": "cd03db6a2601a81890d66eb932949165add1992c",
+  "job": 162193673283,
+  "result": "success",
+  "withdrawal": "8bb8b1cf6a6c24304f5594aa64977b1b2970481d",
+  "url": "https://github.com/kenzimayaka-glitch/NAXA/actions/runs/52432023111/job/162193673283",
+  "frames": [
+    "Render29 SurfaceTest S078:412:860:99:015f5f4818751fc9cb12da400c5ad5e7d5987127bbb3073ae8ee6fea6b1f2a72",
+    "Render29 RealGestureTest S001:412:860:1829:cbbaa7b49c79d45c25c207cced75d6e466289e50f6d610af6da5b2e16aca80d3",
+    "Render29 RealGestureTest S015:412:860:1813:8355717a6a5606933169f285d2c4686d411a71d2e956361792ed0789e1743f90",
+    "Render29 RealGestureTest S084:412:860:149:079f67e403110114c4e847cb189cee7bcf14055b6b59be98dae72991ffed193b",
+    "Render29 RealGestureTest S014:412:860:190:16aeb41d1bc52f9ba5e286be4ce244534d0c0d445f37fd387fb36776bf96a008"
+  ],
+  "trees": [
+    "Tree29 SurfaceTest S078:61:14:7:0",
+    "Tree29 RealGestureTest S001:48:17:10:0",
+    "Tree29 RealGestureTest S015:39:12:7:0",
+    "Tree29 RealGestureTest S084:86:19:14:0",
+    "Tree29 RealGestureTest S014:79:19:13:0"
+  ],
+  "marks": [
+    "Verified 99614ecb16079b47fc9d564033d42abd9fd3e669 cd03db6a2601a81890d66eb932949165add1992c",
+    "TalkBackNotDetected",
+    "SurfaceTest passed",
+    "RealGestureTest passed"
+  ],
+  "steps": [
+    [
+      "Set up job",
+      "success"
+    ],
+    [
+      "Run actions/checkout@v4",
+      "success"
+    ],
+    [
+      "Session",
+      "success"
+    ],
+    [
+      "Run actions/upload-artifact@v4",
+      "success"
+    ],
+    [
+      "Verify Collect",
+      "success"
+    ],
+    [
+      "Run actions/setup-java@v4",
+      "success"
+    ],
+    [
+      "Run gradle/actions/setup-gradle@v4",
+      "success"
+    ],
+    [
+      "Compile Android",
+      "success"
+    ],
+    [
+      "KVM",
+      "success"
+    ],
+    [
+      "Collect API 35",
+      "success"
+    ],
+    [
+      "Post Run gradle/actions/setup-gradle@v4",
+      "success"
+    ],
+    [
+      "Post Run actions/setup-java@v4",
+      "success"
+    ],
+    [
+      "Post Run actions/checkout@v4",
+      "success"
+    ],
+    [
+      "Complete job",
+      "success"
+    ]
+  ]
+}

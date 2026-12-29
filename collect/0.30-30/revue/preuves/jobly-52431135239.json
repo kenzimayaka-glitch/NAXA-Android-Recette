@@ -1,0 +1,134 @@
+{
+  "diagnostics": [],
+  "id": 52431135239,
+  "wc": "f292346f7b3ab217b5ccf9814637b1e24851480d",
+  "sha": "99614ecb16079b47fc9d564033d42abd9fd3e669",
+  "tree": "cd03db6a2601a81890d66eb932949165add1992c",
+  "job": 162190627603,
+  "result": "failure",
+  "withdrawal": "17a5c88dc2ff496ed351930f2f5dacb8f04dcd2b",
+  "url": "https://github.com/kenzimayaka-glitch/NAXA/actions/runs/52431135239/job/162190627603",
+  "frames": [
+    "Render29 RegisterHistoryTest S106:320:597:171:2bf46090d99293983d6a4461486da61187f44f306e4194d8daac245eae00d895",
+    "Render29 RegisterHistoryTest S111:320:573:165:02eed961ae63cdc245b19f600066961a9e6a0df4337b81efb7499cde951518cc",
+    "Render29 RegisterHistoryTest S116:320:477:160:222f505f9d43ad026a4e0f7a698043ed416f09e3d45b91cbf6efc9a225d0646a",
+    "Render29 RegisterHistoryTest S042:320:521:160:0fbad66561c87844f6dbbdb63bdfda995addac32c6bea4b0fbfbf2c8581bedc3",
+    "Render29 RegisterHistoryTest S057:320:497:151:b04bb2059888cc698dc5c10de3acb75d4b7224395915d69ebb6f44e4461216b9",
+    "Render29 RegisterHistoryTest S122:320:473:159:250059ff535d975e982f8d9633ced1757d32a45dc2cd8eca07bc3e55bac3619e",
+    "Render29 RegisterHistoryTest S131:320:425:148:9b0dadc835e78e4fa2d09fc15cc941a84a8158a1314dfed85f63fad1a29f9977",
+    "Render29 RegisterHistoryTest S140:320:425:155:5fd759388cbf80af500e3a0a7218f984f5387e9de60a8d724f82762033f9d5eb",
+    "Render29 GroupReceiptTest S095:320:640:161:dc7d0fc0c5d32fc7762dcaeff169b910449a0862fc4ba7aaf37f596cd99f919e",
+    "Render29 GroupReceiptTest S103:320:640:173:3280db4ff4ca62c1b204de8120bc8bb5d02cb23e4eca8824e054aea334bc5d84",
+    "Render29 ReleaseReviewTest S169:320:188:59:96431ecca4d85b984aaee74caa798b9a8691807d8bea387c8d47b92635e0f079",
+    "Render29 ReleaseReviewTest S170:320:252:67:ccbb30e22d584e5d382cc218f210bfe4292733565b440632c01a34bde895ebff",
+    "Render29 ReleaseReviewTest S177:320:212:118:ea00e1116785d8cb8fe5fc6ae595c64b5fc75b919ad17fd7cce23781d5b23eff",
+    "Render29 ReleaseReviewTest S179:320:212:118:cd31610f87cb64639674822c99c636f35bb950bd6fefdffedb35840e1ea4a933",
+    "Render29 RealGestureTest S001:320:640:1127:0a2d1cc41e0cb3b3be59582f310b0f842c59472859c877634cd480bfb1dae9c1"
+  ],
+  "trees": [
+    "Tree29 RegisterHistoryTest S106:38:21:3:0",
+    "Tree29 RegisterHistoryTest S111:37:20:3:0",
+    "Tree29 RegisterHistoryTest S116:33:16:3:0",
+    "Tree29 RegisterHistoryTest S042:35:18:3:0",
+    "Tree29 RegisterHistoryTest S057:35:18:3:0",
+    "Tree29 RegisterHistoryTest S122:34:17:3:0",
+    "Tree29 RegisterHistoryTest S131:32:15:3:0",
+    "Tree29 RegisterHistoryTest S140:32:15:3:0",
+    "Tree29 GroupReceiptTest S095:36:16:3:0",
+    "Tree29 GroupReceiptTest S103:38:22:2:0",
+    "Tree29 ReleaseReviewTest S169:17:4:1:0",
+    "Tree29 ReleaseReviewTest S170:19:6:1:0",
+    "Tree29 ReleaseReviewTest S177:17:4:0:0",
+    "Tree29 ReleaseReviewTest S179:17:4:0:0",
+    "Tree29 RealGestureTest S001:41:14:8:0"
+  ],
+  "marks": [
+    "Verified 99614ecb16079b47fc9d564033d42abd9fd3e669 cd03db6a2601a81890d66eb932949165add1992c",
+    "TalkBackNotDetected",
+    "RegisterHistoryTest passed",
+    "GroupReceiptTest passed",
+    "ReleaseReviewTest passed",
+    "SurfaceTest failed",
+    "AssertionError",
+    "Assertions.kt:34",
+    "SurfaceTest.kt:24",
+    "SurfaceTest.kt:35",
+    "AssertionError",
+    "Assertions.kt:34",
+    "SurfaceTest.kt:24",
+    "SurfaceTest.kt:35",
+    "RealGestureTest failed",
+    "AssertionError",
+    "SemanticsNodeInteraction.kt:178",
+    "SemanticsNodeInteraction.kt:150",
+    "SemanticsNodeInteraction.kt:84",
+    "Actions.kt:81",
+    "RealGestureTest.kt:12",
+    "RealGestureTest.kt:16",
+    "AssertionError",
+    "SemanticsNodeInteraction.kt:178",
+    "SemanticsNodeInteraction.kt:150",
+    "SemanticsNodeInteraction.kt:84",
+    "Actions.kt:81",
+    "RealGestureTest.kt:12",
+    "RealGestureTest.kt:16"
+  ],
+  "steps": [
+    [
+      "Set up job",
+      "success"
+    ],
+    [
+      "Run actions/checkout@v4",
+      "success"
+    ],
+    [
+      "Session",
+      "success"
+    ],
+    [
+      "Run actions/upload-artifact@v4",
+      "success"
+    ],
+    [
+      "Verify Collect",
+      "success"
+    ],
+    [
+      "Run actions/setup-java@v4",
+      "success"
+    ],
+    [
+      "Run gradle/actions/setup-gradle@v4",
+      "success"
+    ],
+    [
+      "Compile Android",
+      "success"
+    ],
+    [
+      "KVM",
+      "success"
+    ],
+    [
+      "Collect API 35",
+      "failure"
+    ],
+    [
+      "Post Run gradle/actions/setup-gradle@v4",
+      "success"
+    ],
+    [
+      "Post Run actions/setup-java@v4",
+      "success"
+    ],
+    [
+      "Post Run actions/checkout@v4",
+      "success"
+    ],
+    [
+      "Complete job",
+      "success"
+    ]
+  ]
+}

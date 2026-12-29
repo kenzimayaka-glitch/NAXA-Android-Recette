@@ -1,0 +1,37 @@
+[
+  [
+    "app/build.gradle.kts",
+    "03c3a4f081ad204c3dbcbc2c1b34be23887f883b",
+    "ebca9200a5798e84ab809e29c8706f181d989e24"
+  ],
+  [
+    "app/src/androidTest/java/ArabicFieldTest.kt",
+    "2a97f33c684ac9dab2f4c6713c6a963846a5a991",
+    "42219db718ccf94a67f7e32d3589db622105c825"
+  ],
+  [
+    "app/src/androidTest/java/LocaleOpeningTest.kt",
+    "65b637c3f7a7fd9f5d17ab1c8a9c17bc0dfef4a2",
+    "fe7af645ebcafcfdb1bbb697d0e73a02225d677b"
+  ],
+  [
+    "app/src/androidTest/java/SurfaceTest.kt",
+    "4bc10af57a3bb08a2ec9168d0acd6a2938b7e1f1",
+    "b891fe135749cbb1053b1ffd93b667f5f5e24c63"
+  ],
+  [
+    "app/src/main/java/FieldCharts.kt",
+    "b5c2ce16063afec36c618d8cf8e605a0dac50eeb",
+    "c1aad30c6f677663995ec7cf99873f8a219078b0"
+  ],
+  [
+    "app/src/receiptTest/java/DepositReviewTraceTest.kt",
+    "4c8200324524079866ff22aca459f66968b6c262",
+    "4b80a8da344a5029033b8e1fd3257e8e26095925"
+  ],
+  [
+    "tests/check_distribution.py",
+    "d680163c9d81652397e1af7b7792f1a3b9788f60",
+    "c7c05021b5b58077ad1b575b8913658499dd0ede"
+  ]
+]
