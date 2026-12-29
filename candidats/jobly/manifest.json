@@ -1,0 +1,22 @@
+{
+  "apps/android/app/src/main/java/com/jobly/android/JoblySession.kt": "9ee292f41dcd11629ec432b2e77ae48beafd79ce756a31faf6f782901d99a732",
+  "apps/android/app/src/main/java/com/jobly/android/JoblyDeskActivity.kt": "a936946bd81bbbd92a1c27602fb7f11fc84da098b0ff574f500e7990d8595253",
+  "apps/android/app/src/main/java/com/jobly/android/TalentChoices.kt": "eaaaf395e249f37a5185a187a9f7505a26edfd88110243616f393e0c3d291c80",
+  "apps/android/app/src/main/java/com/jobly/android/NativeAuthHero.kt": "20cae087cf04676445864a042e2fb22b05215e0aad8711118dcedead40cf73e2",
+  "apps/android/app/src/main/java/com/jobly/android/EntrySheet.kt": "0ca684cc422b53a52e4115594088a0ea01af0d83b7b7b411fb36809ce621df0c",
+  "app/api/jobs/[id]/route.ts": "50c35fc1a05ef72062731d391e423293306424a19a62443d359385e523c4d9f6",
+  "app/api/applications/bulk-check/route.ts": "a7527eb75352b1aaa99a4dbefd46b7678199e25397e07843083aad9f3cd6582d",
+  "apps/android/app/src/main/java/com/jobly/android/JoblyFamilyLaunch.kt": "e83ff01bec2a3a605f4bf101cd834f276230e4b6bb5acd36725b3cb050e96bee",
+  "apps/android/app/src/main/java/com/jobly/android/JiaStage.kt": "53b54349453b511e2dd62271ae45c264a8037893638f5e4d3b25107ccbdf8979",
+  "apps/android/app/src/main/java/com/jobly/android/JiaPresence.kt": "6f05f94fe4d6aaf5a74325306291a644da74c0c262ce1649b9fe22acf0e36002",
+  "apps/android/app/src/main/java/com/jobly/android/TalentOfferContent.kt": "5969e484ca76fae9d39de5da244959516a684e497a106193e9dcf6baf86b4bfa",
+  "apps/android/app/src/main/java/com/jobly/android/ReviewApplications.kt": "87c6444c75a9e6b59c4ef13270b01d42fe2874f66002842bdcc9e20c46085136",
+  "apps/android/app/src/androidTest/java/com/jobly/android/C01StudioTest.kt": "149d20428a5759baf6d6f1c2137e368367a530481c40a0f50ce7521a9de31992",
+  "apps/android/app/src/androidTest/java/com/jobly/android/OfferLabTest.kt": "0f2025f905ad5647be85d74909e5c1e95fc0190d3afa81ccb875125eb3fbf35b",
+  "apps/android/app/build.gradle.kts": "a2ef0512930e0ece6f0634cb1136fb908bcbca7aab9e428da4840ada20740350",
+  "apps/android/app/src/main/res/drawable-nodpi/jobly_start_family.webp": "0b23bdc11bd3b7a76d2ded2c3ba6d2f6abf80271c0dc19c20cb9c3f31042ce88",
+  "apps/android/app/src/main/res/drawable-nodpi/jobly_start_jour.webp": "eef83c2248fc9f3d4e0bff58a9b1db8d0ddcbcdd90096875b06611f11f01b24f",
+  "apps/android/app/src/main/res/drawable-nodpi/jobly_start_nuit.webp": "887f927267295dd30e1044eab91507a591c73ef95371805c443b4a6ab8312657",
+  "qa/jobly/r2eyes.py": "1d769fe01446304ebe47d387077e8eeca009817b9535b22c56ac8aafa37f12f4",
+  "qa/jobly/reference.py": "10fb0abf283dc9ccc698687a96e82ca3d72028c81a54d896fd0770a93f0b9070"
+}

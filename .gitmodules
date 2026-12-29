@@ -1,0 +1,3 @@
+[submodule "jobly-reference"]
+	path = candidats/jobly/base
+	url = https://github.com/kenzimayaka-glitch/Jobly.git
