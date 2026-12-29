@@ -1,0 +1,89 @@
+{
+  "source": "36a9b81f73b4bea1424839fb8de804ae20823bf9",
+  "jvm": {
+    "cm.naxa.kiosko.DirectSignInTest": {
+      "blob": "24758ea01c8f6a82103b04279dc9465b3a2cb865",
+      "methods": [
+        "revokedWhileRevalidatingNeverReturnsAnActiveSession",
+        "activatedOwnerOpensOnlyListedSiteAndRecoversExactAmounts",
+        "keyLoginUsesSameWorkspaceAndTerms",
+        "onlyPendingKeyCanRepeatAnInterruptedEnrollment",
+        "changedProfileOrWrongFingerprintDoesNotGrantAccess",
+        "neverRotateConfirmedKeysOrRetryWithoutConsent",
+        "rememberedResumeRequiresNewAttestationAndNeverReacceptsTerms",
+        "keyResumeRotatesWithoutNewEnrollmentOrConsent"
+      ]
+    },
+    "cm.naxa.kiosko.KioskoDriveTransportTest": {
+      "blob": "69b2b0727b75eb2f81cc84cf621f2df0d9d91812",
+      "methods": [
+        "revokedAfterFolderLookupDoesNotCreateRemoteDirectory",
+        "onlyResolvedScopedGrantAndValidToken",
+        "rejectsWrongGoogleAccountBeforeFileAccess",
+        "hashedScopeNamespaceAndReadRetriesAreIsolated",
+        "conflictAndRepeatedUploadRequireReadbackDigestAndNeverCreateDuplicate",
+        "quotaAndExpiryNeverTriggerPaymentOrRetry",
+        "selectedRevisionAndAccountAreCheckedAgainOnReturn"
+      ]
+    },
+    "cm.naxa.kiosko.KioskoRememberRecoveryTest": {
+      "blob": "20181758fc64383474171e43b845d280e0976585",
+      "methods": [
+        "temporaryDigitsAreCanonicalButNeverTruncatedOrFiltered",
+        "rememberClockAndInstallationCannotExtendDeadline",
+        "recoveryNonEnumerationSingleUseAndNoIdentityChange",
+        "recoveryRejectsExpiredTicketAndNoRetryAfterUncertainReset"
+      ]
+    },
+    "cm.naxa.kiosko.NativeSessionTest": {
+      "blob": "093d4af53125adacfb137cd611c68222447c8004",
+      "methods": [
+        "updateCandidateAndSessionDeadlineRemainBoundToTheElapsedClock",
+        "reconnectScope",
+        "roleOrSiteChangeInvalidatesTheExistingSession",
+        "versionGateRunsBeforeAcceptanceAndOnRevalidation"
+      ]
+    },
+    "cm.naxa.kiosko.ServiceChoice20Test": {
+      "blob": "dd3583248965fcbd30d54261a2f7ac82e5e15285",
+      "methods": [
+        "validateBeforeSealingAndLeaveOldVersionsReadable",
+        "recurringChoiceIsUnambiguous",
+        "manualFollowUpRequiresCurrentRecordNotJustStatus",
+        "exactAccountOnlyWithoutIdentity",
+        "changingDraftDropsEvidenceAndStaleEligibility",
+        "arabicKeypadsKeepAmountsExactAndNeverRewriteNamesOrEvidence",
+        "extraPhoneDigitNeverResolvesToAnotherConsentingNumber",
+        "receiptsArePersonalOnlyAndPagesCannotOverlap"
+      ]
+    }
+  },
+  "android": {
+    "cm.naxa.kiosko.PartitionTest": {
+      "blob": "1235aa5718821140f71410c21ea9bddc13aeee5d",
+      "methods": [
+        "scopeChangesSpendTheRequest",
+        "oneClickAfterConcurrentDelivery",
+        "lateApprovalAndClockRegression",
+        "withdrawalDuringReadAndProcessLoss",
+        "registrationCannotUndoWithdrawal",
+        "noEvictionReplay",
+        "selectedRevisionMustStillExistExactlyOnce",
+        "confirmationBoundToPreviewOwnerAndBytes",
+        "androidLaunchIsExplicitAndReplaced"
+      ]
+    },
+    "cm.naxa.kiosko.PortableRecoveryTest": {
+      "blob": "98fa19c03286a83dd881606aed67121eb4417d9f",
+      "methods": [
+        "differentLocalKeysRejectTamperWrongScopeStaleGrantAndDuplicateImport"
+      ]
+    }
+  },
+  "excluded_acquired_entry_job": 162567825659,
+  "deviceApis": [
+    26,
+    35
+  ],
+  "scope": "targeted_only_no_claim_for_integrated_ui_or_remote_services"
+}

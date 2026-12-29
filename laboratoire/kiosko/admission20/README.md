@@ -1,5 +1,7 @@
 # Kiosko 0.1.19 · Contrôle de livraison et retrait du code 20
 
+**Point de reprise du 29 décembre à 17 h 38 UTC.** [Dossier d’admission du pilote](ADMISSION_20.md) · [Continuité privée](CONTINUITE_KIOSKO.md) · [Intégrité des entrées](integrite.json). Le consentement pour la lecture privée de la source est acquis. La compilation intégrée, l’admission et la signature du code 20 restent en attente.
+
 **Inactif.** [Source cumulative](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/commit/36a9b81f73b4bea1424839fb8de804ae20823bf9) · [Règles de signature](https://github.com/kenzimayaka-glitch/NAXA-Android-Recette/blob/3aabc92e17f161addb741d380876a590e257f0f0/prompts-maitres/refonte-20261228/REGLES_ADMISSION_SIGNATURE_ANDROID_20261229.md)
 
 Le verrou recense les quatre gabarits SQL et les six fichiers Edge modifiés. Aucun secret, classeur, identifiant de compte, source métier transportée, APK ou jeton. Le script requiert un dépôt Git local déjà autorisé et complet à cette révision. Il n’ouvre aucune connexion, ne signe rien et ne déploie rien. Son exécution et celle des gabarits sur la pile complète restent à qualifier.

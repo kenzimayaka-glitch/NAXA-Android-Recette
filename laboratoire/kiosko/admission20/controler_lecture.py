@@ -27,10 +27,29 @@ def digest(data):
     return hashlib.sha1(b"blob " + str(len(data)).encode("ascii") + b"\0" + data).hexdigest()
 
 
-def document(folder, name, oid):
-    path = folder / name
-    require(not path.is_symlink() and path.is_file(), "index_missing")
-    content = path.read_bytes()
+DOCS = "1e25d079ebb4c24f18b209344ba3cd2fbbbee9b5"
+INDEX_PATH = "docs/apps/kiosko/admission20/"
+
+
+def local_env():
+    env = {k: os.environ[k] for k in ("PATH","SystemRoot","SYSTEMROOT") if k in os.environ}
+    env.update(GIT_TERMINAL_PROMPT="0", GIT_NO_LAZY_FETCH="1", GIT_NO_REPLACE_OBJECTS="1",
+               GIT_CONFIG_NOSYSTEM="1", GIT_CONFIG_GLOBAL=os.devnull, GIT_ALLOW_PROTOCOL="")
+    return env
+
+
+def document(repo, folder, name, oid):
+    if folder is None:
+        # Two existing index objects only. No checkout, no write, no fallback to a remote.
+        obj = DOCS + ":" + INDEX_PATH + name
+        content = subprocess.run(["git","-C",str(repo),"cat-file","blob",obj],
+                                 env=local_env(), stdin=subprocess.DEVNULL,
+                                 stdout=subprocess.PIPE, stderr=subprocess.DEVNULL,
+                                 timeout=20, check=True).stdout
+    else:
+        path = folder / name
+        require(not path.is_symlink() and path.is_file(), "index_missing")
+        content = path.read_bytes()
     require(digest(content) == oid, "index_changed")
     doc = json.loads(content)
     require(doc["source"] == SOURCE and doc["tree"] == TREE and doc["versionCode"] == 20,
@@ -41,7 +60,7 @@ def document(folder, name, oid):
 def main():
     args = argparse.ArgumentParser()
     args.add_argument("--repo", required=True, type=Path)
-    args.add_argument("--indexes", required=True, type=Path)
+    args.add_argument("--indexes", type=Path)
     opts = args.parse_args()
     require(os.getenv("GITHUB_ACTIONS") == "true" and os.getenv("GITHUB_REPOSITORY") == REPO,
             "wrong_context")
@@ -53,21 +72,23 @@ def main():
             os.getenv("GITHUB_REF", "").startswith("refs/heads/") and
             os.getenv("GITHUB_REF") != "refs/heads/main", "wrong_ref")
     repo = opts.repo.resolve(strict=True)
-    folder = opts.indexes.resolve(strict=True)
-    manifest = document(folder, "MANIFESTE_20B.json", MANIFEST)
-    evidence = document(folder, "PREUVES_20B.json", EVIDENCE)
+    folder = opts.indexes.resolve(strict=True) if opts.indexes is not None else None
+    manifest = document(repo, folder, "MANIFESTE_20B.json", MANIFEST)
+    evidence = document(repo, folder, "PREUVES_20B.json", EVIDENCE)
     require(manifest["product"] == "cm.naxa.kiosko" and manifest["versionName"] == "0.1.19"
             and manifest["properties"] == {"kioskoDemo": False, "kioskoGoogleDrive": True,
                                             "kioskoFirebasePush": True}, "profile")
-    # Ask only for IDs of existing local objects. Never invoke a remote, filter or checkout.
-    env = {k: os.environ[k] for k in ("PATH","SystemRoot","SYSTEMROOT") if k in os.environ}
-    env.update(GIT_TERMINAL_PROMPT="0", GIT_NO_LAZY_FETCH="1", GIT_NO_REPLACE_OBJECTS="1",
-               GIT_CONFIG_NOSYSTEM="1", GIT_CONFIG_GLOBAL=os.devnull, GIT_ALLOW_PROTOCOL="")
+    # Ask only for IDs of existing local objects.
+    env = local_env()
     result = subprocess.run(["git","-C",str(repo),"rev-parse","HEAD","HEAD^{tree}"],
                             env=env, stdin=subprocess.DEVNULL, stdout=subprocess.PIPE,
                             stderr=subprocess.DEVNULL, timeout=20, check=False)
     require(result.returncode == 0 and result.stdout.decode("ascii").splitlines() == [SOURCE,TREE],
             "wrong_local_revision")
+    require(evidence["versionName"] == manifest["versionName"] and
+            manifest["module"] == ":kiosko:assembleRelease" and
+            manifest["kind"] == "inventory-only" and manifest["assembled"] is False and
+            manifest["signed"] is False, "wrong_indexes")
     inputs = manifest["blobs"]
     tests = evidence["tests"]
     require(len(inputs) == 201 and len(tests) == 8 and not set(inputs).intersection(tests), "scope")

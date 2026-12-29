@@ -1,0 +1,45 @@
+[
+  {
+    "app": "kiosko",
+    "source": "36a9b81f73b4bea1424839fb8de804ae20823bf9",
+    "package": "cm.naxa.kiosko",
+    "version": "0.1.19",
+    "code": 20,
+    "cert": "ae528795d08e6615fa1f48bf341c75afbcc107f683ada0b66fdbea38a02648de",
+    "previous_code": 18,
+    "previous": "c511f674c3e32e5182c98c89f0fd1febbddd1cea00485175d9db340d2215c351",
+    "manifest": "d32b846e5295510867f60cc0d652d7ad0b7606c234e2268a7242049693bbd6a7",
+    "profile": "3ae3b9ae6b7e76fa257859e6867806ede25225f1e88230c8ff7b15e2028e4af8",
+    "unsigned": null,
+    "build": {
+      "run": null,
+      "sha": null,
+      "zip": null,
+      "branch": "qa/android/kiosko/36a9b81f73b4bea1424839fb8de804ae20823bf9",
+      "path": ".github/workflows/qa-kiosko.yml",
+      "event": "push"
+    },
+    "gates": {
+      "M": {
+        "result": "pending",
+        "source": "36a9b81f73b4bea1424839fb8de804ae20823bf9",
+        "proof": null
+      },
+      "U": {
+        "result": "pending",
+        "source": "36a9b81f73b4bea1424839fb8de804ae20823bf9",
+        "proof": null
+      },
+      "I": {
+        "result": "pending",
+        "source": "36a9b81f73b4bea1424839fb8de804ae20823bf9",
+        "proof": null
+      },
+      "P": {
+        "result": "pending",
+        "source": "36a9b81f73b4bea1424839fb8de804ae20823bf9",
+        "proof": null
+      }
+    }
+  }
+]

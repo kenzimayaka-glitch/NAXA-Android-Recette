@@ -1,0 +1,31 @@
+{
+  "app": "kiosko",
+  "package": "cm.naxa.kiosko",
+  "version": "0.1.19",
+  "code": 20,
+  "source": "36a9b81f73b4bea1424839fb8de804ae20823bf9",
+  "tree": "10b85a1667fd0babba3221e693c002937eb34b5c",
+  "release_manifest_sha256": "d32b846e5295510867f60cc0d652d7ad0b7606c234e2268a7242049693bbd6a7",
+  "gradle": "8.14.3",
+  "jdk": 17,
+  "android_plugin": "8.11.2",
+  "kotlin": "2.2.21",
+  "compileSdk": 36,
+  "minSdk": 26,
+  "targetSdk": 35,
+  "root": "apps/android/kiosko/standalone",
+  "module": ":kiosko",
+  "releaseTask": ":kiosko:assembleRelease",
+  "variant": "Release",
+  "properties": {
+    "kioskoDemo": false,
+    "kioskoGoogleDrive": true,
+    "kioskoFirebasePush": true
+  },
+  "playIntegrityDebug": false,
+  "publicClientConfig": "authorized_jobly_only",
+  "expectedCertificateSha256": "ae528795d08e6615fa1f48bf341c75afbcc107f683ada0b66fdbea38a02648de",
+  "previousApkSha256": "c511f674c3e32e5182c98c89f0fd1febbddd1cea00485175d9db340d2215c351",
+  "signing": "outside_build",
+  "publication": false
+}

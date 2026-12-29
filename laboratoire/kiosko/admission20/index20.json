@@ -1,0 +1,27 @@
+{
+  "source": "36a9b81f73b4bea1424839fb8de804ae20823bf9",
+  "docs": "1e25d079ebb4c24f18b209344ba3cd2fbbbee9b5",
+  "repository": "audreymendomo23-netizen/FAMILLE-NAXA",
+  "path": "docs/apps/kiosko/admission20/",
+  "files": {
+    "MANIFESTE_20B.json": {
+      "sha256": "d32b846e5295510867f60cc0d652d7ad0b7606c234e2268a7242049693bbd6a7",
+      "blob": "23e75c0381a098f4fe2cbc5c74d4fd7f9cadd417"
+    },
+    "PREUVES_20B.json": {
+      "sha256": "3d124f40b0b10698a98182c249626648cbc10cfd2d14917507336c737263c69f",
+      "blob": "0b2e2122862aaf7af465295a71d32c42d2eb99f0"
+    },
+    "REGISTRE_EV20B.csv": {
+      "sha256": "b29ebbcb17ca090f216dc38ce588a638c2b7ecba070df2a2cdd1c55767c407af",
+      "blob": "9e209b0e0bbf7a4c77ea0f5c1e151848975a1fe8"
+    },
+    "CONTROLE_20B.md": {
+      "sha256": "d13e1637b504a22385ba84764f3db91596a597bb7ecfe59207c866a71fa92f70",
+      "blob": "b01ec5e6700463b9158790529d51821f4aa3f666"
+    }
+  },
+  "portfolio_review": "aca071d55609e8ead0ee90fe1c7f85cfc39eb867",
+  "portfolio_policy": "3a320ad8db005af9d604dc4a92691501523b62aef4b6d0902e330a8ff6337029",
+  "private_only": true
+}

@@ -1,0 +1,36 @@
+[
+  {
+    "app": "kiosko",
+    "code": 18,
+    "version": "0.1.17",
+    "package": "cm.naxa.kiosko",
+    "source": "e6f7177da9db68e15c3ef9729d9ea7d952a7d92f",
+    "unsigned": "1e1716ec36d04a988204bcf360ed3326e3fdf14027cbc7555d3896c44834917d",
+    "signed": "c511f674c3e32e5182c98c89f0fd1febbddd1cea00485175d9db340d2215c351",
+    "cert": "ae528795d08e6615fa1f48bf341c75afbcc107f683ada0b66fdbea38a02648de",
+    "previous": "4c0ee05a8a6bdb875ca03269892e773c1edfe1299e2a4ee7dbad67ba2c891036",
+    "previous_code": 17,
+    "build": 162056286443,
+    "sign": 162068721958,
+    "run": 52391308703,
+    "workflow_sha": "091706450af142defa0459fae1b82bf5b6adca81",
+    "run_result": "success",
+    "install_run": 52391308703,
+    "install_job": 162068721958,
+    "install_sha": "091706450af142defa0459fae1b82bf5b6adca81",
+    "install_result": "success",
+    "state": "signed_install_verified",
+    "transfer": [
+      {
+        "id": 18092560219,
+        "name": "input-kiosko-52391308703",
+        "digest": "sha256:47a630b843ba8cbfa8bb39c27d0f3260c2b9008b30ce036791f0abde2cf1b210"
+      },
+      {
+        "id": 18090913388,
+        "name": "sealed-kiosko-code18-52391308703",
+        "digest": "sha256:76d6e3264ce8ca94063e538d74b9b21f7edfdf579e36d72767a8165d5438e448"
+      }
+    ]
+  }
+]

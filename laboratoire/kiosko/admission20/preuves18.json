@@ -1,0 +1,40 @@
+{
+  "app": "kiosko",
+  "code": 18,
+  "run": 52391308703,
+  "repository": "kenzimayaka-glitch/NAXA",
+  "workflow": ".github/workflows/kiosko-audrey-code18.yml",
+  "attempt": 1,
+  "head": "091706450af142defa0459fae1b82bf5b6adca81",
+  "build": [
+    "2026-12-28T21:41:47.2948603Z KIOSKO_SOURCE_305_OK e6f7177da9db68e15c3ef9729d9ea7d952a7d92f",
+    "2026-12-28T22:02:31.2022614Z 1e1716ec36d04a988204bcf360ed3326e3fdf14027cbc7555d3896c44834917d  apps/android/kiosko/build/outputs/apk/release/kiosko-release-unsigned.apk"
+  ],
+  "sign_install": [
+    "2026-12-28T22:02:49.1801345Z REFERENCE_SHA256 4c0ee05a8a6bdb875ca03269892e773c1edfe1299e2a4ee7dbad67ba2c891036",
+    "2026-12-28T22:02:49.1802301Z KIOSKO_RELEASE_SHA256 c511f674c3e32e5182c98c89f0fd1febbddd1cea00485175d9db340d2215c351",
+    "2026-12-28T22:02:49.1802817Z KIOSKO_CERT_SHA256 ae528795d08e6615fa1f48bf341c75afbcc107f683ada0b66fdbea38a02648de",
+    "2026-12-28T22:02:49.6707079Z HISTORICAL_CERT_SHA256 ae528795d08e6615fa1f48bf341c75afbcc107f683ada0b66fdbea38a02648de",
+    "2026-12-28T22:02:49.6707852Z CURRENT_CERT_SHA256 ae528795d08e6615fa1f48bf341c75afbcc107f683ada0b66fdbea38a02648de",
+    "2026-12-28T22:02:49.6708264Z PASS historical signer and package, version 17 to 18",
+    "2026-12-28T22:05:08.3863407Z DEVICE_INSTALLED_SHA256_MATCH",
+    "2026-12-28T22:05:15.9954135Z PASS Android 15 replacement 17 to 18 and foreground launch",
+    "2026-12-28T22:05:24.7371999Z DEVICE_FRESH_SHA256_MATCH",
+    "2026-12-28T22:05:30.6892161Z PASS Android 15 fresh installation",
+    "2026-12-28T22:09:22.8918795Z DEVICE_INSTALLED_SHA256_MATCH",
+    "2026-12-28T22:09:29.2776187Z PASS Android 8 replacement 17 to 18 and foreground launch",
+    "2026-12-28T22:09:42.9378385Z DEVICE_FRESH_SHA256_MATCH",
+    "2026-12-28T22:09:47.9712585Z PASS Android 8 fresh installation",
+    "2026-12-28T22:12:37.9210133Z PASS sealed private delivery 15212264 c511f674c3e32e5182c98c89f0fd1febbddd1cea00485175d9db340d2215c351"
+  ],
+  "reference": {
+    "name": "Kiosko-0.1.17-18.apk",
+    "size_bytes": 15212264,
+    "library_file_id": "libfile_83529fc83c088191acf8f8e3815e4132",
+    "match": "name_and_size_only",
+    "bytes_rehashed_this_pass": false,
+    "verified_digest_source": "sign_install"
+  },
+  "archived_source": "1e25d079ebb4c24f18b209344ba3cd2fbbbee9b5",
+  "evaluation": "Historical upgrade target only. No new signing or admission. The sealed artifact is not a protected-* feed."
+}
