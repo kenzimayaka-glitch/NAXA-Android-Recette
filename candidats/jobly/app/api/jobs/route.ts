@@ -1,3 +1,4 @@
+import { readMarkets } from "../../../lib/joblyPublisherFeed";
 import { readRemoteCM } from "../../../lib/joblyRemoteCM";
 import { getAfricaCountry, resolveAfricaCountryCode } from "../../../lib/countries/africa";
 import { resolveApplicationContact } from "../../../lib/applicationEngine";
@@ -239,10 +240,14 @@ export async function GET(request:NextRequest){
   });const matchingCount=visibleRanked.reduce((count,job)=>count+(job.matchPercent>=50?1:0),0);
   // Opt-in only from the attributed native surface. Do not alter catalogue totals or scores.
   const remoteVersion=searchParams.get("remoteCard");
-  const pilot=Boolean(userCountryCode) && (remoteVersion==="af1" || (remoteVersion==="cm1" && activeCountryCode==="CM")) && page===1 && scope==="local" &&
+  const pilot=Boolean(userCountryCode) && (remoteVersion==="af1" || remoteVersion==="af2" || (remoteVersion==="cm1" && activeCountryCode==="CM")) && page===1 && scope==="local" &&
     getAfricaCountry(activeCountryCode)!=null && !search && !filterContract && !filterCity && !filterRemote &&
     String((userRes.data as any)?.role||"").toUpperCase()==="TALENT";
   const remoteCM=pilot?await readRemoteCM(supabase,Date.now(),activeCountryCode??"").catch(()=>null):null;
-  return NextResponse.json({...(remoteCM?{remoteCM}:{}),totalAvailable,matchingCount,count:results.length,page,limit,hasMore:start+limit<totalAvailable,yearsExperience,preferredLanguages,jobs:results,market:{scope,selectionRequired:false,selectedForSearch:scope==="local"&&!userCountryCode,canSelect:talent&&!userCountryCode,countryCode:activeCountryCode,countryName:activeCountryCode?(getAfricaCountry(activeCountryCode)?.name||"Pays sélectionné"):null,userCountryCode,targetCountryCodes:scope==="countries"?targetCountryCodes:[]},matchingPolicy:{matchingThreshold:50,ordering:"match_then_publication",externalRequiresApplicationReady:false,directApplicationRequiredForApplyAction:true,sourceOnlyOffersAllowed:true}});
+  // af2 is the deployed, attributed read surface. Keep it outside all Job
+  // counts and never expose more than the permitted provider excerpt.
+  const publisher=pilot && remoteVersion==="af2"?await readMarkets(supabase,activeCountryCode??"",Date.now()).catch(()=>[]):[];
+  const partnerOffers=publisher.map(x=>({...x,description:Array.from(String(x.description)).slice(0,300).join("")}));
+  return NextResponse.json({...(partnerOffers.length?{partnerOffers}:{}),...(remoteCM?{remoteCM}:{}),totalAvailable,matchingCount,count:results.length,page,limit,hasMore:start+limit<totalAvailable,yearsExperience,preferredLanguages,jobs:results,market:{scope,selectionRequired:false,selectedForSearch:scope==="local"&&!userCountryCode,canSelect:talent&&!userCountryCode,countryCode:activeCountryCode,countryName:activeCountryCode?(getAfricaCountry(activeCountryCode)?.name||"Pays sélectionné"):null,userCountryCode,targetCountryCodes:scope==="countries"?targetCountryCodes:[]},matchingPolicy:{matchingThreshold:50,ordering:"match_then_publication",externalRequiresApplicationReady:false,directApplicationRequiredForApplyAction:true,sourceOnlyOffersAllowed:true}});
  }catch(error){return NextResponse.json({message:"Impossible de charger les offres."},{status:500});}
 }

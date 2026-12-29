@@ -32,10 +32,10 @@
   "apps/android/app/src/androidTest/java/com/jobly/android/DirectJoblyTest.kt": "3738e27889ddb986abd95d6fe3b71b736ba4fe62d16b2d781e3c3cac2fdda138",
   "apps/android/app/src/androidTest/java/com/jobly/android/JoblyTwoRoleCycleTest.kt": "d6ffa1c28551cded42cfbed41c1fd5595927cc27e861f52fae678336ffcadbe6",
   "apps/android/app/src/androidTest/java/com/jobly/android/Focus16Test.kt": "0e67acb6c192e5cdda45f715947b709121b4987f610a73af7f898872ef0d62fe",
-  "apps/android/app/src/androidTest/java/com/jobly/android/Variants16Test.kt": "b414f33dba0a96fef17dd1fa35e88c7468fb6b90805b1978e6bb79b914eade5d",
+  "apps/android/app/src/androidTest/java/com/jobly/android/Variants16Test.kt": "0e74fb74871d71a0a4885cd897c6107d25177a212a4bffe868087b945da0b162",
   "apps/android/app/src/main/java/com/jobly/android/NativePublicPages.kt": "5e4aef5646a6de8f2deb2e54bfe201549b8c308827b2a02252541044f7da9569",
   "apps/android/app/src/main/java/com/jobly/android/DeskRecruitmentActions.kt": "37224194b9b8e0dd0a602bbe012026112726020b0b8519ce88c51af8b4afea85",
-  "app/api/jobs/route.ts": "edd5b10a0cec8de8267784fc1a3c4d247ef2d5b01aa6171fde381c86c0e7c5a1",
+  "app/api/jobs/route.ts": "10160a665cec4ea3681c4c5b9c81ca5674042fec1dcf3638a8edb6709df579c8",
   "apps/android/app/src/main/java/com/jobly/android/TalentRegionPicker.kt": "5908e5eb34006027831bd5fd0db880c2d07c3b89e01e5f624426d09c8d8ab6d5",
   "supabase/functions/discover-jobs/discovery-window.ts": "73c74191c76ae8f859ae7e9f77dacbc35c1bc5a326d3b8fdc964bf599f834d28",
   "supabase/functions/discover-jobs/index.ts": "d443c242d990b473e6e5af4896c8b3c3386bd14f787343d5dc1fd404e72c2a34",
@@ -43,5 +43,8 @@
   "supabase/functions/job-harvest-ingest/recapture.mjs": "d02f68642344d31d56de1689fc8ec733efd912b77a118ec16a68f4cb38274b94",
   "lib/jobly/verified-index.mjs": "9c1b27560a5cae8095f63f47bdfdb835832e01f4a9776919e8a6bc270f9de4af",
   "qa/jobly/cm-renewal.mjs": "f1930b3b3af63faa66200e19e73323185ce9af4b8e3f32891f1dca006e948340",
-  "qa/jobly/local-contract.mjs": "01d72c2c73c9dd3e7824de35dfafcf364a934c99e8cf5770143d3e29e236f2df"
+  "qa/jobly/local-contract.mjs": "01d72c2c73c9dd3e7824de35dfafcf364a934c99e8cf5770143d3e29e236f2df",
+  "lib/joblyPublisherFeed.ts": "841888d646b56ca98c9fac42a645c0a61a3ffe8a965a51d565faf9c582f4fb93",
+  "lib/jobLanguage.ts": "ca73104f7c9d0a1452202543ea501c219ecede2ecac41a1c53ccc8f885de7fd6",
+  "qa/jobly/af2-contract.mjs": "6071b075686cf074bdc9e7173a643192972e3f376f791cd1b4cbf9b469de1bb0"
 }
