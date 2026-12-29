@@ -1,0 +1,17 @@
+{
+  "comparisonOnly": true,
+  "source": "d597ec70da3360d1711aac2a41fab30d4d35ef96",
+  "priorSha256": "1a3f79c5c5488b2c7986e2cfaf6d53435f3c6c0bde7ae4b5d8fb9c469a2e0781",
+  "samePackage": false,
+  "sameCertificate": false,
+  "missingLibraryLocator": [
+    "fileId",
+    "libraryId",
+    "versionId"
+  ],
+  "libraryOwnershipAndPrivacyEstablished": false,
+  "independentReservationEstablished": false,
+  "identityDecision": "HOLD",
+  "adapterReady": false,
+  "signingPermittedByThisReview": false
+}

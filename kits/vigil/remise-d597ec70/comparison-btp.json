@@ -1,0 +1,35 @@
+{
+  "commit": "81800bec3ead96d7e92e2618f84bce0419e2efb0",
+  "path": "btp/028/receipt.json",
+  "package": "cm.naxa.btp",
+  "certificateSHA256": "a56c862edd5ef41f7bfc5c47fc07e254072a932959fbef29c1f6d19c7605cf7d",
+  "fieldNames": [
+    "apis",
+    "assembly",
+    "blob",
+    "bytes",
+    "certificateSHA256",
+    "code",
+    "encryptedSHA256",
+    "file",
+    "jobly",
+    "offer",
+    "offerBlob",
+    "offerBytes",
+    "offerSha",
+    "package",
+    "product",
+    "sealedArtifact",
+    "sha",
+    "signedArtifact",
+    "signingBlocks",
+    "source",
+    "tests",
+    "upgradeFrom",
+    "version"
+  ],
+  "jobly": [
+    52547448825,
+    52555908073
+  ]
+}

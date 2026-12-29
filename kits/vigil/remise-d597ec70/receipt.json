@@ -1,0 +1,10 @@
+{
+  "state": "signed-verified",
+  "source": "7434f200052654d1f6b1befca057e7e1424212fd",
+  "joblyRun": 52321057394,
+  "sha256": "1a3f79c5c5488b2c7986e2cfaf6d53435f3c6c0bde7ae4b5d8fb9c469a2e0781",
+  "bytes": 11512657,
+  "certificate": "364970e2214382222f03dd71d32ecb86fdb104c836b31b35554edce9235a0f6c",
+  "versionCode": 4,
+  "versionName": "0.1.3"
+}
