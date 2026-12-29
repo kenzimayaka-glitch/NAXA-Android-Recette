@@ -1,0 +1,43 @@
+name: Services 038 private APK
+on:
+  push:
+    branches: [payload/services-038-13-b2587de5]
+    paths: [.github/workflows/services-038-private-blob.yml]
+permissions: {}
+jobs:
+  assemble:
+    if: github.repository_id == '1514636164' && github.repository == 'kenzimayaka-glitch/NAXA-Android-Recette' && github.event.repository.private && github.ref == 'refs/heads/payload/services-038-13-b2587de5'
+    permissions:
+      contents: write
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Reassemble only the signed Services 13 blob, no checkout or branch change
+        env:
+          TOKEN: ${{ github.token }}
+        run: |
+          set -eu
+          python3 - <<'PY'
+          import hashlib,base64,json,os,re,urllib.request
+          base="https://api.github.com/repos/kenzimayaka-glitch/NAXA-Android-Recette"
+          def call(path,data=None):
+              req=urllib.request.Request(base+path,headers={"Authorization":"Bearer "+os.environ["TOKEN"],"Content-Type":"application/json"},data=data)
+              with urllib.request.urlopen(req,timeout=70) as resp:return json.load(resp)
+          def check():
+              r=call("")
+              assert r["private"] and r["id"]==1514636164
+          check()
+          ids=["c58c37ab2ee7dde28536336cabfcdc59e04dfc25","2c0d04edd0ece381afb73c0098ee00178e5e6a99","a4eaabe8a39c7ca07fe1e652f57a62b89811ecb7","f8926af8b57d5e98b408974ec297d211c2a40f3d","a1464a985209bca8c3dbb00dfc0dd70f3ab858cb","d612763dc6bc8df5969ae35707b3a2726d30dfcf","92c9686154dbd5631fb86a16192d9fd8ded249db","d31bc2eb64b9b2f10ea34e3cabe81f8ebeeaf55d","e06e406e1a2a7095fa4969b979f13e34bea720f4","0a608c30acd98d3884352f8af0a0792b77d1a2e7","02bb2df69535e0907c41630ca38e1fe6b08fdb08","a7aa426a87ef08a2d45bec06e67908f9e0af3648","c079f7566d441f33eb96bf862174243b8cd52e76","beb2953c00bbad76cd34f167e773acdb4fa341dc","903a67d3f7750264952aa0d2b7026d11f09db8a5","d671121b0495d0c6dcaf8a41b3e695eeaa89c64e","925ed9ad77731b94b238b6bacd0edc72ce78bd5c","104b86776b9fe0bc4a17d35309f2f8c60034c339","b7b0d1cb222ed2ccd52c2f4eed6eab0e3901f666","539deb6312062eadf23504854438b5eea5bfddc5","0aa58364fc80bd719142b8b6ab33544d94b3e926","e70fcff48b64c2762c57e8c6b3de471bd7ee4139","53caeb239cf0a4841e47c143ce682d2df6af2b25","71bfffa392aedb4804f19a68bd603514e3763ac7","e1f243cb743d262bbab343d9f5d9ee65e38f1c76","c93924d3fb0829bfe53c56a3c596726d4eb1f408","124f3d81a870473900b7ad1a82e47bc9f663b4ed","17c328b4b7858b70717e627d69adbfc3a51fbd91","a36e44652e83a8cc8b63104f51300ff36ee94e88","4e4511b2fad6e1443427976ffed6eb0725d43f02","e66609f88194ad8ab3502f64b69423d8471340ec","2789af60cdbd3aeff78669ada30ae52ff9942b35","a1ec8c80d4d390d343cdf297a57b294b7920643c","14ac9b23ab40f7404fbde936b80ea435bbe2ccd5","a213243201de506e5952186d2370cc793e7cc2e9","fbdba597316b3db2dec37195f899f14524322547","6ff9c0d68ba025e030cd1a2c01d38ab033291dc5","6de20306ec3396abfb5a33ac5d101c8e1b04bcce","e0ab7029c8133e4b0e9dbda8154e48bc842c5772","ba3d9daf86337df2592950dedb4496c1f2b08808","67187d90166cba64dda042a835a260d8baaa1617","42d02ce062bcd13839fc5095bfaa0a01051ff262","49f6693fbc31d1bcb9c0c0768de990b035f2c5f1","e2990cc94db7ded9c0db99c0b60985451b306845"]
+          def part(h):
+              assert re.fullmatch("[0-9a-f]{40}",h)
+              a=call("/git/blobs/"+h)
+              assert a["sha"]==h and a["encoding"]=="base64"
+              return base64.b64decode(a["content"])
+          data=b''.join(part(h) for h in ids)
+          assert len(data)==34152433 and hashlib.sha256(data).hexdigest()=="b2587de51e3cd94f3c40cb0d0678ec6f302cd46be0d07c1cca3b4892ef039545"
+          check()
+          blob=call("/git/blobs",json.dumps({"content":base64.b64encode(data).decode("ascii"),"encoding":"base64"}).encode())
+          assert blob["sha"]=="e2fc20dd362194ba9cecdd35f9a9d21873557af3"
+          assert part(blob["sha"])==data
+          print("PASS private Services APK readback",blob["sha"],len(data),hashlib.sha256(data).hexdigest())
+          PY
