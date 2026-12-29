@@ -1,0 +1,35 @@
+{
+  "sha256": "f9b669ecb1442fbccdc9f6f9c02a5d522b0dd17f928ce5a1bf10b5425d1c8958",
+  "vertices": 36395,
+  "face": {
+    "exists": true,
+    "skin": true,
+    "targets": [
+      "eyeBlinkLeft",
+      "eyeBlinkRight",
+      "jawOpen",
+      "mouthSmileLeft",
+      "mouthSmileRight",
+      "mouthFunnel",
+      "mouthPucker",
+      "browInnerUp",
+      "browDownLeft",
+      "browDownRight",
+      "eyeWideLeft",
+      "eyeWideRight",
+      "mouthClose"
+    ],
+    "geometry": true,
+    "materials": false,
+    "targetCount": 13
+  },
+  "requiredBonesMissing": [],
+  "structuralErrors": [
+    "Face PBR base color, normal, metallic/roughness textures required",
+    "Missing independent node JIA_HAIR",
+    "Missing independent node JIA_WARDROBE",
+    "Missing independent node JIA_ACCESSORIES",
+    "Missing independent node JIA_EYE_LEFT",
+    "Missing independent node JIA_EYE_RIGHT"
+  ]
+}
