@@ -1,0 +1,84 @@
+{
+  "run": 52489029693,
+  "url": "https://github.com/kenzimayaka-glitch/NAXA/actions/runs/52489029693/job/162382203446",
+  "job": 162382203446,
+  "status": "success",
+  "sha": "3ac7f8ce20a0a0dbce44b55640cef13ea3826efb",
+  "steps": [
+    [
+      "Set up job",
+      "success"
+    ],
+    [
+      "Run actions/checkout@v4",
+      "success"
+    ],
+    [
+      "Session",
+      "success"
+    ],
+    [
+      "Run actions/upload-artifact@v4",
+      "success"
+    ],
+    [
+      "Verify Collect",
+      "success"
+    ],
+    [
+      "Run actions/setup-java@v4",
+      "success"
+    ],
+    [
+      "Run gradle/actions/setup-gradle@v4",
+      "success"
+    ],
+    [
+      "Compile Android",
+      "success"
+    ],
+    [
+      "KVM",
+      "success"
+    ],
+    [
+      "Review language API 35",
+      "success"
+    ],
+    [
+      "Remove local lab",
+      "success"
+    ],
+    [
+      "Post Run gradle/actions/setup-gradle@v4",
+      "success"
+    ],
+    [
+      "Post Run actions/setup-java@v4",
+      "success"
+    ],
+    [
+      "Post Run actions/checkout@v4",
+      "success"
+    ],
+    [
+      "Complete job",
+      "success"
+    ]
+  ],
+  "marks": [
+    "Verified a5afd19574b4f99781e50c04ebfaa55d4f9ffe4a e966d56e3ef41eef6c4c16751d63bbe99dc4698d",
+    "LaunchOffline verified",
+    "LaunchSample RecordTest en_p001_bound",
+    "LaunchSample RecordTest en_p030_bound",
+    "LaunchSample RecordTest en_p075_bound",
+    "LaunchSample RecordTest en_p078_bound",
+    "LaunchSample RecordTest ar_p001_bound",
+    "LaunchSample RecordTest ar_p030_bound",
+    "LaunchSample RecordTest ar_p075_bound",
+    "LaunchSample RecordTest ar_p078_bound",
+    "LaunchSample RecordTest canonical_json_and_boundary_amounts",
+    "RecordTest passed",
+    "Collect ephemeral lab removed"
+  ]
+}

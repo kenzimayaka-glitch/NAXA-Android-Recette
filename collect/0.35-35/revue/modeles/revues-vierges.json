@@ -1,0 +1,96 @@
+{
+  "type": "Support de revue vierge sans fonction d’import",
+  "source": "3bf6ac6bc239b16e3ea9bcac0d0145edb697b03c",
+  "registreModifie": false,
+  "autoriseOperation": false,
+  "modeles": {
+    "P001": {
+      "libelle": "Dossier d’agrément",
+      "donnees": {
+        "Référence officielle": null,
+        "Catégorie": null,
+        "Périmètre": null,
+        "Début": null,
+        "Expiration": null,
+        "Revue": null,
+        "Contrôle humain réalisé": null
+      },
+      "responsable": "Conformité de l’établissement",
+      "revueExterne": {
+        "Référence de la source officielle": null,
+        "Autorité émettrice": null,
+        "Territoire et activités couvertes": null,
+        "État à la date de revue": null,
+        "Restrictions ou suspension": null,
+        "Référence de l’examen humain": null
+      },
+      "statut": "NON_ATTESTÉ",
+      "activation": false
+    },
+    "P030": {
+      "libelle": "Capacité de remboursement",
+      "donnees": {
+        "Dossier": null,
+        "Revenus vérifiés": null,
+        "Charges courantes": null,
+        "Dettes périodiques": null,
+        "Échéance envisagée": null,
+        "Source": null
+      },
+      "responsable": "Analyste habilité",
+      "revueExterne": {
+        "Période et unité des flux": null,
+        "Références probantes des revenus et des charges": null,
+        "Référence indépendante des dettes": null,
+        "Contradictions et risques": null,
+        "Motivation de l’analyse": null,
+        "Référence de la décision indépendante": null
+      },
+      "statut": "NON_ATTESTÉ",
+      "activation": false
+    },
+    "P075": {
+      "libelle": "Revue d’écriture PCEMF",
+      "donnees": {
+        "Version PCEMF": null,
+        "Compte débité": null,
+        "Compte crédité": null,
+        "Comptes autorisés, virgules": null,
+        "Débits, virgules": null,
+        "Crédits, virgules": null,
+        "Référentiel confirmé": null
+      },
+      "responsable": "Comptable et contrôleur distincts",
+      "revueExterne": {
+        "Version et base d’applicabilité du PCEMF": null,
+        "Période comptable": null,
+        "Correspondance des comptes du plan": null,
+        "Référence des pièces rapprochées": null,
+        "Référence du contrôle indépendant": null
+      },
+      "statut": "NON_ATTESTÉ",
+      "activation": false
+    },
+    "P078": {
+      "libelle": "Préparation d’un état PCEMF",
+      "donnees": {
+        "Version modèle": null,
+        "Applicable": null,
+        "Rubriques, virgules": null,
+        "Montants, virgules": null,
+        "Total source": null,
+        "Arrêté": null
+      },
+      "responsable": "Responsable des états et valideur distinct",
+      "revueExterne": {
+        "Version et champ du canevas officiel": null,
+        "Correspondance entre rubriques et balance": null,
+        "Justification des écarts": null,
+        "Référence de la revue comptable": null,
+        "Référence du visa humain": null
+      },
+      "statut": "NON_ATTESTÉ",
+      "activation": false
+    }
+  }
+}

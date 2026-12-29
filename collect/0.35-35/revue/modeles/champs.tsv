@@ -1,0 +1,27 @@
+Critère	Repère	Champ canonique	Libellé anglais	Libellé arabe	Valeur
+P001	1	Référence officielle	Official reference	المرجع الرسمي	
+P001	2	Catégorie	Category	الفئة	
+P001	3	Périmètre	Scope	النطاق	
+P001	4	Début	Start date	تاريخ البداية	
+P001	5	Expiration	Expiry date	تاريخ الانتهاء	
+P001	6	Revue	Review date	تاريخ المراجعة	
+P001	7	Contrôle humain réalisé	Human review completed (OUI / NON)	اكتملت المراجعة البشرية (OUI / NON)	
+P030	1	Dossier	File	الملف	
+P030	2	Revenus vérifiés	Verified income	الدخل المتحقق منه	
+P030	3	Charges courantes	Current expenses	النفقات الجارية	
+P030	4	Dettes périodiques	Recurring debt payments	أقساط الديون الدورية	
+P030	5	Échéance envisagée	Proposed instalment	القسط المقترح	
+P030	6	Source	Source	المصدر	
+P075	1	Version PCEMF	PCEMF version	إصدار PCEMF	
+P075	2	Compte débité	Debit account	الحساب المدين	
+P075	3	Compte crédité	Credit account	الحساب الدائن	
+P075	4	Comptes autorisés, virgules	Authorised accounts, comma-separated	الحسابات المسموح بها، افصل بفاصلة (,)	
+P075	5	Débits, virgules	Debits, comma-separated	المبالغ المدينة، افصل بفاصلة (,)	
+P075	6	Crédits, virgules	Credits, comma-separated	المبالغ الدائنة، افصل بفاصلة (,)	
+P075	7	Référentiel confirmé	Chart of accounts confirmed (OUI / NON)	تم تأكيد دليل الحسابات (OUI / NON)	
+P078	1	Version modèle	Template version	إصدار النموذج	
+P078	2	Applicable	Applicable (OUI / NON)	قابل للتطبيق (OUI / NON)	
+P078	3	Rubriques, virgules	Items, comma-separated	البنود، افصل بفاصلة (,)	
+P078	4	Montants, virgules	Amounts, comma-separated	المبالغ، افصل بفاصلة (,)	
+P078	5	Total source	Source total	إجمالي المصدر	
+P078	6	Arrêté	Closing date	تاريخ الإقفال	

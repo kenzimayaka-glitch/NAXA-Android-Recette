@@ -1,0 +1,104 @@
+{
+  "run": 52490067922,
+  "url": "https://github.com/kenzimayaka-glitch/NAXA/actions/runs/52490067922/job/162385694188",
+  "job": 162385694188,
+  "status": "success",
+  "sha": "bb7879881c14cae191491c23149dac9b646b24ba",
+  "steps": [
+    [
+      "Set up job",
+      "success"
+    ],
+    [
+      "Run actions/checkout@v4",
+      "success"
+    ],
+    [
+      "Session",
+      "success"
+    ],
+    [
+      "Run actions/upload-artifact@v4",
+      "success"
+    ],
+    [
+      "Verify Collect",
+      "success"
+    ],
+    [
+      "Run actions/setup-java@v4",
+      "success"
+    ],
+    [
+      "Run gradle/actions/setup-gradle@v4",
+      "success"
+    ],
+    [
+      "Compile Android",
+      "success"
+    ],
+    [
+      "Inspect and seal unsigned Release",
+      "success"
+    ],
+    [
+      "Run actions/upload-artifact@v4",
+      "success"
+    ],
+    [
+      "Prepare instrumented harness",
+      "success"
+    ],
+    [
+      "Compile Android",
+      "success"
+    ],
+    [
+      "KVM",
+      "success"
+    ],
+    [
+      "Initial refusal API 35",
+      "success"
+    ],
+    [
+      "Remove local lab",
+      "success"
+    ],
+    [
+      "Post Run gradle/actions/setup-gradle@v4",
+      "success"
+    ],
+    [
+      "Post Run actions/setup-java@v4",
+      "success"
+    ],
+    [
+      "Post Run actions/checkout@v4",
+      "success"
+    ],
+    [
+      "Complete job",
+      "success"
+    ]
+  ],
+  "marks": [
+    "Verified 3bf6ac6bc239b16e3ea9bcac0d0145edb697b03c 7675b07161f8ba1f4c974b4f7a73648cc9d0444f",
+    "Unsigned checked 0408abf6776065112a92489083a26d1f03f3f9c6e6aa1ee281194a664f0670ef 10728685",
+    "First join checked",
+    "Unconfigured fields 10",
+    "Start resources verified 3",
+    "Manifest checked 55fa4c5cce8129cfcf2f5126182a23c1dd0720d80a5cbecbfb4ee86c336baf86",
+    "Envelope verified d5018dbaacb149d5255b3ac0e42da4f892dd01b37e67175d19d9b1841c9b0e4c 10257401",
+    "BridgeStage local_mtls",
+    "BridgeStage initial_denial",
+    "LaunchSample BridgeTest authority_pending_android",
+    "LaunchSample BridgeTest initial_denial_no_grant",
+    "LaunchSample BridgeTest terminal_locked_fr_en_ar",
+    "BridgeTest passed",
+    "BridgeStage denial_without_binding",
+    "BridgeStage purged",
+    "BridgeStage disposed",
+    "Collect ephemeral lab removed"
+  ]
+}

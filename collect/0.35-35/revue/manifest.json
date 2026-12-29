@@ -1,0 +1,37 @@
+{
+  "applicationId": "cm.naxa.collect",
+  "ci": "bb7879881c14cae191491c23149dac9b646b24ba",
+  "distributable": false,
+  "firstJoin": true,
+  "inactive": true,
+  "jobly": "52490067922",
+  "launchAssets": {
+    "family": "6e2ff4460c6a2eafed53f1b12eda2470597f8149d5c626726c8727c7d6a8167c",
+    "jour": "eef83c2248fc9f3d4e0bff58a9b1db8d0ddcbcdd90096875b06611f11f01b24f",
+    "nuit": "887f927267295dd30e1044eab91507a591c73ef95371805c443b4a6ab8312657"
+  },
+  "length": 10728685,
+  "manifestSha256": "55fa4c5cce8129cfcf2f5126182a23c1dd0720d80a5cbecbfb4ee86c336baf86",
+  "minSdk": 26,
+  "name": "Collect-0.35-35-unsigned.apk",
+  "officialProfileInjected": false,
+  "parametersEmpty": [
+    "JOIN_HOST",
+    "JOIN_SPKI",
+    "NOTICE_HOST",
+    "NOTICE_SPKI",
+    "ORG_PROJECT",
+    "ORG_PUBLIC",
+    "ORG_SITE",
+    "PILOT_PROJECT",
+    "PILOT_PUBLIC",
+    "PILOT_SITE"
+  ],
+  "sha256": "0408abf6776065112a92489083a26d1f03f3f9c6e6aa1ee281194a664f0670ef",
+  "source": "3bf6ac6bc239b16e3ea9bcac0d0145edb697b03c",
+  "targetSdk": 36,
+  "tree": "7675b07161f8ba1f4c974b4f7a73648cc9d0444f",
+  "unsigned": true,
+  "versionCode": 35,
+  "versionName": "0.35"
+}
