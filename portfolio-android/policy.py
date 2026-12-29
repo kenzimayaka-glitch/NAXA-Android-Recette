@@ -93,6 +93,7 @@ def artifact(items,name,run,expected=None):
     return x['id'],sha[7:]
 
 def accept_archive(row,receipt,archived,download):
+    need(all(receipt.get(k)==v for k,v in row.items()),'receipt changed')
     need(receipt['app']==row['app'] and receipt['code']==row['code']
          and receipt['source']==row['source'] and receipt['cert']==row['cert']
          and receipt['unsigned']==row['unsigned'] and receipt['package']==row['package']
@@ -101,3 +102,13 @@ def accept_archive(row,receipt,archived,download):
     hexid(receipt['signed'])
     need(digest(archived)==receipt['signed']==digest(download),'archive reread failed')
     return dict(receipt,state='signed_install_verified')
+
+def confirmed_job(run,jobs,name,title,head):
+    need(run['status']=='completed' and run['event']=='workflow_dispatch' and run['head_branch']=='main'
+         and run['run_attempt']==1 and run['head_sha']==head and run['path']==PATH
+         and run['display_title']==title and run['repository']['full_name']==run['head_repository']['full_name']==REPO,
+         'unauthorized workflow')
+    hits=[j for j in jobs if j['name']==name]
+    need(len(hits)==1 and hits[0]['conclusion']=='success' and hits[0]['run_id']==run['id']
+         and hits[0]['head_sha']==head and hits[0]['run_attempt']==1,'missing successful job')
+    return hits[0]['id']

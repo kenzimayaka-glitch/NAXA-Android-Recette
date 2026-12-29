@@ -67,6 +67,16 @@ class Portfolio(unittest.TestCase):
         for items in [[],[a,a],[dict(a,expired=True)],[dict(a,size_in_bytes=400000001)],[dict(a,digest='sha256:'+'b'*64)]]:
             with self.assertRaises(ValueError):artifact(items,'input',21,'a'*64)
 
+    def test_transition(self):
+        from transition import patch_pair,LOCK
+        before={PATH:None,LOCK:None}
+        after={PATH:'reviewed\n',LOCK:'e'*64+'\n'}
+        forward,back=patch_pair(before,after)
+        self.assertEqual((back,forward),patch_pair(after,before))
+        self.assertIn('--- /dev/null',forward)
+        self.assertIn('+++ /dev/null',back)
+        with self.assertRaises(ValueError):patch_pair(before,dict(after,extra='outside'))
+
     def test_private_reread(self):
         raw=b'non-apk-fixture'
         rec=dict(self.r,signed=digest(raw),trials=['26:fresh','26:upgrade','35:fresh','35:upgrade'])
@@ -74,7 +84,28 @@ class Portfolio(unittest.TestCase):
         with self.assertRaises(ValueError):accept_archive(self.r,rec,raw,raw+b'x')
         with self.assertRaises(ValueError):accept_archive(self.r,dict(rec,trials=rec['trials'][:-1]),raw,raw)
 
+    def test_partial_run_and_verify_only(self):
+        from approve import attest
+        lock='f'*64
+        repo={'full_name':REPO}
+        records={}
+        for n,title,role in [(2,'sign-','Sign'),(3,'verify-','Verify')]:
+            base='runs/'+str(n)
+            records[base]=dict(id=n,event='workflow_dispatch',path=PATH,head_sha='d'*40,
+              repository=repo,head_repository=repo,run_attempt=1,head_branch='main',status='completed',
+              display_title=title+lock,conclusion='failure')
+            records[base+'/jobs?per_page=100']=dict(total_count=1,jobs=[
+                dict(name=role+' / kiosko',head_sha='d'*40,run_attempt=1,id=n*10,run_id=n,conclusion='success')])
+        r=dict(sign_run=2,install_run=3,app='kiosko',lock=lock)
+        self.assertEqual(attest(r,records.get)['install_job'],30)
+        records['runs/3/jobs?per_page=100']['jobs'][0]['conclusion']='skipped'
+        with self.assertRaises(ValueError):attest(r,records.get)
+
     def test_btp_real_facts(self):
+        roster=[x.split('\t') for x in read('registre.tsv').splitlines()[1:]]
+        self.assertEqual(len({x[0] for x in roster}),22)
+        self.assertTrue(all(x[1]=='HORS_MATRICE_HISTORIQUE' or x[1] in KEYS for x in roster))
+        self.assertEqual([x[-1] for x in roster if x[1]=='my-naxa'],['PERSONNEL_HABILITE'])
         [b]=parse(read('history.json'))
         original,install=parse(read('evidence/jobly.json'))
         for r in [original,install]:
@@ -117,7 +148,7 @@ class Portfolio(unittest.TestCase):
     def test_recipes(self):
         def make(a):
             row=fixture(a)[0]
-            w=recipe(a,row['source'],'PUBLIC_FIXTURE',{'run':1,'artifact':2,'zip':'d'*64},[':testReleaseUnitTest'])
+            w=recipe(a,row['source'],'UFVCTElD',{'run':1,'artifact':2,'zip':'d'*64},[':testReleaseUnitTest'])
             y=self.syntax(w)
             self.assertNotIn('secrets.',y)
             self.assertNotIn('environment:',y)

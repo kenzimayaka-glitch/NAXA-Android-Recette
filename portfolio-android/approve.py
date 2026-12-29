@@ -36,6 +36,29 @@ def seal(doc,history,proofs,transport,recipient,tsha,rsha):
     need(len(encoded)<65000,'dispatch capacity')
     return encoded,digest(blob)
 
+def github(path):
+    return parse(subprocess.run(['gh','api','repos/'+REPO+'/actions/'+path],capture_output=True,check=True).stdout)
+
+def attest(receipt,query=github):
+    """No reliance on a global success when a sibling failed. Read-only API."""
+    lock=receipt['lock']
+    hexid(lock)
+    head=None
+    result={}
+    for stage,job in [('sign','Sign'),('install','Verify')]:
+        run=receipt[stage+'_run']
+        positive(run)
+        base='runs/'+str(run)
+        info=query(base)
+        need(info['id']==run,'wrong run')
+        head=head or info['head_sha']
+        hexid(head,40)
+        jobs=query(base+'/jobs?per_page=100')
+        need(jobs['total_count']==len(jobs['jobs']),'incomplete jobs')
+        title=('sign-' if run==receipt['sign_run'] else 'verify-')+lock
+        result[stage+'_job']=confirmed_job(info,jobs['jobs'],job+' / '+receipt['app'],title,head)
+    return dict(result,workflow_sha=head)
+
 if __name__=='__main__':
     os.umask(0o077)
     if sys.argv[1]=='digest':
@@ -56,5 +79,6 @@ if __name__=='__main__':
         positive(r['sign_run'])
         positive(r['install_run'])
         record=accept_archive(rows[app],r,Path(apk).read_bytes(),Path(download).read_bytes())
+        record.update(attest(r))
         with open(app+'-'+str(record['code'])+'.json','xb') as out:out.write(encode(record))
     else:raise SystemExit('digest | seal | archive')

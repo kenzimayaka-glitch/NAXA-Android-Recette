@@ -70,6 +70,7 @@ def recipe(app,source,cert,prior,tests):
     """Reviewed Jobly tree only; no credential or private input on QA refs."""
     hexid(source,40)
     need(app in CAT and app!='naxa-btp','dedicated recipe')
+    need(re.fullmatch(r'[A-Za-z0-9+/]+={0,2}',cert),'public transport certificate only')
     need(tests and all(re.fullmatch(r'(?::[a-zA-Z0-9_-]+)*:test[A-Za-z0-9_]*UnitTest',t) for t in tests),'tests')
     need(set(prior)=={'run','artifact','zip'},'prior')
     positive(prior['run'])
@@ -78,11 +79,12 @@ def recipe(app,source,cert,prior,tests):
     steps=yaml.safe_load(read('legacy/build.yml.in'))['steps']
     row=dict(app=app,sha=source,**CAT[app]['build'])
     steps.insert(-1,{'name':'Delta unitaire obligatoire','working-directory':expr('matrix.root'),
-       'shell':'bash','run':'set -eu\numask 077\ngradle --no-daemon --no-build-cache '+
+       'shell':'bash','run':'set -eu\numask 077\ntouch "$RUNNER_TEMP/unit.start"\ngradle --no-daemon --no-build-cache '+
        ' '.join(tests)+' >"$RUNNER_TEMP/tests.log" 2>&1\n'+
        'python3 -I - <<\'PY\'\nimport pathlib,xml.etree.ElementTree as E\n'+
        'reports=list(pathlib.Path.cwd().parent.rglob("build/test-results/*/TEST-*.xml"))\n'+
-       'results=[E.parse(p).getroot() for p in reports]\n'+
+       'import os\nstamp=(pathlib.Path(os.environ["RUNNER_TEMP"])/"unit.start").stat().st_mtime_ns\n'+
+       'results=[E.parse(p).getroot() for p in reports if p.stat().st_mtime_ns >= stamp]\n'+
        'if not any(int(r.get("tests"))>int(r.get("skipped",0)) for r in results) or any(int(r.get(k,0)) for r in results for k in ("errors","failures")):raise SystemExit(1)\nPY'})
     # Read only a sealed previous release, not its plaintext or any transport key.
     fetch=read('fetch_previous.py')
