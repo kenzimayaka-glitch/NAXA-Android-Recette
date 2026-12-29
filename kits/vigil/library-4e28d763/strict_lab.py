@@ -76,13 +76,6 @@ def setup(path):
     arc=LabOnly(path/'private.bin');arc.time=t
     send=Journal(path/'sender.db');recv=Journal(path/'receiver.db')
     return p,proof,content,arc,send,recv,a,b
-        return issue(p,obs or p,pr,clock,a,b.public_key(),data,send)
-    blob=out()
-    def take(packet=blob,obs=None,receiver=b,origin=a.public_key()):
-        return receive(p,obs or p,clock,receiver,origin,packet,arc,recv)
-    def finish(reply,copy=None):
-        return accept(p,p,clock,a,b.public_key(),reply,copy or arc.meta,content,send)
-    return p,t,arc,proof,blob,out,take,finish,a,b
 
 count=0
 def passed(label):
