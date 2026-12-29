@@ -1,0 +1,44 @@
+{
+  "source": "1defba4955d7f4b41c3544c8b66a6dcb4905e8ee",
+  "tree": "4562f9dc3a3a3150cc91c5745981e8229a66c577",
+  "reviewOnly": true,
+  "android": {
+    "o": {
+      "id": 52538352720,
+      "job": 162549362411,
+      "wh": "e83dab14ee8055438dc994c0310127149b23cb96",
+      "clean": "2af4094892c2795a62f811b0af9f6322438d1cae",
+      "dSha": "4b018807d4ec3630d7cb15cfe12af7f7d59b386212b007595359137a6e80424a"
+    },
+    "url": "https://github.com/kenzimayaka-glitch/NAXA/actions/runs/52538352720/job/162549362411",
+    "obs": [
+      "Verified 1defba4955d7f4b41c3544c8b66a6dcb4905e8ee 4562f9dc3a3a3150cc91c5745981e8229a66c577",
+      "Collect paired custody and synthetic statement 2/2",
+      "Collect unsigned release inspected 3a0c6212ba4e350bc3f1db367b99a2b3a55f1b30a99a2761f94557c30f88bf65 10728685",
+      "Collect FIRST_JOIN closed profile, ten empty fields",
+      "RateGuideTest passed",
+      "RateGuideTest passed",
+      "Collect ephemeral lab removed"
+    ]
+  },
+  "wrangler": {
+    "o": {
+      "id": 52540344191,
+      "job": 162556223048,
+      "wh": "e94e866672a1faa71b1e52389aef70ac6d5515d2",
+      "clean": "359740774f3452a016b0f8687d9a3bcfc45f9aa1",
+      "dSha": "ff345db48803e9e42e1d2c92ef5c7b0f639e20b177333551bc733ab887998cc3"
+    },
+    "url": "https://github.com/kenzimayaka-glitch/NAXA/actions/runs/52540344191/job/162556223048",
+    "obs": [
+      "Private capsule digest verified",
+      "Collect Wrangler local bundles 2 NO_ROUTE",
+      "Collect declined previous code 36 commit and tree independently",
+      "Collect prior source tree and version refused independently",
+      "Collect ephemeral lab removed"
+    ],
+    "mode": "dry-run",
+    "route": false
+  },
+  "retainedPreviousKit": "9e138b870d0cc5897f4bb3030930c0a3e92bebe1"
+}

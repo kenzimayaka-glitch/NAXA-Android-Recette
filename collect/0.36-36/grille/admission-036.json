@@ -1,0 +1,99 @@
+{
+  "status": "INACTIVE_REVIEW",
+  "activation": false,
+  "dispatch": false,
+  "signature": false,
+  "publication": false,
+  "product": "naxa-collect",
+  "package": "cm.naxa.collect",
+  "version": "0.36",
+  "versionCode": 36,
+  "minSdk": 26,
+  "targetSdk": 36,
+  "repository": "audreymendomo23-netizen/FAMILLE-NAXA",
+  "source": "1defba4955d7f4b41c3544c8b66a6dcb4905e8ee",
+  "tree": "4562f9dc3a3a3150cc91c5745981e8229a66c577",
+  "review": {
+    "distributionAllowed": false,
+    "apkSHA256": "3a0c6212ba4e350bc3f1db367b99a2b3a55f1b30a99a2761f94557c30f88bf65",
+    "bytes": 10728685,
+    "artifactRetained": false,
+    "sourceBaseArchive": "collect/0.35-35/revue/Collect-0.35-35-sources.zip",
+    "sourceBaseSHA256": "a6fdcfc94841f63ecf2c3231a4afab5a772aa93083c75d2abe22a1f2998fdfb2",
+    "base": "3bf6ac6bc239b16e3ea9bcac0d0145edb697b03c",
+    "deltaSha256": "4b018807d4ec3630d7cb15cfe12af7f7d59b386212b007595359137a6e80424a",
+    "sourceDelta": "delta-source.json",
+    "ci": {
+      "id": 52538352720,
+      "job": 162549362411,
+      "wh": "e83dab14ee8055438dc994c0310127149b23cb96",
+      "clean": "2af4094892c2795a62f811b0af9f6322438d1cae",
+      "dSha": "4b018807d4ec3630d7cb15cfe12af7f7d59b386212b007595359137a6e80424a"
+    },
+    "observations": [
+      "Verified 1defba4955d7f4b41c3544c8b66a6dcb4905e8ee 4562f9dc3a3a3150cc91c5745981e8229a66c577",
+      "Collect paired custody and synthetic statement 2/2",
+      "Collect unsigned release inspected 3a0c6212ba4e350bc3f1db367b99a2b3a55f1b30a99a2761f94557c30f88bf65 10728685",
+      "Collect FIRST_JOIN closed profile, ten empty fields",
+      "RateGuideTest passed",
+      "RateGuideTest passed",
+      "Collect ephemeral lab removed"
+    ]
+  },
+  "historical": {
+    "source": "2825ba4223083b64132edc445f8254c8ab53622e",
+    "workflow": ".github/workflows/audrey-six-qualification.yml",
+    "environment": "production",
+    "package": "cm.naxa.collect",
+    "version": "0.21",
+    "versionCode": 21,
+    "apk": "NAXA-Collect-0.21-21-Audrey.apk",
+    "libraryId": "libfile_e783bf47fb4081918294973691b28f5a",
+    "libraryBytes": 9133416,
+    "apkSHA256": "acc4a27959933fd9bc43b30fe38fb602c3b5f82597af86c27ae12c7f47307c2b",
+    "signerSHA256": "edd24d6f2d638d471cfee2d303810985ee42581c2c7996307940a766850a1f9b",
+    "jobly": {
+      "run": 51819060736,
+      "signature": 160203062293,
+      "installation": 160203167341
+    },
+    "historicalBytesRechecked": false
+  },
+  "proposal": {
+    "scope": "matrix.app == 'naxa-collect'",
+    "shared_SOURCE_edit": false,
+    "entry": {
+      "app": "naxa-collect",
+      "source": "1defba4955d7f4b41c3544c8b66a6dcb4905e8ee",
+      "tree": "4562f9dc3a3a3150cc91c5745981e8229a66c577",
+      "base": "86fd55ef536d272f3ea61af9cfd166f73eb26d5c",
+      "gradle": "8.14.3",
+      "digest": null
+    },
+    "referenceBlobs": {
+      "scripts/qualification-naxa-six/sources.tsv": "89632b199b04e5bec6346cafd18aeb716b46c2f8",
+      "scripts/qualification-naxa-six/release.sh": "43d1cb686a407a8da8fa74b30b716f0dc86664de"
+    },
+    "firstJoin": true,
+    "mustBeEmpty": [
+      "NAXA_COLLECT_ORG_PROJECT",
+      "NAXA_COLLECT_ORG_PUBLISHABLE_KEY",
+      "NAXA_COLLECT_ORG_SITE",
+      "NAXA_COLLECT_PILOT_PROJECT",
+      "NAXA_COLLECT_PILOT_PUBLISHABLE_KEY",
+      "NAXA_COLLECT_PILOT_SITE"
+    ],
+    "required": {
+      "NAXA_COLLECT_JOIN_HOST": null,
+      "NAXA_COLLECT_JOIN_SPKI": null,
+      "NAXA_COLLECT_NOTICE_HOST": null,
+      "NAXA_COLLECT_NOTICE_SPKI": null
+    },
+    "authorityApproved": false,
+    "privateNetworkApproved": false,
+    "profileDigest": null,
+    "approvedJoblyRun": null,
+    "officialApkDigest": null,
+    "upgradeVerified": false
+  }
+}
