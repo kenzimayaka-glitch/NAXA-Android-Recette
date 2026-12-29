@@ -692,3 +692,10 @@ Appliquer l’[addendum transversal START-01](../ADDENDUM_START01.md) à ce prod
 L’adaptation du standard de [Kiosko `fb0df3e9`](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/commit/fb0df3e9444d60040b1b999cf3c91d03ced23cec) est désormais autorisée pour les 21 autres applications Android. Intégrer sur le candidat distinct de NAXA Edu. Adapter le premier plan, la charte, la photo métier et l’ancrage réel d’accès. Conserver droits, langues, parcours et acquis spécifiques. Respecter le splash système, l’accès immédiat dès disponibilité, le mouvement réduit et l’absence de rejeu à la reprise. Plafonds de 464 ms sous Android 8 et 592 ms ensuite. Aucun délai imposé, aucune vidéo ni piste audio embarquée. Vérifier sur le même candidat les critères de l’addendum. Le succès de Kiosko ne qualifie pas les autres produits.
 
 [Kit pilote privé](https://chatgpt.com/api/library/files/libfile_2a17a011da308191960ba8756381e8af/download) · SHA-256 `d6db7e97e261641737fda2fcae227558bbaa8f73bd2014d85620bc4c3e8504b9`.
+
+
+### Décision de 08 h 01 · START-01 · 29 décembre 2026
+
+**Le plafond et le tempo nominal passent à 1 500 ms pour toutes les versions Android.** Cette décision remplace uniquement les valeurs historiques de 464 et 592 ms de START-01. Conserver tous les autres gestes, la composition 01 et les calques alpha 02. Aucun délai minimal. L’accès reste immédiat dès que la session ou la destination est prête. Interrompre dès interaction, exploration tactile TalkBack, mouvement réduit, interruption ou rotation. Aucun rejeu à la reprise. Mesurer séparément le temps de démarrage du processus.
+
+[Addendum canonique actualisé](../ADDENDUM_START01.md) · [Kit privé 1 500 ms](https://chatgpt.com/api/library/files/libfile_e3f34848ce48819198cd3841d5d4ecbd/download) · SHA-256 `67be40f1fd67a273fabfe492254b9fbc4a4bab35c0060ad903a1f5d44e3ccae6`. Vérifier sur chaque candidat la progression à l’horloge contrôlée et l’ouverture anticipée sur API 26 et 35.

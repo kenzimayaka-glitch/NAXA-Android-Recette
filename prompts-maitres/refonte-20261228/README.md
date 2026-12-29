@@ -160,3 +160,10 @@ La composition et les gestes restent ceux de la référence 01. Les marques tran
 | [WideMeet](applications/WIDEMEET.md) | `widemeet` |
 | [ZippLe](applications/ZIPPLE.md) | `zipple` |
 | [Kiosko](PROMPT_MAITRE_UI_UX_ANDROID_KIOSKO.md) | `kiosko` |
+
+
+### Décision de 08 h 01 · START-01 · 29 décembre 2026
+
+**Le plafond et le tempo nominal passent à 1 500 ms pour toutes les versions Android.** Cette décision remplace uniquement les valeurs historiques de 464 et 592 ms de START-01. Conserver tous les autres gestes, la composition 01 et les calques alpha 02. Aucun délai minimal. L’accès reste immédiat dès que la session ou la destination est prête. Interrompre dès interaction, exploration tactile TalkBack, mouvement réduit, interruption ou rotation. Aucun rejeu à la reprise. Mesurer séparément le temps de démarrage du processus.
+
+[Addendum canonique actualisé](ADDENDUM_START01.md) · [Kit privé 1 500 ms](https://chatgpt.com/api/library/files/libfile_e3f34848ce48819198cd3841d5d4ecbd/download) · SHA-256 `67be40f1fd67a273fabfe492254b9fbc4a4bab35c0060ad903a1f5d44e3ccae6`. Vérifier sur chaque candidat la progression à l’horloge contrôlée et l’ouverture anticipée sur API 26 et 35.
