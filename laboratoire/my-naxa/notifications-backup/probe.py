@@ -93,8 +93,17 @@ def block_channel(name):
         chosen=upper.intersection(master)
     print("MN_SETTINGS",name,len(switches),len(header),len(upper),len(chosen),
           sorted(top(s) for s in switches),cutoff,flush=True)
-    demand(len(chosen)==1 and min(switches,key=top) in chosen,"channel_settings_"+name)
-    x,y,w,h=map(int,re.findall(r"\d+",next(iter(chosen)).get("bounds")))
+    # AOSP 26 exposes the entire switch preference and its inner switch as
+    # checked Android Switch nodes. Their top edges differ; the rows overlap.
+    # Only accept one On control above Importance, in the first row. Require
+    # the tap point's vertical coordinate to lie within all copies of the row.
+    def bounds(node):
+        return tuple(map(int,re.findall(r"\d+",node.get("bounds"))))
+    print("MN_CHANNEL_ROW",name,sorted(bounds(s) for s in upper),flush=True)
+    demand(len(chosen)==1 and chosen.issubset(upper),"channel_settings_"+name)
+    x,y,w,h=bounds(next(iter(chosen)))
+    cy=(y+h)//2
+    demand(all(bounds(s)[1]<=cy<bounds(s)[3] for s in upper) and cy<cutoff,"ambiguous_channel_"+name)
     adb("input","tap",str((x+w)//2),str((y+h)//2))
     time.sleep(.6)
     adb("input","keyevent","BACK")
