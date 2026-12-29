@@ -1,0 +1,52 @@
+{
+  "product": "cm.naxa.collect",
+  "code": 35,
+  "source": "3bf6ac6bc239b16e3ea9bcac0d0145edb697b03c",
+  "androidTree": "7675b07161f8ba1f4c974b4f7a73648cc9d0444f",
+  "status": "INACTIVE_REVIEW",
+  "evidence": {
+    "freeExistingInfrastructure": null,
+    "networkIsolation": null,
+    "denyByDefault": null,
+    "deviceEnrollment": null,
+    "privateRevocation": null,
+    "nonExportableVault": null,
+    "noNewIAM": null,
+    "rollback": null,
+    "noPublicIngress": null,
+    "originControl": null
+  },
+  "forbiddenPins": {
+    "apkPublicKey": null,
+    "tlsJoin": null,
+    "tlsNotice": null
+  },
+  "registry": null,
+  "roles": {
+    "JOIN": {
+      "host": null,
+      "keyVersion": null,
+      "pin": null,
+      "until": null,
+      "provider": null,
+      "worker": null,
+      "evidence": null,
+      "deployment": "NO_ROUTE"
+    },
+    "NOTICE": {
+      "host": null,
+      "keyVersion": null,
+      "pin": null,
+      "until": null,
+      "provider": null,
+      "worker": null,
+      "evidence": null,
+      "deployment": "NO_ROUTE"
+    }
+  },
+  "workerFiles": {
+    "join.mjs": "fb16a5e0285d1f282a0db0369fc9fc6b7fe3031e4a6048442632183698732e41",
+    "notice.mjs": "f93562dbe1f7c75c40637752dd17efd6bb8e73968bf3b0cdf880d2440b31a3ea",
+    "edge.mjs": "1387be1275958384020348a98428eefaad8696490ed58dafc2e9876218c025d3"
+  }
+}

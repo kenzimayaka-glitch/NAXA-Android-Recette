@@ -1,0 +1,12 @@
+[
+  "edge.mjs",
+  "join.mjs",
+  "notice.mjs",
+  "prepare.py",
+  "raccord.py",
+  "authority.py",
+  "admission.py",
+  "tests/bench.py",
+  "tests/synthetic.py",
+  "tests/probe.mjs"
+]

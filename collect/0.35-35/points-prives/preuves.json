@@ -1,0 +1,75 @@
+{
+  "candidate": "3bf6ac6bc239b16e3ea9bcac0d0145edb697b03c",
+  "androidTree": "7675b07161f8ba1f4c974b4f7a73648cc9d0444f",
+  "authority": "6e0ae44de811400b267e1a8a9ff68a9b1aeb0126",
+  "admission": "636f79a02ea8ba093385ac02730c699f9a329694",
+  "runner": "GitHub Actions Jobly",
+  "mode": "offline-python-node-synthetic-only",
+  "workerSha256": {
+    "join.mjs": "fb16a5e0285d1f282a0db0369fc9fc6b7fe3031e4a6048442632183698732e41",
+    "notice.mjs": "f93562dbe1f7c75c40637752dd17efd6bb8e73968bf3b0cdf880d2440b31a3ea",
+    "edge.mjs": "1387be1275958384020348a98428eefaad8696490ed58dafc2e9876218c025d3"
+  },
+  "capsuleSha256": "256e65b947d07b8a5d166e3de70ae319d972bd7d8467bc539e822cf18b2c91ba",
+  "workflow": "5a68e431015ae2d6a7fceaa8cf4616668353b17b",
+  "removed": "584454556596953b4accf215d62a342858b8880c",
+  "run": 52513157391,
+  "job": 162463692988,
+  "conclusion": "success",
+  "steps": [
+    [
+      "Set up job",
+      "success",
+      0
+    ],
+    [
+      "Session",
+      "success",
+      1
+    ],
+    [
+      "Run actions/upload-artifact@v4",
+      "success",
+      1
+    ],
+    [
+      "Verify Collect",
+      "success",
+      9
+    ],
+    [
+      "Collect offline routing",
+      "success",
+      1
+    ],
+    [
+      "Remove private routing lab",
+      "success",
+      0
+    ],
+    [
+      "Complete job",
+      "success",
+      0
+    ]
+  ],
+  "observed": [
+    "Private capsule digest verified",
+    "Collect PASS NO_ROUTE 10 profile refusals 3 JOIN signed stages 30 edge refusals NOTICE 200 206 block revocation",
+    "Collect ephemeral lab removed"
+  ],
+  "first": {
+    "id": 52512849443,
+    "reason": "Node harness inherited TransformStream constructor and incorrectly passed a number as transformer. Replaced stub with exact byte count checks. No change to production handlers.",
+    "removed": "f414b6d17bf2ee8fb0e60ffb871e3447217ae811"
+  },
+  "live": {
+    "cloudflare": false,
+    "wrangler": false,
+    "registry": false,
+    "keys": false,
+    "identity": false,
+    "apk": false,
+    "production": false
+  }
+}

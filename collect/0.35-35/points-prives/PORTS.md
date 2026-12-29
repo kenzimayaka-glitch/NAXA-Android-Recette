@@ -1,0 +1,25 @@
+# Liaisons techniques privées
+
+Les signatures ci-dessous décrivent les ports à raccorder. Aucune preuve de disponibilité d'une instance hébergée. Utiliser seulement des Services RPC privés déjà approuvés, sans route HTTP entrante. Chaque service doit vérifier lui-même sa liaison autorisée, son périmètre et sa preuve actuelle. Ne pas créer un autre service partagé ni passer de clé dans les variables du Worker.
+
+## REGISTRY.resolve(scope)
+
+L'entrée contient product = cm.naxa.collect, role = JOIN ou NOTICE, host, peer et review. peer est le SHA-256 du certificat pair vérifié, en hexadécimal minuscule. review est l'empreinte du dossier admis. Le registre vérifie l'enrôlement préalable du couple installation et titulaire, la possession de la clé, sa validité, sa chaîne, les retraits, la session courante, le produit, l'origine et l'usage. Aucune création implicite. La réponse renvoie les cinq champs inchangés et active, enrolled, subject, installation, session, epoch et untilMs. Les trois identifiants sont UUID v4 canoniques issus du registre, epoch un entier strictement positif et untilMs l'expiration Unix en millisecondes. L'epoch et la session changent à chaque remplacement. Refus immédiat si l'identité n'est plus actuelle ou si le registre est indisponible. Ne jamais mettre une autorisation en cache.
+
+Le principal envoyé au fournisseur correspond à scope plus subject, installation, session, epoch et untilMs. Cette structure circule uniquement dans les liaisons privées. Le fournisseur doit relire son contexte canonique et exiger son égalité avec le principal avant et après chaque opération. Une assertion provenant du corps client ou d'un en-tête n'est jamais recevable. Un appel depuis un service non autorisé doit échouer même avec une structure plausible.
+
+## Fournisseur JOIN
+
+`PROVIDER.membership(principal, request)` reçoit les cinq lignes UTF-8 v1 sans LF terminal. Passer par Boundary.check_join, Authority.exchange et le port My NAXA de décision existant. Ne jamais exposer decide à l'application. Chaque envoi doit être lié au même sujet et à un nonce à usage unique. Le statut APPROVED fournit un bail de connexion de 120 secondes, aucun droit financier. Le retrait verrouille immédiatement la référence et les opérations avant purge. Renvoyer {body,signature}, corps signé sur ses octets exacts et signature Base64 standard. Le Worker compare l'écho à l'intégralité de la demande et valide la signature dédiée avant réponse.
+
+## Fournisseur NOTICE
+
+`PROVIDER.notice(principal, challenge)` retourne {body,signature} pour les dix-huit champs collect-release-v1. Le destinataire de l'annonce est une autorisation distincte du site. Le manifeste doit provenir du registre privé de versions effectivement signées avec preuve de publication, de tests et de provenance. Chaque accès au fichier relit un manifeste avec un nouveau défi indépendant. Refuser les versions retirées et les tailles incompatibles avec le profil gratuit.
+
+`PROVIDER.chunk(principal,{offset,length,size,digest,code,source})` renvoie {offset,digest,data} avec data de type Uint8Array et de longueur exacte. Le stockage doit garantir un objet privé immuable vérifié contre le manifeste, sans URL publique. Relire avant et après le bloc l'identité, le droit, le statut publié, l'empreinte et la version de l'objet. Le Worker relit également le registre avant de fournir le premier bloc et avant de transmettre chaque bloc suivant. Au premier retrait, couper le flux. Les octets déjà livrés ne sont pas récupérables. Le téléchargement complet reste soumis aux contrôles de taille, empreinte et signature du client. Ne pas confondre le transport avec une validation APK.
+
+Les blocs font au plus 1 Mio. Le profil gratuit proposé refuse des objets de plus de 20 Mio pour rester sous 43 appels de liaison au premier niveau, hors coûts internes des services. Cette borne de sûreté ne démontre pas les quotas, le temps CPU RSA, le trafic ou la gratuité de l'environnement. Confirmer par mesures sur le vrai forfait avant ouverture. Ne jamais tronquer pour respecter la limite. Si le futur binaire dépasse cette borne, revoir la stratégie et la qualifier avant diffusion.
+
+## Coffre et origine
+
+Le coffre doit exposer à l'autorité ou au fournisseur un port sign-only indépendant par finalité. Signature RSASSA-PKCS1-v1_5 avec SHA-256. Deux versions de clés RSA non exportables distinctes, jamais la clé de l'APK, le certificat TLS, un secret d'application ou une clé JWT. Commencer par relire inventaire, droits existants, statut non exportable, version et empreinte certifiée de chaque export public. Créer les deux clés uniquement si besoin confirmé, sans nouveau coût ni permission et après preuve du transport privé. Deux noms de référence distincts ne suffisent pas si les clés publiques sont les mêmes. La preuve doit inclure un défi de signature par rôle, l'échec de l'usage croisé, l'impossibilité d'export et le retrait. L'expiration d'une preuve ferme le profil. Assurer la relève des vérificateurs embarqués avant rotation ou suspendre le canal concerné.
