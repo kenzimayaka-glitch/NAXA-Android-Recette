@@ -1,0 +1,85 @@
+{
+  "id": 52475974545,
+  "wc": "a7ca0fb88476cc1eea62538688b27db33553d079",
+  "sha": "9001011be90eedae65e0feb31532b08b3703d987",
+  "tree": "ba80a97002eb41a2ac7a7d0999ea7fc46236fded",
+  "hash": "63ebb532f322b88af9f65e3f2676b3e7dfa74dc612030d26f7cfe08512324969",
+  "job": 162338690907,
+  "result": "success",
+  "withdrawal": "9cbd3391f43c6d8173a0928f4d55dab91b106b2e",
+  "url": "https://github.com/kenzimayaka-glitch/NAXA/actions/runs/52475974545/job/162338690907",
+  "marks": [
+    "Verified 9001011be90eedae65e0feb31532b08b3703d987 ba80a97002eb41a2ac7a7d0999ea7fc46236fded",
+    "LaunchOffline verified",
+    "LaunchSample ReducedPlotTest cancelled_drag",
+    "LaunchSample ReducedPlotTest direct_target",
+    "LaunchSample ReducedPlotTest stable_reduced",
+    "LaunchSample ReducedPlotTest adjacent_connected",
+    "LaunchSample ReducedPlotTest gap_without_interpolation",
+    "ReducedPlotTest passed",
+    "Collect ephemeral lab removed"
+  ],
+  "steps": [
+    [
+      "Set up job",
+      "success"
+    ],
+    [
+      "Run actions/checkout@v4",
+      "success"
+    ],
+    [
+      "Session",
+      "success"
+    ],
+    [
+      "Run actions/upload-artifact@v4",
+      "success"
+    ],
+    [
+      "Verify Collect",
+      "success"
+    ],
+    [
+      "Run actions/setup-java@v4",
+      "success"
+    ],
+    [
+      "Run gradle/actions/setup-gradle@v4",
+      "success"
+    ],
+    [
+      "Compile Android",
+      "success"
+    ],
+    [
+      "KVM",
+      "success"
+    ],
+    [
+      "Reduced plot API 35",
+      "success"
+    ],
+    [
+      "Remove local lab",
+      "success"
+    ],
+    [
+      "Post Run gradle/actions/setup-gradle@v4",
+      "success"
+    ],
+    [
+      "Post Run actions/setup-java@v4",
+      "success"
+    ],
+    [
+      "Post Run actions/checkout@v4",
+      "success"
+    ],
+    [
+      "Complete job",
+      "success"
+    ]
+  ],
+  "firstFragmentRemoval": "dd1ba1de1dc7f4d950ce645c53b2f0b7a3963d83"
+}

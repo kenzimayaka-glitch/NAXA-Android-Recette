@@ -1,0 +1,79 @@
+{
+  "reference": "16a28676bf14ac6aa328c5f9a724d20c155e8644",
+  "candidate": "9001011be90eedae65e0feb31532b08b3703d987",
+  "tree": "ba80a97002eb41a2ac7a7d0999ea7fc46236fded",
+  "version": "0.33",
+  "code": 33,
+  "pilot": "fb0df3e9444d60040b1b999cf3c91d03ced23cec",
+  "assets": [
+    {
+      "path": "app/src/main/res/drawable-nodpi/collect_start_family.webp",
+      "from": "apps/android/kiosko/src/main/res/drawable-nodpi/kiosko_start_family.webp",
+      "sha": "a54e2b7c8cd85098c8a33ac305d950849d1b249a"
+    },
+    {
+      "path": "app/src/main/res/drawable-nodpi/collect_start_jour.webp",
+      "from": "apps/android/kiosko/src/main/res/drawable-nodpi/kiosko_start_jour.webp",
+      "sha": "42ef7bc07231a4d9041b5ad9f511687993f6f239"
+    },
+    {
+      "path": "app/src/main/res/drawable-nodpi/collect_start_nuit.webp",
+      "from": "apps/android/kiosko/src/main/res/drawable-nodpi/kiosko_start_nuit.webp",
+      "sha": "a841a0b7fc6501a376bbdf2f5992764a70f55966"
+    }
+  ],
+  "applicationId": "cm.naxa.collect",
+  "activation": false,
+  "distribution": false,
+  "admission": false,
+  "changes": [
+    [
+      "app/build.gradle.kts",
+      "2af2fd46daf6d630f1e8b84942fd415faf75d141"
+    ],
+    [
+      "app/src/androidTest/java/LocaleOpeningTest.kt",
+      "5dd3e6149afd7f99bc2e4b20ad4f07da8b5807cd"
+    ],
+    [
+      "app/src/debug/java/LocalTransport.kt",
+      "ec34e48443aaec5ce94343f5834465b9693d4129"
+    ],
+    [
+      "app/src/hosted/java/LocalTransport.kt",
+      "34c4128cf075438a268f581575fe36d675a60449"
+    ],
+    [
+      "app/src/main/java/DraftSession.kt",
+      "098ea3e7d714669bc5597e580bcffa30a46bc945"
+    ],
+    [
+      "app/src/main/java/Pilot.kt",
+      "98dc5cd6b8ca86638604919f8fd84b0b8de7b3ac"
+    ],
+    [
+      "app/src/main/java/RecoveryPanel.kt",
+      "c3323027f64630228a78c78aa32e1ce5753edaf6"
+    ],
+    [
+      "app/src/main/java/Workspace.kt",
+      "07281b35d6fff841744dc36d097e0cecea01f736"
+    ],
+    [
+      "app/src/receiptTest/java/DepositReviewTraceTest.kt",
+      "62779742583244ff9628acdc9183e30f584565b6"
+    ],
+    [
+      "app/src/test/java/RecoveryPolicyTest.kt",
+      "3f844ccd7b2fd5823fb183e34f892547f93c14c9"
+    ],
+    [
+      "app/src/test/java/TransportBoundaryTest.kt",
+      "1f02380daa4d288beb4c50c37e65a942051dd250"
+    ],
+    [
+      "tests/check_distribution.py",
+      "41a8cac5793504cddd2880b61194a47823aab28b"
+    ]
+  ]
+}

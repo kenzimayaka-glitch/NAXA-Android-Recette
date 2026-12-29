@@ -1,0 +1,89 @@
+{
+  "id": 52475735860,
+  "wc": "9c74fba9579c5de8288bd71e47b0ebd4fbb2d512",
+  "sha": "9001011be90eedae65e0feb31532b08b3703d987",
+  "tree": "ba80a97002eb41a2ac7a7d0999ea7fc46236fded",
+  "hash": "3124c77e5a544ae6eb2f19ed9712f85de277fe8ab1f0dfdc2a0ebd0d246761f2",
+  "job": 162337899125,
+  "result": "failure",
+  "withdrawal": "a5fbb3431ea747c9a2b6b5ac6fb99a6df479f411",
+  "url": "https://github.com/kenzimayaka-glitch/NAXA/actions/runs/52475735860/job/162337899125",
+  "marks": [
+    "Verified 9001011be90eedae65e0feb31532b08b3703d987 ba80a97002eb41a2ac7a7d0999ea7fc46236fded",
+    "Unsigned checked 71320e812a1de06c9e8101ee41930a7a4b735eed4feb4e04bab9069406eee3a3 10695917",
+    "Unconfigured fields 8",
+    "line 32",
+    "AssertionError",
+    "Transport passed Release 3",
+    "Transport passed Debug 3",
+    "Transport passed Pilot 3",
+    "Collect ephemeral lab removed"
+  ],
+  "steps": [
+    [
+      "Set up job",
+      "success"
+    ],
+    [
+      "Run actions/checkout@v4",
+      "success"
+    ],
+    [
+      "Session",
+      "success"
+    ],
+    [
+      "Run actions/upload-artifact@v4",
+      "success"
+    ],
+    [
+      "Verify Collect",
+      "success"
+    ],
+    [
+      "Run actions/setup-java@v4",
+      "success"
+    ],
+    [
+      "Run gradle/actions/setup-gradle@v4",
+      "success"
+    ],
+    [
+      "Compile Android",
+      "success"
+    ],
+    [
+      "Inspect and seal unsigned Release",
+      "failure"
+    ],
+    [
+      "Run actions/upload-artifact@v4",
+      "skipped"
+    ],
+    [
+      "Transport boundaries",
+      "success"
+    ],
+    [
+      "Remove local lab",
+      "success"
+    ],
+    [
+      "Post Run gradle/actions/setup-gradle@v4",
+      "success"
+    ],
+    [
+      "Post Run actions/setup-java@v4",
+      "success"
+    ],
+    [
+      "Post Run actions/checkout@v4",
+      "success"
+    ],
+    [
+      "Complete job",
+      "success"
+    ]
+  ],
+  "firstFragmentRemoval": "1a44df735ab666c242e95b9956ec2af8b33aa97e"
+}
