@@ -1,0 +1,56 @@
+{
+  "status": "CONFIGURED_UNSIGNED_CHECK_PASSED",
+  "authorizesSignature": false,
+  "retainedAPK": false,
+  "source": "a633f1737eaddad6d260a40672b423b6c50e9293",
+  "manifestCommit": "29d75cd604184bc1b10c710fd510ca96478ea3b3",
+  "manifestSHA256": "cefed607d073e27f256ad578caabbc2390c1f265d374015a47f8ffea9b69ebb5",
+  "release": {
+    "configured": true,
+    "officialClientMetadataVerified": true,
+    "keysStored": false,
+    "params": [
+      "securityPublishableKey",
+      "securityMediaOrigin"
+    ],
+    "sha256": "bfbb6d36d05be5d3ca41126bf10186144dc854405f4eeac1445365d4013efb62",
+    "bytes": 12158914,
+    "definedClasses": 1557,
+    "inputCount": 105,
+    "signed": false
+  },
+  "jobly": {
+    "repository": "kenzimayaka-glitch/NAXA",
+    "job": 162495275023,
+    "run": 52522516213,
+    "workflow": ".github/workflows/vigil-android-22b01305.yml",
+    "workflowCommit": "397d42c42ce461cb0a2a2fbd5b1f1dcc477444e3",
+    "workflowBlob": "5cb6c28b9f0aace03e43c5425957de366a146e7f",
+    "branch": "ci/vigil-android-22b01305",
+    "conclusion": "success",
+    "isolation": "no protected environment",
+    "markers": [
+      "CHECK EXACT_MANIFEST",
+      "CHECK PROPS_FORMAT_HOST",
+      "SOURCE_OK 105",
+      "CHECK GENERATED_FIELDS",
+      "CHECK PACKAGE unsigned",
+      "CHECK NO_SIGNATURE",
+      "CHECK CAMERA_DECLARED_QR",
+      "CHECK ZIP_CRC",
+      "CHECK GUIDE_COMPONENT",
+      "CHECK REPORT_COMPONENT",
+      "CHECK RELEASE_FIELDS",
+      "CHECK UNSIGNED 12158914 bfbb6d36d05be5d3ca41126bf10186144dc854405f4eeac1445365d4013efb62 CLASS_COUNT 1557 INPUTS 105",
+      "CHECK RELEASE_ISOLATION",
+      "CHECK PRIVATE_CLEANUP"
+    ],
+    "cleanup": {
+      "branch": "ci/vigil-android-22b01305",
+      "base": "e7e5f22dd8ee2cebaa3c4a1bda8da10754d9f8f6",
+      "head": "6518cebbb38b75ecd33884ef84ed4f8c44866651",
+      "netChanges": 0
+    }
+  },
+  "kitPriorCommit": "7002d485262befd371e22b2fbb2dc702b5abfff5"
+}
