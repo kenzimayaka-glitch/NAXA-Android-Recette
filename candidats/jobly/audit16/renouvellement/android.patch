@@ -1,0 +1,423 @@
+diff --git a/apps/android/app/src/main/java/com/jobly/android/Desk.kt b/apps/android/app/src/main/java/com/jobly/android/Desk.kt
+--- a/apps/android/app/src/main/java/com/jobly/android/Desk.kt
++++ b/apps/android/app/src/main/java/com/jobly/android/Desk.kt
+@@ -107,7 +107,10 @@
+     require(page>0)
+     val codes=countries.map{it.trim().uppercase(java.util.Locale.ROOT)}.distinct()
+     val market=when(scope){
+-        "local" -> ""
++        "local" -> if(codes.isEmpty())"" else {
++            require(codes.size==1 && codes.single() in localMarkets)
++            "&localCountry="+codes.single()
++        }
+         "africa" -> "&scope=africa"
+         "countries" -> {
+             require(codes.size>=2 && codes.all{it.matches(Regex("[A-Z]{2}"))})
+@@ -128,6 +131,19 @@
+         if(scope=="countries")check(market.strings("targetCountryCodes").toSet()==
+             countries.map{it.trim().uppercase(java.util.Locale.ROOT)}.toSet())
+     }else check(scope=="local")
++    if(scope=="local" && countries.isNotEmpty()){
++        val selected=countries.single()
++        check(market?.field("countryCode")==selected && selected in localMarkets)
++        check(data.rows("jobs").all{it.field("countryCode").uppercase(java.util.Locale.ROOT)==selected})
++    }
++    if(scope=="local" && market!=null && (market.optBoolean("selectionRequired") ||
++            market.field("countryCode").isBlank() || market.field("countryCode") !in java.util.Locale.getISOCountries())){
++        // Never display the legacy global fallback as local, including cached partner cards.
++        market.put("selectionRequired",true)
++        data.put("jobs",org.json.JSONArray()).put("count",0).put("totalAvailable",0)
++            .put("matchingCount",0).put("hasMore",false)
++        data.remove("remoteCM");data.remove("partnerOffers")
++    }
+     val rows=data.rows("jobs")
+     if(data.has("page"))check(data.getInt("page")==page)
+     if(data.has("count"))check(data.getInt("count")==rows.size)
+@@ -150,7 +166,7 @@
+     if(tab.api.isBlank())return JSONObject()
+     val suffix=when{
+         tab==Desk.JOBS->jobFeedQuery(page,talentSearch,jobScope,jobCountries)+
+-            if(role=="talent" && page==1 && jobScope=="local" && talentSearch.isBlank())"&remoteCard=af2" else ""
++            if(role=="talent" && page==1 && jobScope=="local" && jobCountries.isEmpty() && talentSearch.isBlank())"&remoteCard=af2" else ""
+         tab==Desk.ACCOUNTS->"?nativePage=$page"
+         tab==Desk.PEOPLE->"?nativePage=$page"+if(talentSearch.isBlank())"" else "&search="+java.net.URLEncoder.encode(talentSearch,"UTF-8")
+         tab==Desk.PAY->"&page=$page"
+diff --git a/apps/android/app/src/main/java/com/jobly/android/TalentRegionPicker.kt b/apps/android/app/src/main/java/com/jobly/android/TalentRegionPicker.kt
+--- a/apps/android/app/src/main/java/com/jobly/android/TalentRegionPicker.kt
++++ b/apps/android/app/src/main/java/com/jobly/android/TalentRegionPicker.kt
+@@ -28,7 +28,7 @@
+             label={Text(t.talentText("Afrique","Africa","أفريقيا"))})
+         FilterChip(selected=market.scope=="countries",onClick={choosing=true},modifier=Modifier.testTag("market-countries"),label={Text(multi)})
+     }
+-    if(market.scope!="local")Text(if(market.scope=="africa")t.talentText("Hors de votre pays","Outside your country","خارج بلدك")
++    if(market.scope!="local")Text(if(market.scope=="africa")t.talentText("Afrique hors pays du profil, si connu","Africa excluding your profile country if known","أفريقيا باستثناء بلد الملف إذا كان معروفًا")
+         else market.countries.joinToString(" · "),style=MaterialTheme.typography.bodyMedium,modifier=Modifier.padding(bottom=8.dp))
+     if(!choosing)return
+     var pending by remember(market){mutableStateOf(market.countries.toSet())}
+@@ -74,3 +74,56 @@
+         dismissButton={TextButton(onClick={choosing=false}){Text(t.talentText("Annuler","Cancel","إلغاء"))}}
+     )
+ }
++
++internal val localMarkets="AO BF BI BJ BW CD CF CG CI CM CV DJ DZ EG ER ET GA GH GM GN GQ GW KE KM LR LS LY MA MG ML MR MU MW MZ NA NE NG RW SC SD SL SN SO SS ST SZ TD TG TN TZ UG ZA ZM ZW".split(" ").toSet()
++
++@Composable internal fun MarketContext(t:DeskLanguage,region:TalentRegion,data:org.json.JSONObject,
++    select:(TalentRegion)->Unit){
++    val facts=data.optJSONObject("market")?:return
++    val missing=region.scope=="local" && facts.optBoolean("selectionRequired")
++    val local=facts.field("countryCode")
++    var choosing by remember(region){mutableStateOf(false)}
++    val choose=t.talentText("Choisir un pays","Choose a country","اختر بلدًا")
++    if(missing){
++        Text(t.talentText("Dans quel pays cherchez-vous ?","Where are you looking for work?","في أي بلد تبحث عن عمل؟"),
++            Modifier.testTag("market-required"),style=MaterialTheme.typography.titleLarge)
++        Text(t.talentText("Pays du profil non reconnu. Le choix s’applique à cette recherche seulement.",
++            "We could not identify your profile country. Your choice applies to this search only.",
++            "لم نتعرّف على بلد ملفك. اختيارك خاص بهذا البحث فقط."))
++    }
++    if(region.scope=="local" && facts.optBoolean("canSelect")){
++        Button(onClick={choosing=true},modifier=Modifier.testTag("choose-local").heightIn(min=48.dp),
++            colors=ButtonDefaults.buttonColors(containerColor=AlphaDesign.Canary,contentColor=AlphaDesign.Ink)){
++            Text(if(missing)choose else t.talentText("Changer de pays","Change country","تغيير البلد")+" · "+local)
++        }
++    }
++    if(!missing && data.has("totalAvailable")){
++        val total=data.optInt("totalAvailable")
++        val cutoff=data.optJSONObject("matchingPolicy")?.optInt("matchingThreshold",-1)?:-1
++        val above=data.optInt("matchingCount",-1)
++        val country=if(region.scope=="local" && local.isNotBlank())" · "+local else ""
++        Text(t.talentText("Offres disponibles","Available jobs","الوظائف المتاحة")+country+" · "+total,Modifier.testTag("market-count"))
++        if(cutoff in 1..100 && above in 0..total && total>0)Text(t.talentText(
++            "$above à $cutoff % ou plus. Le score ne masque aucune offre.",
++            "$above at $cutoff% or above. Scores do not hide jobs.",
++            "$above بنسبة $cutoff٪ أو أكثر. الدرجات لا تخفي الوظائف."),Modifier.testTag("score-rule"))
++    }
++    if(choosing){
++        val locale=Locale(if(t.arabic)"ar" else if(t.english)"en" else "fr")
++        val all=remember(locale){val c=Collator.getInstance(locale)
++            localMarkets.map{it to Locale("",it).getDisplayCountry(locale)}.sortedWith{a,b->c.compare(a.second,b.second)}}
++        var query by remember{mutableStateOf("")}
++        val matches=all.filter{query.isBlank()||searchKey(it.second).contains(searchKey(query))||it.first.equals(query.trim(),true)}
++        AlertDialog(onDismissRequest={choosing=false},title={Text(choose)},text={
++            LazyColumn(Modifier.fillMaxWidth().heightIn(max=370.dp)){
++                item{OutlinedTextField(query,{query=it.take(60)},Modifier.testTag("local-query"),singleLine=true,
++                    label={Text(t.talentText("Nom ou code pays","Country or code","اسم البلد أو الرمز"))})}
++                if(matches.isEmpty())item{Text(t.talentText("Aucun pays trouvé","No country found","لم يتم العثور على بلد"))}
++                items(matches,key={it.first}){(code,name)->
++                    TextButton(onClick={choosing=false;select(TalentRegion("local",listOf(code)))},
++                        modifier=Modifier.fillMaxWidth().heightIn(min=48.dp).testTag("local-"+code)){Text(name+" · "+code)}
++                }
++            }
++        },confirmButton={TextButton(onClick={choosing=false}){Text(t.talentText("Fermer","Close","إغلاق"))}})
++    }
++}
+diff --git a/apps/android/app/src/main/java/com/jobly/android/JoblyDeskActivity.kt b/apps/android/app/src/main/java/com/jobly/android/JoblyDeskActivity.kt
+--- a/apps/android/app/src/main/java/com/jobly/android/JoblyDeskActivity.kt
++++ b/apps/android/app/src/main/java/com/jobly/android/JoblyDeskActivity.kt
+@@ -258,7 +258,7 @@
+         dismissButton={TextButton(onClick={confirmExit=false}){Text(t("Annuler","Cancel"))}})
+     WorkspaceNavigation(history,back){page->
+         if(page==Desk.HOME && dashboard){
+-            CompositionLocalProvider(LocalJobFeed provides feed){
++            CompositionLocalProvider(LocalJobFeed provides feed,LocalTalentRegion provides marketState){
+                 DirectTalent(session,t,routes,open,{dashboard=false},{switchSpace=true},{logout(true)})
+             }
+             return@WorkspaceNavigation
+@@ -563,7 +563,7 @@
+     if((row!=null || creating)&&page!=Desk.NEW)BackHandler{if(!saving)close()}
+     if(current==null){
+         if(talent){
+-            if(page==Desk.JOBS && failure!=null && market.scope!="local"){
++            if(page==Desk.JOBS && failure!=null && (market.scope!="local" || market.countries.isNotEmpty())){
+                 TextButton(modifier=Modifier.padding(horizontal=alphaContentGutter()).testTag("market-return-local"),
+                     onClick={changeMarket(TalentRegion())}){
+                     Text(t.talentText("Revenir aux offres de mon pays","Return to jobs in my country","العودة إلى وظائف بلدي"))
+@@ -651,7 +651,7 @@
+             }
+             if(talentSearch.isNotEmpty())Text(t("Recherche active","Active search")+" · "+talentSearch)
+         }
+-        if(page==Desk.JOBS && talent && number==1 && market.scope=="local" && talentSearch.isBlank() && query.isBlank() && filter.isBlank()){
++        if(page==Desk.JOBS && talent && number==1 && market.scope=="local" && market.countries.isEmpty() && talentSearch.isBlank() && query.isBlank() && filter.isBlank()){
+             val partnerRows=current.optJSONArray("partnerOffers")
+             if(partnerRows!=null && partnerRows.length() in 1..100){
+                 val country=current.optJSONObject("market")?.field("countryCode").orEmpty()
+@@ -663,7 +663,12 @@
+             }
+         }
+         if(page==Desk.JOBS)item{
++            MarketContext(t,market,current,::changeMarket)
+             TalentRegionPicker(t,market,::changeMarket)
++            if(current.optJSONObject("market")?.optBoolean("selectionRequired")==true){
++                if(!talent || jobLinkVisible)OfferLink(t){selected=it}
++                return@item
++            }
+             if(talent)TalentWatch(session,t,market,expired)
+             if(!talent || jobLinkVisible)OfferLink(t){selected=it}
+             OutlinedTextField(talentInput,{talentInput=it.take(100)},Modifier.fillMaxWidth().keepFieldVisible(),singleLine=true,
+@@ -712,7 +717,7 @@
+                     }
+                 }
+             }
+-            if(shown.isEmpty() && !(page in listOf(Desk.MATCH, Desk.RADAR) && current.optJSONObject("matching")?.optBoolean("unavailable")==true))item{
++            if(shown.isEmpty() && !(page==Desk.JOBS && current.optJSONObject("market")?.optBoolean("selectionRequired")==true) && !(page in listOf(Desk.MATCH, Desk.RADAR) && current.optJSONObject("matching")?.optBoolean("unavailable")==true))item{
+                 Column(Modifier.padding(vertical=12.dp).semantics(mergeDescendants=true){liveRegion=LiveRegionMode.Polite},verticalArrangement=Arrangement.spacedBy(6.dp)){
+                     if(talent && query.isBlank() && filter.isBlank() && talentSearch.isBlank())TalentEmptyPhoto(page)
+                     Text(if(talent)t.talentText("Aucun résultat.","No results.","لا نتائج.") else t("Aucun résultat.","No results."),style=MaterialTheme.typography.titleMedium)
+diff --git a/apps/android/app/src/main/java/com/jobly/android/DirectTalent.kt b/apps/android/app/src/main/java/com/jobly/android/DirectTalent.kt
+--- a/apps/android/app/src/main/java/com/jobly/android/DirectTalent.kt
++++ b/apps/android/app/src/main/java/com/jobly/android/DirectTalent.kt
+@@ -132,21 +132,23 @@
+             catch(e:Exception){if((e as? JoblyFailure)?.status==401)expired()}
+         }
+     }
+-    LaunchedEffect(session,portraitOwner,attempt){
++    val selection=LocalTalentRegion.current?.value?.takeIf{it.scope=="local"}?.countries.orEmpty()
++    LaunchedEffect(session,portraitOwner,attempt,selection){
+         if(session.role!="talent" || session.institutionOnly || portraitOwner.isBlank())return@LaunchedEffect
+         val sourceTicket=session.photoTicket()
+-        suspend fun read(page:Desk):JSONObject?=try{session.readDesk(page)}
++        suspend fun read(page:Desk):JSONObject?=try{if(page==Desk.JOBS)session.readDesk(page,jobCountries=selection) else session.readDesk(page)}
+         catch(e:CancellationException){throw e}
+         catch(e:Exception){if(e is JoblyFailure && e.status==401)expired();null}
+         launch{
+             val jobs=read(Desk.JOBS)
++            val needsMarket=jobs?.optJSONObject("market")?.optBoolean("selectionRequired")==true
+             val recommendations=jobs?.takeIf{it.optJSONArray("jobs")!=null}?.rows("jobs")?.mapNotNull{row->
+                 val item=NativeTalentOffer(row.field("id"),row.field("source"),row.field("title"),
+                     row.optJSONObject("company")?.field("name").orEmpty().ifBlank{row.field("companyName")},row.field("location"),
+                     row.optInt("matchPercent",-1).takeIf{it in 0..100})
+                 item.takeIf{it.title.isNotBlank() && NativeTalentHomeContract.offerRoute(it)!=null}
+             }?.take(3)
+-            model=model.copy(loading=false,offers=jobs?.optInt("totalAvailable",-1)?.takeIf{it>=0},recommendations=recommendations)
++            model=model.copy(loading=false,chooseMarket=needsMarket,offers=if(needsMarket)null else jobs?.optInt("totalAvailable",-1)?.takeIf{it>=0},recommendations=recommendations)
+         }
+         launch{
+             val count=read(Desk.FILES)?.let(::talentSentCount)
+diff --git a/apps/android/app/src/main/java/com/jobly/android/NativeTalentHomeScreen.kt b/apps/android/app/src/main/java/com/jobly/android/NativeTalentHomeScreen.kt
+--- a/apps/android/app/src/main/java/com/jobly/android/NativeTalentHomeScreen.kt
++++ b/apps/android/app/src/main/java/com/jobly/android/NativeTalentHomeScreen.kt
+@@ -52,7 +52,7 @@
+     val firstName:String="",val offers:Int?=null,val applications:Int?=null,val completion:Int?=null,
+     val recommendations:List<NativeTalentOffer>?=null,val portrait:ImageBitmap?=null,
+     val cutout:Boolean=false,val welcomeBonus:String?=null,val loading:Boolean=false,val allowMotion:Boolean=true,val canSwitchAdmin:Boolean=false,
+-    val portraitLoading:Boolean=false,val portraitFailed:Boolean=false
++    val portraitLoading:Boolean=false,val portraitFailed:Boolean=false,val chooseMarket:Boolean=false
+ )
+ internal object NativeTalentHomeContract {
+     val routes=setOf("/jobs","/candidatures","/career-os","/ai/companion","/talent/cvs","/ai/learning",
+@@ -306,6 +306,9 @@
+         }
+         Text(copy("Offres recommandées","Recommended jobs"),Modifier.semantics{heading()},style=MaterialTheme.typography.titleLarge)
+         when{
++            data.chooseMarket -> TextButton(onClick=onExplore,modifier=Modifier.heightIn(min=48.dp)){
++                Text(if(lang=="ar")"اختر بلدًا لعرض الوظائف" else copy("Choisir un pays pour voir les offres","Choose a country to see jobs"))
++            }
+             data.recommendations==null -> {
+                 Text(copy("Recommandations indisponibles","Recommendations unavailable"))
+                 if(onRetry!=null) TextButton(onClick=onRetry,modifier=Modifier.heightIn(min=48.dp)){
+diff --git a/apps/android/app/src/androidTest/java/com/jobly/android/Variants16Test.kt b/apps/android/app/src/androidTest/java/com/jobly/android/Variants16Test.kt
+--- a/apps/android/app/src/androidTest/java/com/jobly/android/Variants16Test.kt
++++ b/apps/android/app/src/androidTest/java/com/jobly/android/Variants16Test.kt
+@@ -634,4 +634,170 @@
+         back()
+         ui.runOnIdle{check(!stage.isAttachedToWindow && !show.value)}
+     }
++
++    @Test fun openUndated(){
++        val item=JSONObject().put("title","Gestion des stocks").put("companyName","Atelier QA")
++            .put("sourcePlatform","QA").put("countryCode","CM").put("location","Douala")
++            .put("publicationDateEstimated",true).put("publishedAt","2026-12-01T05:00:00Z")
++            .put("sourceOpenVerifiedAt","2026-12-29T10:00:00Z").put("applicationReady",false)
++        ui.setContent{Scene{t->
++            Column(Modifier.fillMaxSize().safeDrawingPadding().verticalScroll(rememberScrollState()).padding(18.dp)){
++                TalentOfferContent(item,item,t,"discovery",false){false}
++            }
++        }}
++        for(l in listOf("fr","en","ar")){
++            ui.runOnIdle{lang.value=l;dark.value=l!="fr";scale.value=if(l=="ar")2f else 1f}
++            val labels=when(l){
++                "fr"->listOf("Date de publication non communiquée","Date limite non communiquée","Dernière vérification")
++                "en"->listOf("Publication date not provided","Deadline not provided","Last checked")
++                else->listOf("تاريخ النشر غير محدد","الموعد النهائي غير محدد","آخر تحقق")
++            }
++            labels.forEach { ui.onNodeWithText(it,substring=true).performScrollTo().assertIsDisplayed() }
++            ui.onNodeWithText("1 décembre",substring=true).assertDoesNotExist()
++            ui.onNodeWithTag("offer-external-apply").assertDoesNotExist()
++            if(l!="en")capture(if(l=="fr")"undated" else "undatedRTL")
++        }
++    }
++
++    @Test fun marketSelection(){
++        val listing=JSONObject().put("id","cm-qa").put("title","Gestion des stocks").put("source","discovery")
++            .put("sourcePlatform","QA").put("companyName","Atelier QA").put("countryCode","CM")
++            .put("location","Douala").put("matchPercent",12).put("applicationReady",false)
++            .put("sourceUrl","https://example.org/jobs/cm-qa").put("offerStatus","ACTIVE")
++            .put("description","Suivre les entrées et les sorties.").put("contractType","CDI")
++        val paths=java.util.concurrent.CopyOnWriteArrayList<String>()
++        fun results(cm:Boolean):JSONObject{
++            val n=if(cm)1 else 0
++            return JSONObject().put("count",n).put("totalAvailable",n).put("matchingCount",0)
++                .put("jobs",if(cm)org.json.JSONArray().put(listing) else org.json.JSONArray())
++                .put("matchingPolicy",JSONObject().put("matchingThreshold",50))
++                .put("market",JSONObject().put("scope","local").put("countryCode",if(cm)"CM" else JSONObject.NULL)
++                    .put("canSelect",true).put("selectionRequired",!cm))
++        }
++        val wire=object:JoblyTransport{
++            override suspend fun request(path:String,method:String,body:JSONObject?,bearer:String):JSONObject{
++                if(path=="/auth/username/login")return JSONObject().put("access_token","test")
++                check(method=="GET" && bearer=="test")
++                if(path=="/me")return JSONObject().put("user",JSONObject().put("authUserId","user").put("role","talent"))
++                paths.add(path)
++                return when(path){
++                    "/jobs?page=1&limit=20&remoteCard=af2"->results(false)
++                    "/jobs?page=1&limit=20&localCountry=CM"->results(true)
++                    "/jobs/cm-qa?source=discovery"->JSONObject().put("source","discovery").put("job",listing)
++                    else->error("request not allowed")
++                }
++            }
++        }
++        val session=JoblySession(wire)
++        runBlocking{session.login("fixture","local","talent")}
++        val unknown=results(true).also{it.getJSONObject("market").put("countryCode","ZZ")}
++        projectJobFeed(unknown,1,"local",emptyList())
++        check(unknown.getJSONArray("jobs").length()==0 && unknown.getJSONObject("market").getBoolean("selectionRequired"))
++        check(runCatching{projectJobFeed(results(true),1,"local",listOf("SN"))}.isFailure)
++        check(runCatching{jobFeedQuery(1,"","local",listOf("CM","SN"))}.isFailure)
++        check(jobFeedQuery(2,"CDI","local",listOf("CM"))=="?page=2&limit=20&q=CDI&localCountry=CM")
++        val selected=mutableStateOf(TalentRegion())
++        val feed=JobFeedOptions()
++        val tick=session.serverTime.tick()
++        check(session.serverTime.observe(tick,tick,java.time.Instant.now().epochSecond*1000L,null,"no-store",null))
++        move.value=false
++        ui.setContent{Scene{t->CompositionLocalProvider(LocalJobFeed provides feed,LocalTalentRegion provides selected){
++            DeskContent(session,t,Desk.JOBS,{error("route")}){error("expired")}
++        }}}
++        fun ready(tag:String){ui.waitUntil(12000){ui.onAllNodesWithTag(tag).fetchSemanticsNodes().isNotEmpty()}}
++        ready("choose-local")
++        ui.onNodeWithText("Aucun résultat.").assertDoesNotExist()
++        ui.onNodeWithTag("choose-local").assertIsDisplayed()
++        capture("country")
++        ui.onNodeWithTag("choose-local").performClick()
++        ui.onNodeWithTag("local-query").performTextInput("CM")
++        ui.onNodeWithTag("local-CM").performScrollTo().performClick()
++        ready("score-rule")
++        val list=ui.onNodeWithTag("ready/jobs")
++        ui.onNodeWithTag("market-count").assertTextEquals("Offres disponibles · CM · 1")
++        list.performScrollToNode(hasText("Gestion des stocks",substring=true))
++        capture("local")
++        ui.onNodeWithText("Gestion des stocks",substring=true).assertIsDisplayed().performClick()
++        ready("offer-back")
++        ui.waitUntil(12000){paths.contains("/jobs/cm-qa?source=discovery")}
++        ui.onNodeWithTag("desk-apply").assertDoesNotExist()
++        ui.onNodeWithTag("offer-back").performClick()
++        ready("score-rule")
++        check(selected.value==TalentRegion("local",listOf("CM")))
++        check(paths.size==3 && opened.isEmpty())
++        ui.runOnIdle{lang.value="ar";dark.value=true;scale.value=2f}
++        list.performScrollToIndex(0)
++        list.performScrollToNode(hasTestTag("score-rule"))
++        ui.onNodeWithTag("score-rule").assertIsDisplayed()
++        capture("localRTL")
++        log("CM picker list detail return RTL200 score retained no external or write")
++    }
++
++    @Test fun marketBatch(){
++        val attempts=mutableListOf<String>()
++        val acknowledgements=mutableListOf<String>()
++        val catalog=listOf("alpha","beta","gamma","partner").map{JobBookmark(
++            if(it=="partner")"discovery" else "recruiter",it,
++            when(it){"alpha"->"اختبار ١";"beta"->"اختبار ٢";"gamma"->"اختبار ٣";else->"اختبار ٤"},null)}
++        var dismissed=false
++        val wire=object:JoblyTransport{
++            override suspend fun request(path:String,method:String,body:JSONObject?,bearer:String):JSONObject{
++                if(path=="/auth/username/login")return JSONObject().put("access_token","demo")
++                check(bearer=="demo")
++                if(path=="/jobs?page=1&limit=20&localCountry=CM")return JSONObject().put("market",JSONObject().put("scope","local").put("countryCode","CM")).put("jobs",org.json.JSONArray(catalog.map{it.reference().put("countryCode","CM").put("title",it.title)}))
++                if(path=="/me")return JSONObject().put("user",JSONObject().put("authUserId","qa").put("role","talent").put("firstName","QA"))
++                check(method=="POST")
++                val req=checkNotNull(body)
++                if(path=="/applications/bulk-check"){
++                    check(req.getInt("selectedCount")==3)
++                    return JSONObject().put("ok",true).put("selectedCount",3).put("weeklyRemaining",4)
++                }
++                val key=path.substringAfterLast("/")
++                check(path.startsWith("/jobs/") && key in setOf("alpha","beta","gamma"))
++                if(req.getString("action")=="prepare")return JSONObject().put("state","READY").put("revision","v1").put("version","2026-12-28T04:00:00Z").put("file","QA.pdf")
++                check(req.getString("action")=="apply" && req.getBoolean("consent") && req.getInt("bulkCount")==3)
++                attempts.add(key)
++                if(key=="beta" && attempts.count{it=="beta"}==1)throw java.io.IOException("offline")
++                if(key=="gamma")return JSONObject().put("state","CLOSED")
++                return JSONObject().put("state","RECEIVED").put("reference","QA-"+key).put("submittedAt","2026-12-29T00:00:00Z")
++            }
++        }
++        val session=JoblySession(wire)
++        runBlocking{session.login("fixture","local","talent")}
++        val offers=runBlocking{session.readDesk(Desk.JOBS,jobCountries=listOf("CM"))}.rows("jobs").map{
++            JobBookmark(it.getString("source"),it.getString("id"),it.getString("title"),null)}
++        check(offers==catalog)
++        val clock=session.serverTime
++        val tick=clock.tick()
++        check(clock.observe(tick,tick,java.time.Instant.now().epochSecond*1000L,null,"no-store",null))
++        move.value=false;lang.value="ar";scale.value=2f;dark.value=true
++        var compact by mutableStateOf(true)
++        ui.setContent{Scene{t->
++            Column(Modifier.fillMaxSize().safeDrawingPadding()){
++                Box(if(compact)Modifier.height(284.dp).fillMaxWidth() else Modifier.fillMaxSize()){
++                    ReviewApplications(session,t,offers,{error("expired")},{key,_->acknowledgements.add(key)},{dismissed=true})
++                }
++            }
++        }}
++        val submit=ui.onNodeWithTag("confirm-apply")
++        ui.onNodeWithTag("result-partner-EXTERNAL").performScrollTo().assertIsDisplayed()
++        submit.performScrollTo().assertIsDisplayed()
++        check(attempts.isEmpty())
++        submit.performClick()
++        val summary=ui.onNodeWithTag("review-finished")
++        summary.performScrollTo().assertIsDisplayed()
++        ui.onNodeWithTag("result-gamma-CLOSED").performScrollTo().assertIsDisplayed()
++        check(attempts==listOf("alpha","beta","gamma") && acknowledgements==listOf("recruiter:alpha"))
++        submit.performScrollTo().assertIsDisplayed().performClick()
++        ui.onNodeWithTag("result-beta-RECEIVED").performScrollTo().assertIsDisplayed()
++        check(attempts==listOf("alpha","beta","gamma","beta") && acknowledgements==listOf("recruiter:alpha","recruiter:beta"))
++        submit.assertDoesNotExist()
++        ui.runOnIdle{compact=false;lang.value="fr";scale.value=1f;dark.value=false}
++        summary.performScrollTo().assertTextEquals("Envoyées 2 · déjà reçues 0 · à finaliser 1 · échecs 1")
++        capture("countryBatch")
++        ui.onNodeWithTag("review-back").assertIsDisplayed().performClick()
++        check(dismissed)
++        log("compact 284dp AR200 FR 4 selected 3 internal requests 1 retry 2 synthetic receipts 1 closed 1 external untouched")
++    }
++
+ }
+diff --git a/apps/android/app/src/main/java/com/jobly/android/TalentOfferContent.kt b/apps/android/app/src/main/java/com/jobly/android/TalentOfferContent.kt
+--- a/apps/android/app/src/main/java/com/jobly/android/TalentOfferContent.kt
++++ b/apps/android/app/src/main/java/com/jobly/android/TalentOfferContent.kt
+@@ -390,7 +390,8 @@
+     }.orEmpty()
+     val salary=remember(info,t){offerSalary(info,t)}
+     val published=remember(info,source,t){offerDate(offerPublication(info,source),t,false)}
+-    val deadline=remember(info,t){offerDate(info.field("deadline"),t,true)}
++    val deadline=remember(info,row,t){offerDate(info.field("deadline").ifBlank{row.field("deadline")},t,true)}
++    val checked=remember(info,t){offerDate(info.field("sourceOpenVerifiedAt"),t,true)}
+     val visibility=remember(info,t){offerDate(info.field("expirationAt"),t,true)}
+     val identity=info.firstText("id","sourceKey","sourceUrl").ifBlank{title}
+     Column(Modifier.fillMaxWidth().testTag("talent-offer-content"),verticalArrangement=Arrangement.spacedBy(12.dp)){
+@@ -410,8 +411,16 @@
+             if(expired)Text(t.talentText("Offre expirée","Expired job","انتهت صلاحية العرض"),
+                 color=MaterialTheme.colorScheme.error,style=MaterialTheme.typography.titleMedium,modifier=Modifier.semantics{liveRegion=LiveRegionMode.Polite})
+             OfferFact(t.talentText("Rémunération","Salary","الراتب"),salary)
+-            OfferFact(t.talentText("Publication","Published","تاريخ النشر"),published)
+-            OfferFact(t.talentText("Date limite de candidature","Application deadline","آخر موعد للتقديم"),deadline)
++            if(published.isEmpty() && (info.optBoolean("publicationDateEstimated") ||
++                info.field("publicationDateStatus")=="NOT_PROVIDED"))
++                Text(t.talentText("Date de publication non communiquée","Publication date not provided","تاريخ النشر غير محدد"),
++                    style=MaterialTheme.typography.bodyMedium)
++            else OfferFact(t.talentText("Publication","Published","تاريخ النشر"),published)
++            if(info.field("deadline").isBlank() && row.field("deadline").isBlank())
++                Text(t.talentText("Date limite non communiquée","Deadline not provided","الموعد النهائي غير محدد"),
++                    style=MaterialTheme.typography.bodyMedium)
++            else OfferFact(t.talentText("Date limite de candidature","Application deadline","آخر موعد للتقديم"),deadline)
++            OfferFact(t.talentText("Dernière vérification","Last checked","آخر تحقق"),checked)
+             info.field("minExperienceYears").toIntOrNull()?.takeIf{it>=0}?.let{
+                 OfferFact(t.talentText("Expérience minimale (années)","Minimum experience (years)","الحد الأدنى للخبرة (سنوات)"),it.toString())
+             }

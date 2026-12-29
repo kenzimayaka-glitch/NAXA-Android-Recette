@@ -1,0 +1,11 @@
+{
+  "query": "select case when \"lastError\" ~ '^MAX_PROCESS_ATTEMPTS: [A-Z_]+:' then substring(\"lastError\" from '^MAX_PROCESS_ATTEMPTS: ([A-Z_]+):') when \"lastError\" like '%retry ceiling%' then 'CEILING' else 'UNCLASSIFIED' end stage,case when \"lastError\" ~* 'duplicate key|23505' then 'UNIQUE' when \"lastError\" ~* 'statement timeout|timeout|timed out' then 'TIMEOUT' when \"lastError\" ~* 'does not exist|column|schema cache' then 'SCHEMA' when \"lastError\" ~* 'null value|violates|constraint' then 'CONSTRAINT' when \"lastError\" ~* 'invalid input' then 'INPUT' when \"lastError\" ~* 'undefined|is not a function|not defined' then 'RUNTIME' else 'OTHER' end as cause, count(*) as n,count(*) filter(where \"jobId\" is not null) linked from public.\"JobHarvestCapture\" where \"lastError\" like 'MAX_PROCESS_ATTEMPTS%' and status='QUARANTINED' and \"discoveredAt\" between '2026-12-22T10:11:10Z' and '2026-12-29T10:11:10Z' group by 1,2",
+  "data": [
+    {
+      "stage": "CEILING",
+      "cause": "OTHER",
+      "n": 270,
+      "linked": 270
+    }
+  ]
+}
