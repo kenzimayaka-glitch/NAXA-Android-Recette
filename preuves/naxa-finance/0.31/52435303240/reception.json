@@ -1,0 +1,110 @@
+{
+  "applicationId": "cm.naxa.finance",
+  "versionName": "0.31",
+  "versionCode": 31,
+  "purpose": "PRIVATE_QUALIFICATION_ONLY",
+  "commercial": false,
+  "source": {
+    "repository": "audreymendomo23-netizen/FAMILLE-NAXA",
+    "commit": "9a1d873d141edd7d7593acf1b7f285f76831d5e9",
+    "financeTree": "1b9c6fd83f1e69afd6f8dc523c6e0a4ded630f65"
+  },
+  "kitCommit": "72d4d2102ab7eae28beff935b473c8f5b0bd38ef",
+  "workflowFileHash": "be5be84e078b3502e7f6f5581ad0dd65da05e256e13b41fbf1efa40d445522d1",
+  "checks": {
+    "probe": {
+      "recipientSha256": "3be488f2843f8a293922a45a9fda3fb1c81a3884934f595d35284ce324e875ef",
+      "fromUTC": "2026-12-29T02:34:50Z",
+      "untilUTC": "2026-12-31T02:34:50Z",
+      "run": 52434369759,
+      "job": 162201606206,
+      "artifact": 18107607710,
+      "zipSha256": "e6b756bbe3e0f935660337ef8393d8c049f657e2f2c82ef6e1724e953f1d4d3c",
+      "file": "finance-031-check.cms",
+      "envelopeSha256": "42b86d4cbdc1abb85ca383b551f96832c6c898268145d4ba853db7e13299ae0c",
+      "bytes": 715,
+      "algorithm": "CMS DER, AES-256-GCM, RSA 3072",
+      "plainSha256": "651cf1eca49633b5f496a0786e5e7b3f3083607022024d8e426c4a906ce11dd4",
+      "verifiedByRecipient": true
+    },
+    "pilotConfirmation": "FINANCE_CMS_CROSS_CHECK_OK",
+    "staticRun": 52434693180
+  },
+  "jobly": {
+    "repository": "kenzimayaka-glitch/NAXA",
+    "restoreCommit": "a6a45cb91fc5b08da15d7ecf54e1bb01ee4ba96a",
+    "base": "eba512f5890ab2803c66d3d3eb2531b9404ddb89",
+    "changedFilesAfterRestore": 0,
+    "run": 52435303240,
+    "attempt": 1,
+    "actor": "kenzimayaka-glitch",
+    "workflowPath": ".github/workflows/finance-qualification-officielle.yml",
+    "trigger": "push",
+    "ref": "main",
+    "commit": "70a565a328c5ddc1f21392a08eb78046634b986f",
+    "jobs": [
+      {
+        "id": 162204772887,
+        "name": "naxa-finance · 9a1d873d · release",
+        "url": "https://github.com/kenzimayaka-glitch/NAXA/actions/runs/52435303240/job/162204772887",
+        "conclusion": "success"
+      },
+      {
+        "id": 162207338165,
+        "name": "Signature / naxa-finance",
+        "url": "https://github.com/kenzimayaka-glitch/NAXA/actions/runs/52435303240/job/162207338165",
+        "conclusion": "success"
+      },
+      {
+        "id": 162207495937,
+        "name": "Installation / naxa-finance",
+        "url": "https://github.com/kenzimayaka-glitch/NAXA/actions/runs/52435303240/job/162207495937",
+        "conclusion": "success"
+      }
+    ]
+  },
+  "apk": {
+    "fileName": "NAXA-Finance-0.31-31-Audrey.apk",
+    "sha256": "2d46a61a139cf00f8c17c27522bf981ecfd35e3a4e45123aab053deebca053fb",
+    "certificateSha256": "bf466e564929e349de80e889dc774a18ca724d6b2da1866d16f2acf8d6ed0559",
+    "sizeExpectedFromCiphertext": 54908135,
+    "signerCount": 1,
+    "schemeGate": "v2 OR v3",
+    "alignBeforeSigning": 4,
+    "installCleanOffline": "CODE naxa-finance OK",
+    "freshEmulatorOptions": [
+      35,
+      34
+    ],
+    "actualApi": null
+  },
+  "delivery": {
+    "id": 18109221468,
+    "zipBytes": 54908863,
+    "zipSha256": "0dacc4b7cb9b15763a7b7cfc66d40cac9887396ef8304a3abc4c1b4c6a7563ae",
+    "name": "delivery.cms",
+    "cmsSize": 54908725,
+    "cmsHash": "abceda21bb205e33004e68a395dd7c63cef47626f311ad0274ae80535c73ba64",
+    "recipients": 1,
+    "ciphertext": 54908135,
+    "tagBytes": 16,
+    "aes256gcm": true,
+    "serialMatch": true,
+    "recipientSha256": "3be488f2843f8a293922a45a9fda3fb1c81a3884934f595d35284ce324e875ef",
+    "expires": "2026-12-30T02:52:40Z"
+  },
+  "pending": [
+    "Pilot GCM decryption, plaintext size, signed ZIP alignment, v2 and v3 separately",
+    "Library archive and recheck",
+    "API 26 and 35 update from authenticated 0.21, interruption, data continuity, release notice and manifest"
+  ],
+  "previous": {
+    "name": "NAXA-Finance-0.21-21-Audrey.apk",
+    "versionCode": 21,
+    "bytes": 9121128,
+    "documentedSha256": "a696db2744c578660bf6d13264557f787863c642c13fb53cb30ab51aba182237",
+    "signingRun": 51819060736,
+    "verifiedHere": true,
+    "scope": "Original Library file size, SHA-256 against signing and installation jobs, v2/v3 embedded certificate digests. Upgrade not tested."
+  }
+}
