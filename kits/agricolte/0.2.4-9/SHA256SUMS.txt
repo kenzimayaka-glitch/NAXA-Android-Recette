@@ -1,0 +1,2 @@
+317b7512ae81d3be880de985a4d7d1bc2bc35fe07625060938b7ef2bcd47555e  Agricolte-0.2.4-9-unsigned.apk
+31c99721be05d310041e42aecf86d42a3ca2fcfb3b6ce20e1ca289c7226a08af  Agricolte-09-preuves.zip
