@@ -23,7 +23,7 @@
   "apps/android/app/src/main/java/com/jobly/android/TalentDeskViews.kt": "fff18dbbaf92cb58e6aa38c89a7f4590706514d1a16214481f032067c6b5e988",
   "apps/android/app/src/main/java/com/jobly/android/DeskLocalDate.kt": "be67dd8a9189d2872a077c5b7da8193f3b41c5b35af1389053da9af6a33eb4a2",
   "apps/android/app/src/main/java/com/jobly/android/DirectTalent.kt": "09b9788caef2a1d4315b59b62ed7e2cadaf11e8aa27f1c7d28405cd6e2c0ef38",
-  "apps/android/app/src/main/java/com/jobly/android/NativeTalentHomeScreen.kt": "d7c550295256b6b71c556c1a0b4168d8845c45a67cf6c810af969b8fd3762194",
+  "apps/android/app/src/main/java/com/jobly/android/NativeTalentHomeScreen.kt": "be71852b428f4cee3ece6cf0d8863027b89ba5c298ce084e0f88056a2472449c",
   "apps/android/app/src/main/java/com/jobly/android/TalentHomeArt.kt": "af3e295b21932089f433c4ab564bf132942ee77787226e4b79b63ba39ab969d5",
   "apps/android/app/src/main/java/com/jobly/android/WorkspaceNavigation.kt": "3c31beb33f3467c17db630cdad596200a79e71a12ef1c4d0c7b206ac7e292bca",
   "app/api/recruiter/applications/[id]/route.ts": "6dce03b9c732ecdefea12d7d516977c23362a5cc304e64ebd5799b8eedf18d28",
