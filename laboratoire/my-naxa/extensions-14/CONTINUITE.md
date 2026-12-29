@@ -1,5 +1,15 @@
 # My NAXA · Notifications et Drive · 29 décembre 2026
 
+## Lecture Firebase groupée · 29 décembre 2026
+
+[Commande unique pour Cloud Shell](CLOUD_SHELL.sh) · [Prise en main et import](COLLECTEUR.md) · [Python](naxa14.py) · [Références publiques](CERTIFICATS.md) · [Rapport technique](collecteur-preuves.json)
+
+Le contrôle individuel de ZippLe est remplacé par ce relevé unique sur la session Audrey. Aucune intervention demandée sur naxa.home. L’inventaire réel attend l’exécution par le titulaire dans l’environnement déjà autorisé. Ne pas transmettre de justificatif d’accès. Le volet Drive, les huit applications indépendantes et la signature en cours sont inchangés.
+
+Le [premier banc](https://github.com/kenzimayaka-glitch/NAXA/actions/runs/52573166675/job/162670296666) a relevé un argument manquant sur la lecture paginée des applications Android. Le [banc corrigé](https://github.com/kenzimayaka-glitch/NAXA/actions/runs/52573386322/job/162671076767) a réussi sept contrôles sur la [source 1654c381](https://github.com/kenzimayaka-glitch/NAXA-Android-Recette/blob/1654c3818aaf6710ac5f73a9e8720650c42f0960/laboratoire/my-naxa/extensions-14/naxa14.py). Le lanceur Bash a refusé le mauvais compte avant toute requête. Les réponses fictives ont éprouvé les 14 paquets et empreintes, le refus des huit produits indépendants, la pagination, les erreurs, les projets mixtes, les champs inattendus et le rapprochement fermé avec le vrai moteur. La simulation HTTP a reçu 43 GET et 14 tests non mutateurs de permissions. Aucun appel fournisseur réel. Le rapport temporaire de test a été créé en 0600 et importé sans authentification. Branche Jobly isolée restaurée à l’identique, aucune écriture sur main. Les 399 scénarios acquis n’ont pas été répétés.
+
+SHA-256 de la commande complète `e68205baca94b1abc46d4fcb6e67672883e4a60e48957abece7bd5cc06f99550`. SHA-256 du script Python embarqué `bbebc24fd6755309ef31a64967d7e8aff298e77ecdddee05f6f38553db168330`.
+
 **Décision du propriétaire appliquée.** Seules quatorze applications entrent dans l’extension de notifications. Aucun partage de moteur, de configuration, d’émetteur ou de routage avec NAXA Services, WideMeet, Jobly, BootiK, NAXA+, Loyable, Kiosko ou GrillaD. Les preuves antérieures restent conservées dans [le dossier historique](../notifications-backup/CONTINUITE.md). Les propositions antérieures de mutualisation des huit sont retirées du périmètre. Aucune ligne active, aucune mutation Google, aucune modification des applications sources. Edu 22 et BTP 28 restent les versions officielles inchangées.
 
 [Cartographie des 399 déclencheurs](EVENEMENTS.md) · [Inventaire Drive des 22 produits](DRIVE.md) · [Admission Firebase](ADMISSION.md) · [Résultats](preuves.json)
@@ -24,4 +34,4 @@ Le message contient uniquement la version et une référence aléatoire de 128 b
 
 ## Décisions restantes
 
-Aucun droit fournisseur ou usage de données réelles requis pour ce banc. Pour le raccordement, commencer par la [vérification non destructive de ZippLe](ADMISSION.md) dans le compte Audrey. La preuve d’un projet visible ne suffit pas à établir le package utilisable. Aucune création automatique sur un résultat manquant. Pour Drive, **Loyable reste vert**. Les quatre clients historiques restent indépendants et les 18 autres usages sont uniquement inventoriés. La réception protégée de 360 suit son propre circuit.
+Aucun droit fournisseur ou usage de données réelles requis pour ce banc. Pour le raccordement, commencer par le [relevé groupé en lecture seule](COLLECTEUR.md) dans le compte Audrey. La preuve d’un projet visible ne suffit pas à établir le package utilisable. Aucune création automatique sur un résultat manquant. Pour Drive, **Loyable reste vert**. Les quatre clients historiques restent indépendants et les 18 autres usages sont uniquement inventoriés. La réception protégée de 360 suit son propre circuit.

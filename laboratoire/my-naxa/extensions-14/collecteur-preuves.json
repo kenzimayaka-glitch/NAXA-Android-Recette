@@ -1,0 +1,61 @@
+{
+  "scope": "Cloud Shell | Audrey | offline tests only",
+  "original": {
+    "source": "4041fd147bc2d43a3fb2fe9c01edc990e7beb920",
+    "run": 52573166675,
+    "head": "96fb158104d01a41b0ac5249e17a9a1f89151dca",
+    "job": 162670296666,
+    "completed": "2026-12-29T17:18:37Z",
+    "conclusion": "failure",
+    "marks": [
+      "MN_RECEIVED",
+      "MN_FAIL TypeError [124, 46, 213, 170, 213]",
+      "##[error]Process completed with exit code 1."
+    ],
+    "hashes": {
+      "registry.json": "d6759fc1412b67d24e02ccf9e2d166055029551206bc2a666530245911e1d254",
+      "engine.py": "c7db21c27018940c9fee86e8fa50e83a51fc8ceb74824c84daeb25d620eebde9",
+      "test_gate.py": "c5c23d8bb3a0fc16b560fb3657509a1f82e0e2f5b4017a435db8e3e289aec96a",
+      "naxa14.py": "3af730ff206a33fbd43a6ce2ea0e04c21cd11071c55d7a0b8ad0f36e9fb9a866"
+    },
+    "restored": "7769e70f43f05b7671b4d59d803117d8d236353b",
+    "tree": "36e026b0187519488d3cf44f4e8ef201c1d7438f"
+  },
+  "corrected": {
+    "source": "1654c3818aaf6710ac5f73a9e8720650c42f0960",
+    "run": 52573386322,
+    "head": "ed50f039c3c491fb493b6fa5c0d91d3f3b904865",
+    "job": 162671076767,
+    "completed": "2026-12-29T17:19:50Z",
+    "conclusion": "success",
+    "marks": [
+      "MN_RECEIVED",
+      "MN_PASS cloud_shell_wrapper_wrong_account",
+      "MN_PASS package14_pins14_import_closed",
+      "MN_PASS paging8_independent_foreign_mixed_redaction",
+      "MN_PASS unknown_pin_ambiguity_and_untrusted_flags",
+      "MN_PASS account_guard_impersonation_denied",
+      "MN_PASS http43_get14_testiam_no_write_no_redirect",
+      "MN_PASS cli_private_file_offline_import"
+    ],
+    "hashes": {
+      "registry.json": "d6759fc1412b67d24e02ccf9e2d166055029551206bc2a666530245911e1d254",
+      "engine.py": "c7db21c27018940c9fee86e8fa50e83a51fc8ceb74824c84daeb25d620eebde9",
+      "test_gate.py": "d8133ca78a6337f86773ac2adb3d694302ac8f9a69777226283c6724e7378fa3",
+      "naxa14.py": "bbebc24fd6755309ef31a64967d7e8aff298e77ecdddee05f6f38553db168330"
+    },
+    "restored": "823ef9c3505d59e80d842e47dd34bb1d35866aec",
+    "tree": "36e026b0187519488d3cf44f4e8ef201c1d7438f"
+  },
+  "command_sha256": "e68205baca94b1abc46d4fcb6e67672883e4a60e48957abece7bd5cc06f99550",
+  "test_harness": "test_collecteur.py transferred as test_gate.py",
+  "productionCalls": 0,
+  "fixtures": {
+    "projects": 14,
+    "metadataGets": 43,
+    "iamReadOnlyTests": 14,
+    "independentsRejected": 8
+  },
+  "driveChanges": 0,
+  "appChanges": 0
+}

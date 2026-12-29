@@ -1,5 +1,7 @@
 # Continuité My NAXA · 29 décembre 2026 · Notifications et Backup
 
+**Lecture automatisée du 29 décembre.** [Commande Cloud Shell Audrey](../extensions-14/CLOUD_SHELL.sh) · [Import et résultats](../extensions-14/CONTINUITE.md). Le contrôle individuel des projets est remplacé par une exécution groupée. Sept contrôles ciblés réussis avec des réponses fictives, aucun accès fournisseur ni élargissement de droits. Aucun changement de Drive.
+
 ## 29 décembre · Décision actualisée sur les notifications et Google Drive
 
 [**Extension de quatorze applications uniquement**](../extensions-14/CONTINUITE.md) · [399 événements](../extensions-14/EVENEMENTS.md) · [Drive, 22 produits](../extensions-14/DRIVE.md) · [Jobly 52569778126](https://github.com/kenzimayaka-glitch/NAXA/actions/runs/52569778126/job/162658535951).
