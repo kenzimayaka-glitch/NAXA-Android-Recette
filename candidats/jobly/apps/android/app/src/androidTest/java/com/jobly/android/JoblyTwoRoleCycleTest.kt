@@ -45,7 +45,7 @@ class JoblyTwoRoleCycleTest {
                     job.put("status", requireNotNull(body).getString("status"))
                     result.put("job", copy(job))
                 }
-                "/jobs?page=1&limit=20" -> {
+                "/jobs?page=1&limit=20&remoteCard=af2" -> {
                     check(!recruiter && method == "GET")
                     val offers = JSONArray()
                     if (job.optString("status") == "published") offers.put(copy(job))

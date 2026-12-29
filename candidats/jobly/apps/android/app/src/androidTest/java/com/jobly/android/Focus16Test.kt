@@ -174,8 +174,11 @@ class Focus16Test {
         ui.onNodeWithText("Confirmer").performClick()
         ui.waitUntil(15000){ui.onAllNodesWithText("Enregistrement confirmé.").fetchSemanticsNodes().isNotEmpty()}
         check(decisions==5 && row.getString("updatedAt")==after)
-        ui.onNodeWithTag(tag).performScrollToNode(hasText("Entretien"))
-        ui.onNodeWithText("Entretien").assertIsDisplayed()
+        // The stage chip has the same label. Verify the returned status inside the applicant's row.
+        val receivedRow=hasText("Profil test") and hasText("Entretien") and hasClickAction()
+        ui.onNodeWithTag(tag).performScrollToNode(receivedRow)
+        ui.onNode(receivedRow).assertIsDisplayed()
+        ui.onNode(hasText("Entretien") and hasAnyAncestor(hasClickAction() and hasAnyDescendant(hasText("Profil test"))),useUnmergedTree=true).assertIsDisplayed()
         capture("decision")
         report("recruiter canceled=0 validated=1 confirmed refreshed")
     }
