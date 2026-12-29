@@ -1,0 +1,5 @@
+3	7	apps/android/app/src/main/java/com/jobly/android/JiaPresence.kt
+101	14	apps/android/app/src/main/java/com/jobly/android/JiaStage.kt
+
+OK apps/android/app/src/main/java/com/jobly/android/JiaPresence.kt 6f05f94fe4d6aaf5a74325306291a644da74c0c262ce1649b9fe22acf0e36002
+OK apps/android/app/src/main/java/com/jobly/android/JiaStage.kt 0489274b6987accfd16950a8fd766dc8dd84e3d53efb57c15341bc31d3422af5

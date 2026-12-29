@@ -1,0 +1,235 @@
+--- a/apps/android/app/src/main/java/com/jobly/android/JiaPresence.kt
++++ b/apps/android/app/src/main/java/com/jobly/android/JiaPresence.kt
+@@ -12,11 +12,8 @@
+ import kotlin.math.roundToInt
+ import androidx.compose.ui.graphics.luminance
+ import androidx.compose.ui.platform.LocalConfiguration
+-import androidx.compose.foundation.background
+ import androidx.compose.foundation.layout.*
+-import androidx.compose.foundation.shape.RoundedCornerShape
+ import androidx.compose.material3.*
+-import androidx.compose.ui.draw.clip
+ import androidx.compose.ui.platform.LocalContext
+ import androidx.compose.ui.platform.LocalView
+ import androidx.compose.ui.platform.testTag
+@@ -128,8 +125,7 @@
+             val ready=remember{mutableStateOf(false)}
+             val height=(LocalConfiguration.current.screenHeightDp*.30f).coerceIn(164f,248f).dp
+             if(unavailable)Text(label("Animation indisponible","Animation unavailable","الحركة غير متاحة"),modifier=Modifier.semantics{liveRegion=LiveRegionMode.Polite})
+-            else BoxWithConstraints(Modifier.fillMaxWidth().height(height).clip(RoundedCornerShape(20.dp))
+-                .background(if(light)AlphaDesign.Glacier else MaterialTheme.colorScheme.surface)){
++            else BoxWithConstraints(Modifier.fillMaxWidth().height(height)){
+                 // Move the Android layer in a reserved strip. No orbit, zoom,
+                 // or tap dispatch to the form or controls behind it.
+                 val side=minOf(maxWidth,maxOf(height,maxWidth*.58f))
+@@ -159,7 +155,7 @@
+                     it.onPresented={ready.value=true};it.daylight=light;it.load(data.duplicate())
+                 }},modifier=Modifier.align(AbsoluteAlignment.BottomLeft).width(side).fillMaxHeight()
+                     .absoluteOffset{IntOffset((travel*location).roundToInt(),0)}
+-                    .clip(RoundedCornerShape(18.dp)).pointerInput(travel){
++                    .pointerInput(travel){
+                         if(travel>0f)detectHorizontalDragGestures{_,dx->location=(location+dx/travel).coerceIn(0f,1f)}
+                     }.testTag("jia-live").semantics{
+                         contentDescription=spoken
+@@ -181,7 +177,7 @@
+                             else->Unit
+                         }
+                     })
+-                if(!ready.value)Box(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.surfaceVariant),
++                if(!ready.value)Box(Modifier.fillMaxSize(),
+                     contentAlignment=Alignment.Center){
+                     Text(label("Préparation de J’IA…","Preparing J’IA…","جارٍ تحضير J’IA…"),modifier=Modifier.semantics{liveRegion=LiveRegionMode.Polite})
+                 }
+--- a/apps/android/app/src/main/java/com/jobly/android/JiaStage.kt
++++ b/apps/android/app/src/main/java/com/jobly/android/JiaStage.kt
+@@ -34,6 +34,14 @@
+ /** Retain an observed GPU limit across wardrobe swaps, never across sessions. */
+ internal class JiaSurfaceLimit(var pixels:Int=Int.MAX_VALUE)
+ internal class JiaStage(context:Context,private val limit:JiaSurfaceLimit=JiaSurfaceLimit()):TextureView(context),Choreographer.FrameCallback {
++    internal val kinetics=MotionR2()
++    internal var reviewMs=-1L
++    internal var silentTrack:JiaAudio?=null
++    internal var firstCue=-1L
++    internal var firstCueSubmit=-1L
++    internal var firstCueObserved=-1L
++    internal var firstCueBuffer=-1
++    internal var jawValue=0f
+     var lookId=""
+     internal var isolateSpeechForBench=false
+     internal var firstLipSubmission=-1
+@@ -68,7 +76,8 @@
+     val currentBudget get()=budget
+     private var measured=0
+     private var applied=0
+-    private val helper=UiHelper(UiHelper.ContextErrorPolicy.DONT_CHECK)
++    private val helper=UiHelper(UiHelper.ContextErrorPolicy.DONT_CHECK).apply { setOpaque(false) }
++    init { isOpaque=false }
+     internal fun lowBudgetForBench(){
+         check(BuildConfig.DEBUG && isAttachedToWindow && voice==null && active)
+         budget=432
+@@ -136,9 +145,11 @@
+     var daylight=false
+         set(value){field=value;viewer?.let(::setBackdrop)}
+     private fun setBackdrop(model:ModelViewer){
++        model.scene.skybox=null
++        model.view.blendMode=com.google.android.filament.View.BlendMode.TRANSLUCENT
+         model.renderer.clearOptions=com.google.android.filament.Renderer.ClearOptions().apply{
+             clear=true
+-            clearColor=if(daylight)floatArrayOf(.79f,.875f,.977f,1f) else floatArrayOf(.13f,.23f,.36f,1f)
++            clearColor=floatArrayOf(0f,0f,0f,0f)
+         }
+     }
+     private var gesture=0L
+@@ -193,7 +204,7 @@
+                 val instance=rm.getInstance(entity)
+                 if(instance!=0)rm.setCulling(instance,false)
+             }
+-            for(n in listOf("JIA_HEAD","JIA_SHOULDER_L","JIA_SHOULDER_R","JIA_ELBOW_L","JIA_ELBOW_R","JIA_INDEX_L","JIA_INDEX_R")){
++            for(n in listOf("JIA_HEAD","JIA_SHOULDER_L","JIA_SHOULDER_R","JIA_ELBOW_L","JIA_ELBOW_R","JIA_INDEX_L","JIA_INDEX_R","JIA_MIDDLE_L","JIA_MIDDLE_R","JIA_RING_L","JIA_RING_R","JIA_PINKY_L","JIA_PINKY_R","JIA_WRIST_L","JIA_WRIST_R")){
+                 val id=tm.getInstance(asset.getFirstEntityByName(n))
+                 check(id!=0)
+                 val bind=FloatArray(16)
+@@ -221,8 +232,9 @@
+             choreographer.postFrameCallback(this)
+         }
+     }
+-    fun greet(){gesture=android.os.SystemClock.uptimeMillis();wake()}
+-    fun pause(){choreographer.removeFrameCallback(this);slow=0;measured=0;previous=0L}
++    fun greet(){gesture=android.os.SystemClock.uptimeMillis();kinetics.request(gesture,!motion);wake()}
++    fun interruptC01(){kinetics.request(android.os.SystemClock.uptimeMillis(),true);wake()}
++    fun pause(){kinetics.frame(android.os.SystemClock.uptimeMillis(),false);reviewMs=-1L;silentTrack=null;choreographer.removeFrameCallback(this);slow=0;measured=0;previous=0L}
+     override fun onAttachedToWindow(){super.onAttachedToWindow();initializeIfSized();wake()}
+     override fun onDetachedFromWindow(){
+         pause();active=false;voice=null;sampledAudio=null;pending=null
+@@ -238,7 +250,7 @@
+         if(!active || !isAttachedToWindow || lastError)return
+         // Leave headroom for UI work at rest. Speech still follows AudioTrack.
+         val rest=voice==null && !thinking && !attending && frames>32 &&
+-            android.os.SystemClock.uptimeMillis()-gesture>1750
++            android.os.SystemClock.uptimeMillis()-gesture>2280
+         if(nanos-previous<(if(rest)48_000_000L else 32_000_000L)){choreographer.postFrameCallback(this);return}
+         val model=viewer?:return
+         try{
+@@ -260,10 +272,10 @@
+                 return
+             }
+             val bodyMotion=motion && !(BuildConfig.DEBUG && isolateSpeechForBench)
+-            val wave=if(bodyMotion)sin((time%6500)*2*Math.PI/6500).toFloat() else 0f
+-            val t=((time-gesture)/1650f).coerceIn(0f,1f)
+-            val lift=if(bodyMotion)sin(t*Math.PI).toFloat().let{it*it} else 0f
+-            val blink=if(bodyMotion)(1f-kotlin.math.abs((time%4250)-110)/110f).coerceAtLeast(0f) else 0f
++            val wave=if(bodyMotion && reviewMs<0)sin((time%6500)*2*Math.PI/6500).toFloat() else 0f
++            kinetics.frame(time,bodyMotion,reviewMs)
++            val lift=kinetics.strength
++            val blink=kinetics.lids
+             val cue=if(bodyMotion)voice?.clockMs?:0f else 0f
+             val phrase=if(cue>0f)voice?.emphasis(cue)?:0f else 0f
+             val listen=if(bodyMotion && attending && !thinking && voice==null)1f else 0f
+@@ -276,10 +288,7 @@
+                         Matrix.rotateM(b.live,0,2.2f*wave+3*lift-1.5f*phrase,0f,1f,0f)
+                         Matrix.rotateM(b.live,0,if(thinking)2*wave else 2*lift+2*phrase+listen*(1.2f+wave),1f,0f,0f)
+                     }
+-                    "JIA_SHOULDER_R"->Matrix.rotateM(b.live,0,7*lift+2*phrase,-1f,0f,1f)
+-                    "JIA_ELBOW_R"->Matrix.rotateM(b.live,0,-11*lift-4*phrase,1f,0f,0f)
+-                    "JIA_INDEX_R"->Matrix.rotateM(b.live,0,-5*lift-3*phrase,1f,0f,0f)
+-                    "JIA_SHOULDER_L"->Matrix.rotateM(b.live,0,1.1f*wave-1.7f*phrase,1f,0f,0f)
++                    else->kinetics.rotate(name,b.live)
+                 }
+                 tm.setTransform(b.id,b.live)
+             }
+@@ -304,6 +313,10 @@
+                     }
+                 }
+             }else{sampledAudio=null;mouth.fill(0f)}
++            if(BuildConfig.DEBUG && motion && speech==null && reviewMs>=0)
++                silentTrack?.sample(reviewMs.toFloat(),mouth)
++            MotionR2.mix(mouth)
++            jawValue=mouth[0]-mouth[3]
+             if(mouth[0]>0)jawFrames++
+             for(face in faces){
+                 for(i in face.names.indices)face.weights[i]=when(face.names[i]){
+@@ -320,6 +333,11 @@
+             }
+             model.animator?.updateBoneMatrices()
+             model.render(nanos)
++            if(firstCue>=0L && firstCueSubmit<0L && jawValue>.1f){
++                firstCueSubmit=android.os.SystemClock.elapsedRealtime()
++                firstCueBuffer=presented
++            }else if(firstCueSubmit>=0L && firstCueObserved<0L && presented>firstCueBuffer)
++                firstCueObserved=android.os.SystemClock.elapsedRealtime()
+             if(firstModelBuffer>=0 && model.progress>=1f && model.scene.entityCount>1 && presented>0){
+                 if(firstModelBuffer==0L)firstModelBuffer=presented.toLong()
+                 else if(presented>=firstModelBuffer+2){
+@@ -342,3 +360,72 @@
+         }catch(e:Exception){fail()}
+     }
+ }
++
++// Private R2 overlay. No vertex, texture, camera, entitlement or navigation changes.
++internal class MotionR2 {
++    private var start=-10000L
++    private var from=0f
++    private var retiring=false
++    var gazeX=0f; private set
++    var gazeY=0f; private set
++    var lids=0f; private set
++    var strength=0f; private set
++    private fun ease(x:Float):Float {
++        val p=x.coerceIn(0f,1f)
++        return p*p*p*(10f+p*(-15f+6f*p))
++    }
++    fun request(now:Long, cancel:Boolean=false){
++        from=level(now)
++        start=now
++        retiring=cancel
++    }
++    fun level(now:Long):Float {
++        val d=(now-start).toFloat().coerceAtLeast(0f)
++        if(retiring)return from*(1f-ease(d/680f))
++        return if(d<860f) from+(1f-from)*ease(d/860f) else 1f-ease((d-1220f)/1060f)
++    }
++    fun frame(now:Long,animate:Boolean,offset:Long=-1L){
++        if(!animate){
++            from=0f;retiring=true;start=now
++            gazeX=0f;gazeY=0f;lids=0f;strength=0f
++            return
++        }
++        strength=level(if(offset>=0)start+offset else now)
++        val t=(if(offset>=0)offset else now)%8300L
++        fun pulse(begin:Int,up:Int,hold:Int,down:Int):Float =
++            ease((t-begin).toFloat()/up)*(1f-ease((t-begin-up-hold).toFloat()/down))
++        // Independent target only. R2 has no movable eyes. Never rotate the
++        // skull or deform the face as a substitute for the missing eye nodes.
++        gazeX=4f*pulse(360,125,710,180)-3f*pulse(3810,135,980,230)
++        gazeY=-1.6f*pulse(2530,180,680,180)
++        lids=maxOf(pulse(1450,95,25,140),pulse(5040,105,22,142))
++    }
++    fun rotate(name:String,m:FloatArray){
++        val g=strength
++        val right=name.endsWith("_R")
++        val s=if(right)1f else -1f
++        val q=1f-(if(right)g else g*.022f)
++        // Right-handed glTF basis. Z then Y then X, matching the local rig.
++        fun z(d:Float)=Matrix.rotateM(m,0,-d,0f,0f,1f)
++        fun y(d:Float)=Matrix.rotateM(m,0,d,0f,1f,0f)
++        fun x(d:Float)=Matrix.rotateM(m,0,-d,1f,0f,0f)
++        when {
++            name.startsWith("JIA_SHOULDER_")->{z(-s*(if(right)5f else 1f)*g);x(-2f*g)}
++            name.startsWith("JIA_ELBOW_")->{
++                z(s*(if(right)73f else 80f)*q)
++                x(if(right)-38f*q-88f*g*(1f-g) else -11f*q)
++            }
++            name.startsWith("JIA_WRIST_")->{z(s*50f*q);y(if(right)-32f*q else 25f*q);x(-4f*q)}
++            else->x(12f*q)
++        }
++    }
++    companion object {
++        fun mix(v:FloatArray){
++            for(i in 0..3)v[i]=if(v[i].isFinite())v[i].coerceIn(0f,1f) else 0f
++            // JiaAudio supplies an absolute close value already capped at jawOpen.
++            val close=minOf(v[0],v[3])
++            val open=if(v[0]>0f)1f-close/v[0] else if(v[3]>0f)0f else 1f
++            v[1]*=open;v[2]*=open;v[3]=close
++        }
++    }
++}
