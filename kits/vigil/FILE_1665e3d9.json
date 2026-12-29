@@ -1,0 +1,158 @@
+{
+  "schema": 1,
+  "product": "Vigil by Naxa",
+  "applicationId": "cm.naxa.naxasecurity",
+  "versionName": "0.1.4",
+  "versionCode": 5,
+  "minSdk": 26,
+  "targetSdk": 35,
+  "queue": "FROZEN_FOR_PILOT_REVIEW",
+  "execute": false,
+  "configurationAuthorizedNow": false,
+  "signingAuthorizedNow": false,
+  "distributionAuthorized": false,
+  "source": {
+    "repository": "audreymendomo23-netizen/FAMILLE-NAXA",
+    "ref": "1665e3d9d590f7773dab965de0872c68eceabbc9",
+    "continuity": "71bc5c997efc3a08913506ce27c78a1d33f4afd2",
+    "releaseFileCount": 103,
+    "inputBytes": 1448947,
+    "manifestDictionarySHA256": "9825fb1c0c7e49d470a38f6c0e80d78c30959889206199106229669a7e4e61fe",
+    "manifestCanonicalEncoding": "UTF-8 JSON sorted keys, compact separators, no final newline",
+    "bundleSHA256": "262b787cc07f96226ca67f5008065197c567f2c8491e451d9fc0ff5278eb1a34",
+    "kit": {
+      "repository": "kenzimayaka-glitch/NAXA-Android-Recette",
+      "ref": "536c0a005304d77b1454a07b030fd887c831c3a9",
+      "path": "kits/vigil/Vigil-0.1.4-5-1665e3d9.zip",
+      "sha256": "97ad39112969d47163e07dbe62a15beed064be127900d433d8ec3a57650d49fc",
+      "bytes": 12335
+    },
+    "unsignedWitness": {
+      "run": 52484338515,
+      "job": 162366454763,
+      "workflowCommit": "2f71db3da710d0a2736f1f326fbd0d8189f82127",
+      "workflowBlob": "27828c4ff6304846104a3f2d21fce66cb5ff96d6",
+      "sha256": "d7e88f5ef2fe09193708d2b8db0829e08c6568d9a18982de187de44f63dc1b73",
+      "configured": false,
+      "retained": false,
+      "signable": false
+    }
+  },
+  "reconstruction": {
+    "repository": "kenzimayaka-glitch/NAXA",
+    "requiredProperties": [
+      "securityPublishableKey",
+      "securityMediaOrigin"
+    ],
+    "valuesEmbedded": false,
+    "requireActiveDefaultPublishable": true,
+    "requireExactProjectAndHttpsHost": true,
+    "requireEphemeralAuthenticatedTransfer": true,
+    "origin": "approved historical client project only",
+    "previousConfiguredReference": {
+      "code": "2010724df0ab93750de3652214f362b1c777acca",
+      "workflowCommit": "4594275debca0aec6eed1c4b685880ab1250f816",
+      "workflowBlob": "a60d3b82e6b2fe70f077c1b757a068886e721095",
+      "run": 52478933217,
+      "job": 162348408685,
+      "markers": [
+        "CHECK PROPS_FORMAT_HOST",
+        "SOURCE_OK 103",
+        "CHECK GENERATED_FIELDS",
+        "CHECK NO_SIGNATURE",
+        "CHECK CAMERA_DECLARED_QR",
+        "CHECK ZIP_CRC",
+        "CHECK RELEASE_FIELDS",
+        "CHECK RELEASE_ISOLATION",
+        "CHECK PRIVATE_CLEANUP"
+      ],
+      "useAsTarget": false
+    },
+    "java": 17,
+    "gradle": "8.14.3",
+    "androidPlatform": 36,
+    "androidBuildTools": "35.0.0",
+    "gradleProject": "apps/android/naxa-security/standalone",
+    "task": ":naxa-security:assembleRelease",
+    "configuredUnsignedSHA256": null,
+    "configuredUnsignedBytes": null,
+    "configuredJoblyRun": null,
+    "independentReproduction": false
+  },
+  "historicalSigning": {
+    "executionAuthorized": false,
+    "repo": "kenzimayaka-glitch/NAXA",
+    "officialWorkflow": ".github/workflows/audrey-famille-vigil-by-naxa-prod1.yml",
+    "referenceCommit": "6477569e3ad75ed25942ea85fe6b2a6ebfa181b1",
+    "referenceWorkflowBlob": "cb095921f1db9e7365ca4355734a611d438619bb",
+    "branch": "main",
+    "environment": "production",
+    "certificateSHA256": "364970e2214382222f03dd71d32ecb86fdb104c836b31b35554edce9235a0f6c",
+    "upgradeFrom": {
+      "versionCode": 4,
+      "sha256": "1a3f79c5c5488b2c7986e2cfaf6d53435f3c6c0bde7ae4b5d8fb9c469a2e0781"
+    },
+    "target": "Vigil-by-Naxa-0.1.4-5.apk",
+    "signedSha256": null,
+    "release": null,
+    "referenceSource": "7434f200052654d1f6b1befca057e7e1424212fd",
+    "referenceVersionCode": 4,
+    "requiresWorkflowUpdate": true,
+    "expectedCertificateVerifiedInHistoricalRun": true,
+    "currentKeyAvailability": "unverified in read-only mode",
+    "protectedWorkflowApprovalSHA": null,
+    "approvedPilotSlot": null
+  },
+  "upgrade": {
+    "baseline": {
+      "name": "Vigil-by-Naxa-0.1.3-4.apk",
+      "versionCode": 4,
+      "bytes": 11512657,
+      "sha256": "1a3f79c5c5488b2c7986e2cfaf6d53435f3c6c0bde7ae4b5d8fb9c469a2e0781",
+      "archive": {
+        "draftId": 501061728,
+        "assetId": 959228955,
+        "verificationRun": 52324856136,
+        "verificationJob": 161828600676,
+        "reDownloadedAndCompared": true
+      },
+      "availabilityNow": "not re-downloaded"
+    },
+    "priorProof": {
+      "run": 52326572850,
+      "job": 161834522663,
+      "from": 3,
+      "to": 4,
+      "previousSha256": "9ab7552b5bff3abb1948e37564fbfd7ed34ebcfd29c89c1f33a6a6d549910022",
+      "uidStable": true,
+      "firstInstallTimeStable": true,
+      "languagePreserved": "en",
+      "restored": "fr",
+      "uninstallBetween": false
+    },
+    "requiredTarget": 5,
+    "emulatorApis": [
+      26,
+      35
+    ],
+    "requireSameSignedFile": true,
+    "requireCleanInstall": true,
+    "requireStableUid": true,
+    "requireStableFirstInstallTime": true,
+    "requirePreferenceRetention": true,
+    "allowUninstallBetween": false,
+    "allowDowngrade": false,
+    "results": null
+  },
+  "ui": {
+    "exceptionC08": false,
+    "independentGpuObservation": null,
+    "thresholdChange": false,
+    "variantsApproved": false
+  },
+  "controls": {
+    "authorizationsGranted": false,
+    "admission": "BLOCK_UNTIL_SEPARATE_APPROVAL_AND_NEW_EVIDENCE",
+    "liveServiceCalls": false
+  }
+}
