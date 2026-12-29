@@ -1,0 +1,114 @@
+{
+  "name": "NAXA-Logistics-0.40-40-ui-unsigned.apk",
+  "source": "99e18da9576f1e521c70ed6f0f1c0fd732ed3be7",
+  "run": 52475625086,
+  "sha256": "5f0aefdfb4932f1b18b3850e3976f93553e27bc4a9e10d85148824ce941b7daa",
+  "size": 13104907,
+  "parts": [
+    {
+      "filename": "paquet.001",
+      "size": 630000,
+      "sha256": "cae9401771cd23a9b7c70f949e9c33ffceed8a1c8d98bd170d49a0c20f9faaaf"
+    },
+    {
+      "filename": "paquet.002",
+      "size": 630000,
+      "sha256": "4b00147e3efc058f0a306f8079f5ab799141e7c3df7a9f26e05332248dc5a164"
+    },
+    {
+      "filename": "paquet.003",
+      "size": 630000,
+      "sha256": "23389ecd751a5addcd025eee9212011055b177aa6c8e1c56ae11f3ca296d039b"
+    },
+    {
+      "filename": "paquet.004",
+      "size": 630000,
+      "sha256": "a5b55a229f31b6fa434adf0870ad6ade06a2cd42d5a035d81dc16c380c960097"
+    },
+    {
+      "filename": "paquet.005",
+      "size": 630000,
+      "sha256": "de6eb37edf5f3ecd15411d7ba1de16e70a4cb036a53b31ad89f7f1de43c992c5"
+    },
+    {
+      "filename": "paquet.006",
+      "size": 630000,
+      "sha256": "7fc89fc006750d3eac088115acb332e257454e713a9f7df3c4c6ae89ab169dfb"
+    },
+    {
+      "filename": "paquet.007",
+      "size": 630000,
+      "sha256": "daef3a55749f8a3d8b07078d56591720544af609dd3c3776549fd0aceec4d5e6"
+    },
+    {
+      "filename": "paquet.008",
+      "size": 630000,
+      "sha256": "7de880473e83a17f157de4cbd013e53ba74f9bc32d6a53709dbc98faef38140a"
+    },
+    {
+      "filename": "paquet.009",
+      "size": 630000,
+      "sha256": "42ce1e31b4e127d04a718b3ec3d723c766cabb408e795d0ec84fae3b1696b133"
+    },
+    {
+      "filename": "paquet.010",
+      "size": 630000,
+      "sha256": "18fab741aab94a09778e5aa4b0a322cdb8cd55fc108ba148037e221e03e92e88"
+    },
+    {
+      "filename": "paquet.011",
+      "size": 630000,
+      "sha256": "6f809c9015f7a13c40e4028bc4cc118f6f3d5f6dd64763248af3aacc1204b6c4"
+    },
+    {
+      "filename": "paquet.012",
+      "size": 630000,
+      "sha256": "17618832b2027f59d8b5e1ffeb5ec1664b6e992ee22d1330d56edb0b8ab0cf94"
+    },
+    {
+      "filename": "paquet.013",
+      "size": 630000,
+      "sha256": "50246d2fd3688607114b4964b69ee0f6b56c35acbeacc9393b3a73ecd7fb8ca5"
+    },
+    {
+      "filename": "paquet.014",
+      "size": 630000,
+      "sha256": "ee9b2a4f3d8a246da0a3272048b97b3126eb92c7f711cf46e1673f257e582661"
+    },
+    {
+      "filename": "paquet.015",
+      "size": 630000,
+      "sha256": "998115e014c24ce3a1135c391438e7d4bd73753c09337982d7ff5ca2a4665cb0"
+    },
+    {
+      "filename": "paquet.016",
+      "size": 630000,
+      "sha256": "b47b4e18ebea10908a717cf1bb75e64c074563969e0d273de7a380844ac8d224"
+    },
+    {
+      "filename": "paquet.017",
+      "size": 630000,
+      "sha256": "1326d3568af34ec8aabdd054ee3f9adccb7f406f52e54a5b162f7e8da6915abe"
+    },
+    {
+      "filename": "paquet.018",
+      "size": 630000,
+      "sha256": "9c8e3f4058f5862b888925af3ada9b472168d56772ed69c56ad7418d12c77426"
+    },
+    {
+      "filename": "paquet.019",
+      "size": 630000,
+      "sha256": "16c4bc44edba65f6544eca4db21b8594dd136549cdd4b89109f6ab21cbb28201"
+    },
+    {
+      "filename": "paquet.020",
+      "size": 630000,
+      "sha256": "36c72771b7fd41f0ab073102f9dec302681a02043b8d572fd587b83431210b73"
+    },
+    {
+      "filename": "paquet.021",
+      "size": 504907,
+      "sha256": "2fcdea531d7c63bbd37628fc3e0320b5406a48ee72a2908566f3803f18fdf40d"
+    }
+  ]
+}
