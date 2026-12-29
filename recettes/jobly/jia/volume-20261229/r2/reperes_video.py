@@ -11,10 +11,6 @@ def sheet(w,h,title,sub):
  return im,d
 
 
-import subprocess,os
-import base64,io,os,subprocess,hashlib
-from PIL import Image
-
 import base64,io,os,subprocess,hashlib
 from PIL import Image
 v=(Path(sys.argv[1])/'assets/jia/reference-photos/VID-20260921-WA0826.mp4').read_bytes()
