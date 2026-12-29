@@ -170,7 +170,10 @@ export async function GET(request:NextRequest){
     const contact=resolveApplicationContact(job.applicationProfile,job.description);
     return {
       ...job,
-      applicationReady:Boolean(contact.email||contact.phone||job.applicationProfile?.applicationUrl||job.applicationProfile?.applyUrl),
+      // Match the detail endpoint. Only the persisted readiness decision is
+      // authoritative. A link alone grants nothing, and Jobly's own ATS
+      // needs neither an external URL nor a public email address.
+      applicationReady:job.applicationReady===true,
       applicationProfile:{
         ...job.applicationProfile,
         ...(contact.email?{applicationEmail:contact.email}:{}),
