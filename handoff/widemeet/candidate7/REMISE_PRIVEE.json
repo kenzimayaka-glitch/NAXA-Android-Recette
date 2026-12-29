@@ -1,0 +1,59 @@
+{
+  "status": "SIGNED_PRIVATE_QA",
+  "source_commit": "dedafbf847d5fb51ab1824f061a068631c65a493",
+  "manifest_sha256": "8614076aaa7e688576ebe3da48426e63c3f8e9a9709ce5ee2f36d0d4fb5acbf7",
+  "package": "cm.naxa.widemeet",
+  "version_name": "0.1.6",
+  "version_code": 7,
+  "minimum_sdk": 26,
+  "target_sdk": 35,
+  "file": "WideMeet-0.1.6-7.apk",
+  "bytes": 57942881,
+  "apk_sha256": "7cb46041b28f3253330c99909c2ed81ec12e0922580eafd0b78bd0dcd06c6773",
+  "certificate_sha256": "cbdb4125a4d212c9395358eb0254c3692a7fac415b1e261bd5198d62072bd90c",
+  "apk_schemes": [
+    "v2",
+    "v3"
+  ],
+  "zipalign": 4,
+  "library_file_id": "libfile_fc0b923f4eb88191b0121813750c688e",
+  "library_reread_sha256": "7cb46041b28f3253330c99909c2ed81ec12e0922580eafd0b78bd0dcd06c6773",
+  "previous_official_sha256": "9c1cff64e49cdf4ec03751530839eb858076f847f5886178a514b24cf64cde7e",
+  "previous_version_code": 3,
+  "installation": {
+    "api35": {
+      "run": 52430699978,
+      "job": 162189145767,
+      "step": 5,
+      "clean": true,
+      "updated_in_place": true,
+      "markers": [
+        "firstInstallTime",
+        "ceDataInode",
+        "POST_NOTIFICATIONS"
+      ]
+    },
+    "api26": {
+      "run": 52431732416,
+      "job": 162192657681,
+      "step": 5,
+      "clean": true
+    }
+  },
+  "protected_build": {
+    "run": 52428147923,
+    "head": "d8f6329fa46e8e01eb7b8dfd30c156d3ce1eafed",
+    "workflow_sha256": "353bd69bdae9567a983d344f5979731f14c2deed19c340648e92fcb6fb7b5372",
+    "build_job": 162180700752,
+    "sign_job": 162186391661,
+    "protected_artifact": 18106975456,
+    "protected_artifact_digest": "sha256:5257b8431b56d021e365b4671c0212c653f8bf9c160b65c2d9d63a82f0494a18",
+    "checks_same_run": false,
+    "delivery_run": 52432094993,
+    "delivery_job": 162193932026
+  },
+  "main_restored": "eba512f5890ab2803c66d3d3eb2531b9404ddb89",
+  "release_approved": false,
+  "automatic_dispatch": false,
+  "physical_run": false
+}
