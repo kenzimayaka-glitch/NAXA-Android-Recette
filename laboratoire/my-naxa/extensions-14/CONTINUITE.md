@@ -1,5 +1,9 @@
 # My NAXA · Notifications et Drive · 29 décembre 2026
 
+## Demande de quota Firebase gratuit · 29 décembre 2026, 22 h 03 (UTC+1)
+
+Après autorisation explicite du propriétaire, la création d'une cible Edu a été arrêtée par le message de limite de projets Firebase du compte Audrey. Aucun projet créé. La demande officielle [Google Cloud Project Quota Increase](https://support.google.com/code/contact/project_quota_increase?authuser=1) pour 14 projets supplémentaires exclusivement FCM gratuit (13 cibles isolées et un expéditeur central) a été soumise une seule fois après validation du texte. Confirmation affichée par Google Cloud Platform Trust & Safety : demande transmise avec succès, réponse généralement sous environ deux jours ouvrés à l'adresse fournie. Il ne s'agit pas d'une décision de quota. Surveillance de la réponse activée sur la boîte Audrey. Aucune modification des projets ou configurations historiques, aucune facturation, aucune nouvelle clé, aucune conversation Codex. Les 14 restent en qualification, aucun envoi FCM réel attesté.
+
 ## Relevé Firebase direct · 29 décembre 2026, 21 h 58 (UTC+1)
 
 Depuis la console Firebase déjà authentifiée au compte Audrey, sans conversation Codex ni exécution GitHub Actions :
