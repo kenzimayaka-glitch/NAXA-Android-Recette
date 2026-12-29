@@ -13,3 +13,7 @@ python3 private_verify_033.py.txt successeur.apk successeur.apk.sig certificat.d
 ```
 
 La liste exacte des clés de champs.json est contrôlée par payload. Conserver les octets UTF-8 et les dates exactes du registre. Fournir indépendamment l’origine admise dans un fichier UTF-8 d’une ligne sans chemin. Un retour positif ne remplace ni le contrôle de l’identité du binaire, ni le temps serveur, ni la session et les autorisations, ni l’installation, ni la validation d’autorité.
+
+[Qualification Android et limites](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/blob/407a5425a9154b3ecb4aee1a4cf23f9781637d56/docs/apps/naxa-finance/recensement/QUALIFICATION_UI_DISTRIBUTION_033.md) · [Traces](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/blob/407a5425a9154b3ecb4aee1a4cf23f9781637d56/docs/apps/naxa-finance/recensement/TRACES_JOBLY_033.tsv)
+
+Le test structurel du vérificateur hors ligne Q4, Q5 et Q7 porte sur le code, la période, l’origine, le certificat et la forme de la déclaration. Son SHA-256 observé est `ccf2779ff3fce686e8176d7ce42de37ec54e419dca48d91c21e2714ecc272d38`. La signature détachée historique de la première version ultérieure n’existe pas dans ce kit. Ne pas confondre la preuve du client privé sur banc et une qualification du serveur, du profil de distribution, des données conservées ou de la Release officielle. Relire les limites d’interface et les temps de trame Android 35 avant toute admission.

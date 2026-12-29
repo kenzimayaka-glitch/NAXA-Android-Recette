@@ -48,13 +48,103 @@
   "channel": {
     "decision": "private-only",
     "firstStep": "owner-delivery-31-to-33-in-place",
-    "automaticFrom": 33,
     "requiresStrictIncrease": true,
     "enabled": false,
     "service": null,
     "clientGrants": [],
     "officialNotice": null,
     "proof": null,
-    "offlineVerifierBlob": "1170c82b1e89b6dbb3e4438ecca62803cfc4030d"
+    "offlineVerifierBlob": "1170c82b1e89b6dbb3e4438ecca62803cfc4030d",
+    "verifierSha256": "ccf2779ff3fce686e8176d7ce42de37ec54e419dca48d91c21e2714ecc272d38",
+    "integratedClientFrom": 33
+  },
+  "qualification": {
+    "reportRevision": "407a5425a9154b3ecb4aee1a4cf23f9781637d56",
+    "reportPath": "docs/apps/naxa-finance/recensement/QUALIFICATION_UI_DISTRIBUTION_033.md",
+    "tracePath": "docs/apps/naxa-finance/recensement/TRACES_JOBLY_033.tsv",
+    "runs": [
+      {
+        "lot": "Q1",
+        "run": 52493093900,
+        "job": 162395918509,
+        "joblySha": "103c9fa4ace851c613cedf2fabe5b288374ea776",
+        "source": "63203e0de7b29ad6d67c828ca904edb5a870bfcf",
+        "tests": "b07a50426a500adacb48f3e97467c2d81a2ae624",
+        "status": "failure",
+        "androidPasses": 0
+      },
+      {
+        "lot": "Q2",
+        "run": 52493567636,
+        "job": 162397530206,
+        "joblySha": "ae73804f75a893ba0fa0c888254ee41e4e2eca6d",
+        "source": "63203e0de7b29ad6d67c828ca904edb5a870bfcf",
+        "tests": "e7bd6293ddb06a6c171cd8fd2ba1d77792e03a12",
+        "status": "failure",
+        "androidPasses": 5
+      },
+      {
+        "lot": "Q3",
+        "run": 52494414657,
+        "job": 162400388198,
+        "joblySha": "cd6a11db057512c117d2b8a23e2816727c10e672",
+        "source": "df6d9827a2df10fa3f92158b4105e8fe2f2fa67a",
+        "tests": "97905e901dfca845756d1303e3a74b4a5d2ab551",
+        "status": "success",
+        "androidPasses": 0
+      },
+      {
+        "lot": "Q4",
+        "run": 52495691794,
+        "job": 162404645483,
+        "joblySha": "eab5fcdd27b57da55f0371412700754dc5aeb4d5",
+        "source": "df6d9827a2df10fa3f92158b4105e8fe2f2fa67a",
+        "tests": "6fda9285ae64baa65e997eb7ba6fe7743555b07c",
+        "status": "failure",
+        "androidPasses": 22
+      },
+      {
+        "lot": "Q5",
+        "run": 52496042022,
+        "job": 162405855228,
+        "joblySha": "64b0cd0f769dfbc11d29fd009c173f0a98191bd4",
+        "source": "df6d9827a2df10fa3f92158b4105e8fe2f2fa67a",
+        "tests": "6fda9285ae64baa65e997eb7ba6fe7743555b07c",
+        "status": "success",
+        "androidPasses": 7
+      },
+      {
+        "lot": "Q6",
+        "run": 52496483227,
+        "job": 162407343757,
+        "joblySha": "631a67e63589f9a7e4617ebff6da0f72ae113820",
+        "source": "df6d9827a2df10fa3f92158b4105e8fe2f2fa67a",
+        "tests": "1058a51b3ea756f1a8b784cdc942cf85c88cef3f",
+        "status": "success",
+        "androidPasses": 6
+      },
+      {
+        "lot": "Q7",
+        "run": 52497508117,
+        "job": 162410741693,
+        "joblySha": "a6b87dd82e7db06a1eb2268d6333f2c1f61dea7d",
+        "source": "df6d9827a2df10fa3f92158b4105e8fe2f2fa67a",
+        "tests": "a8c7ca951d7e94ba95948d2a93703baa37e8478d",
+        "status": "success",
+        "androidPasses": 2
+      }
+    ],
+    "uiComplete": false,
+    "physical": false,
+    "reader": "TalkBack 16.2 API35 with silent engine for download and graph selection",
+    "pending": [
+      "Profile and authenticate official release",
+      "Review remaining EV combinations and API35 frame timings",
+      "Obtain release approval and protected slot",
+      "Verify 31 to 33 manual private update and retention",
+      "Service deployment and admission separately authorised",
+      "Verify 33 to later private upgrade in authorised environment"
+    ],
+    "branchAfterCleanup": "34ff9b513c344302ad7f3d9320826a0c2b07e644"
   }
 }
