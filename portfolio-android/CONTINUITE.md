@@ -1,5 +1,9 @@
 # Continuité du circuit Android partagé — 29 décembre 2026
 
+## Décision de livraison du 29 décembre 2026, 22 h 05
+
+Le raccordement FCM nouvellement demandé pour les 14 produits de l'extension n'est pas une réserve bloquante à la signature et livraison de l'APK commercial ni à la recette physique. [Décision et périmètre détaillés](https://github.com/kenzimayaka-glitch/NAXA-Android-Recette/blob/7eae2b93e6f5111f36d88dda9dfffbaaa2013b90/laboratoire/my-naxa/extensions-14/CONTINUITE.md). L'activation distante attend la qualification fournisseur réelle ; ne pas l'annoncer opérationnelle par anticipation. Les 8 intégrations historiques restent indépendantes, sans régression. Les autres portes M/U/I/P/S, certificats, provenance, droits de distribution et contrôles nécessaires demeurent exigés ; les APK déjà admis ou signés ne doivent pas être reconstruits pour cette seule extension. Évaluer chaque candidat sans relancer les recettes acquises ; cette décision documentaire ne déclenche aucune recette, signature ou conversation Codex.
+
 Branche privée [qa/android-portfolio-v1](https://github.com/kenzimayaka-glitch/NAXA-Android-Recette/tree/qa/android-portfolio-v1/portfolio-android). [Mode opératoire complet et retour arrière](README.md). [Registre](registre.tsv). [Historique](history.json).
 
 ## Point de reprise
