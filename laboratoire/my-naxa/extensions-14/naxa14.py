@@ -71,7 +71,7 @@ LABELS = {
     'my-naxa':('mynaxa',), 'naxa360':('naxa360',), 'btp':('naxabtp',),
     'collect':('naxacollect',), 'edu':('naxaedu','campus237'),
     'finance':('naxafinance',), 'logistics':('naxalogistics',), 'rh':('naxarh',),
-    'tv':('naxatv',), 'suite':('suite by naxa'.replace(' ',''),'naxasuite','naxahotel'),
+    'tv':('naxatv',), 'suite':('suitebynaxa','naxasuite','naxahotel'),
     'vigil':('vigilbynaxa','naxavigil','naxasecurity'), 'zipple':('zipple','naxazipple')}
 EXCLUDED=('jobly','widemeet','bootik','loyable','kiosko','kioskoerp','grillad','naxaservices','services','naxaplus')
 PERMS=('firebase.projects.get','firebase.clients.list','firebase.clients.get',
@@ -210,7 +210,7 @@ def collect(call):
         entry=dict(project=pid,status='NOT_OBSERVED')
         report['products'][key].append(entry)
         path=ROOT+'/'+pid+'/androidApps'
-        found=attempt(lambda:pages(call,path,'appId,packageName,state'))
+        found=attempt(lambda:pages(call,path,'apps','appId,packageName,state'))
         if type(found) is dict:
             entry.update(found)
             continue

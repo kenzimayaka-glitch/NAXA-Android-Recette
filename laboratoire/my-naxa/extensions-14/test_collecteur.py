@@ -118,8 +118,19 @@ def exercise():
         assert 'PRIVATE_FIXTURE' not in log.getvalue() and 'INCOMPLETE' in log.getvalue()
     out.append('cli_private_file_offline_import')
     return out
+def check_entry():
+    with tempfile.TemporaryDirectory() as d:
+        fake=Path(d)/'gcloud'
+        fake.write_text('#!/bin/sh\nprintf "%s\\n" "wrong@invalid"\n')
+        fake.chmod(0o700)
+        raw=Path(n.__file__).read_text()
+        body="python3 -IB - --audrey <<'NAXA14_END'\n"+raw+"NAXA14_END\n"
+        run=subprocess.run(['/bin/bash'],input=body.encode(),env={'PATH':d+':/usr/bin:/bin'},cwd=d,capture_output=True,timeout=15)
+        assert run.returncode==2 and run.stdout==b'STOP WRONG_ACCOUNT\n' and not run.stderr
+        print('MN_PASS cloud_shell_wrapper_wrong_account')
 if __name__=='__main__':
     try:
+        check_entry()
         with patch.object(socket.socket,'connect',side_effect=AssertionError('offline')),patch.object(subprocess,'run',side_effect=AssertionError('offline')):
             for result in exercise():print('MN_PASS',result)
     except Exception as exc:
