@@ -1,0 +1,7 @@
+WM_OFFLINE_DEBUG
+Verified files 145
+WM_CASE 35 -2 ['expiredInTransitCannotOpenAdmittedControls'] ['SemanticsNodeInteraction.kt:101', 'AgendaDeltaTest.kt:488', 'SemanticsNodeInteraction.kt:101', 'AgendaDeltaTest.kt:488'] ['AssertionError', 'Assert
+WM_CASE 35 0 ['resetFiltersThenSeparateFailureFromEmpty'] [] []
+WM_CASE 35 0 ['knownCountSurvivesRefreshThenBecomesUnknownUntilRetry'] [] []
+WM_CASE 35 0 ['rotateEditorKeepsScopedSelectionAndAttachment'] [] []
+WM_TOTAL batch0 4 3 True
