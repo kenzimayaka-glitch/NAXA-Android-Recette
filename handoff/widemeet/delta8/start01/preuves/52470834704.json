@@ -1,0 +1,229 @@
+{
+  "source": "ce035e6c2d9c1f3cfeef7b52de756faf64ee95ab",
+  "workflow": "61b51c30b31f20a3dff2d131de079dd11f72b04a",
+  "run": 52470834704,
+  "job": 162321845064,
+  "api": {
+    "26": {
+      "verdict": {
+        "events": [
+          [
+            "batch0",
+            "0",
+            [
+              "coldResumeRecreateAndWarmEntry"
+            ],
+            [],
+            []
+          ],
+          [
+            "batch0",
+            "0",
+            [
+              "unavailableArtNeverPopsIn"
+            ],
+            [],
+            []
+          ],
+          [
+            "batch0",
+            "0",
+            [
+              "dayArabic"
+            ],
+            [],
+            []
+          ],
+          [
+            "batch0",
+            "0",
+            [
+              "dayFrench"
+            ],
+            [],
+            []
+          ],
+          [
+            "batch0",
+            "0",
+            [
+              "readyDoesNotWait"
+            ],
+            [],
+            []
+          ],
+          [
+            "batch0",
+            "0",
+            [
+              "nightEnglish"
+            ],
+            [],
+            []
+          ],
+          [
+            "batch0",
+            "0",
+            [
+              "interruptedBeforeReveal"
+            ],
+            [],
+            []
+          ],
+          [
+            "batch0",
+            "0",
+            [
+              "reducedHasNoOverlay"
+            ],
+            [],
+            []
+          ],
+          [
+            "batch0",
+            "0",
+            [
+              "nightArabic"
+            ],
+            [],
+            []
+          ]
+        ],
+        "ok": true
+      },
+      "sha256_original": "709256e66dc3acab9e422af4399c6fed209727112fd1bb83e5661c6d3f332496"
+    },
+    "35": {
+      "verdict": {
+        "events": [
+          [
+            "batch0",
+            "0",
+            [
+              "coldResumeRecreateAndWarmEntry"
+            ],
+            [],
+            []
+          ],
+          [
+            "batch0",
+            "0",
+            [
+              "unavailableArtNeverPopsIn"
+            ],
+            [],
+            []
+          ],
+          [
+            "batch0",
+            "0",
+            [
+              "dayArabic"
+            ],
+            [],
+            []
+          ],
+          [
+            "batch0",
+            "0",
+            [
+              "dayFrench"
+            ],
+            [],
+            []
+          ],
+          [
+            "batch0",
+            "0",
+            [
+              "readyDoesNotWait"
+            ],
+            [],
+            []
+          ],
+          [
+            "batch0",
+            "0",
+            [
+              "nightEnglish"
+            ],
+            [],
+            []
+          ],
+          [
+            "batch0",
+            "0",
+            [
+              "interruptedBeforeReveal"
+            ],
+            [],
+            []
+          ],
+          [
+            "batch0",
+            "0",
+            [
+              "reducedHasNoOverlay"
+            ],
+            [],
+            []
+          ],
+          [
+            "batch0",
+            "0",
+            [
+              "nightArabic"
+            ],
+            [],
+            []
+          ]
+        ],
+        "ok": true
+      },
+      "sha256_original": "709256e66dc3acab9e422af4399c6fed209727112fd1bb83e5661c6d3f332496"
+    }
+  },
+  "markers": [
+    "WM_OFFLINE_DEBUG",
+    "Verified files 143",
+    "WM_APK 04116294a2f5da0f701de3dc5f94d6204bafa502d2eee4e6b5a71f5ad9fd2d14",
+    "WM_COLD LaunchState: COLD",
+    "WM_COLD TotalTime: 6052",
+    "WM_COLD WaitTime: 6088",
+    "WM_RETURN LaunchState: UNKNOWN (0)",
+    "WM_RETURN WaitTime: 1577",
+    "WM_HOT LaunchState: UNKNOWN (0)",
+    "WM_HOT TotalTime: 0",
+    "WM_HOT WaitTime: 303",
+    "WM_FRAME 10 196436 11",
+    "WM_CASE 35 0 ['coldResumeRecreateAndWarmEntry'] [] []",
+    "WM_CASE 35 0 ['unavailableArtNeverPopsIn'] [] []",
+    "WM_CASE 35 0 ['dayArabic'] [] []",
+    "WM_CASE 35 0 ['dayFrench'] [] []",
+    "WM_CASE 35 0 ['readyDoesNotWait'] [] []",
+    "WM_CASE 35 0 ['nightEnglish'] [] []",
+    "WM_CASE 35 0 ['interruptedBeforeReveal'] [] []",
+    "WM_CASE 35 0 ['reducedHasNoOverlay'] [] []",
+    "WM_CASE 35 0 ['nightArabic'] [] []",
+    "WM_TOTAL batch0 9 9 True",
+    "WM_PREVIEWS_ENCRYPTED 24 9d8fb7d0a54f966df860de12cca6570dd1e09a105ec76823333143c1c18c339c",
+    "WM_COLD TotalTime: 1638",
+    "WM_COLD WaitTime: 1651",
+    "WM_RETURN TotalTime: 142",
+    "WM_RETURN WaitTime: 145",
+    "WM_HOT TotalTime: 0",
+    "WM_HOT WaitTime: 3",
+    "WM_FRAME 5 299271 0",
+    "WM_CASE 26 0 ['coldResumeRecreateAndWarmEntry'] [] []",
+    "WM_CASE 26 0 ['unavailableArtNeverPopsIn'] [] []",
+    "WM_CASE 26 0 ['dayArabic'] [] []",
+    "WM_CASE 26 0 ['dayFrench'] [] []",
+    "WM_CASE 26 0 ['readyDoesNotWait'] [] []",
+    "WM_CASE 26 0 ['nightEnglish'] [] []",
+    "WM_CASE 26 0 ['interruptedBeforeReveal'] [] []",
+    "WM_CASE 26 0 ['reducedHasNoOverlay'] [] []",
+    "WM_CASE 26 0 ['nightArabic'] [] []",
+    "WM_TOTAL batch0 9 9 True",
+    "WM_PREVIEWS_ENCRYPTED 24 69e363b81377815bf93d12d0e68e975c02f7160df347315fa86d75940c8b4b26"
+  ]
+}

@@ -1,0 +1,102 @@
+{
+  "source": "e41d07d3092e49406e223837d40fd1d198a4dd5c",
+  "workflow": "32280a4dad155c379afcfdb172021c757707fd8c",
+  "run": 52467382547,
+  "job": 162310578290,
+  "api": {
+    "35": {
+      "verdict": {
+        "events": [
+          [
+            "batch0",
+            "0",
+            [
+              "coldResumeRecreateAndWarmEntry"
+            ],
+            [],
+            []
+          ],
+          [
+            "batch0",
+            "0",
+            [
+              "muteAndRevokeWhileSignalling"
+            ],
+            [],
+            []
+          ],
+          [
+            "batch0",
+            "0",
+            [
+              "captionsSuspendAndRequireFreshConsent"
+            ],
+            [],
+            []
+          ],
+          [
+            "batch0",
+            "0",
+            [
+              "directGrantInterruptedAndWrongPeer"
+            ],
+            [],
+            []
+          ],
+          [
+            "batch0",
+            "0",
+            [
+              "refuseUnknownAndEndBeforeAck"
+            ],
+            [],
+            []
+          ],
+          [
+            "batch0",
+            "0",
+            [
+              "rtlReconnectInterruptedAndReduced"
+            ],
+            [],
+            []
+          ],
+          [
+            "batch0",
+            "0",
+            [
+              "captionRevokeAndReconnect"
+            ],
+            [],
+            []
+          ],
+          [
+            "batch0",
+            "0",
+            [
+              "captionLanguageAndExpiry"
+            ],
+            [],
+            []
+          ]
+        ],
+        "ok": true
+      },
+      "sha256_original": "de72e991455f7e3fcf7199ccb1a4895f822de8374095f274c070f5189f44fbee"
+    }
+  },
+  "markers": [
+    "WM_OFFLINE_DEBUG",
+    "Verified files 139",
+    "WM_FRAME 9 2016827 16",
+    "WM_CASE 35 0 ['coldResumeRecreateAndWarmEntry'] [] []",
+    "WM_CASE 35 0 ['muteAndRevokeWhileSignalling'] [] []",
+    "WM_CASE 35 0 ['captionsSuspendAndRequireFreshConsent'] [] []",
+    "WM_CASE 35 0 ['directGrantInterruptedAndWrongPeer'] [] []",
+    "WM_CASE 35 0 ['refuseUnknownAndEndBeforeAck'] [] []",
+    "WM_CASE 35 0 ['rtlReconnectInterruptedAndReduced'] [] []",
+    "WM_CASE 35 0 ['captionRevokeAndReconnect'] [] []",
+    "WM_CASE 35 0 ['captionLanguageAndExpiry'] [] []",
+    "WM_TOTAL batch0 8 8 True"
+  ]
+}

@@ -1,0 +1,98 @@
+{
+  "source": "ce035e6c2d9c1f3cfeef7b52de756faf64ee95ab",
+  "workflow": "786c1efa1dcb2954c6dc781932aff7f28ca55d65",
+  "run": 52472086708,
+  "job": 162325941920,
+  "api": {
+    "35": {
+      "verdict": {
+        "events": [
+          [
+            "batch0",
+            "0",
+            [
+              "english"
+            ],
+            [],
+            []
+          ],
+          [
+            "batch0",
+            "0",
+            [
+              "arabic"
+            ],
+            [],
+            []
+          ],
+          [
+            "batch0",
+            "0",
+            [
+              "french"
+            ],
+            [],
+            []
+          ]
+        ],
+        "ok": true
+      },
+      "sha256_original": "a09bd11eae380e9be841cdb4c3dddf5f8a7b5d8865ca8429da2fbe474852df5a"
+    }
+  },
+  "markers": [
+    "WM_OFFLINE_DEBUG",
+    "Verified files 147",
+    "Verified reader APK 25a19d0aa0a1d26fe01818aa4ba18a117b3791970b6ad02a66fdca91b6fda192",
+    "WM_DIAG 3 Failed to bind",
+    "WM_DIAG 5 RuntimeException",
+    "WM_DIAG 3 SecurityException",
+    "WM_DIAG 1 TalkBackService",
+    "WM_COUNT 1 WM_STEP_0_1",
+    "WM_COUNT 1 WM_STEP_0_2",
+    "WM_COUNT 1 WM_STEP_0_20",
+    "WM_COUNT 1 WM_STEP_0_21",
+    "WM_COUNT 1 WM_STEP_0_26",
+    "WM_COUNT 1 WM_STEP_0_3",
+    "WM_COUNT 1 WM_STEP_0_4",
+    "WM_COUNT 1 WM_STEP_0_50",
+    "WM_COUNT 1 WM_STEP_0_51",
+    "WM_COUNT 1 WM_STEP_0_56",
+    "WM_COUNT 1 WM_STEP_1_1",
+    "WM_COUNT 1 WM_STEP_1_2",
+    "WM_COUNT 1 WM_STEP_1_22",
+    "WM_COUNT 1 WM_STEP_1_23",
+    "WM_COUNT 1 WM_STEP_1_27",
+    "WM_COUNT 1 WM_STEP_1_3",
+    "WM_COUNT 1 WM_STEP_1_4",
+    "WM_COUNT 1 WM_STEP_1_52",
+    "WM_COUNT 1 WM_STEP_1_53",
+    "WM_COUNT 1 WM_STEP_1_57",
+    "WM_COUNT 1 WM_STEP_2_1",
+    "WM_COUNT 1 WM_STEP_2_2",
+    "WM_COUNT 1 WM_STEP_2_24",
+    "WM_COUNT 1 WM_STEP_2_25",
+    "WM_COUNT 1 WM_STEP_2_28",
+    "WM_COUNT 1 WM_STEP_2_3",
+    "WM_COUNT 1 WM_STEP_2_4",
+    "WM_COUNT 1 WM_STEP_2_54",
+    "WM_COUNT 1 WM_STEP_2_55",
+    "WM_COUNT 1 WM_STEP_2_58",
+    "WM_COUNT 2 WM_WORD_0",
+    "WM_COUNT 2 WM_WORD_1",
+    "WM_COUNT 2 WM_WORD_2",
+    "WM_COUNT 2 WM_WORD_3",
+    "WM_COUNT 2 WM_WORD_4",
+    "WM_COUNT 2 WM_WORD_5",
+    "WM_COUNT 2 WM_WORD_6",
+    "WM_COUNT 2 WM_WORD_7",
+    "WM_COUNT 2 WM_WORD_8",
+    "WM_COUNT 1 WM_WORD_90",
+    "WM_COUNT 37 WM_WORD_91",
+    "WM_COUNT 37 WM_WORD_92",
+    "WM_CASE 35 0 ['english'] [] []",
+    "WM_CASE 35 0 ['arabic'] [] []",
+    "WM_CASE 35 0 ['french'] [] []",
+    "WM_TOTAL batch0 3 3 True"
+  ]
+}

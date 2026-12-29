@@ -1,0 +1,93 @@
+{
+  "source": "31914faba44863117e65a1ef355cda0599f542b8",
+  "workflow": "58ba4295405fcf0d3ba74c0e829148283ed61ba6",
+  "run": 52468333886,
+  "job": 162313675928,
+  "api": {
+    "35": {
+      "verdict": {
+        "events": [
+          [
+            "batch0",
+            "-2",
+            [
+              "english"
+            ],
+            [
+              "ReaderWideTest.kt:52",
+              "ReaderWideTest.kt:67",
+              "ReaderWideTest.kt:11",
+              "ReaderWideTest.kt:52"
+            ],
+            [
+              "IllegalStateException",
+              "IllegalStateException"
+            ]
+          ],
+          [
+            "batch0",
+            "-2",
+            [
+              "arabic"
+            ],
+            [
+              "ReaderWideTest.kt:52",
+              "ReaderWideTest.kt:67",
+              "ReaderWideTest.kt:12",
+              "ReaderWideTest.kt:52"
+            ],
+            [
+              "IllegalStateException",
+              "IllegalStateException"
+            ]
+          ],
+          [
+            "batch0",
+            "-2",
+            [
+              "french"
+            ],
+            [
+              "ReaderWideTest.kt:52",
+              "ReaderWideTest.kt:67",
+              "ReaderWideTest.kt:10",
+              "ReaderWideTest.kt:52"
+            ],
+            [
+              "IllegalStateException",
+              "IllegalStateException"
+            ]
+          ]
+        ],
+        "ok": false
+      },
+      "sha256_original": "b28ece7fd8c95bcf52ef2b8c46ecd13d4f62f935fe735fe136c0ba3ba625526d"
+    }
+  },
+  "markers": [
+    "WM_OFFLINE_DEBUG",
+    "Verified files 141",
+    "Verified reader APK 2bfc84f85f71fafc8b21930c7c75c58646d39d1b13ceecf9216b5d270a579565",
+    "WM_DIAG 8 FATAL EXCEPTION",
+    "WM_DIAG 3 Failed to bind",
+    "WM_DIAG 27 LabSpeech",
+    "WM_DIAG 3 SecurityException",
+    "WM_DIAG 1 TalkBackService",
+    "WM_COUNT 1 WM_STEP_0_1",
+    "WM_COUNT 1 WM_STEP_0_2",
+    "WM_COUNT 1 WM_STEP_0_50",
+    "WM_COUNT 1 WM_STEP_0_70",
+    "WM_COUNT 1 WM_STEP_1_1",
+    "WM_COUNT 1 WM_STEP_1_2",
+    "WM_COUNT 1 WM_STEP_1_52",
+    "WM_COUNT 1 WM_STEP_1_72",
+    "WM_COUNT 1 WM_STEP_2_1",
+    "WM_COUNT 1 WM_STEP_2_2",
+    "WM_COUNT 1 WM_STEP_2_54",
+    "WM_COUNT 1 WM_STEP_2_74",
+    "WM_CASE 35 -2 ['english'] ['ReaderWideTest.kt:52', 'ReaderWideTest.kt:67', 'ReaderWideTest.kt:11', 'ReaderWideTest.kt:52'] ['IllegalStateException', 'IllegalStateException']",
+    "WM_CASE 35 -2 ['arabic'] ['ReaderWideTest.kt:52', 'ReaderWideTest.kt:67', 'ReaderWideTest.kt:12', 'ReaderWideTest.kt:52'] ['IllegalStateException', 'IllegalStateException']",
+    "WM_CASE 35 -2 ['french'] ['ReaderWideTest.kt:52', 'ReaderWideTest.kt:67', 'ReaderWideTest.kt:10', 'ReaderWideTest.kt:52'] ['IllegalStateException', 'IllegalStateException']",
+    "WM_TOTAL batch0 3 0 True"
+  ]
+}
