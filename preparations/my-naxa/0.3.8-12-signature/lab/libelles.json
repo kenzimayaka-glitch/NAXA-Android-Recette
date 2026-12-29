@@ -1,0 +1,464 @@
+[
+  {
+    "file": "ServicesPanel.kt",
+    "fr": "Créer un compte NAXA Services",
+    "en": "Create a NAXA Services account",
+    "ar": "إنشاء حساب NAXA Services"
+  },
+  {
+    "file": "ServicesPanel.kt",
+    "fr": "Vérifier le dossier NAXA Services",
+    "en": "Review NAXA Services request",
+    "ar": "التحقق من طلب NAXA Services"
+  },
+  {
+    "file": "ServicesPanel.kt",
+    "fr": "Réponse indisponible. Vérifiez la référence avant toute nouvelle demande.",
+    "en": "No response. Check the reference before making another request.",
+    "ar": "لم يصل رد. تحقّق من المرجع قبل تقديم طلب آخر."
+  },
+  {
+    "file": "ServicesPanel.kt",
+    "fr": "Création non ouverte pour cette session.",
+    "en": "Creation is unavailable in this session.",
+    "ar": "إنشاء الحسابات غير متاح في هذه الجلسة."
+  },
+  {
+    "file": "ServicesPanel.kt",
+    "fr": "Référence de demande",
+    "en": "Request reference",
+    "ar": "مرجع الطلب"
+  },
+  {
+    "file": "ServicesPanel.kt",
+    "fr": "Nom du promoteur",
+    "en": "Promoter name",
+    "ar": "اسم صاحب المشروع"
+  },
+  {
+    "file": "ServicesPanel.kt",
+    "fr": "Organisation",
+    "en": "Organization",
+    "ar": "المؤسسة"
+  },
+  {
+    "file": "ServicesPanel.kt",
+    "fr": "Identité du promoteur vérifiée",
+    "en": "Promoter identity verified",
+    "ar": "تم التحقق من هوية صاحب المشروع"
+  },
+  {
+    "file": "ServicesPanel.kt",
+    "fr": "Accord du promoteur obtenu",
+    "en": "Promoter consent obtained",
+    "ar": "تم الحصول على موافقة صاحب المشروع"
+  },
+  {
+    "file": "ServicesPanel.kt",
+    "fr": "Créer le compte client",
+    "en": "Create customer account",
+    "ar": "إنشاء حساب العميل"
+  },
+  {
+    "file": "ServicesPanel.kt",
+    "fr": "Référence antérieure",
+    "en": "Previous reference",
+    "ar": "مرجع سابق"
+  },
+  {
+    "file": "ServicesPanel.kt",
+    "fr": "Vérifier la référence",
+    "en": "Check reference",
+    "ar": "التحقق من المرجع"
+  },
+  {
+    "file": "ServicesPanel.kt",
+    "fr": "Création réservée. Vérifiez à nouveau sans recréer le compte.",
+    "en": "Request reserved. Check again without recreating the account.",
+    "ar": "تم حجز طلب الإنشاء. تحقّق مجددًا دون إعادة إنشاء الحساب."
+  },
+  {
+    "file": "ServicesPanel.kt",
+    "fr": "Référence introuvable. Demandez un contrôle avant toute création.",
+    "en": "Reference not found. Request a review before creating an account.",
+    "ar": "لم يُعثر على المرجع. اطلب مراجعة قبل إنشاء أي حساب."
+  },
+  {
+    "file": "ServicesPanel.kt",
+    "fr": "Création à rapprocher. Ne renvoyez pas la demande.",
+    "en": "Creation needs review. Do not submit again.",
+    "ar": "تتطلب عملية الإنشاء مراجعة. لا تُعِد إرسال الطلب."
+  },
+  {
+    "file": "ServicesPanel.kt",
+    "fr": "Vérifier le statut",
+    "en": "Check status",
+    "ar": "التحقق من الحالة"
+  },
+  {
+    "file": "ServicesPanel.kt",
+    "fr": "Compte créé. Première connexion requise dans NAXA Services.",
+    "en": "Account created. First sign-in required in NAXA Services.",
+    "ar": "تم إنشاء الحساب. يجب تسجيل الدخول لأول مرة في NAXA Services."
+  },
+  {
+    "file": "ServicesPanel.kt",
+    "fr": "Fermer",
+    "en": "Close",
+    "ar": "إغلاق"
+  },
+  {
+    "file": "ServicesPanel.kt",
+    "fr": "Code unique valable dix minutes. Cinq essais maximum.",
+    "en": "One-time code valid for ten minutes. Five attempts.",
+    "ar": "رمز لمرة واحدة صالح لعشر دقائق. خمس محاولات كحد أقصى."
+  },
+  {
+    "file": "ServicesPanel.kt",
+    "fr": "Code indisponible. Vérifiez le dossier sans recréer l’organisation.",
+    "en": "Code unavailable. Review the request without creating a new organization.",
+    "ar": "الرمز غير متاح. راجع الطلب دون إعادة إنشاء المؤسسة."
+  },
+  {
+    "file": "ServicesPanel.kt",
+    "fr": "Code non récupérable. Vérifiez la remise.",
+    "en": "Code cannot be retrieved. Check handover.",
+    "ar": "لا يمكن استعادة الرمز. تحقق من التسليم."
+  },
+  {
+    "file": "N360Panel.kt",
+    "fr": "Vérifiez la référence sans renvoyer la demande.",
+    "en": "Check the reference without resubmitting.",
+    "ar": "تحقق من المرجع دون إعادة الطلب."
+  },
+  {
+    "file": "N360Panel.kt",
+    "fr": "Service indisponible. Aucune création envoyée.",
+    "en": "Service unavailable. No request sent.",
+    "ar": "الخدمة غير متاحة. لم يتم إرسال أي طلب."
+  },
+  {
+    "file": "N360Panel.kt",
+    "fr": "NAXA 360 · Vérifier les habilitations",
+    "en": "NAXA 360 · Check permissions",
+    "ar": "NAXA 360 · تحقق من الصلاحيات"
+  },
+  {
+    "file": "N360Panel.kt",
+    "fr": "Aucun ordre autorisé.",
+    "en": "No authorized orders.",
+    "ar": "لا توجد طلبات مصرح بها."
+  },
+  {
+    "file": "N360Panel.kt",
+    "fr": "Choisissez un ordre validé.",
+    "en": "Select an approved order.",
+    "ar": "اختر طلبًا معتمدًا."
+  },
+  {
+    "file": "N360Panel.kt",
+    "fr": "Référence de demande",
+    "en": "Request reference",
+    "ar": "مرجع الطلب"
+  },
+  {
+    "file": "N360Panel.kt",
+    "fr": "Identité existante conservée.",
+    "en": "Existing identity retained.",
+    "ar": "سيتم الاحتفاظ بالهوية الحالية."
+  },
+  {
+    "file": "N360Panel.kt",
+    "fr": "Code privé de six chiffres, dix minutes, cinq essais.",
+    "en": "Private six-digit code, ten minutes, five attempts.",
+    "ar": "رمز خاص من ستة أرقام، عشر دقائق وخمس محاولات."
+  },
+  {
+    "file": "N360Panel.kt",
+    "fr": "Sites à affecter",
+    "en": "Sites to assign",
+    "ar": "المواقع المطلوب إسنادها"
+  },
+  {
+    "file": "N360Panel.kt",
+    "fr": "Confirmer sans aucun site",
+    "en": "Confirm with no sites",
+    "ar": "تأكيد بدون أي موقع"
+  },
+  {
+    "file": "N360Panel.kt",
+    "fr": "Identité vérifiée",
+    "en": "Identity verified",
+    "ar": "تم التحقق من الهوية"
+  },
+  {
+    "file": "N360Panel.kt",
+    "fr": "Accord recueilli",
+    "en": "Consent obtained",
+    "ar": "تم الحصول على الموافقة"
+  },
+  {
+    "file": "N360Panel.kt",
+    "fr": "Sites retenus · $names",
+    "en": "Selected sites · $names",
+    "ar": "المواقع المختارة · $names"
+  },
+  {
+    "file": "N360Panel.kt",
+    "fr": "Sans site · confirmé",
+    "en": "No site · confirmed",
+    "ar": "تم تأكيد عدم إسناد موقع"
+  },
+  {
+    "file": "N360Panel.kt",
+    "fr": "Choisissez un site ou confirmez l’absence de site.",
+    "en": "Select a site or confirm no site.",
+    "ar": "اختر موقعًا أو أكّد عدم إسناد موقع."
+  },
+  {
+    "file": "N360Panel.kt",
+    "fr": "Exécuter cet ordre",
+    "en": "Apply this order",
+    "ar": "تنفيذ هذا الطلب"
+  },
+  {
+    "file": "N360Panel.kt",
+    "fr": "Référence antérieure",
+    "en": "Earlier reference",
+    "ar": "مرجع سابق"
+  },
+  {
+    "file": "N360Panel.kt",
+    "fr": "Rechercher sans créer",
+    "en": "Look up without creating",
+    "ar": "بحث دون إنشاء"
+  },
+  {
+    "file": "N360Panel.kt",
+    "fr": "Code émis",
+    "en": "Code issued",
+    "ar": "تم إصدار الرمز"
+  },
+  {
+    "file": "N360Panel.kt",
+    "fr": "Accès actif",
+    "en": "Active access",
+    "ar": "الوصول نشط"
+  },
+  {
+    "file": "N360Panel.kt",
+    "fr": "Accès révoqué",
+    "en": "Access revoked",
+    "ar": "تم إلغاء الوصول"
+  },
+  {
+    "file": "N360Panel.kt",
+    "fr": "Code expiré",
+    "en": "Code expired",
+    "ar": "انتهت صلاحية الرمز"
+  },
+  {
+    "file": "N360Panel.kt",
+    "fr": "Code bloqué",
+    "en": "Code locked",
+    "ar": "تم حظر الرمز"
+  },
+  {
+    "file": "N360Panel.kt",
+    "fr": "En attente",
+    "en": "Pending",
+    "ar": "قيد الانتظار"
+  },
+  {
+    "file": "N360Panel.kt",
+    "fr": "À vérifier",
+    "en": "Needs review",
+    "ar": "يتطلب المراجعة"
+  },
+  {
+    "file": "N360Panel.kt",
+    "fr": "Aucun site",
+    "en": "No sites",
+    "ar": "لا مواقع"
+  },
+  {
+    "file": "N360Panel.kt",
+    "fr": "Sites attribués",
+    "en": "Assigned sites",
+    "ar": "المواقع المخصصة"
+  },
+  {
+    "file": "N360Panel.kt",
+    "fr": "Remise terminée. Le code ne peut pas être récupéré. Vérifiez le statut. En cas de perte, révoquez cet accès et demandez une nouvelle autorisation.",
+    "en": "Handover ended. The code cannot be recovered. Check status. If lost, revoke access and request a new authorization.",
+    "ar": "انتهى التسليم. لا يمكن استعادة الرمز. تحقق من الحالة، وعند الفقد ألغِ الوصول واطلب تفويضًا جديدًا."
+  },
+  {
+    "file": "N360Panel.kt",
+    "fr": "Confirmer la révocation de cet accès",
+    "en": "Confirm revocation of this access",
+    "ar": "تأكيد إلغاء هذا الوصول"
+  },
+  {
+    "file": "N360Panel.kt",
+    "fr": "Révoquer",
+    "en": "Revoke",
+    "ar": "إلغاء الوصول"
+  },
+  {
+    "file": "N360Panel.kt",
+    "fr": "Relire le statut",
+    "en": "Check status",
+    "ar": "تحقق من الحالة"
+  },
+  {
+    "file": "N360Panel.kt",
+    "fr": "Fermer",
+    "en": "Close",
+    "ar": "إغلاق"
+  },
+  {
+    "file": "PrivateHandover.kt",
+    "fr": "Fermer la recherche",
+    "en": "Close search",
+    "ar": "إغلاق البحث"
+  },
+  {
+    "file": "PrivateHandover.kt",
+    "fr": "Retrouver une demande",
+    "en": "Find a previous request",
+    "ar": "البحث عن طلب سابق"
+  },
+  {
+    "file": "PrivateHandover.kt",
+    "fr": "Masquer les détails",
+    "en": "Hide details",
+    "ar": "إخفاء التفاصيل"
+  },
+  {
+    "file": "PrivateHandover.kt",
+    "fr": "Détails techniques",
+    "en": "Technical details",
+    "ar": "التفاصيل التقنية"
+  },
+  {
+    "file": "PrivateHandover.kt",
+    "fr": "Partager les accès sans le code",
+    "en": "Share sign-in details without the code",
+    "ar": "مشاركة بيانات الدخول دون الرمز"
+  },
+  {
+    "file": "PrivateHandover.kt",
+    "fr": "Identifiant",
+    "en": "Login ID",
+    "ar": "معرّف الدخول"
+  },
+  {
+    "file": "PrivateHandover.kt",
+    "fr": "Code initial",
+    "en": "Activation code",
+    "ar": "رمز التفعيل"
+  },
+  {
+    "file": "PrivateHandover.kt",
+    "fr": "Ouvrez Première connexion et utilisez le code remis séparément. Temps restant à la remise · $duration. Cinq essais maximum. Choisissez ensuite votre mot de passe. Ne transférez pas ce message.",
+    "en": "Open First sign-in and enter the code delivered separately. Time left at handover · $duration. Up to five attempts. Then choose your password. Do not forward this message.",
+    "ar": "افتح الدخول الأول وأدخل الرمز الذي يُسلّم بشكل منفصل. الوقت المتبقي عند التسليم · $duration. خمس محاولات كحد أقصى. ثم اختر كلمة مرورك. لا تعِد توجيه الرسالة."
+  },
+  {
+    "file": "PrivateHandover.kt",
+    "fr": "Copier l’identifiant",
+    "en": "Copy login ID",
+    "ar": "نسخ المعرّف"
+  },
+  {
+    "file": "PrivateHandover.kt",
+    "fr": "Code confidentiel affiché",
+    "en": "Private code displayed",
+    "ar": "تم عرض الرمز السري"
+  },
+  {
+    "file": "PrivateHandover.kt",
+    "fr": "Code masqué",
+    "en": "Code hidden",
+    "ar": "الرمز مخفي"
+  },
+  {
+    "file": "PrivateHandover.kt",
+    "fr": "Masquer le code",
+    "en": "Hide code",
+    "ar": "إخفاء الرمز"
+  },
+  {
+    "file": "PrivateHandover.kt",
+    "fr": "Afficher le code",
+    "en": "Show code",
+    "ar": "عرض الرمز"
+  },
+  {
+    "file": "PrivateHandover.kt",
+    "fr": "Temps de remise restant",
+    "en": "Time left to hand over",
+    "ar": "الوقت المتبقي للتسليم"
+  },
+  {
+    "file": "PrivateHandover.kt",
+    "fr": "À utiliser une seule fois dans Première connexion. Le client choisit son mot de passe.",
+    "en": "Use once at First sign-in. The customer chooses their password.",
+    "ar": "يُستخدم مرة واحدة عند الدخول الأول. يختار العميل كلمة مروره."
+  },
+  {
+    "file": "PrivateHandover.kt",
+    "fr": "Remettez le code séparément au titulaire vérifié. Le presse-papiers peut être lu ou conservé par d’autres applications. Privilégiez la remise en personne.",
+    "en": "Give the code separately to the verified owner. Other apps may read or retain clipboard contents. Prefer in-person delivery.",
+    "ar": "سلّم الرمز بشكل منفصل لصاحب الحساب بعد التحقق من هويته. قد تقرأ تطبيقات أخرى الحافظة أو تحفظ محتواها. يُفضّل التسليم شخصيًا."
+  },
+  {
+    "file": "PrivateHandover.kt",
+    "fr": "Copier le code",
+    "en": "Copy code",
+    "ar": "نسخ الرمز"
+  },
+  {
+    "file": "PrivateHandover.kt",
+    "fr": "Aperçu du message",
+    "en": "Message preview",
+    "ar": "معاينة الرسالة"
+  },
+  {
+    "file": "PrivateHandover.kt",
+    "fr": "Identifiant et consignes uniquement, sans le code. Choisissez uniquement le titulaire vérifié et contrôlez le destinataire avant l’envoi.",
+    "en": "Login ID and instructions only, without the code. Select only the verified owner and check the recipient before sending.",
+    "ar": "تتضمن الرسالة المعرّف والتعليمات فقط دون الرمز. اختر صاحب الحساب المعتمد فقط وتحقق من المستلم قبل الإرسال."
+  },
+  {
+    "file": "PrivateHandover.kt",
+    "fr": "Choisir une application",
+    "en": "Choose an app",
+    "ar": "اختيار تطبيق"
+  },
+  {
+    "file": "PrivateHandover.kt",
+    "fr": "Annuler",
+    "en": "Cancel",
+    "ar": "إلغاء"
+  },
+  {
+    "file": "PrivateHandover.kt",
+    "fr": "Identifiant copié.",
+    "en": "Login ID copied.",
+    "ar": "تم نسخ المعرّف."
+  },
+  {
+    "file": "PrivateHandover.kt",
+    "fr": "Code copié. Collez-le en privé.",
+    "en": "Code copied. Paste privately.",
+    "ar": "تم نسخ الرمز. الصقه بشكل خاص."
+  },
+  {
+    "file": "PrivateHandover.kt",
+    "fr": "Action indisponible. Choisissez un autre moyen.",
+    "en": "Unavailable. Choose another method.",
+    "ar": "الخيار غير متاح. اختر طريقة أخرى."
+  }
+]
