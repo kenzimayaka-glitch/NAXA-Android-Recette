@@ -1,0 +1,49 @@
+STUDY 4587888 f9b669ecb1442fbccdc9f6f9c02a5d522b0dd17f928ce5a1bf10b5425d1c8958 36395 63972 40 13
+OK (1 test)
+12-29 06:56:00.139  2290  2290 I JiaQa   : JIA_VIEW 648x648 center=[-5.249679E-5, 0.008496597, 0.014029101] extent=[0.3099743, 0.34758753, 0.1803927]
+12-29 06:56:06.702  2290  2290 I JiaQa   : JIA_BUDGET 540x540 at=53
+12-29 06:56:07.319  2290  2290 I JiaQa   : JIA_PRESENT elapsed=4450 consumed=4 submitted=8
+12-29 06:56:07.427  2290  2304 I JiaQa   : JU_M1 interrupt=231 silent=3001 independentTarget=true iris=false
+12-29 06:56:15.173  2290  2290 I JiaQa   : JU_M1 pose=0 strength=0.0 jaw=0.0 blink=0.0 surface=14
+12-29 06:56:16.353  2290  2290 I JiaQa   : JIA_BUDGET 432x432 at=100
+12-29 06:56:20.589  2290  2290 I JiaQa   : JU_M1 pose=430 strength=0.5 jaw=0.77 blink=0.0 surface=24
+12-29 06:56:24.692  2290  2290 I JiaQa   : JU_M1 pose=995 strength=1.0 jaw=0.36 blink=0.0 surface=31
+12-29 06:56:29.943  2290  2290 I JiaQa   : JU_M1 pose=1550 strength=0.82162356 jaw=0.0 blink=1.0 surface=41
+12-29 06:56:36.197  2290  2290 I JiaQa   : JU_M1 pose=1880 strength=0.27910393 jaw=0.0 blink=0.0 surface=50
+12-29 06:56:39.914  2290  2290 I JiaQa   : JU_M1 pose=2400 strength=0.0 jaw=0.0 blink=0.0 surface=58
+12-29 06:56:40.168  2290  2304 I JiaQa   : JU_M1 changed=5023 return=265 commandToSubmitMs=49 nextObservedBufferMs=571
+12-29 06:56:40.393  2290  2304 I JiaQa   : JU_M1 alpha idx=0 clear=36544 edge=1173 solid=27819 corners=0
+12-29 06:56:40.510  2290  2304 I JiaQa   : JU_M1 alpha idx=1 clear=36840 edge=1420 solid=27276 corners=0
+12-29 06:56:40.627  2290  2304 I JiaQa   : JU_M1 alpha idx=2 clear=36227 edge=1699 solid=27610 corners=0
+12-29 06:56:40.800  2290  2304 I JiaQa   : JU_M1 alpha idx=3 clear=36642 edge=1539 solid=27355 corners=0
+12-29 06:56:41.050  2290  2304 I JiaQa   : JU_M1 alpha idx=4 clear=36625 edge=1437 solid=27474 corners=0
+12-29 06:56:41.159  2290  2304 I JiaQa   : JU_M1 alpha idx=5 clear=36430 edge=1435 solid=27671 corners=0
+12-29 06:56:44.655  2290  2304 I JiaQa   : JU_WINDOW api=35 C01 2026-12-29T06:56:42.155Z x=384 y=282 w=648 h=648 bg=-16245965 adj=-16245965 far=-16245965
+12-29 06:56:51.035  2290  2304 I JiaQa   : JU_WINDOW api=35 light 2026-12-29T06:56:49.751Z x=384 y=282 w=648 h=648 bg=-657414 adj=-657414 far=-657414
+12-29 06:56:57.886  2290  2290 I JiaQa   : JU_M1 PSS before=125258 loaded=198066 after=205042 pauseFrames=0
+OK (1 test)
+12-29 06:58:29.786  3124  3124 I JiaQa   : JIA_VIEW 583x583 center=[-5.249679E-5, 0.008496597, 0.014029101] extent=[0.3099743, 0.34758753, 0.1803927]
+12-29 06:58:35.736  3124  3124 I JiaQa   : JIA_PRESENT elapsed=3637 consumed=6 submitted=30
+12-29 06:58:35.860  3124  3141 I JiaQa   : JU_M1 interrupt=231 silent=3001 independentTarget=true iris=false
+12-29 06:58:38.761  3124  3124 I JiaQa   : JU_M1 pose=0 strength=0.0 jaw=0.0 blink=0.0 surface=13
+12-29 06:58:41.299  3124  3124 I JiaQa   : JIA_BUDGET 540x540 at=97
+12-29 06:58:42.391  3124  3124 I JiaQa   : JU_M1 pose=430 strength=0.5 jaw=0.77 blink=0.0 surface=19
+12-29 06:58:44.940  3124  3124 I JiaQa   : JU_M1 pose=995 strength=1.0 jaw=0.36 blink=0.0 surface=24
+12-29 06:58:48.828  3124  3124 I JiaQa   : JU_M1 pose=1550 strength=0.82162356 jaw=0.0 blink=1.0 surface=31
+12-29 06:58:52.327  3124  3124 I JiaQa   : JU_M1 pose=1880 strength=0.27910393 jaw=0.0 blink=0.0 surface=38
+12-29 06:58:55.322  3124  3124 I JiaQa   : JU_M1 pose=2400 strength=0.0 jaw=0.0 blink=0.0 surface=44
+12-29 06:58:55.541  3124  3141 I JiaQa   : JU_M1 changed=4980 return=166 commandToSubmitMs=31 nextObservedBufferMs=518
+12-29 06:58:55.775  3124  3141 I JiaQa   : JU_M1 alpha idx=0 clear=36567 edge=1109 solid=27860 corners=0
+12-29 06:58:55.811  3124  3141 I JiaQa   : JU_M1 alpha idx=1 clear=36933 edge=1170 solid=27433 corners=0
+12-29 06:58:55.854  3124  3141 I JiaQa   : JU_M1 alpha idx=2 clear=36377 edge=1379 solid=27780 corners=0
+12-29 06:58:55.897  3124  3141 I JiaQa   : JU_M1 alpha idx=3 clear=36741 edge=1269 solid=27526 corners=0
+12-29 06:58:55.940  3124  3141 I JiaQa   : JU_M1 alpha idx=4 clear=36739 edge=1188 solid=27609 corners=0
+12-29 06:58:56.011  3124  3141 I JiaQa   : JU_M1 alpha idx=5 clear=36544 edge=1173 solid=27819 corners=0
+12-29 06:58:56.882  3124  3141 I JiaQa   : JU_WINDOW api=26 C01 2026-12-29T06:58:56.130Z x=449 y=282 w=583 h=583 bg=-16245965 adj=-16245965 far=-16245965
+12-29 06:58:58.120  3124  3124 I JiaQa   : JIA_BUDGET 432x432 at=205
+12-29 06:59:00.933  3124  3141 I JiaQa   : JU_WINDOW api=26 light 2026-12-29T06:58:59.961Z x=449 y=282 w=583 h=583 bg=-657414 adj=-657414 far=-657414
+12-29 06:59:05.306  3124  3124 I JiaQa   : JU_M1 PSS before=36067 loaded=108443 after=106811 pauseFrames=0
+JU_TRANSFER C01-35 ANDROID 400967 3333cd36eb33e0496353dcf0e15222618e829c43586897f93152c51bceb013c9 28f62911e169c61d4ae535fd730e86abd4fd4dda55b597a93dc5c9636845dfbd
+JU_TRANSFER poses-35 ANDROID 331001 54864c1bafdb28f2c44493a665f21157daa1385c93c3a36da422b03f87b84810 43c07bab3e7095486837ea4b8927fdcfcd19b97a73962f1ecd2ca6cf5fa8dbf0
+JU_TRANSFER poses-26 ANDROID 335803 0dafcccc652b758b9c9e9b15ba48e2c5bdd41338898c3b8bc2bbff38313960fe ee70a43a9476d5591d2cd2c16ea770b42eed66bf918437695ed2c3e238dba98d
+JU_TRANSFER light-35 ANDROID 408095 e4045b584a2a601d0fcf69b1c731572fb7368dcb39ad59870ed0f622dd58dca2 5e0a87f75c088713a433539b364f3d19326f36382787e53308dc6272f07e51c7
