@@ -1,0 +1,168 @@
+{
+  "status": "HISTORICAL_204_CURRENT_WINDOW_CLOSED",
+  "ownerReported": {
+    "project": "jobly-276db",
+    "projectNumber": "158734275847",
+    "activePool": "jobly-fcm-prod",
+    "activeProvider": "vercel-jobly",
+    "serviceAccount": "jobly-fcm-sender",
+    "scope": "Vercel production Jobly",
+    "lastHour": "no data"
+  },
+  "project": {
+    "name": "jobly-c0.6.5.1",
+    "team": "team_YsSebKS6jy4beGaOdVMaKzPO"
+  },
+  "before": {
+    "project": "prj_7B3nK76wDdgQbHK4WFz59DsKKYJQ",
+    "id": "dpl_HKpSLy5vZ3Y13tyG5s6r595RMS8K",
+    "sha": "bcae09566a22b1ff059bb1913c1cae5d20bafc8e",
+    "state": "READY",
+    "target": "production",
+    "time": "2026-12-29 16:40:57 UTC"
+  },
+  "after": {
+    "deploy": {
+      "project": "prj_7B3nK76wDdgQbHK4WFz59DsKKYJQ",
+      "id": "dpl_HKpSLy5vZ3Y13tyG5s6r595RMS8K",
+      "sha": "bcae09566a22b1ff059bb1913c1cae5d20bafc8e",
+      "state": "READY",
+      "target": "production",
+      "time": "2026-12-29 16:43:53 UTC"
+    },
+    "hiddenProductionEnvCount": 0,
+    "windowParam": false,
+    "credentialName": true,
+    "jsonKeyName": false
+  },
+  "nonDecryptedMetadata": [
+    {
+      "key": "JOBLY_FCM_VALIDATION_SECRET",
+      "target": [
+        "production"
+      ],
+      "updatedAt": 1798272784571,
+      "type": "sensitive"
+    },
+    {
+      "key": "JOBLY_NOTIFICATIONS_ENABLED",
+      "target": [
+        "production"
+      ],
+      "updatedAt": 1798272669918,
+      "type": "encrypted"
+    },
+    {
+      "key": "JOBLY_FCM_AUTH_MODE",
+      "target": [
+        "production"
+      ],
+      "updatedAt": 1798272669918,
+      "type": "encrypted"
+    },
+    {
+      "key": "JOBLY_FCM_WIF_PROJECT_NUMBER",
+      "target": [
+        "production"
+      ],
+      "updatedAt": 1798272669918,
+      "type": "encrypted"
+    },
+    {
+      "key": "JOBLY_FCM_WIF_PROJECT_ID",
+      "target": [
+        "production"
+      ],
+      "updatedAt": 1798272669918,
+      "type": "encrypted"
+    }
+  ],
+  "previousProductionReadyBeforeCheck": {
+    "id": "dpl_Ct9Z5obXneFAFaCsmrkJWRbQ7ETr",
+    "project": "prj_7B3nK76wDdgQbHK4WFz59DsKKYJQ",
+    "sha": "544656324539d2704cf551545c3c89735922f152",
+    "created": "2026-12-26T08:15:21.360Z",
+    "ready": "2026-12-26T08:18:47.629Z",
+    "state": "READY",
+    "target": "production"
+  },
+  "blobsColumns": [
+    "path",
+    "vercel_previous",
+    "github_check",
+    "vercel_current"
+  ],
+  "blobs": [
+    [
+      "app/api/cron/jobly-notifications/validate/route.ts",
+      "f5bc1b8643bc8ba6e15ef81185ba415a12ecaa76",
+      "f5bc1b8643bc8ba6e15ef81185ba415a12ecaa76",
+      "16faf2a5f94eda09e07a79bf487386c12874e3fe"
+    ],
+    [
+      "lib/jobly-fcm-wif.ts",
+      "a5a2a1d6eb9c338bb371dfcf450975da0adb663a",
+      "a5a2a1d6eb9c338bb371dfcf450975da0adb663a",
+      "a5a2a1d6eb9c338bb371dfcf450975da0adb663a"
+    ]
+  ],
+  "previousValidation": {
+    "run": {
+      "id": 51920840320,
+      "head_sha": "ccd6fccb8696d49aac9e87d90042683ee0fbcda7",
+      "path": ".github/workflows/jobly-fcm-production-check.yml",
+      "created_at": "2026-12-26T08:18:57Z",
+      "conclusion": "success"
+    },
+    "job": 160527449793,
+    "checks": [
+      "2026-12-26T08:19:01.3001097Z Contrôle de la route dédiée · HTTP 401",
+      "2026-12-26T08:19:01.8608388Z Contrôle de la route dédiée · HTTP 204"
+    ],
+    "hashes": [
+      [
+        ".github/workflows/jobly-fcm-production-check.yml",
+        "49db812e1582488fddc4464af7aacf1cbedcda42",
+        "49db812e1582488fddc4464af7aacf1cbedcda42"
+      ],
+      [
+        "app/api/cron/jobly-notifications/validate/route.ts",
+        "f5bc1b8643bc8ba6e15ef81185ba415a12ecaa76",
+        "16faf2a5f94eda09e07a79bf487386c12874e3fe"
+      ],
+      [
+        "lib/jobly-fcm-wif.ts",
+        "a5a2a1d6eb9c338bb371dfcf450975da0adb663a",
+        "a5a2a1d6eb9c338bb371dfcf450975da0adb663a"
+      ]
+    ],
+    "started": "2026-12-26T08:18:59Z",
+    "ended": "2026-12-26T08:19:03Z"
+  },
+  "workflowPresence": {
+    "qa/jobly-commercial-20261225": {
+      "head": "e5758609716f42175e562bd2019c4984e94e4f0e",
+      "workflowBlob": "49db812e1582488fddc4464af7aacf1cbedcda42",
+      "same": true
+    },
+    "main": {
+      "head": "177878a2c83ba30cb69a0fc07260a0f2e6ba6ebb",
+      "workflowBlob": null,
+      "same": false
+    }
+  },
+  "currentGuardOnly": {
+    "run": 52566575643,
+    "job": 162647346237,
+    "commit": "dcfa54f402755b6e091adea075bd800ddf9ccfff",
+    "result": "success",
+    "lines": [
+      "2026-12-29T16:42:57.9058380Z DIAGNOSTIC 404 NO_STORE True EMPTY True"
+    ]
+  },
+  "cleanup": "32f0381b6b54b3e56b3974353333786feb680b11",
+  "restoredTree": "7c0754aab4860676e63b02641a6923e42da705c6",
+  "dispatch": false,
+  "newGoogleExchange": false,
+  "productionChange": false
+}

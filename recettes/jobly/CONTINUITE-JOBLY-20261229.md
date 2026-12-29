@@ -154,3 +154,9 @@ Grille mensuelle Talent 1 000 / 4 000 / 5 000 FCFA et Recruteur 2 000 / 10 000 /
 Cameroun, 491 historiques, 107 actives, 13 fraîches, 7 indicateurs, 2 candidates mensuelles avec lieu avant vérification des droits. Deux entrées RemoWork et une carte Himalayas en cache distant à part. Objectif de 300 non démontré. Les repères statiques des 117 destinations sont vérifiés. La revue visuelle exhaustive, la diffusion J’IA et des offres, les mentions J-075 et le profil des intégrations restent ouverts. Les CGU validées sont conservées.
 
 Release non signée éphémère de 121 027 802 octets, SHA-256 `e8f923370f8ea61f2ae8dd8b9672f9e323911fbe1526348a94d370243e7ac0d7`. Aucun changement au compte réel, à la production, au téléphone ou au code 15 officiel. Les workflows et transferts temporaires ont été retirés des branches actives. Aucune livraison commerciale du code 16.
+
+## J-078 · 29 décembre 2026 à 16 h 43 UTC · fédération FCM
+
+[Contrôle et prérequis](fcm-20261229/README.md) · [Relevé](fcm-20261229/preuves.json) · [Validation historique](https://github.com/kenzimayaka-glitch/Jobly/actions/runs/51920840320) · [Garde actuelle](https://github.com/kenzimayaka-glitch/Jobly/actions/runs/52566575643)
+
+Le 26 décembre, HTTP 401 puis 204 attestent la fédération et l'autorisation FCM en validation seule à cet instant. Le 29 décembre, la fenêtre dédiée est fermée avant Google. POST anonyme vide sur la seule route de diagnostic, HTTP 404 sans cache, horodatage d'ouverture absent. Révision Vercel bcae09566a22b1ff059bb1913c1cae5d20bafc8e inchangée. Une preuve fraîche exige l'ouverture temporaire autorisée par le pilote Vercel Jobly. Ni refus IAM établi ni livraison distante attestée. Aucun envoi, cron, secret, droit ou paramètre d'hébergement modifié. La branche de contrôle a retrouvé son arbre initial. Prévoir une identité Worker distincte avant toute bascule éventuelle. Le candidat Android et la grille tarifaire restent inchangés.
