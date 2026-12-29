@@ -69,19 +69,32 @@ def block_channel(name):
     def top(n):
         return int(re.findall(r"\d+",n.get("bounds"))[1])
     master=set()
+    header=set()
     for row in settings:
         group=[s for s in row.iter("node") if s in switches]
         if len(group)!=1: continue
         rid=row.get("resource-id","").split("/")[-1]
         words=[s.get("text","").strip().casefold() for s in row.iter("node")]
-        if rid in ("switch_bar","switch_bar_container","switchbar","master_switch") or "on" in words:
+        if rid in ("switch_bar","switch_bar_container","switchbar","master_switch"):
+            header.add(group[0])
+        if "on" in words or "on"==group[0].get("text","").strip().casefold():
             master.add(group[0])
     above=[top(n) for n in settings if n.get("text","").strip().casefold() in ("importance","sound","vibrate","show notification dot","advanced","behaviour","behavior")]
-    if not master and above:
-        master={s for s in switches if top(s)<min(above)}
-    print("MN_SETTINGS",name,len(switches),len(master),len(above),flush=True)
-    demand(len(master)==1 and min(switches,key=top) in master,"channel_settings_"+name)
-    x,y,w,h=map(int,re.findall(r"\d+",next(iter(master)).get("bounds")))
+    # Several switches say ON. The channel master is above the Importance preference.
+    # Prefer the SettingsLib SwitchBar. Never toggle a secondary preference.
+    importance=[top(n) for n in settings if n.get("text","").strip().casefold()=="importance"]
+    cutoff=min(importance or above or [0])
+    upper={s for s in switches if top(s)<cutoff}
+    if len(header)==1:
+        chosen=header
+    elif len(upper)==1:
+        chosen=upper
+    else:
+        chosen=upper.intersection(master)
+    print("MN_SETTINGS",name,len(switches),len(header),len(upper),len(chosen),
+          sorted(top(s) for s in switches),cutoff,flush=True)
+    demand(len(chosen)==1 and min(switches,key=top) in chosen,"channel_settings_"+name)
+    x,y,w,h=map(int,re.findall(r"\d+",next(iter(chosen)).get("bounds")))
     adb("input","tap",str((x+w)//2),str((y+h)//2))
     time.sleep(.6)
     adb("input","keyevent","BACK")
