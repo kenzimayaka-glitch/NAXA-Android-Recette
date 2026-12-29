@@ -1,0 +1,20 @@
+{
+  "runtime": {
+    "id": 52519118114,
+    "job": 162483760477,
+    "workflow": "f5e78a94313913a1d68cd9bc142a7bb15dfc0830",
+    "hash": "a3ff76d019b28add207e01dc9af4c50910532f2bf0e9e02aa07abca71674d8df",
+    "clean": "708e9158422341a453a9a5eaba711662c6320a74"
+  },
+  "profile": {
+    "run": 52521406980,
+    "job": 162491495980,
+    "workflow": "ebe63c666e1325d103dc1f53d5ec314e98a20aa1",
+    "hash": "a3f77d081975b2666445d0a7037cd52ba89fe3404300b89a51848e2c3f7d3547",
+    "clean": "a04660cf98727c7711c65e44e52713730aff5fd2"
+  },
+  "firstFailure": 52518938376,
+  "activated": false,
+  "hosted": false,
+  "signing": false
+}
