@@ -68,3 +68,7 @@ Conserver l’identifiant d’origine du reçu et utiliser l’horodatage comple
 ## Mesure isolée du 29 décembre 2026 · Jobicy
 
 [Reçu et dossier de partenariat CM](../../candidats/jobly/audit16/suite/cameroun.md). Un seul GET public sur l’API d’emplois distants a donné 18 identifiants et liens distincts, aucune preuve de lieu local CM et aucune mention explicite de l’éligibilité CM dans le champ géographique. Crédit nul pour cette sélection. Conserver séparément le lieu local prouvé et les pays de télétravail explicitement autorisés. Un mot-clé, une langue ou une portée mondiale ne suffisent pas. Ne pas extrapoler au mois ni modifier la cible de 300. Aucune activation. Le dossier FNE, CCIMA et MinaJobs reste une proposition sans communication.
+
+## 29 décembre 2026 · portée des licences et affichage natif
+
+[Complément documentaire CM](../../candidats/jobly/audit16/cameroun-interface/sources.md). Le lien d’orientation d’un employeur reste hors du compteur des annonces. Une licence ouverte sur des données d’API n’ouvre ni l’accès au service ni une présomption d’éligibilité géographique. Conserver la séparation entre le lieu de travail, le pays de télétravail admis, la capacité à postuler et le statut de soumission. Pour les cartes recommandées, afficher la valeur réelle même à zéro et supprimer le groupe de score lorsqu’il est absent ou invalide. [Contrôles du code 16](../../candidats/jobly/audit16/cameroun-interface/README.md). Aucun changement des seuils de sélection, des règles d’expiration, du planificateur ou des droits de publication.

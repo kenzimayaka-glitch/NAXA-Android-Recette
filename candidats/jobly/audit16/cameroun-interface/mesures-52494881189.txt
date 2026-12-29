@@ -1,0 +1,35 @@
+SOURCE f6d80dff4af0d77660eda9c66eb6199df8286ede
+ff83fa0e990b996f8a955406b173e5d912950328e35bb0bb60f6a1abc534f721  /home/runner/work/_temp/current-test.apk
+70f78e532281f18b070b0418dde09a34e0b1e5cdb9992cd61bf2a99476d9a084  /home/runner/work/_temp/current.apk
+System image API level: 35
+CASE current refreshControls
+OK (1 test)
+12-29 09:55:59.629  2339  2354 I JiaQa   : JU_V16 refresh stale excluded retry=1 profile 22 to 88 to unavailable menus EN AR200 no admin
+CASE current recommendation
+OK (1 test)
+12-29 09:56:08.811  2421  2438 I JiaQa   : JU_V16 capture matchAR 2026-12-29T09:56:08.712Z
+12-29 09:56:09.164  2421  2438 I JiaQa   : JU_V16 trim IME focus unicode source discovery recruiter invalid disabled AR200 absent zero 100
+CASE current privacyFallback
+OK (1 test)
+12-29 09:56:14.223  2488  2502 I JiaQa   : JU_V16 capture noticeAR 2026-12-29T09:56:14.112Z
+12-29 09:56:14.545  2488  2502 I JiaQa   : JU_V16 privacy FR fallback signalled AR200 section9 return EN no notice return
+System image API level: 26
+CASE current refreshControls
+OK (1 test)
+12-29 09:57:53.589  3151  3169 I JiaQa   : JU_V16 refresh stale excluded retry=1 profile 22 to 88 to unavailable menus EN AR200 no admin
+CASE current recommendation
+OK (1 test)
+12-29 09:57:59.610  3221  3239 I JiaQa   : JU_V16 capture matchAR 2026-12-29T09:57:59.488Z
+12-29 09:57:59.758  3221  3239 I JiaQa   : JU_V16 trim IME focus unicode source discovery recruiter invalid disabled AR200 absent zero 100
+CASE current privacyFallback
+OK (1 test)
+12-29 09:58:02.240  3275  3293 I JiaQa   : JU_V16 capture noticeAR 2026-12-29T09:58:02.123Z
+12-29 09:58:02.654  3275  3293 I JiaQa   : JU_V16 privacy FR fallback signalled AR200 section9 return EN no notice return
+IMAGE_CHECK matchAR-26 1080 2160 PHOTO
+JU_TRANSFER matchAR-26 ANDROID 177963 52c7a3c3ea3fe37531c898d054426727467aa4d25a4d130d8ec04b0937faf625 565f930a612de47904d361c378be42ffd1f1fe18324a32503445eba1dbf5619a
+IMAGE_CHECK matchAR-35 1080 2160 PHOTO
+JU_TRANSFER matchAR-35 ANDROID 184077 2d5a559bfb415482f9cd318cb5f50a2d9e044a2c60bdf5ac4f4b56703a144fa1 9b19aed534b4368aa429f6221ec8f5baa99d0bef8bc5b2aff3605cb1a333e4ef
+IMAGE_CHECK noticeAR-26 1080 2160 PHOTO
+JU_TRANSFER noticeAR-26 ANDROID 197650 5d269265e2c75e9b2215b5816ee68f50e57b4abef1b706d48aff002b7ef9467c 92f54cd576a772e87f983febf8b5a5ced795fdab0322e6e1eedcf9d31fbe2163
+IMAGE_CHECK noticeAR-35 1080 2160 PHOTO
+JU_TRANSFER noticeAR-35 ANDROID 243136 7ab7dff8af8324d7fff7d62e258da34b1307970ada128d1fcfa5aa5a0f1d8961 13c618f95bdad8efe79f368c77ae929e38867c188f350731b5f564ebaaddfc1b
