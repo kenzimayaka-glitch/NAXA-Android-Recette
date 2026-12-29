@@ -1,0 +1,323 @@
+diff --git a/app/api/jobs/[id]/route.ts b/app/api/jobs/[id]/route.ts
+--- a/app/api/jobs/[id]/route.ts
++++ b/app/api/jobs/[id]/route.ts
+@@ -1,4 +1,3 @@
+-import { mayPresent } from "../../../../lib/joblyReadPolicy";
+ import { NextRequest, NextResponse } from "next/server";
+ import { checkBulkApplicationLimit, getActivePlanCode, isTestUnlimited } from "../../../../lib/entitlements";
+ import { getEntitlements } from "../../../../lib/billingCatalog";
+@@ -30,10 +29,10 @@
+     if (rateLimitResponse) return rateLimitResponse;
+     if (source === "discovery") {
+       const { data, error } = await supabase.from("Job")
+-        .select("id,sourceKey,countryCode,title,description,location,contractType,remoteMode,minExperienceYears,salaryMin,salaryMax,salaryCurrency,deadline,createdAt,sourcePublishedAt,sourceUrl,source,applicationReady,applicationProfile,tags,aiSector,normalizedContent,company:Company(name,logoUrl,website,description)")
++        .select("id,title,description,location,contractType,remoteMode,minExperienceYears,salaryMin,salaryMax,salaryCurrency,deadline,createdAt,sourcePublishedAt,sourceUrl,source,applicationReady,applicationProfile,tags,aiSector,normalizedContent,company:Company(name,logoUrl,website,description)")
+         .eq("id", id).eq("isActive", true).maybeSingle();
+       if (error) throw new Error(error.message);
+-      if (!data || !mayPresent(data,Date.now())) return NextResponse.json({ message: "Offre introuvable ou inactive." }, { status: 404 });
++      if (!data) return NextResponse.json({ message: "Offre introuvable ou inactive." }, { status: 404 });
+       const harvestResult = data.sourcePublishedAt
+         ? { data: null, error: null }
+         : await supabase.from("JobHarvestCapture").select("discoveredAt")
+@@ -78,7 +77,7 @@
+         message: "Cette offre a dépassé sa période de visibilité sur Jobly et ne doit plus être utilisée pour candidater.",
+         action: "VIEW_OTHER_OFFERS",
+       } : null;
+-      return NextResponse.json({ source, notification, job: { ...Object.fromEntries(Object.entries(data).filter(([key])=>key!=="sourceKey" && key!=="countryCode")), title: cleanedTitle, description: cleanedDescription, publishedAt, expirationAt, platformExpired, publicationDateEstimated: freshness.publicationDateEstimated, publicationDateSource: freshness.publicationDateSource, deadlineExpired, offerStatus: expired ? "EXPIRED" : "ACTIVE", applicationReady: expired ? false : data.applicationReady, applicationProfile, company: company ? { ...company, name: cleanedCompanyName, domain: companyDomain(company.website) } : (cleanedCompanyName ? { name: cleanedCompanyName, logoUrl: null, website: null, description: null, domain: null } : null),
++      return NextResponse.json({ source, notification, job: { ...data, title: cleanedTitle, description: cleanedDescription, publishedAt, expirationAt, platformExpired, publicationDateEstimated: freshness.publicationDateEstimated, publicationDateSource: freshness.publicationDateSource, deadlineExpired, offerStatus: expired ? "EXPIRED" : "ACTIVE", applicationReady: expired ? false : data.applicationReady, applicationProfile, company: company ? { ...company, name: cleanedCompanyName, domain: companyDomain(company.website) } : (cleanedCompanyName ? { name: cleanedCompanyName, logoUrl: null, website: null, description: null, domain: null } : null),
+           displayTitle: cleanedTitle,
+           displayCompanyName: cleanedCompanyName,
+           detailSections } });
+diff --git a/app/api/jobs/route.ts b/app/api/jobs/route.ts
+--- a/app/api/jobs/route.ts
++++ b/app/api/jobs/route.ts
+@@ -1,4 +1,3 @@
+-import { mayPresent } from "../../../lib/joblyReadPolicy";
+ import { readMarkets } from "../../../lib/joblyPublisherFeed";
+ import { readRemoteCM } from "../../../lib/joblyRemoteCM";
+ import { getAfricaCountry, resolveAfricaCountryCode } from "../../../lib/countries/africa";
+@@ -73,6 +72,9 @@
+   if(!user)return NextResponse.json({message:"Compte Jobly introuvable."},{status:404});
+   const {searchParams}=new URL(request.url);
+   const filterContract=searchParams.get("contractType"),filterCity=searchParams.get("city"),filterRemote=searchParams.get("remote"),search=searchParams.get("q");
++  const caps=searchParams.getAll("marketProtocol");
++  const capable=caps.length===1 && caps[0]==="local-v2";
++  if(caps.length&&!capable)return NextResponse.json({code:"UNSUPPORTED_MARKET_PROTOCOL"},{status:400});
+   const requestedScope=searchParams.get("scope") || "local";
+   const scope=requestedScope==="africa" ? "africa" : requestedScope==="countries" ? "countries" : "local";
+   const targetCountryCodes=normalizeTargetCountryCodes((searchParams.get("targetCountryCodes")||"").split(","));
+@@ -104,9 +106,6 @@
+     return isoMarkets.has(raw)?raw:resolveAfricaCountryCode(raw);
+   };
+   const userCountryCode=normalizeCountryCode((userRes.data as any)?.country);
+-  const caps=searchParams.getAll("marketProtocol");
+-  const capable=caps.length===1 && caps[0]==="local-v2";
+-  if(caps.length&&!capable)return NextResponse.json({code:"UNSUPPORTED_MARKET_PROTOCOL"},{status:400});
+   const localInput=searchParams.getAll("localCountry");
+   const explicit=localInput[0]?.trim().toUpperCase();
+   const talent=String((userRes.data as any)?.role??"").toUpperCase()==="TALENT";
+@@ -122,7 +121,7 @@
+   }
+   const activeCountryCode=scope==="local"?(userCountryCode||explicit||null):null;
+   if(scope==="local"&&!activeCountryCode){
+-    if(!capable)return NextResponse.json({code:"MARKET_CLIENT_UPGRADE",message:"Choisissez un pays avec la nouvelle version de Jobly."},{status:409});
++    if(!capable)return NextResponse.json({code:"MARKET_CLIENT_UPGRADE"},{status:409});
+     return NextResponse.json({code:"LOCAL_COUNTRY_REQUIRED",marketProtocol:"local-v2",jobs:[],count:0,totalAvailable:0,
+       matchingCount:0,hasMore:false,page,limit,market:{scope,countryCode:null,countryName:null,
+       userCountryCode:null,targetCountryCodes:[],selectionRequired:true,canSelect:talent}});
+@@ -135,8 +134,7 @@
+       ? await fetchAllActiveJobs(supabase, targetCountryCodes)
+       : await fetchAllActiveJobs(supabase, activeCountryCode?[activeCountryCode]:[]);
+   if (jobsRes.error) throw new Error(jobsRes.error.message);
+-  const permitted=((jobsRes.data as Job[])||[]).filter(row=>mayPresent(row,Date.now()));
+-  const fallbackJobIds=Array.from(new Set(permitted.filter(j=>!j.sourcePublishedAt).map(j=>j.id)));
++  const fallbackJobIds=Array.from(new Set(((jobsRes.data as Job[])||[]).filter(j=>!j.sourcePublishedAt).map(j=>j.id)));
+   const firstHarvestByJob=new Map<string,string>();
+   const harvestPageSize=500;
+   for(let index=0;index<fallbackJobIds.length;index+=75){
+@@ -155,7 +153,7 @@
+   }
+   const experiences=(experiencesRes.data as Experience[])||[];const skills=(skillsRes.data as Skill[])||[];const education=(educationRes.data as Education[])||[];const yearsExperience=computeYearsExperience(experiences);
+   type Unified={normalizedContent?:NormalizedContent|null;source:"discovery"|"recruiter";sourceId:string;countryCode:string|null;title:string;description:string;location:string|null;contractType:string|null;remoteMode:string|null;minExperienceYears:number|null;companyName:string|null;companyId:string|null;createdAt:string;publishedAt:string|null;firstHarvestAt:string|null;deadline:string|null;sourceUrl:string|null;sourcePlatform:string|null;applicationReady:boolean;applicationProfile:Record<string,unknown>;visualUrl:string|null;visualSource:string|null;applicationCheckedAt:string|null;sector:string|null;tags:string[];language?:string|null;languageRequirements?:string[]|null};
+-  const discovery=permitted;
++  const discovery=((jobsRes.data as Job[])||[]);
+   const recruiter=((recruiterJobsRes.data as RecruiterJobRow[])||[]);
+   let unified:Unified[]=[...discovery.filter(j=>j.opportunityType==="EMPLOI" || !j.opportunityType).map(j=>({source:"discovery" as const,sourceId:j.id,countryCode:(j as any).countryCode||null,normalizedContent:j.normalizedContent||null,title:j.title,description:j.description,location:j.location,contractType:j.contractType,remoteMode:j.remoteMode,minExperienceYears:j.minExperienceYears,companyName:null,companyId:j.companyId,createdAt:j.createdAt,publishedAt:j.sourcePublishedAt,firstHarvestAt:firstHarvestByJob.get(j.id)||null,deadline:j.deadline,sourceUrl:j.sourceUrl,sourcePlatform:j.source||null,applicationReady:j.applicationReady,applicationProfile:j.applicationProfile,visualUrl:j.visualUrl,visualSource:j.visualSource,applicationCheckedAt:j.applicationCheckedAt,sector:j.aiSector||null,languageRequirements:Array.isArray((j as any).languageRequirements)?((j as any).languageRequirements as unknown[]).filter((x):x is string=>typeof x==="string"):[],tags:[...(Array.isArray(j.aiSkills)?(j.aiSkills as unknown[]).filter((x):x is string=>typeof x==="string"):[]),...(Array.isArray((j as any).tags)?((j as any).tags as unknown[]).filter((x):x is string=>typeof x==="string"):[])],language:j.language||null})),...recruiter.map(j=>({source:"recruiter" as const,sourceId:j.id,countryCode:(j as any).countryCode||null,normalizedContent:null,title:j.title,description:j.description,location:j.location,contractType:j.contract,remoteMode:j.remoteMode,minExperienceYears:j.minExperienceYears,companyName:j.companyName,companyId:null,createdAt:j.createdAt,publishedAt:j.createdAt,firstHarvestAt:null,deadline:null,sourceUrl:j.sourceUrl,sourcePlatform:j.sourcePlatform||"JOBLY",applicationReady:j.applicationReady,applicationProfile:j.applicationProfile,visualUrl:j.visualUrl,visualSource:j.visualSource,applicationCheckedAt:j.applicationCheckedAt,sector:j.sector||null,tags:j.tags||[],language:j.language||null,languageRequirements:Array.isArray(j.languageRequirements)?j.languageRequirements:[]}))];
+    // Market rule: "Afrique" is an international view, not a local view.
+diff --git a/components/JoblyOfferFeed.tsx b/components/JoblyOfferFeed.tsx
+--- a/components/JoblyOfferFeed.tsx
++++ b/components/JoblyOfferFeed.tsx
+@@ -1,5 +1,4 @@
+ "use client";
+-import { AFRICA_COUNTRIES } from "@/lib/countries/africa";
+ 
+ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+ import { AnimatePresence, motion } from "framer-motion";
+@@ -67,24 +66,6 @@
+ };
+ 
+ 
+-// Local browsing cannot change the profile, subscription or entitlements.
+-function localParams(scope:string,choice:string){
+-  if(scope!=="local")return "";
+-  if(choice && !AFRICA_COUNTRIES.some(c=>c.code===choice))throw Error("Marché inconnu");
+-  return "&marketProtocol=local-v2"+(choice?"&localCountry="+choice:"");
+-}
+-function verifyLocal(scope:string,choice:string,body:any){
+-  if(scope!=="local")return;
+-  if(body?.marketProtocol!=="local-v2"||body.market?.scope!=="local"||!Array.isArray(body.jobs))
+-    throw Error("Version du catalogue incompatible.");
+-  const market=body.market;
+-  if(market.selectionRequired===true){
+-    if(choice||body.jobs.length||market.countryCode||body.remoteCM||body.partnerOffers)throw Error("Sélection incohérente.");
+-    return;
+-  }
+-  if(!market.countryCode||(choice&&market.countryCode!==choice)||body.jobs.some((x:any)=>x.countryCode!==market.countryCode))
+-    throw Error("Le marché a changé. Actualisez la recherche.");
+-}
+ function validFeedCount(value:unknown):number|null {return typeof value==="number"&&Number.isSafeInteger(value)&&value>=0?value:null;}
+ function safeExternalUrl(value: unknown): string | null {
+   try {
+@@ -144,13 +125,10 @@
+   const feedRequestVersionRef = useRef(0);
+   const [query, setQuery] = useState("");
+   const [filter, setFilter] = useState("Toutes");
+-  const [localChoice,setLocalChoice]=useState("");
+-  const [canChoose,setCanChoose]=useState(false);
+-  const [needsChoice,setNeedsChoice]=useState(false);
+   const [marketScope, setMarketScope] = useState<"local" | "africa" | "countries">("local");
+   const [targetCountryInput, setTargetCountryInput] = useState("CM,SN");
+   const [marketActionMessage, setMarketActionMessage] = useState("");
+-  const [market, setMarket] = useState<{ scope: "local" | "africa" | "countries"; countryCode: string | null; countryName: string | null; userCountryCode: string | null; targetCountryCodes?: string[] }>({ scope: "local", countryCode: null, countryName: null, userCountryCode: null });
++  const [market, setMarket] = useState<{ scope: "local" | "africa" | "countries"; countryCode: string | null; countryName: string | null; userCountryCode: string | null; targetCountryCodes?: string[] }>({ scope: "local", countryCode: "CM", countryName: "Cameroun", userCountryCode: "CM" });
+   const [matchOnly, setMatchOnly] = useState(false);
+   const [showBackToTop, setShowBackToTop] = useState(false);
+   const [topMatchCanScrollLeft, setTopMatchCanScrollLeft] = useState(false);
+@@ -175,7 +153,7 @@
+     const sync=(session:{user:{id:string};access_token:string}|null)=>{
+       if(cancelled||redirecting)return;
+       if(!session || (ownerRef.current!==null&&ownerRef.current!==session.user.id)){
+-        redirecting=true;setCanChoose(false);setNeedsChoice(false);setLocalChoice("");ownerRef.current=null;++feedRequestVersionRef.current;clearDetailMatches();
++        redirecting=true;ownerRef.current=null;++feedRequestVersionRef.current;clearDetailMatches();
+         setLoadedOwner(null);setToken(null);setJobs([]);setApplied(new Set());setApplicationReadyKeys(new Set());setApplicationStateOwner(null);basketRef.current=new Set();setBasket(new Set());setBasketOwner(null);setBasketHistory([]);setPreparedBulk([]);
+         setFeedMeta({totalAvailable:null,matchingCount:null});setSessionLoading(true);router.replace("/");return;
+       }
+@@ -195,7 +173,6 @@
+     setLoadingMore(false);
+     setNextPage(2);
+     setHasMore(false);
+-    setJobs([]);setLoadedOwner(null);clearDetailMatches();setFeedMeta({totalAvailable:null,matchingCount:null});
+     manual ? setRefreshing(true) : setLoading(true); setError("");
+     try {
+       if (manual) {
+@@ -212,21 +189,17 @@
+         }
+       }
+       const [jobsRes, appsRes] = await Promise.all([
+-        fetch(`/api/jobs?limit=200&page=1&scope=${marketScope}&targetCountryCodes=${encodeURIComponent(targetCountryInput)}${localParams(marketScope,localChoice)}`, { headers: { Authorization: `Bearer ${token}` } }),
++        fetch(`/api/jobs?limit=200&page=1&scope=${marketScope}&targetCountryCodes=${encodeURIComponent(targetCountryInput)}`, { headers: { Authorization: `Bearer ${token}` } }),
+         fetch("/api/applications", { headers: { Authorization: `Bearer ${token}` } }),
+       ]);
+-      const jobsBody = await jobsRes.json(); if(jobsRes.status===409 && jobsBody.code==="PROFILE_COUNTRY_CHANGED" && localChoice && requestVersion===feedRequestVersionRef.current && ownerRef.current===requestOwner){setLocalChoice("");return;} if (!jobsRes.ok) throw new Error(jobsBody.message || "Impossible de charger les offres.");
++      const jobsBody = await jobsRes.json(); if (!jobsRes.ok) throw new Error(jobsBody.message || "Impossible de charger les offres.");
+       if (requestVersion !== feedRequestVersionRef.current||ownerRef.current!==requestOwner) return;
+-      verifyLocal(marketScope,localChoice,jobsBody);
+-      setNeedsChoice(marketScope==="local" && jobsBody.market?.selectionRequired===true);
+-      setCanChoose(marketScope==="local" && jobsBody.market?.canSelect===true);
+       const firstPageJobs = Array.isArray(jobsBody.jobs) ? jobsBody.jobs as Job[] : [];
+       setJobs(firstPageJobs);setLoadedOwner(requestOwner);
+       setNextPage(2);
+       setHasMore(Boolean(jobsBody.hasMore && firstPageJobs.length > 0));
+       setFeedMeta({ totalAvailable: validFeedCount(jobsBody.totalAvailable), matchingCount: validFeedCount(jobsBody.matchingCount) });
+       if (jobsBody.market) setMarket(jobsBody.market);
+-      if (jobsBody.market?.selectionRequired===true) return;
+       if (appsRes.ok) { const body = await appsRes.json(); if(requestVersion!==feedRequestVersionRef.current||ownerRef.current!==requestOwner)return; setApplied(new Set((body.applications || []).filter((a: any) => ["SUBMITTED","SUBMITTING"].includes(a.status)).map((a: any) => `${a.source}:${a.jobId || a.recruiterJobId}`))); setApplicationReadyKeys(new Set((body.applications || []).filter((a: any) => ["USER_REVIEW","PREPARED"].includes(a.status)).map((a: any) => `${a.source}:${a.jobId || a.recruiterJobId}`))); setApplicationStateOwner(requestOwner); }
+       const bulkInfoRes = await fetch("/api/applications/bulk-check", { method: "POST", headers: { "Content-Type": "application/json", Authorization: `Bearer ${token}` }, body: JSON.stringify({ selectedCount: 0 }) });
+       if (bulkInfoRes.ok) { const bulkInfo = await bulkInfoRes.json().catch(() => ({})); if(requestVersion!==feedRequestVersionRef.current||ownerRef.current!==requestOwner)return; setBulkLimit(Number(bulkInfo.bulkApplicationLimit || 1)); }
+@@ -237,7 +210,7 @@
+         setRefreshing(false);
+       }
+     }
+-  }, [token, marketScope, targetCountryInput, localChoice]);
++  }, [token, marketScope, targetCountryInput]);
+ 
+   const loadMore = useCallback(async () => {
+     if (!token || !ownerRef.current || !hasMore || loadingMoreRef.current) return;
+@@ -253,15 +226,13 @@
+         scope: marketScope,
+         targetCountryCodes: targetCountryInput,
+       });
+-      const response = await fetch(`/api/jobs?${params.toString()}${localParams(marketScope,localChoice)}`, {
++      const response = await fetch(`/api/jobs?${params.toString()}`, {
+         headers: { Authorization: `Bearer ${token}` },
+       });
+       const body = await response.json().catch(() => ({}));
+       if (!response.ok) throw new Error(body.message || "Impossible de charger les offres suivantes.");
+       if (requestVersion !== feedRequestVersionRef.current) return;
+ 
+-      verifyLocal(marketScope,localChoice,body);
+-      if(body.market?.selectionRequired)throw Error("Actualisez le choix du pays.");
+       const incomingJobs = Array.isArray(body.jobs) ? body.jobs as Job[] : [];
+       setJobs(previous => {
+         const seen = new Set(previous.map(job => `${job.source}:${job.id}`));
+@@ -294,7 +265,7 @@
+         setLoadingMore(false);
+       }
+     }
+-  }, [token, hasMore, nextPage, marketScope, targetCountryInput, localChoice]);
++  }, [token, hasMore, nextPage, marketScope, targetCountryInput]);
+ 
+   useEffect(() => { load(); }, [load]);
+   useEffect(()=>{if(loadedOwner&&ownerRef.current===loadedOwner&&!loading&&!refreshing)publishDetailMatches(loadedOwner,jobs);},[loadedOwner,jobs,loading,refreshing]);
+@@ -765,8 +736,8 @@
+     const step = (firstCard?.getBoundingClientRect().width || container.clientWidth * 0.86) + gap;
+     container.scrollBy({ left: direction * step, behavior: "smooth" });
+   }, []);
+-  const marketLabel = marketScope === "africa" ? "🌍 Explorer l’Afrique" : marketScope === "countries" ? `🌍 ${targetCountryInput}` : `${countryFlag(market.countryCode)} ${market.countryName || (en?"Local market":"Marché local")}`;
+-  const feedSummary = needsChoice ? (en?"Choose the country to search":"Choisissez le pays de recherche") : feedMeta.totalAvailable !== null ? `${feedMeta.totalAvailable} offre${feedMeta.totalAvailable > 1 ? "s" : ""} disponible${feedMeta.totalAvailable > 1 ? "s" : ""} aujourd’hui` : "Nombre d’offres indisponible";
++  const marketLabel = marketScope === "africa" ? "🌍 Explorer l’Afrique" : marketScope === "countries" ? `🌍 ${targetCountryInput}` : `${countryFlag(market.countryCode)} ${market.countryName || "Cameroun"}`;
++  const feedSummary = feedMeta.totalAvailable !== null ? `${feedMeta.totalAvailable} offre${feedMeta.totalAvailable > 1 ? "s" : ""} disponible${feedMeta.totalAvailable > 1 ? "s" : ""} aujourd’hui` : "Nombre d’offres indisponible";
+ 
+   if (sessionLoading || (loading && !jobs.length)) return (
+     <main className="min-h-[100dvh] overflow-x-clip bg-[#F5F7F8] pb-28 text-[#17212B]">
+@@ -787,18 +758,7 @@
+   );
+ 
+   return <main className={"min-h-[100dvh] w-full bg-[#F5F7F8] pb-28 text-[#17212B] "+(alpha?"alpha-candidate-surface":"")}>
+-    {marketScope==="local" && canChoose && <section className="mx-auto max-w-2xl px-5 pt-6">
+-      <label htmlFor="jobly-local-market" className="font-bold">{en?"Search in a country":"Rechercher dans un pays"}</label>
+-      <select id="jobly-local-market" value={localChoice} className="block w-full rounded-xl border p-3" onChange={event=>{
+-        ++feedRequestVersionRef.current;setJobs([]);setLoadedOwner(null);clearDetailMatches();
+-        setHasMore(false);setLocalChoice(event.target.value);setFilter("Toutes");
+-      }}>
+-        <option value="">{en?"Choose country":"Choisir le pays"}</option>
+-        {AFRICA_COUNTRIES.map(c=><option value={c.code} key={c.code}>{c.name}</option>)}
+-      </select>
+-      <p role="status">{en?"Your choice only applies to this search.":"Ce choix ne vaut que pour cette recherche."}</p>
+-    </section>}
+-    {alpha&&!needsChoice&&<NativeJobsPreview owner={loadedOwner} jobs={jobs} total={feedMeta.totalAvailable} loading={loading||refreshing||loadingMore} error={Boolean(error)} hasMore={hasMore} saved={favorites.ready&&favorites.owner===loadedOwner?saved:null} basket={basketOwner===loadedOwner&&applicationStateOwner===loadedOwner?basket:null} applied={applicationStateOwner===loadedOwner?applied:null} prepared={applicationStateOwner===loadedOwner?applicationReadyKeys:null} basketCount={basketJobs.length} onFavorite={(job,desired)=>favorites.owner===loadedOwner&&favorites.toggle(job.source+":"+job.id,desired)} onBasket={(job,desired)=>{const current=jobs.find(j=>j.source===job.source&&j.id===job.id);return current?toggleBasket(current,desired):false;}} onMore={loadMore}/>}
++    {alpha&&<NativeJobsPreview owner={loadedOwner} jobs={jobs} total={feedMeta.totalAvailable} loading={loading||refreshing||loadingMore} error={Boolean(error)} hasMore={hasMore} saved={favorites.ready&&favorites.owner===loadedOwner?saved:null} basket={basketOwner===loadedOwner&&applicationStateOwner===loadedOwner?basket:null} applied={applicationStateOwner===loadedOwner?applied:null} prepared={applicationStateOwner===loadedOwner?applicationReadyKeys:null} basketCount={basketJobs.length} onFavorite={(job,desired)=>favorites.owner===loadedOwner&&favorites.toggle(job.source+":"+job.id,desired)} onBasket={(job,desired)=>{const current=jobs.find(j=>j.source===job.source&&j.id===job.id);return current?toggleBasket(current,desired):false;}} onMore={loadMore}/>}
+     {!alpha&&<PageHeader role="talent" label={en?"Jobs":"Offres"}/>}
+     {alpha&&<PageHeader role="talent" label={en?"Jobs":"Emplois"} contextActions={[{id:"refresh",label:en?"Refresh":"Actualiser les offres",disabled:refreshing,onSelect:()=>void load(true)}]}/>}
+     <section className="jobly-search-heading relative mx-auto max-w-6xl px-5 pb-8 pt-7 sm:px-8">
+@@ -823,7 +783,7 @@
+           {["Toutes","En cours","CDI","CDD","Stage"].map(item => <button key={item} onClick={() => setFilter(item)} className={filter === item ? "whitespace-nowrap rounded-2xl bg-[#FFE135] px-4 py-3 text-xs font-black text-[#17212B]" : "whitespace-nowrap rounded-2xl border border-slate-200 bg-white px-4 py-3 text-xs font-black text-slate-500"}>{item}</button>)}
+         </div>
+         <div className="flex shrink-0 items-center gap-2">
+-          <button type="button" onClick={() => { setMarketScope("local"); setFilter("Toutes"); }} className={marketScope === "local" ? "shrink-0 rounded-2xl bg-[#22448B] px-4 py-3 text-xs font-black text-white shadow-sm" : "shrink-0 rounded-2xl border border-slate-200 bg-white px-4 py-3 text-xs font-black text-slate-600"}>{countryFlag(market.countryCode)} {market.countryName || (en?"Local market":"Marché local")}</button>
++          <button type="button" onClick={() => { setMarketScope("local"); setFilter("Toutes"); }} className={marketScope === "local" ? "shrink-0 rounded-2xl bg-[#22448B] px-4 py-3 text-xs font-black text-white shadow-sm" : "shrink-0 rounded-2xl border border-slate-200 bg-white px-4 py-3 text-xs font-black text-slate-600"}>{countryFlag(market.countryCode)} {market.countryName || "Cameroun"}</button>
+           <button type="button" onClick={() => { setMarketScope("africa"); setFilter("Toutes"); }} className={marketScope === "africa" ? "shrink-0 rounded-2xl bg-[#22448B] px-4 py-3 text-xs font-black text-white shadow-sm" : "shrink-0 rounded-2xl border border-slate-200 bg-white px-4 py-3 text-xs font-black text-slate-600"}>🌍 Explorer l’Afrique</button>
+           <div className="flex shrink-0 items-center gap-2">
+             <input value={targetCountryInput} onChange={e => setTargetCountryInput(e.target.value.toUpperCase().replace(/[^A-Z,]/g,"").slice(0,30))} aria-label="Pays cibles" placeholder="CM,SN" className="h-11 w-24 rounded-2xl border border-slate-200 bg-white px-3 text-xs font-black text-slate-700 outline-none"/>
+@@ -1148,7 +1108,7 @@
+         <span className="relative text-3xl font-black leading-none text-[#2E3F4F]">↑</span>
+       </motion.button>}
+     </AnimatePresence>
+-    {jobs.length === 0 && !loading && !error && !needsChoice && <div className="mx-auto max-w-2xl px-5 py-20 text-center"><Sparkles className="mx-auto text-[#22448B]"/><h2 className="mt-4 text-2xl font-black">Aucune offre disponible pour le moment.</h2><p className="mt-2 text-sm text-white/55">Jobly ne fabrique pas d’offres : les offres affichées proviennent de sources réelles.</p></div>}
++    {jobs.length === 0 && !loading && <div className="mx-auto max-w-2xl px-5 py-20 text-center"><Sparkles className="mx-auto text-[#22448B]"/><h2 className="mt-4 text-2xl font-black">Aucune offre disponible pour le moment.</h2><p className="mt-2 text-sm text-white/55">Jobly ne fabrique pas d’offres : les offres affichées proviennent de sources réelles.</p></div>}
+     <BottomNav active="/jobs" items={TALENT_NAV} />
+   </main>;
+ }
+diff --git a/lib/joblyReadPolicy.ts b/lib/joblyReadPolicy.ts
+deleted file mode 100644
+--- a/lib/joblyReadPolicy.ts
++++ /dev/null
+@@ -1,58 +0,0 @@
+-// Prototype only. There is no live permission record here. Do not deploy the empty ACL.
+-type Permit={id:string,source:string,country:string,url:string,proof:string,until:number,mode:"FULL"|"FACTS",checked:number,validUntil:number,open:boolean,attribution:string};
+-type Input={id:string,sourceKey?:string|null,countryCode?:string|null,sourceUrl?:string|null};
+-export const grants:ReadonlyMap<string,Permit>=new Map();
+-function allows(row:Input,g:Permit|undefined,mode:Permit["mode"],now:number){
+-  if(!g || !Number.isFinite(now)||!g.open||!g.proof.trim()||!g.attribution.trim()||g.mode!==mode||
+-    g.id!==row.id||!g.id||g.source!==row.sourceKey||!g.source||g.country!==row.countryCode||!/^[A-Z]{2}$/.test(g.country)||
+-    !Number.isFinite(g.checked)||!Number.isFinite(g.until)||!Number.isFinite(g.validUntil)||
+-    g.checked>now||now>=g.until||now>=g.validUntil||g.url!==row.sourceUrl)return false;
+-  try{
+-    const url=new URL(g.url);
+-    return url.protocol==="https:" && !url.username && !url.password && !url.port && !url.hash &&
+-      url.pathname.split("/").filter(Boolean).length>=2 && url.href===g.url;
+-  }catch{return false}
+-}
+-export function mayPresent(row:Input,now:number){
+-  return allows(row,grants.get(row.id),"FULL",now);
+-}
+-// A separate, non-persistent source-link shelf. Never return source text to
+-// search, AI, native application or generic job detail. Refresh rights on read.
+-type Fact=Input & {title:string,employer:string,place:string,kind:"LOCAL"|"REMOTE",eligible?:string[],
+-  published:number|null,deadline:number|null,open:boolean};
+-export function shelf(permits:ReadonlyMap<string,Permit>,clock:()=>number){
+-  const rows=new Map<string,{card:Fact,end:number,proof:string,checked:number}>();
+-  const withdrawn=new Set<string>();
+-  let last=clock();
+-  const now=()=>{const n=clock();if(!Number.isFinite(n)||n<last){rows.clear();return NaN}last=n;return n};
+-  function remove(id:string){rows.delete(id)}
+-  function withdraw(id:string){withdrawn.add(id);remove(id)}
+-  function lookup(id:string,country:string){
+-    const item=rows.get(id),t=now(),g=permits.get(id);
+-    if(!item)return null;
+-    if(!g || g.proof!==item.proof || item.checked!==g.checked || !(item.end>t) ||
+-       !allows(item.card,g,"FACTS",t)){remove(id);return null}
+-    const x=item.card;
+-    if(country!==x.countryCode)return null;
+-    return {title:x.title,employer:x.employer,place:x.place,locationKind:x.kind,
+-      countryCode:country,publishedAt:x.published,deadline:x.deadline,verifiedAt:g.checked,
+-      attribution:g.attribution,sourceUrl:g.url,action:"OPEN_SOURCE",applicationReady:false};
+-  }
+-  function put(x:Fact,ttl:number){
+-    const t=now(),g=permits.get(x.id);
+-    remove(x.id);
+-    if(x.open!==true){withdraw(x.id);return false}
+-    if(withdrawn.has(x.id)||!g||!allows(x,g,"FACTS",t)||!Number.isFinite(ttl)||ttl<=0||
+-      !Number.isFinite(t)||!x.title?.trim()||!x.employer?.trim()||!x.place?.trim()||
+-      (x.kind!=="LOCAL"&&x.kind!=="REMOTE")||
+-      (x.kind==="REMOTE"&&!x.eligible?.includes(g.country))||
+-      (x.published!==null&&(!Number.isFinite(x.published)||x.published>t))||
+-      (x.deadline!==null&&(!Number.isFinite(x.deadline)||x.deadline<=t)))return false;
+-    for(const key of rows.keys())if(lookup(key,g.country)?.sourceUrl===g.url)return false;
+-    const card:Fact={id:x.id,sourceKey:g.source,countryCode:g.country,sourceUrl:g.url,
+-      title:x.title,employer:x.employer,place:x.place,kind:x.kind,published:x.published,deadline:x.deadline,open:true};
+-    rows.set(x.id,{card,end:Math.min(t+ttl,g.until,g.validUntil,x.deadline??Infinity),proof:g.proof,checked:g.checked});
+-    return true;
+-  }
+-  return {put,lookup,withdraw,purge(){for(const [k,x] of rows)lookup(k,x.card.countryCode!);return rows.size}};
+-}

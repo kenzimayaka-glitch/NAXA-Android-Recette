@@ -1,0 +1,18 @@
+{
+  "deploy": false,
+  "source": "5c1200a3881994da936faef2a5c9936e86abeeab",
+  "base": "2fe020b17c219b71614be083064020414c8f6d7b",
+  "scope": "Surcharge privée pour examen. Origine des quatre transformations dans audit16/lecture-v2. Aucune licence positive. POST de candidature préservé.",
+  "absentBefore": "lib/joblyReadPolicy.ts",
+  "before": {
+    "app/api/jobs/[id]/route.ts": "50c35fc1a05ef72062731d391e423293306424a19a62443d359385e523c4d9f6",
+    "app/api/jobs/route.ts": "de871f1e57d87a994f74a748e5648fe68e6877a82da0525d7fffcebabb373d25",
+    "components/JoblyOfferFeed.tsx": "9e0764b219effebc703181b8b0cf52e3b334fdb166ff39408aaaefd540c41258"
+  },
+  "after": {
+    "app/api/jobs/route.ts": "fec74c97b8b33be80976bdb03021c53bf19336ef12d2d561e85b490b6f2cf54a",
+    "app/api/jobs/[id]/route.ts": "4140a2753cd489cad35c474bb5db82e986638a2c4ea7be67ed0e96eb83498e48",
+    "lib/joblyReadPolicy.ts": "7fba50f66707fb76e289d221bb6bc833847c96ee735eb601077185f2063e8786",
+    "components/JoblyOfferFeed.tsx": "92c02ae2f79a323df3248cd5aebded3260fa46b28c167f1743134e983d6b4282"
+  }
+}

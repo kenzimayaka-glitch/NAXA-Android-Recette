@@ -1,0 +1,249 @@
+{
+  "title": "29 décembre 2026 · Contrôle agrégé en lecture seule. Horloge UTC des requêtes, résultats au point de contrôle uniquement.",
+  "vercel": {
+    "project": "prj_7B3nK76wDdgQbHK4WFz59DsKKYJQ",
+    "id": "dpl_HKpSLy5vZ3Y13tyG5s6r595RMS8K",
+    "sha": "bcae09566a22b1ff059bb1913c1cae5d20bafc8e",
+    "state": "READY",
+    "time": "2026-12-29 12:16:31 UTC"
+  },
+  "presenceFlag": true,
+  "worker": {
+    "version": 36,
+    "sha256": {
+      "deployed": "1340f38de6b52c45a7514ba36c4f6d57e41884f7b4110830fbba3dc49f13ec5d",
+      "lab": "d443c242d990b473e6e5af4896c8b3c3386bd14f787343d5dc1fd404e72c2a34"
+    },
+    "cron": [
+      {
+        "stage": "discover",
+        "active": true,
+        "schedule": "15 */6 * * *",
+        "runs_24h": 4,
+        "scheduled_ok": 4,
+        "latest": "2026-12-29 12:15:00.214021+00"
+      }
+    ]
+  },
+  "checks": {
+    "eStats": {
+      "query": "with h as (select \"jobId\",min(\"discoveredAt\") hd from public.\"JobHarvestCapture\" where \"jobId\" is not null group by 1), j as (select \"isActive\" as active, \"countryCode\" as cc, \"sourcePublishedAt\" as pub, \"createdAt\" as born,\"lastSeenAt\" as seen, \"deadline\" as ends, \"normalizedContent\" is not null as norm, \"applicationReady\" as ready,\"sourceKey\" as source_key, coalesce(\"sourcePublishedAt\",hd,\"createdAt\") dt,coalesce(nullif(lower(split_part(split_part(trim(\"sourceUrl\"),'#',1),'?',1)),''),'id:'||id::text) as path_key, nullif(trim(\"sourceUrl\"),'') as url, nullif(\"contentHash\",'') as fingerprint, case when nullif(\"externalId\",'') is not null and \"sourceKey\" is not null then 'ext:'||\"sourceKey\"||':'||\"externalId\" else coalesce(nullif(trim(\"sourceUrl\"),''),'id:'||id::text) end as tech, id from public.\"Job\" left join h on id::text=h.\"jobId\"::text where \"opportunityType\"='EMPLOI' or \"opportunityType\" is null), t as (select statement_timestamp() as atime), d as (select *,case when dt is null then 'missing' when ends<atime then 'deadline' when dt>atime then 'future' when pub is not null and ((pub at time zone 'UTC')+interval '2 months') at time zone 'UTC'<atime then 'source_old' when pub is null and dt+interval '720 hours'<atime then 'estimate_old' else 'within' end as age from j cross join t), a as (select *,active and age='within' as fresh from d),z as (select * from a where cc='CM'), cut as (select cc from public.\"Job\" x join lateral (select x.\"countryCode\" as cc) k on true where x.\"isActive\" order by x.\"createdAt\" desc limit 600) select now() as observed, count(*) as cm,count(*) filter(where active) as active,count(*) filter(where fresh) as fresh,count(*) filter(where fresh and ready) as ready,count(*) filter(where fresh and ends is null) as no_deadline,count(*) filter(where fresh and pub is null) as no_date,count(*) filter(where fresh and pub>atime-interval '720 hours') as new_dated,count(*) filter(where born>atime-interval '720 hours') as created30,(select count(*) from cut where cc='CM') as in600,(select count(*) from a where fresh) as fresh_all,(select count(*) from public.\"JobHarvestCapture\" where \"discoveredAt\">=date_trunc('day',now())) as capture_today,(select count(*) from public.\"DiscoveryRun\" where \"createdat\">=date_trunc('day',now())) as discover_today,(select count(*) from information_schema.columns where table_schema='public' and table_name='RecruiterJob' and column_name='countryCode') as recruiter_country, (select to_regprocedure('public.jobly_discovery_take(text,text[],integer,boolean)') is not null) as windows_rpc from z",
+      "data": [
+        {
+          "observed": "2026-12-29 12:17:16.89636+00",
+          "cm": 491,
+          "active": 107,
+          "fresh": 13,
+          "ready": 7,
+          "no_deadline": 12,
+          "no_date": 0,
+          "new_dated": 2,
+          "created30": 2,
+          "in600": 2,
+          "fresh_all": 739,
+          "capture_today": 0,
+          "discover_today": 0,
+          "recruiter_country": 1,
+          "windows_rpc": false
+        }
+      ]
+    },
+    "changes": {
+      "query": "select \"sourceKey\",left(substring(\"sourceUrl\" from '^https://([a-zA-Z0-9.-]+)'),80) as domain,count(*) as rows,count(distinct \"sourceUrl\") as distinct_links,count(distinct \"contentHash\") as distinct_fingerprints,count(distinct \"externalId\") as distinct_sourceids, min(\"createdAt\") as first_added, max(\"createdAt\") as last_added,min(\"sourcePublishedAt\") as earliest_publication,max(\"sourcePublishedAt\") as latest_publication,count(*) filter(where \"deadline\" is not null) as deadlines,count(*) filter(where \"normalizedContent\" is not null) as normalized from public.\"Job\" where \"countryCode\"='CM' and \"isActive\" and (\"opportunityType\"='EMPLOI' or \"opportunityType\" is null) and \"createdAt\" > now()-interval '30 days' group by 1,2",
+      "data": [
+        {
+          "sourceKey": "jobinfocamer",
+          "domain": "www.jobinfocamer.com",
+          "rows": 2,
+          "distinct_links": 2,
+          "distinct_fingerprints": 2,
+          "distinct_sourceids": 2,
+          "first_added": "2026-12-29 12:15:37.924738+00",
+          "last_added": "2026-12-29 12:15:38.293939+00",
+          "earliest_publication": "2026-12-22 00:00:00+00",
+          "latest_publication": "2026-12-22 00:00:00+00",
+          "deadlines": 0,
+          "normalized": 2
+        }
+      ]
+    },
+    "dedup": {
+      "query": "with h as (select \"jobId\",min(\"discoveredAt\") hd from public.\"JobHarvestCapture\" where \"jobId\" is not null group by 1), j as (select \"isActive\" as active, \"countryCode\" as cc, \"sourcePublishedAt\" as pub, \"createdAt\" as born,\"lastSeenAt\" as seen, \"deadline\" as ends, \"normalizedContent\" is not null as norm, \"applicationReady\" as ready,\"sourceKey\" as source_key, coalesce(\"sourcePublishedAt\",hd,\"createdAt\") dt,coalesce(nullif(lower(split_part(split_part(trim(\"sourceUrl\"),'#',1),'?',1)),''),'id:'||id::text) as path_key, nullif(trim(\"sourceUrl\"),'') as url, nullif(\"contentHash\",'') as fingerprint, case when nullif(\"externalId\",'') is not null and \"sourceKey\" is not null then 'ext:'||\"sourceKey\"||':'||\"externalId\" else coalesce(nullif(trim(\"sourceUrl\"),''),'id:'||id::text) end as tech, id from public.\"Job\" left join h on id::text=h.\"jobId\"::text where \"opportunityType\"='EMPLOI' or \"opportunityType\" is null), t as (select statement_timestamp() as atime), d as (select *,case when dt is null then 'missing' when ends<atime then 'deadline' when dt>atime then 'future' when pub is not null and ((pub at time zone 'UTC')+interval '2 months') at time zone 'UTC'<atime then 'source_old' when pub is null and dt+interval '720 hours'<atime then 'estimate_old' else 'within' end as age from j cross join t), a as (select *,active and age='within' as fresh from d),z as (select * from a where cc='CM'), cut as (select cc from public.\"Job\" x join lateral (select x.\"countryCode\" as cc) k on true where x.\"isActive\" order by x.\"createdAt\" desc limit 600) select count(*) as added, count(*) filter(where exists(select 1 from a prev where prev.born<n.born and (prev.tech=n.tech or prev.path_key=n.path_key or prev.fingerprint=n.fingerprint))) as historical_match, count(*) filter(where ready) as flag_ready from z n where n.fresh and n.born>n.atime-interval '720 hours'",
+      "data": [
+        {
+          "added": 2,
+          "historical_match": 0,
+          "flag_ready": 2
+        }
+      ]
+    },
+    "historicalCompare": {
+      "query": "with cm as (select id,\"createdAt\" stamp,\"sourcePublishedAt\" pub,\"companyId\" as co,lower(regexp_replace(trim(title),'[[:space:][:punct:]]+',' ','g')) label,lower(regexp_replace(trim(location),'[[:space:][:punct:]]+',' ','g')) city from public.\"Job\" where \"countryCode\"='CM' and (\"opportunityType\"='EMPLOI' or \"opportunityType\" is null)), n as (select * from cm where stamp >=current_timestamp-interval '720 hours') select count(*) as added,count(co) as identified_company,count(*) filter(where exists(select 1 from cm p where p.stamp<n.stamp and p.label=n.label)) as same_title,count(*) filter(where exists(select 1 from cm p where p.stamp<n.stamp and p.label=n.label and p.city=n.city)) as same_title_city,count(*) filter(where exists(select 1 from cm p where p.stamp<n.stamp and p.label=n.label and p.co=n.co)) as same_company_title from n",
+      "data": [
+        {
+          "added": 2,
+          "identified_company": 2,
+          "same_title": 0,
+          "same_title_city": 0,
+          "same_company_title": 0
+        }
+      ]
+    },
+    "distribution12": {
+      "query": "with h as (select \"jobId\",min(\"discoveredAt\") hd from public.\"JobHarvestCapture\" where \"jobId\" is not null group by 1), j as (select \"isActive\" as active, \"countryCode\" as cc, \"sourcePublishedAt\" as pub, \"createdAt\" as born,\"lastSeenAt\" as seen, \"deadline\" as ends, \"normalizedContent\" is not null as norm, \"applicationReady\" as ready,\"sourceKey\" as source_key, coalesce(\"sourcePublishedAt\",hd,\"createdAt\") dt,coalesce(nullif(lower(split_part(split_part(trim(\"sourceUrl\"),'#',1),'?',1)),''),'id:'||id::text) as path_key, nullif(trim(\"sourceUrl\"),'') as url, nullif(\"contentHash\",'') as fingerprint, case when nullif(\"externalId\",'') is not null and \"sourceKey\" is not null then 'ext:'||\"sourceKey\"||':'||\"externalId\" else coalesce(nullif(trim(\"sourceUrl\"),''),'id:'||id::text) end as tech, id from public.\"Job\" left join h on id::text=h.\"jobId\"::text where \"opportunityType\"='EMPLOI' or \"opportunityType\" is null), t as (select statement_timestamp() as atime), d as (select *,case when dt is null then 'missing' when ends<atime then 'deadline' when dt>atime then 'future' when pub is not null and ((pub at time zone 'UTC')+interval '2 months') at time zone 'UTC'<atime then 'source_old' when pub is null and dt+interval '720 hours'<atime then 'estimate_old' else 'within' end as age from j cross join t), a as (select *,active and age='within' as fresh from d),z as (select * from a where cc='CM'), cut as (select cc from public.\"Job\" x join lateral (select x.\"countryCode\" as cc) k on true where x.\"isActive\" order by x.\"createdAt\" desc limit 600) select source_key,count(*) as rows,count(distinct path_key) as links,count(distinct tech) as source_ids, count(distinct fingerprint) as fingerprints,count(*) filter (where ready) as ready,count(*) filter (where ends is null) as no_deadline,count(*) filter(where pub>atime-interval '720 hours') as dated_30d from z where fresh group by 1 order by 2 desc",
+      "data": [
+        {
+          "source_key": "emplois_cameroun",
+          "rows": 9,
+          "links": 9,
+          "source_ids": 9,
+          "fingerprints": 0,
+          "ready": 5,
+          "no_deadline": 9,
+          "dated_30d": 0
+        },
+        {
+          "source_key": "jobinfocamer",
+          "rows": 3,
+          "links": 3,
+          "source_ids": 3,
+          "fingerprints": 2,
+          "ready": 2,
+          "no_deadline": 3,
+          "dated_30d": 2
+        },
+        {
+          "source_key": "africarrieres",
+          "rows": 1,
+          "links": 1,
+          "source_ids": 1,
+          "fingerprints": 0,
+          "ready": 0,
+          "no_deadline": 0,
+          "dated_30d": 0
+        }
+      ]
+    },
+    "guards": {
+      "query": "select now() as observed, exists(select 1 from pg_proc p join pg_namespace n on p.pronamespace=n.oid where n.nspname='public' and proname='jobly_android_offer') as offers_rpc,to_regclass('public.jobly_direct_receipts') is not null as receipts, exists(select 1 from storage.buckets where id='talent-cvs' and not public) as private_cv,exists(select 1 from pg_proc p join pg_namespace n on p.pronamespace=n.oid where n.nspname='public' and proname='jobly_bind_notification_device') as push_rpc",
+      "data": [
+        {
+          "observed": "2026-12-29 12:17:22.141878+00",
+          "offers_rpc": true,
+          "receipts": true,
+          "private_cv": true,
+          "push_rpc": true
+        }
+      ]
+    },
+    "net12": {
+      "query": "select status_code, count(*) as responses, count(*) filter(where content like '%WORKER_RESOURCE_LIMIT%') as limit546, count(*) filter(where content like '%jobinfocamer%') as matched_source, min(created) as first_at,max(created) as last_at from net._http_response where created between '2026-12-29 12:14:59Z' and '2026-12-29 12:16:59Z' group by 1",
+      "data": [
+        {
+          "status_code": 200,
+          "responses": 1,
+          "limit546": 0,
+          "matched_source": 1,
+          "first_at": "2026-12-29 12:15:00.328772+00",
+          "last_at": "2026-12-29 12:15:00.328772+00"
+        }
+      ]
+    },
+    "run12": {
+      "query": "with d as (select r.start_time,r.end_time from cron.job_run_details r join cron.job j on j.jobid=r.jobid where j.command ilike '%discover-jobs%' and r.start_time>now()-interval '16 hours' order by r.start_time desc limit 1) select d.start_time,d.end_time, (select count(*) from net._http_response h where h.created between d.start_time-interval '1 second' and d.end_time+interval '2 seconds') as in_window,(select count(*) from cron.job_run_details t where t.start_time between d.start_time-interval '1 second' and d.end_time+interval '2 seconds') as jobs_in_window,(select count(*) from net._http_response h where h.created between d.start_time and d.end_time+interval '2 seconds' and h.status_code=546 and h.content like '%WORKER_RESOURCE_LIMIT%') as resource_546 from d",
+      "data": [
+        {
+          "start_time": "2026-12-29 12:15:00.214021+00",
+          "end_time": "2026-12-29 12:15:00.322848+00",
+          "in_window": 1,
+          "jobs_in_window": 1,
+          "resource_546": 0
+        }
+      ]
+    },
+    "netAgg": {
+      "query": "with c as (select content::jsonb j from net._http_response where created between '2026-12-29 12:14:59Z' and '2026-12-29 12:16:59Z' and status_code=200 and content like '%jobinfocamer%') select j->'ok' as ok,j->'inserted' as inserted,j->'discovered' as discovered,j->'updated' as updates,j->'expired' as expired,j->'durationMs' as ms,jsonb_typeof(j->'sources') as kind, jsonb_typeof(j->'publication') as pubkind from c",
+      "data": [
+        {
+          "ok": true,
+          "inserted": 2,
+          "discovered": 50,
+          "updates": 0,
+          "expired": 33,
+          "ms": 39618,
+          "kind": "array",
+          "pubkind": "boolean"
+        }
+      ]
+    },
+    "errorproof": {
+      "query": "with c as (select content::jsonb j from net._http_response where created between '2026-12-29 12:14:59Z' and '2026-12-29 12:16:59Z' and status_code=200 and content like '%jobinfocamer%') select s->'found' as found,s->'inserted' as inserted,s->'updated' as updated,s->>'error'='DISCOVERY_SOURCE_ERROR' as generic_discovery_error from c cross join lateral jsonb_array_elements(j->'sources') s where s->>'sourceKey'='jobinfocamer'",
+      "data": [
+        {
+          "found": 25,
+          "inserted": 2,
+          "updated": 0,
+          "generic_discovery_error": true
+        }
+      ]
+    },
+    "summary12": {
+      "query": "with c as (select content::jsonb j from net._http_response where created between '2026-12-29 12:14:59Z' and '2026-12-29 12:16:59Z' and status_code=200 and content like '%jobinfocamer%') select k as category, v::integer as num from c cross join lateral jsonb_each_text(j->'reviewReasons') t(k,v) where k ~ '^[A-Z_]{3,50}' and v ~ '^[0-9]+'",
+      "data": [
+        {
+          "category": "INACTIVE_REVIEW",
+          "num": 9
+        },
+        {
+          "category": "LOCATION_REVIEW",
+          "num": 29
+        },
+        {
+          "category": "SOURCE_PUBLICATION_OVER_2_MONTHS",
+          "num": 1
+        }
+      ]
+    },
+    "denylist": {
+      "query": "with c as (select content::jsonb j from net._http_response where created between '2026-12-29 12:14:59Z' and '2026-12-29 12:16:59Z' and status_code=200 and content like '%jobinfocamer%') select count(*) as sources,count(*) filter(where s->>'error'='DISTRIBUTION_REVIEW') as rights_holds,count(*) filter(where s->>'error'='DISCOVERY_SOURCE_ERROR') as source_error, sum((s->>'found')::int) as found from c cross join lateral jsonb_array_elements(j->'sources') s",
+      "data": [
+        {
+          "sources": 4,
+          "rights_holds": 0,
+          "source_error": 1,
+          "found": 51
+        }
+      ]
+    },
+    "supabase/release/jobly-native-preflight.sql": {
+      "query": "with required as (\n select to_regclass('public.jobly_detail_views') as views_table,\n        to_regclass('public.jobly_direct_receipts') as receipts_table,\n        to_regprocedure('public.jobly_android_offer(uuid,uuid,text,text,text,text,integer,uuid)') as submit_rpc,\n        to_regprocedure('public.jobly_view_counts(uuid)') as views_rpc\n), tables as (\n select rel from required cross join lateral unnest(array[views_table,receipts_table]) as r(rel)\n), functions as (\n select proc from required cross join lateral unnest(array[submit_rpc,views_rpc]) as p(proc)\n)\nselect views_table is not null as views,\n       receipts_table is not null as receipts,\n       submit_rpc is not null as submit,\n       views_rpc is not null as counts,\n       exists(select 1 from storage.buckets where id='talent-cvs' and not public) as private_cv,\n       to_regprocedure('public.create_application_with_quota(uuid,integer,jsonb)') is not null as quota,\n       to_regprocedure('public.recruitment360_lot7_submit_review(uuid,text,text,integer,integer,integer,boolean,text)') is not null as review,\n       (select count(*)=2 from tables join pg_class on oid=rel where relrowsecurity\n          and not has_table_privilege('anon',rel,'SELECT,INSERT,UPDATE,DELETE')\n          and not has_table_privilege('authenticated',rel,'SELECT,INSERT,UPDATE,DELETE')\n          and has_table_privilege('service_role',rel,'INSERT')\n          and has_table_privilege('service_role',rel,'SELECT')) as table_access,\n       (select count(*)=2 from functions where has_function_privilege('service_role',proc,'EXECUTE')\n          and not has_function_privilege('anon',proc,'EXECUTE')\n          and not has_function_privilege('authenticated',proc,'EXECUTE')) as rpc_access\nfrom required;",
+      "data": [
+        {
+          "views": true,
+          "receipts": true,
+          "submit": true,
+          "counts": true,
+          "private_cv": true,
+          "quota": true,
+          "review": true,
+          "table_access": true,
+          "rpc_access": true
+        }
+      ]
+    },
+    "scripts/release/jobly-offer-preflight.sql": {
+      "query": "with reviewed(signature,body_hash) as (values\n  ('public.create_application_with_quota(uuid,integer,jsonb)','dcdd04ae9bab4598e77ed99ad1bf2520b7df6fa0c5518b869a1110133c38eb30'),\n  ('public.jobly_android_offer(uuid,uuid,text,text,text,text,integer,uuid)','7c6742e4e271a52d22a765da4cb45ed124276797e3ec0fa4ed0ba7a6c42498b7'),\n  ('public.jobly_application_notification()','84ad205f762ea050b1497db172036c662471398de34f0e9082b0059badc64b0b'),\n  ('public.jobly_enqueue_push()','bf1c482c36c478e2c7c33aab04f1f1e66c968a675a41499e701a728db243a8c9'),\n  ('public.jobly_match_changed()','ee5b3ca0cefcc2a33d778ef01ca17f77b7ceb2f9efe5b39754bc58eb009521ee'),\n  ('public.jobly_view_counts(uuid)','a23b9559a633ce095f60cf96af0460f4704ca73ded15d2007de670b6003ceae1'),\n  ('public.recruitment360_bootstrap_application()','52f3b65c02a2ead293a3cdaa75dd5f5da47c898844365e577f1126d8112bbc12'),\n  ('public.recruitment360_bootstrap_recruiter_job()','3f65b864233340a2f1712d811cbed8703c19b224ffedcefa93c969619bb8e5d4'),\n  ('public.jobly_enqueue_match_scan(text,text)','6c9b8707d90a78a5b6584bcb4200248b13cad5f8b6cafee5ac92067d2ae8e66c'),\n  ('jobly_identity_private.reserve_alias()','e4b165d957073d32527d8e067e224fe6b7f67e0d2d3db8812856daa4d7ba82fc')\n), known_triggers(table_name,trigger_name,signature) as (values\n  ('Application','application_notifications_trigger','public.jobly_application_notification()'),\n  ('Application','recruitment360_bootstrap_application','public.recruitment360_bootstrap_application()'),\n  ('Notification','jobly_notifications_push','public.jobly_enqueue_push()'),\n  ('RecruiterJob','jobly_match_recruiter_job_changed','public.jobly_match_changed()'),\n  ('RecruiterJob','recruitment360_bootstrap_recruiter_job','public.recruitment360_bootstrap_recruiter_job()'),\n  ('User','jobly_identity_alias_reservation','jobly_identity_private.reserve_alias()')\n), touched as (\n  select oid,relname,relhasrules,relkind,relrowsecurity from pg_class where relnamespace='public'::regnamespace\n  and relname in ('User','RecruiterJob','Application','jobly_direct_receipts','jobly_detail_views','Notification','CareerJourney','CareerMission','RecruitmentApplicationState','Recruitment360','RecruitmentRole','JoblyPushDelivery','JoblyMatchScan')\n), actual_triggers as (\n  select c.relname::text as table_name, t.tgname::text as trigger_name, t.tgfoid as function_id\n  from touched c join pg_trigger t on t.tgrelid=c.oid\n  where not t.tgisinternal and t.tgenabled<>'D' and\n    ((t.tgtype & 4)<>0 or ((t.tgtype & 16)<>0 and c.relname in ('Application','RecruiterJob','JoblyMatchScan','CareerMission')))\n), rpc as (\n  select to_regprocedure(signature) as id from reviewed where signature like 'public.jobly_android_offer(%'\n    or signature like 'public.jobly_view_counts(%' or signature like 'public.create_application_with_quota(%'\n), checks as (\n  select\n    (select count(*)=13 and bool_and(relkind='r' and not relhasrules) from touched) as tables_ready,\n    not exists (select from information_schema.columns c join touched t on c.table_name=t.relname\n        where c.table_schema='public' and (c.is_identity='YES' or c.column_default ilike '%nextval%')) as no_sequence_defaults,\n    not exists (select from reviewed r left join pg_proc p on p.oid=to_regprocedure(r.signature)\n        where encode(sha256(convert_to(p.prosrc,'UTF8')),'hex') is distinct from r.body_hash) as routine_bodies_reviewed,\n    not exists (\n      select from actual_triggers a full join known_triggers k using(table_name,trigger_name)\n      where a.function_id is null or a.function_id is distinct from to_regprocedure(k.signature)::oid\n    ) as all_triggers_reviewed,\n    (select count(*)=3 and bool_and(id is not null and has_function_privilege('service_role',id,'EXECUTE') and\n      not has_function_privilege('anon',id,'EXECUTE') and not has_function_privilege('authenticated',id,'EXECUTE')) from rpc) as server_only_rpcs,\n    (select count(*)=2 and bool_and(relrowsecurity and\n      not has_table_privilege('anon',oid,'SELECT,INSERT,UPDATE,DELETE') and\n      not has_table_privilege('authenticated',oid,'SELECT,INSERT,UPDATE,DELETE')) from touched\n      where relname in ('jobly_detail_views','jobly_direct_receipts')) as private_views_and_receipts,\n    pg_has_role(current_user,'service_role','MEMBER') and has_language_privilege('service_role','plpgsql','USAGE')\n      and has_table_privilege('service_role','public.\"JoblyNotificationDevice\"','SELECT')\n      and (select bool_and(has_table_privilege('service_role',oid,'SELECT') and\n        (relname not in ('User','RecruiterJob','Application','jobly_direct_receipts','jobly_detail_views','CareerJourney','CareerMission')\n           or has_table_privilege('service_role',oid,'INSERT')) and\n        (relname not in ('RecruiterJob','Application','CareerMission') or has_table_privilege('service_role',oid,'UPDATE')))\n        from touched) as required_grants\n)\nselect * from checks;",
+      "data": [
+        {
+          "tables_ready": true,
+          "no_sequence_defaults": true,
+          "routine_bodies_reviewed": true,
+          "all_triggers_reviewed": true,
+          "server_only_rpcs": true,
+          "private_views_and_receipts": true,
+          "required_grants": true
+        }
+      ]
+    }
+  }
+}

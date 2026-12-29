@@ -127,3 +127,15 @@ Reprendre sur `jobly/cumulatif-native-20261229` au [candidat cumulatif b37b330b]
 `Jobly | b37b330bc6458861cf7101b0aa0ba45dc07ad496 | 0.1.15 code 16 | M: à faire | U: à faire | I: à faire | P: à faire | J-073, J-072, J-080 | Mayak et pilote, décider la coordination du sélecteur et des deux GET. Équipe Jobly, conserver les restrictions de diffusion | 52515473194, registre 117 | S: non admis, aucune signature`
 
 La première décision concerne la livraison coordonnée du choix de pays. Les autres réserves documentées restent distinctes. La CI du prototype ne qualifie pas le binaire du candidat. Aucun nouvel essai, aucune activation ou signature.
+
+## Candidat 16 · marché, portrait et envoi par lot · 29 décembre 2026 à 12 h 42 UTC
+
+`Jobly | 5c1200a3881994da936faef2a5c9936e86abeeab | 0.1.15 code 16 | M: ouvert | U: ouvert | I: ouvert | P: ouvert | J-072, J-073, J-080, J-021, J-075, J-078 et lignes du dossier | Pilote et titulaires des droits, coordination de mise en service et justificatifs. Équipe Jobly, qualification sur révision intégrée | 52520309186 | S: non admis`
+
+[Dossier et actions par ID](../../candidats/jobly/audit16/cloture-20261229/README.md) · [Sources](https://github.com/kenzimayaka-glitch/NAXA-Android-Recette/tree/5c1200a3881994da936faef2a5c9936e86abeeab/candidats/jobly) · [CI](https://github.com/kenzimayaka-glitch/Jobly/actions/runs/52520309186) · [117 destinations et 157 repères](../../candidats/jobly/audit16/cloture-20261229/registre-117.tsv) · [Mesure CM](../../candidats/jobly/audit16/cloture-20261229/cameroun.md)
+
+Le changement de marché retire les anciennes recommandations et conserve le profil et l’historique. Le client négocie la capacité locale et refuse une réponse non attestée à une sélection explicite. L’indisponibilité 404 est distincte de la clôture 410. Un quota retourné dans le corps arrête le lot et conserve sa ventilation réelle. Aucun changement au formulaire d’authentification, au modèle R2 ou au code 15.
+
+CI réussie, 56 assertions de contrat, 47 de photo et 8 exécutions instrumentées sur API 26 et 35. SHA-256 de la Release non signée de 121027802 octets `28a792b8a4cf854af6d459ec18026dcf227dd12b02bdb089ea035c0b159a3644`. Aucun artefact de distribution signé. Le serveur Vercel reste bcae0956. Le correctif de lecture stricte du laboratoire et son retrait sont séparés. Les 16 contrôles de structure SQL sont positifs. Ils ne certifient aucune écriture ni réception de candidature réelle.
+
+À 12 h 15 UTC, deux insertions CM datées du 22 décembre et une erreur source pendant le passage naturel. Mesure de 491 historiques, 107 actifs, 13 frais et 7 indicateurs. Aucun crédit de diffusion confirmé. Les conditions de mise en service, la preuve de droits, les contrôles de J’IA, les mentions J-075 et les intégrations restent détaillés dans le dossier. Aucune signature, installation physique, collecte manuelle, modification de production ou publication.
