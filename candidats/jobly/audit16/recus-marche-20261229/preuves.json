@@ -1,0 +1,439 @@
+{
+  "revision": "8b74848d6eb534ce4114050b724341b18d778c75",
+  "base": "2fe020b17c219b71614be083064020414c8f6d7b",
+  "prior": "e3606da3100b91d4d2ef0cdc0f912bf8d2d237fb",
+  "history": [
+    "2564f806fe4f5ebe6eaccaca7a1e7308e811599b",
+    "8b74848d6eb534ce4114050b724341b18d778c75"
+  ],
+  "branch": "jobly/cumulatif-native-20261229",
+  "repo": "kenzimayaka-glitch/NAXA-Android-Recette",
+  "code": 16,
+  "version": "0.1.15",
+  "precheck": {
+    "changed": 15,
+    "deltaMatches": true,
+    "equalOther": 38,
+    "verifiedManifest": "bf9b7bd2ddfdf327d631637abf137dfc1c7744333a90a68c9182ba99dc213b90",
+    "syntax": "app/api/jobs/[id]/route.ts syntax OK\nlib/joblyPublisherFeed.ts syntax OK\nqa/jobly/paired-contract.mjs syntax OK\nsupabase/functions/job-harvest-process/harvest-core.ts syntax OK\nqa/jobly/cm-renewal.mjs syntax OK\n 0",
+    "refs": {
+      "routes": 117,
+      "distinct_ids": 117,
+      "anchor_occurrences": 226,
+      "unique_anchor_strings": 157,
+      "moved": 62
+    },
+    "fixedPath": "e3606da3100b91d4d2ef0cdc0f912bf8d2d237fb",
+    "path": "8b74848d6eb534ce4114050b724341b18d778c75"
+  },
+  "source": [
+    {
+      "path": "apps/android/app/src/main/java/com/jobly/android/JoblySession.kt",
+      "sha256": "ac9c5e2a1dee8869005662e964afa6ef18e358c2abcefefefa76bfd8186fced7",
+      "blob": "866774bd4a2febc2552e82f7bb32fecfcdeb6944",
+      "bytes": 32980,
+      "changed": true
+    },
+    {
+      "path": "apps/android/app/src/main/java/com/jobly/android/JoblyDeskActivity.kt",
+      "sha256": "2c4b2db139537f3d1d13a0bbfb198e29431cc308a582e34f72ff1e76e5e7eff9",
+      "blob": "400edabb0ae1cf98e932e0ecca0609670ee1b989",
+      "bytes": 163766,
+      "changed": true
+    },
+    {
+      "path": "apps/android/app/src/main/java/com/jobly/android/TalentChoices.kt",
+      "sha256": "7a559e83cdc131f3dafeda01d5afefb57bd22c12d78f04151c6a1a3a1bd7b5c8",
+      "blob": "4c12411ffdfc1b924e120f95be0d84bc481db0f0",
+      "bytes": 14692,
+      "changed": true
+    },
+    {
+      "path": "apps/android/app/src/main/java/com/jobly/android/NativeAuthHero.kt",
+      "sha256": "20cae087cf04676445864a042e2fb22b05215e0aad8711118dcedead40cf73e2",
+      "blob": "66aebba7c737c053cb8c04ffbb16aee10c010575",
+      "bytes": 20122,
+      "changed": false
+    },
+    {
+      "path": "apps/android/app/src/main/java/com/jobly/android/EntrySheet.kt",
+      "sha256": "0ca684cc422b53a52e4115594088a0ea01af0d83b7b7b411fb36809ce621df0c",
+      "blob": "b573deff1441fc7fe7d63db25d182cf3965a8e17",
+      "bytes": 17251,
+      "changed": false
+    },
+    {
+      "path": "app/api/jobs/[id]/route.ts",
+      "sha256": "064b22dd0c894d25077dfb975853f2047a46853237e2de2c6b4b628d94fab9e2",
+      "blob": "6c3dcb21c98a94d5191bad6f909184701a733c59",
+      "bytes": 17291,
+      "changed": true
+    },
+    {
+      "path": "app/api/applications/bulk-check/route.ts",
+      "sha256": "a7527eb75352b1aaa99a4dbefd46b7678199e25397e07843083aad9f3cd6582d",
+      "blob": "e6029bc070415e78c1902053d028c1f8121acfee",
+      "bytes": 2699,
+      "changed": false
+    },
+    {
+      "path": "apps/android/app/src/main/java/com/jobly/android/JoblyFamilyLaunch.kt",
+      "sha256": "e83ff01bec2a3a605f4bf101cd834f276230e4b6bb5acd36725b3cb050e96bee",
+      "blob": "a4912e8a833e697e47e3df1e58aff6351037ef79",
+      "bytes": 10590,
+      "changed": false
+    },
+    {
+      "path": "apps/android/app/src/main/java/com/jobly/android/JiaStage.kt",
+      "sha256": "53b54349453b511e2dd62271ae45c264a8037893638f5e4d3b25107ccbdf8979",
+      "blob": "f2535856026a1736c82ba94877eed462b06d6a1a",
+      "bytes": 21586,
+      "changed": false
+    },
+    {
+      "path": "apps/android/app/src/main/java/com/jobly/android/JiaPresence.kt",
+      "sha256": "8f4a3e89abc40de4310611ab496192bcefb1207d757acf8b2094282e25552a74",
+      "blob": "2e28a02de3e4cf3262fb18f7779ea906092da17b",
+      "bytes": 13765,
+      "changed": true
+    },
+    {
+      "path": "apps/android/app/src/main/java/com/jobly/android/TalentOfferContent.kt",
+      "sha256": "31e5067a055c327ff8f475d3d9f792b9515aa7e217115b635d9f3d551a0b57c5",
+      "blob": "3c3abd99b4f65607f1bd7707d71f48ad9e5234d4",
+      "bytes": 38189,
+      "changed": true
+    },
+    {
+      "path": "apps/android/app/src/main/java/com/jobly/android/ReviewApplications.kt",
+      "sha256": "ca3875f0641d4969315df4a623fe3217ce5e5cca0869c8f4e3be06e90497fc7f",
+      "blob": "1250ade74da2719b01c1e128f2491225d8328278",
+      "bytes": 14092,
+      "changed": true
+    },
+    {
+      "path": "apps/android/app/src/androidTest/java/com/jobly/android/C01StudioTest.kt",
+      "sha256": "149d20428a5759baf6d6f1c2137e368367a530481c40a0f50ce7521a9de31992",
+      "blob": "9d763458a0448ff3cb2a5495bed361eba4317c99",
+      "bytes": 13336,
+      "changed": false
+    },
+    {
+      "path": "apps/android/app/src/androidTest/java/com/jobly/android/OfferLabTest.kt",
+      "sha256": "0f2025f905ad5647be85d74909e5c1e95fc0190d3afa81ccb875125eb3fbf35b",
+      "blob": "64a3aad4bee48fd425a957216c09276eec4eb120",
+      "bytes": 8237,
+      "changed": false
+    },
+    {
+      "path": "apps/android/app/build.gradle.kts",
+      "sha256": "dfc51c10090177ed3e730f4d5a4c0d94c9d00ce048c151a5db34581730ef21d4",
+      "blob": "a9e681d9c9ba037f438b4c72e7f5eb648c8aa422",
+      "bytes": 9843,
+      "changed": false
+    },
+    {
+      "path": "apps/android/app/src/main/res/drawable-nodpi/jobly_start_family.webp",
+      "sha256": "0b23bdc11bd3b7a76d2ded2c3ba6d2f6abf80271c0dc19c20cb9c3f31042ce88",
+      "blob": "81c26f13ad371372af50c187f049455b489856b9",
+      "bytes": 303382,
+      "changed": false
+    },
+    {
+      "path": "apps/android/app/src/main/res/drawable-nodpi/jobly_start_jour.webp",
+      "sha256": "eef83c2248fc9f3d4e0bff58a9b1db8d0ddcbcdd90096875b06611f11f01b24f",
+      "blob": "42ef7bc07231a4d9041b5ad9f511687993f6f239",
+      "bytes": 12320,
+      "changed": false
+    },
+    {
+      "path": "apps/android/app/src/main/res/drawable-nodpi/jobly_start_nuit.webp",
+      "sha256": "887f927267295dd30e1044eab91507a591c73ef95371805c443b4a6ab8312657",
+      "blob": "a841a0b7fc6501a376bbdf2f5992764a70f55966",
+      "bytes": 13244,
+      "changed": false
+    },
+    {
+      "path": "qa/jobly/r2eyes.py",
+      "sha256": "1d769fe01446304ebe47d387077e8eeca009817b9535b22c56ac8aafa37f12f4",
+      "blob": "42791c5561447d5bd05d05a99b1cc51864555751",
+      "bytes": 2792,
+      "changed": false
+    },
+    {
+      "path": "qa/jobly/approved.glb",
+      "sha256": "f9b669ecb1442fbccdc9f6f9c02a5d522b0dd17f928ce5a1bf10b5425d1c8958",
+      "blob": "e6ad93b97a8e1eda772728c46bd9894dd1fe9e73",
+      "bytes": 4587888,
+      "changed": false
+    },
+    {
+      "path": "apps/android/app/src/main/java/com/jobly/android/Desk.kt",
+      "sha256": "1e9b1b7a42021a08532a2f4ea66ae9080f85647fd7ad1b3caab7edd9a544a189",
+      "blob": "d1c2222ea9936d6910a46139cc75e7d6747fcd71",
+      "bytes": 18278,
+      "changed": false
+    },
+    {
+      "path": "apps/android/app/src/main/java/com/jobly/android/TalentDeskViews.kt",
+      "sha256": "6a333faf265048a32cfd5e12904ea0b6bd43df3bd170e415aac2930dc0998303",
+      "blob": "7152d1668cc29bdae93259ef74877790730182bd",
+      "bytes": 25313,
+      "changed": true
+    },
+    {
+      "path": "apps/android/app/src/main/java/com/jobly/android/DeskLocalDate.kt",
+      "sha256": "be67dd8a9189d2872a077c5b7da8193f3b41c5b35af1389053da9af6a33eb4a2",
+      "blob": "2ed0d59f906a3e5bccaed182e050db6dc7f2c282",
+      "bytes": 2286,
+      "changed": false
+    },
+    {
+      "path": "apps/android/app/src/main/java/com/jobly/android/DirectTalent.kt",
+      "sha256": "667c62b88e9b23e8a5b0d248f766cc1c567e810540f659b9c2386787f8f5e5cc",
+      "blob": "ea27a3c0802a5a8aae037dcdf3577db3ec7c1adc",
+      "bytes": 13270,
+      "changed": true
+    },
+    {
+      "path": "apps/android/app/src/main/java/com/jobly/android/NativeTalentHomeScreen.kt",
+      "sha256": "6c348172c9c0c28e9ecdec86462ada5b95c8c6c5f893e82238161c95042bb4f7",
+      "blob": "cfd416f28f99f5eb97b946ffa1954d4d89f648e7",
+      "bytes": 32601,
+      "changed": true
+    },
+    {
+      "path": "apps/android/app/src/main/java/com/jobly/android/TalentHomeArt.kt",
+      "sha256": "af3e295b21932089f433c4ab564bf132942ee77787226e4b79b63ba39ab969d5",
+      "blob": "8e08931a9d78fff2816a77214f0709947014a584",
+      "bytes": 10400,
+      "changed": false
+    },
+    {
+      "path": "apps/android/app/src/main/java/com/jobly/android/WorkspaceNavigation.kt",
+      "sha256": "3c31beb33f3467c17db630cdad596200a79e71a12ef1c4d0c7b206ac7e292bca",
+      "blob": "4221fbc61086438376d17a7296c2f8747371910f",
+      "bytes": 2300,
+      "changed": false
+    },
+    {
+      "path": "app/api/recruiter/applications/[id]/route.ts",
+      "sha256": "6dce03b9c732ecdefea12d7d516977c23362a5cc304e64ebd5799b8eedf18d28",
+      "blob": "a5c3f1fa00cd480456e477cdbda60b4e93ca3460",
+      "bytes": 3818,
+      "changed": false
+    },
+    {
+      "path": "qa/jobly/archives16.mjs",
+      "sha256": "901378d7d3274b531a6d9114bf47405a42547c28b94366ebabfaaae4b03def7f",
+      "blob": "b3a2978d0795f5c4cc29d553a91c0672a944426b",
+      "bytes": 3063,
+      "changed": false
+    },
+    {
+      "path": "apps/android/app/src/main/java/com/jobly/android/TalentMetrics.kt",
+      "sha256": "2bab7a9dbb8e519c11a025d0c364af45b795a3bd26bb6f00e8076fcd93b4a4e4",
+      "blob": "13ec5a3702c668e3b5aa43cceb47f95078920b39",
+      "bytes": 10443,
+      "changed": false
+    },
+    {
+      "path": "apps/android/app/src/androidTest/java/com/jobly/android/DirectJoblyTest.kt",
+      "sha256": "3738e27889ddb986abd95d6fe3b71b736ba4fe62d16b2d781e3c3cac2fdda138",
+      "blob": "c4aba33ba8b5ef5c86fa9e21bb9a0cb4e2ef3cbd",
+      "bytes": 7472,
+      "changed": false
+    },
+    {
+      "path": "apps/android/app/src/androidTest/java/com/jobly/android/JoblyTwoRoleCycleTest.kt",
+      "sha256": "622757323982a4f90b5ff02edb911f8a1a62ec395b3598545cc5ffbfa7f069a8",
+      "blob": "0dd876bbcb8257be8368d8763c5444d22656e730",
+      "bytes": 8325,
+      "changed": false
+    },
+    {
+      "path": "apps/android/app/src/androidTest/java/com/jobly/android/Focus16Test.kt",
+      "sha256": "0e67acb6c192e5cdda45f715947b709121b4987f610a73af7f898872ef0d62fe",
+      "blob": "0d8618a8e6e6ba5cb4525157862b9e5fe707c198",
+      "bytes": 12937,
+      "changed": false
+    },
+    {
+      "path": "apps/android/app/src/androidTest/java/com/jobly/android/Variants16Test.kt",
+      "sha256": "1135a9c0544b39ddb5b6ead9fab2622c4626c084c7ea105cedcdae63090a03e3",
+      "blob": "83b90b5af8b1d785b97d2dba76aa18e3d0ad1b3d",
+      "bytes": 77897,
+      "changed": true
+    },
+    {
+      "path": "apps/android/app/src/main/java/com/jobly/android/NativePublicPages.kt",
+      "sha256": "5e4aef5646a6de8f2deb2e54bfe201549b8c308827b2a02252541044f7da9569",
+      "blob": "b3b36546d8f9c6b123a9a660fff4018a95f8dd24",
+      "bytes": 17443,
+      "changed": false
+    },
+    {
+      "path": "apps/android/app/src/main/java/com/jobly/android/DeskRecruitmentActions.kt",
+      "sha256": "37224194b9b8e0dd0a602bbe012026112726020b0b8519ce88c51af8b4afea85",
+      "blob": "e9038bb81ce1e47c261aec67b4c53189e53a1bf8",
+      "bytes": 14649,
+      "changed": false
+    },
+    {
+      "path": "app/api/jobs/route.ts",
+      "sha256": "de871f1e57d87a994f74a748e5648fe68e6877a82da0525d7fffcebabb373d25",
+      "blob": "f6c6691662f694c6c4fa82da1b6e2f35b52a813f",
+      "bytes": 24741,
+      "changed": false
+    },
+    {
+      "path": "apps/android/app/src/main/java/com/jobly/android/TalentRegionPicker.kt",
+      "sha256": "5908e5eb34006027831bd5fd0db880c2d07c3b89e01e5f624426d09c8d8ab6d5",
+      "blob": "b03ed28ce6026c08b1dc8c2cdaa6b8c0c50cf237",
+      "bytes": 8632,
+      "changed": false
+    },
+    {
+      "path": "supabase/functions/discover-jobs/discovery-window.ts",
+      "sha256": "73c74191c76ae8f859ae7e9f77dacbc35c1bc5a326d3b8fdc964bf599f834d28",
+      "blob": "1ef46f3abd4272d8fd598ba77530ac9bc0794524",
+      "bytes": 8817,
+      "changed": false
+    },
+    {
+      "path": "supabase/functions/discover-jobs/index.ts",
+      "sha256": "d443c242d990b473e6e5af4896c8b3c3386bd14f787343d5dc1fd404e72c2a34",
+      "blob": "d59916974888df1d48a6b4f91d8553e004585b7e",
+      "bytes": 34453,
+      "changed": false
+    },
+    {
+      "path": "supabase/functions/job-harvest-process/harvest-core.ts",
+      "sha256": "a568d3aea80dc83e6c4ae2f717bb0b951594adcaec2ea47761299da0a1109268",
+      "blob": "3c4f048dc46a57b1240f58a4f59a716b690b3d99",
+      "bytes": 29486,
+      "changed": true
+    },
+    {
+      "path": "supabase/functions/job-harvest-ingest/recapture.mjs",
+      "sha256": "d02f68642344d31d56de1689fc8ec733efd912b77a118ec16a68f4cb38274b94",
+      "blob": "7e5fd0b35931b4dd95b8169ffb09f7d536a560b6",
+      "bytes": 3721,
+      "changed": false
+    },
+    {
+      "path": "lib/jobly/verified-index.mjs",
+      "sha256": "9c1b27560a5cae8095f63f47bdfdb835832e01f4a9776919e8a6bc270f9de4af",
+      "blob": "28e6f53883c7c29fa2b2680ae819b11a5ee43666",
+      "bytes": 6687,
+      "changed": false
+    },
+    {
+      "path": "qa/jobly/cm-renewal.mjs",
+      "sha256": "db05286ec2328b8e1a7cc0f82b6d0cad27e7a9056b6241408e55f39c08e02931",
+      "blob": "501447f383edb006bb442a82a36dc4b221849ed6",
+      "bytes": 20644,
+      "changed": true
+    },
+    {
+      "path": "qa/jobly/local-contract.mjs",
+      "sha256": "d0d1dc301afd1226bd9d30f241694ed1a8c8911ae535906802209493f991657a",
+      "blob": "91b48dc0a21ae83896faab3a30763ffd2a552611",
+      "bytes": 12253,
+      "changed": false
+    },
+    {
+      "path": "lib/joblyPublisherFeed.ts",
+      "sha256": "fb482dafa17214c066960aff5eb9139a220dcb7fbf77d97fcca9e44bfc502af5",
+      "blob": "864e29c05dfc3d222e775185ee681f0f3000f572",
+      "bytes": 11753,
+      "changed": true
+    },
+    {
+      "path": "lib/jobLanguage.ts",
+      "sha256": "ca73104f7c9d0a1452202543ea501c219ecede2ecac41a1c53ccc8f885de7fd6",
+      "blob": "2bc8f2766a70ea9a65bac5c71e4498a4ff365237",
+      "bytes": 4532,
+      "changed": false
+    },
+    {
+      "path": "qa/jobly/af2-contract.mjs",
+      "sha256": "6071b075686cf074bdc9e7173a643192972e3f376f791cd1b4cbf9b469de1bb0",
+      "blob": "1d91b7b90049cf3d97cd4122d1b72b689e7f4047",
+      "bytes": 10029,
+      "changed": false
+    },
+    {
+      "path": "lib/billingCatalog.ts",
+      "sha256": "c2f279de6c23f2ca259522d69f18c4cb8e9c535f34497769aaac4ac4255f383b",
+      "blob": "c9cf87642a14612f5ece80b8705665468a4efd95",
+      "bytes": 8260,
+      "changed": false
+    },
+    {
+      "path": "app/abonnement/page.tsx",
+      "sha256": "0a93a736b3ed8e9efc3048ced611f12fb8fc562aa45f8148890405992a479606",
+      "blob": "82b0bac1f1491a531b4f0dfc7a5f5066c83a6235",
+      "bytes": 27551,
+      "changed": false
+    },
+    {
+      "path": "apps/android/app/src/main/java/com/jobly/android/TalentRenewal.kt",
+      "sha256": "5cc31dfdd4ae0a377016953117fa6be3957c2b44a6ecced6c68424fe9b1fd6db",
+      "blob": "9640a19617c19ba220835d3d87ce10cd8106900d",
+      "bytes": 17530,
+      "changed": false
+    },
+    {
+      "path": "apps/android/app/src/main/java/com/jobly/android/JoblyPush.kt",
+      "sha256": "b40b31da1c14202a57a547a143163c1e039f7cdfc0e1cd8bd304130bd6cccd55",
+      "blob": "b4909bc822b40a2b7d8a7ff21f674897bc06b792",
+      "bytes": 17596,
+      "changed": false
+    },
+    {
+      "path": "qa/jobly/paired-contract.mjs",
+      "sha256": "a59de4e16a4e7ea5b89f29c1deca7c252d70a3b23d5edcbe3fa46aac4a8c5fec",
+      "blob": "cb63c82373ac32c47f74cd17b090c10bb682ba4c",
+      "bytes": 23148,
+      "changed": true
+    }
+  ],
+  "bench": {
+    "state": "NOT_RUN",
+    "server": "--receipt-delta",
+    "android": [
+      26,
+      35
+    ],
+    "methods": [
+      "profileHeadroom",
+      "noUnverifiedJia",
+      "partialDenial",
+      "unconfirmedRetryOnly",
+      "undisclosedMode",
+      "partnerExpiryAndSections",
+      "passiveRecruiter"
+    ],
+    "preparationOnly": [
+      "bash -n",
+      "YAML BaseLoader",
+      "Python compile"
+    ],
+    "signed": false,
+    "published": false
+  },
+  "aggregateOnly": true,
+  "liveChanged": false,
+  "fcmmodified": false,
+  "files": {
+    "assembler.sh": "30e298a1da8d7afee10000091b608b4acd135425ab7852cd0a553e4151637b4e",
+    "emulateur.sh": "2e62cb2eb708ffd01ca0dee64520a2b214a5a24aa6c7845cefb5d166a07ee43f",
+    "jobly-recus-8b74848d.yml.inactif": "1c9fab86b40ce69c56a7c472ea377fd9aa7a3eb94334abc2b62ead1ef4e03718",
+    "README.md": "767e683afe27738dd5ced3b2dc71625798487e5d61e05782effe62acda960231",
+    "catalogue.md": "58676a27089e3be1b941b13e28e468bb509358d2b1967f5449c22f3334dd49ee",
+    "registre-117.tsv": "11c0f4fc13bd27e75148c99d55c551a6c11b6d403b735d2241f2ec93fdb5b6d8",
+    "afrique.tsv": "eb11ac503ca2ec4d07ccc38d1cfa8996edf94c6a476fe828d40f9d5c7eba0933",
+    "mesures.json": "d50af9e5871e66bd2b85f9792096b1445dad9d4a9518008e51266cea5bbc888d"
+  }
+}

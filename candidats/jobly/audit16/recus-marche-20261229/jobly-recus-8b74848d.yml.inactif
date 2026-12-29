@@ -1,0 +1,63 @@
+name: Jobly 16 · candidatures et critères géographiques
+on:
+  push:
+    branches: ['jobly/cumulatif-native-20261229']
+    paths: ['.github/workflows/jobly-recus-8b74848d.yml']
+permissions:
+  contents: read
+jobs:
+  jobly:
+    if: github.event.repository.private && github.repository_id == '1514636164' && github.run_attempt == 1 && github.ref == 'refs/heads/jobly/cumulatif-native-20261229'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 8b74848d6eb534ce4114050b724341b18d778c75
+          path: source
+          sparse-checkout: candidats/jobly
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: harness
+          sparse-checkout: candidats/jobly/audit16/recus-marche-20261229
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: kenzimayaka-glitch/Jobly
+          ref: 2fe020b17c219b71614be083064020414c8f6d7b
+          path: jobly
+          persist-credentials: false
+      - uses: actions/setup-java@cf277c60eb25467037889841efdb72551f06f6c3
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@ed408507eac070d1f99cc633dbcf757c94c7933a
+        with:
+          gradle-version: '8.13'
+          cache-disabled: true
+      - name: Contrats, Release sans signature et banc sans réseau
+        id: build
+        run: bash harness/candidats/jobly/audit16/recus-marche-20261229/assembler.sh
+      - name: Jobly API 26
+        if: ${{ !cancelled() && steps.build.outcome == 'success' }}
+        uses: reactivecircus/android-emulator-runner@a421e43855164a8197daf9d8d40fe71c6996bb0d
+        timeout-minutes: 12
+        with:
+          api-level: 26
+          target: default
+          arch: x86
+          profile: pixel_2
+          emulator-options: -no-window -gpu swangle -no-snapshot -noaudio -no-boot-anim -camera-back none
+          script: bash harness/candidats/jobly/audit16/recus-marche-20261229/emulateur.sh 26
+      - name: Jobly API 35
+        if: ${{ !cancelled() && steps.build.outcome == 'success' }}
+        uses: reactivecircus/android-emulator-runner@a421e43855164a8197daf9d8d40fe71c6996bb0d
+        timeout-minutes: 12
+        with:
+          api-level: 35
+          target: default
+          arch: x86_64
+          profile: pixel_2
+          emulator-options: -no-window -gpu swangle -no-snapshot -noaudio -no-boot-anim -camera-back none
+          script: bash harness/candidats/jobly/audit16/recus-marche-20261229/emulateur.sh 35
