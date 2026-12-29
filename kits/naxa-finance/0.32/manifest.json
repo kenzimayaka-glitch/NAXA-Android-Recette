@@ -7,8 +7,8 @@
   "targetSdk": 36,
   "source": {
     "repository": "audreymendomo23-netizen/FAMILLE-NAXA",
-    "commit": "3d731517321baf09fcfce3c514c12b16a9d46f9e",
-    "financeTree": "724ffbcd7fe2f810f139d4a56ba65bab1d61638c"
+    "commit": "af5baa0bd3024ac0243c6056afc4a4bf81683204",
+    "financeTree": "4b197839dfeb807f724aa25776ed62d9c1c59f34"
   },
   "status": "inactive-ui-qualification-only",
   "activation": false,
@@ -212,6 +212,30 @@
       "artifact": 18114871084,
       "zipSha256": "194a0158fef25e4276d94e02dd82848b55b72d857c84610d057cf8ce2055ac5f",
       "envelopeSha256": "d12047e6ff5a3224ed188769019e5be7f370fecf5843749c32e7967c0d0e28a8"
+    },
+    {
+      "lot": "G",
+      "commit": "af5baa0bd3024ac0243c6056afc4a4bf81683204",
+      "run": 52450325308,
+      "job": 162254604613,
+      "conclusion": "success",
+      "sourceTransferSha256": "012c6ed560dbfa35f8afafff5122d529ebd2b1dc87396f8e4b87e56a36ae8f12",
+      "workflowCommit": "67ad73ce8694ad9bd5bee5aa746c94bfc02e0d71",
+      "lines": [
+        "JVM FinanceDelta32HostTest 3 failed or skipped 0",
+        "Emulator API 35",
+        "Passed 35 FinanceDelta32DeviceTest#guardedTransferStates",
+        "TalkBack package present 35",
+        "Emulator API 26",
+        "Passed 26 FinanceDelta32DeviceTest#guardedTransferStates",
+        "TalkBack package absent 26",
+        "Rendus 15 SHA256 ee8df53148cfbb4595517876298a01144a22a0cd8a32db2f79bc7f1b89f0b3d9"
+      ],
+      "images": 15,
+      "retained": 15,
+      "artifact": 18115911528,
+      "zipSha256": "e6f90ab1aafad6d607eeb72ede7f4a02f775618b908928040f55a744f6a76bad",
+      "envelopeSha256": "ee8df53148cfbb4595517876298a01144a22a0cd8a32db2f79bc7f1b89f0b3d9"
     }
   ],
   "approval": null,
