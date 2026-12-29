@@ -1,0 +1,93 @@
+name: My NAXA 360 - contrôle privé
+on:
+  push:
+    branches: [qualification/my-naxa-pages-360-2901]
+    paths: ['.github/workflows/controle-mn360.yml']
+permissions:
+  contents: read
+jobs:
+  pages:
+    if: github.repository_id == '1514636164' && github.repository == 'kenzimayaka-glitch/NAXA-Android-Recette' && github.ref == 'refs/heads/qualification/my-naxa-pages-360-2901' && github.run_attempt == 1
+    runs-on: ubuntu-24.04
+    timeout-minutes: 4
+    steps:
+      - name: Vérifier la remise seule sans exécuter son contenu
+        env:
+          PROOF: ${{ github.token }}
+        shell: bash
+        run: |
+          set +x
+          python3 -I - <<'PY'
+          import os,urllib.request as u,hashlib,io,zipfile,json
+          k=os.environ.pop('PROOF')
+          base='https://api.github.com/repos/kenzimayaka-glitch/NAXA-Android-Recette/contents/preparations/my-naxa/web-875922bd/'
+          def read(n):
+              req=u.Request(base+n+'?ref=36052249362c8be5a4d7042740daae8f870a7d80',headers={'Authorization':'Bearer '+k,'Accept':'application/vnd.github.raw+json'})
+              with u.urlopen(req,timeout=15) as r:return r.read()
+          def h(b):return hashlib.sha256(b).hexdigest()
+          archive=read('360.zip')
+          proof=read('360.sha256')
+          assert len(archive)==464290 and h(archive)=='a0be5e2f42049a496feb3ab10361ade44b35ff863d590394368faab66675f237'
+          assert h(proof)=='74767d29eda86c3cb7d86c357b6b07145bbbd7c04ca26067f6b697b8b04747ba'
+          z=zipfile.ZipFile(io.BytesIO(archive))
+          assert len(set(z.namelist()))==len(z.namelist())==35 and z.testzip() is None
+          assert ''.join(h(z.read(p))+'  '+p+'\n' for p in sorted(z.namelist())).encode()==proof
+          assert json.loads(z.read('control-release.json'))['commit']=='eb418275cd06aae4fcde83e35237b438b9049216'
+          assert b'"data-control360":"v1"' in z.read('assets/Control360Panel-BbE1beII.js')
+          assert all(b'services_activation_version' not in z.read(n) for n in z.namelist() if n.endswith('.js'))
+          print('MN_ARCHIVE exact_360_only_35')
+          PY
+      - name: Vérifier uniquement l’autorisation de publication 360
+        env:
+          TOKEN: ${{ secrets.NAXA_CONTROL_PAGES_DEPLOY_TOKEN }}
+        shell: bash
+        run: |
+          set +x
+          python3 -I - <<'PY'
+          import os,json,sys,re,urllib.request as url,urllib.error as err
+          class Strict(url.HTTPRedirectHandler):
+              def redirect_request(self,*args):return None
+          client=url.build_opener(url.ProxyHandler({}),Strict())
+          key=os.environ.pop('TOKEN','')
+          def report(label):print('MN_'+label,flush=True)
+          def guard(value,label):
+              if not value:
+                  report('STOP_'+label)
+                  sys.exit(1)
+          guard(bool(key.strip()),'MISSING')
+          report('SECRET_PRESENT')
+          def cf(route,stage):
+              req=url.Request('https://api.cloudflare.com/client/v4'+route,headers={'Authorization':'Bearer '+key})
+              try:
+                  with client.open(req,timeout=15) as res:
+                      value=json.load(res)
+              except err.HTTPError as ex:
+                  report('STOP_'+stage+'_HTTP_'+str(ex.code))
+                  sys.exit(1)
+              except Exception:
+                  report('STOP_'+stage+'_TRANSPORT')
+                  sys.exit(1)
+              guard(value.get('success') is True,stage)
+              return value['result']
+          guard(cf('/user/tokens/verify','VERIFY').get('status')=='active','INACTIVE')
+          report('TOKEN_ACTIVE')
+          matches=cf('/accounts?name=Naxa.home','ACCOUNT')
+          guard(len(matches)==1 and matches[0]['name']=='Naxa.home','ACCOUNT_EXACT')
+          account=matches[0]['id']
+          guard(re.fullmatch('[0-9a-f]{32}',account),'ACCOUNT_FORMAT')
+          report('ACCOUNT_EXACT')
+          project='/accounts/'+account+'/pages/projects/naxa-control'
+          baseline='e2362440-c5e8-4c81-9356-f3bcd98552d8'
+          sha='5c94982cba5c1e53e4891d696a03536e45b2bc0f'
+          def check():
+              data=cf(project,'PROJECT')
+              guard(data.get('name')=='naxa-control' and data.get('subdomain')=='naxa-control.pages.dev','PROJECT_EXACT')
+              guard(data.get('production_branch')=='work/naxa-control-20261203','BRANCH')
+              report('PROJECT_EXACT')
+              guard((data.get('canonical_deployment') or {}).get('id')==baseline,'CURRENT_DRIFT')
+              deployed=cf(project+'/deployments/'+baseline,'ROLLBACK_REFERENCE')
+              guard(deployed.get('id')==baseline and deployed.get('environment')=='production'
+                  and deployed.get('latest_stage',{}).get('status')=='success' and deployed.get('deployment_trigger',{}).get('metadata',{}).get('commit_hash')==sha,'ROLLBACK_REFERENCE')
+              report('BASELINE_EXACT_RESTORATION_TARGET_FOUND')
+          check()
+          PY
