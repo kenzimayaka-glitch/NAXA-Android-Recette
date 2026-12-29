@@ -1,0 +1,28 @@
+{
+  "scope": "ROLLBACK_ONLY_DO_NOT_DEPLOY",
+  "projectRef": "idupfjbkwjcavyisxteo",
+  "version": 72,
+  "observedAt": "2026-12-29 10:34:14 UTC",
+  "updatedAt": "2026-12-28T15:47:07.664Z",
+  "status": "ACTIVE",
+  "options": {
+    "slug": "vigil-private-return",
+    "name": "vigil-private-return",
+    "entrypoint": "index.ts",
+    "verify_jwt": true,
+    "import_map": false
+  },
+  "files": [
+    {
+      "name": "index.ts",
+      "content": "Deno.serve(()=>new Response(null,{status:410,headers:{\"cache-control\":\"no-store\"}}))"
+    }
+  ],
+  "hashes": {
+    "sourceUTF8": "92c947e8c1a828d255752346ab935b89531c81cd674f6301db36a6868af49769",
+    "optionsCompactOrdered": "8a4487da3ef56ba955ae582775da422455b539ba1fc5b38ae4ca2c9a9f263392",
+    "optionsAndFilesCompactOrdered": "e6aa20a488f74ef7ed97a6654fd1d19c2171c76cdc6d83607c0a776b2ab0a7f8",
+    "serviceReportedEzbr": "0111cb7d04d3c849cfef04e06eed40685fdc2d94f26bf144fb88dc937fac5e28"
+  },
+  "canonicalization": "UTF-8, compact JSON, literal field order as stored (options before files), no trailing newline. The service bundle hash is separate."
+}

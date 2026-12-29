@@ -1,0 +1,74 @@
+{
+  "scope": "READ_ONLY_NO_HANDOFF",
+  "commercial": false,
+  "source": "4e28d763ba4a3bf419031f2b91591c63ad8133c6",
+  "package": "cm.naxa.naxasecurity",
+  "versionCode": 5,
+  "versionName": "0.1.4",
+  "sourceManifestSHA256": "d1aa828c0f5edde26200f7cef8565e87e64ed65e3640e6c533dd5e9fe0dd926d",
+  "historicalCertificateSHA256": "364970e2214382222f03dd71d32ecb86fdb104c836b31b35554edce9235a0f6c",
+  "route": "/functions/v1/vigil-private-return",
+  "closedRevision": 72,
+  "storage": {
+    "id": "vigil-release-private",
+    "public": false,
+    "file_size_limit": 49000000,
+    "apk_compatible": true,
+    "rolePrivilegesOnly": {
+      "rls": true,
+      "force_rls": false,
+      "server_select": true,
+      "server_insert": true,
+      "server_delete": true
+    },
+    "clientPolicyMetadata": {
+      "enabled_rules": 9,
+      "explicit_release_rules": 0,
+      "unscoped_by_name": 0
+    },
+    "currentUniqueness": "CREATE UNIQUE INDEX idx_objects_current_version ON storage.objects USING btree (bucket_id, name COLLATE \"C\") WHERE (archived_at IS NULL)",
+    "code4Reference": {
+      "name": "7434f200/52321057394-vigil-4.apk",
+      "bytes": "11512657"
+    },
+    "proposedObjectTemplate": "4e28d763/{verified_run_id}-vigil-5.apk",
+    "code5ObjectsFound": 0,
+    "writeTest": false,
+    "rollbackTestOnRemote": false
+  },
+  "github": {
+    "repository": "kenzimayaka-glitch/NAXA",
+    "code4": {
+      "draft": 501061728,
+      "asset": 959228955,
+      "archiveCheck": 52324856136
+    },
+    "code5": {
+      "draft": null,
+      "asset": null,
+      "proposedName": "Vigil-by-Naxa-0.1.4-5.apk"
+    }
+  },
+  "requiredBinding": {
+    "authorizedSignerJob": null,
+    "issuer": null,
+    "audience": null,
+    "repository": "kenzimayaka-glitch/NAXA",
+    "runId": null,
+    "attempt": null,
+    "approvedWorkflowSHA": null,
+    "code5SignedSHA256": null,
+    "exactSignedSize": null,
+    "approvedDestination": null,
+    "durableReservation": null,
+    "notBefore": null,
+    "notAfter": null,
+    "maxSeconds": 900
+  },
+  "closedState": {
+    "activeHandlerArchive": false,
+    "previousHandlerVerified": false,
+    "productionGateAuthorizedNow": false,
+    "earlierSqliteEvidenceOnly": 52500189376
+  }
+}
