@@ -1,0 +1,7 @@
+PARTS 3e441dfba618ea1d94d48c0fd99bebff8111cccea0b312dee6244590dfa56f94 2f9d5f77db480521da4d56b6e09a995a4b3f3beec6ce2cfddbfd07716241b506
+IMPORTED {'FINISHED'}
+BONES [('C01', 40)]
+OBJECTS [('C01_cavity', 540, 980, 0), ('C01_gold', 2092, 3480, 0), ('C01_lens', 520, 768, 0), ('C01_photo', 24997, 42962, 0), ('C01_tongue', 174, 270, 0), ('Icosphere', 42, 80, 0), ('JIA_FACE_LOCKED.001', 7480, 14448, 14), ('JIA_NECK.001', 580, 1064, 14)]
+TEXTURES [('Image_0', [1536, 1536])]
+ACTIONS [('expression-check_JIA_FACE_LOCKED.001', [0.0, 624.0]), ('expression-check_JIA_NECK.001', [0.0, 624.0]), ('greeting-listen-idle_C01', [0.0, 288.0]), ('greeting-listen-idle_JIA_FACE_LOCKED.001', [0.0, 288.0]), ('greeting-listen-idle_JIA_NECK.001', [0.0, 288.0])]
+Blender 4.3.2

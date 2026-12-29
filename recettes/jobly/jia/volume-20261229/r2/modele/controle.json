@@ -1,0 +1,197 @@
+{
+  "glbBytes": 4587888,
+  "sha256": "f9b669ecb1442fbccdc9f6f9c02a5d522b0dd17f928ce5a1bf10b5425d1c8958",
+  "vertices": 36395,
+  "triangles": 63972,
+  "nodes": 47,
+  "bones": 40,
+  "meshes": 7,
+  "animations": [
+    "greeting-listen-idle",
+    "expression-check"
+  ],
+  "textureSize": [
+    1536,
+    1536,
+    3
+  ],
+  "textureBytes": 670239,
+  "gpuTexRGBA8mipBytes": 12582912,
+  "topology": {
+    "JIA_FACE_LOCKED": {
+      "vertices": 7480,
+      "triangles": 14448,
+      "zeroArea": 0
+    },
+    "C01_cavity": {
+      "vertices": 540,
+      "triangles": 980,
+      "zeroArea": 0
+    },
+    "C01_photo": {
+      "vertices": 25003,
+      "triangles": 42962,
+      "zeroArea": 0
+    },
+    "C01_tongue": {
+      "vertices": 176,
+      "triangles": 270,
+      "zeroArea": 0
+    },
+    "C01_gold": {
+      "vertices": 2096,
+      "triangles": 3480,
+      "zeroArea": 0
+    },
+    "C01_lens": {
+      "vertices": 520,
+      "triangles": 768,
+      "zeroArea": 0
+    },
+    "JIA_NECK": {
+      "vertices": 580,
+      "triangles": 1064,
+      "zeroArea": 0
+    }
+  },
+  "morphs": {
+    "JIA_FACE_LOCKED": {
+      "eyeBlinkLeft": [
+        314,
+        16.445
+      ],
+      "eyeBlinkRight": [
+        314,
+        16.445
+      ],
+      "jawOpen": [
+        2400,
+        13.978
+      ],
+      "mouthSmileLeft": [
+        3327,
+        9.537
+      ],
+      "mouthSmileRight": [
+        3327,
+        9.537
+      ],
+      "mouthFunnel": [
+        3703,
+        7.085
+      ],
+      "mouthPucker": [
+        3683,
+        8.775
+      ],
+      "browInnerUp": [
+        1380,
+        5.817
+      ],
+      "browDownLeft": [
+        893,
+        4.531
+      ],
+      "browDownRight": [
+        893,
+        4.531
+      ],
+      "eyeWideLeft": [
+        314,
+        4.075
+      ],
+      "eyeWideRight": [
+        314,
+        4.075
+      ],
+      "mouthClose": [
+        3386,
+        14.187
+      ]
+    },
+    "JIA_NECK": {
+      "eyeBlinkLeft": [
+        91,
+        0.054
+      ],
+      "eyeBlinkRight": [
+        87,
+        0.043
+      ],
+      "jawOpen": [
+        127,
+        0.431
+      ],
+      "mouthSmileLeft": [
+        89,
+        0.047
+      ],
+      "mouthSmileRight": [
+        91,
+        0.054
+      ],
+      "mouthFunnel": [
+        81,
+        0.046
+      ],
+      "mouthPucker": [
+        88,
+        0.043
+      ],
+      "browInnerUp": [
+        83,
+        0.041
+      ],
+      "browDownLeft": [
+        88,
+        0.054
+      ],
+      "browDownRight": [
+        86,
+        0.037
+      ],
+      "eyeWideLeft": [
+        88,
+        0.047
+      ],
+      "eyeWideRight": [
+        88,
+        0.041
+      ],
+      "mouthClose": [
+        81,
+        0.054
+      ]
+    }
+  },
+  "assets": [
+    {
+      "path": "assets/jia/reference-photos/IMG-20260921-WA6436.jpg",
+      "bytes": 772038,
+      "gitBlobSha1": "8c300fbc67a594e6d9d42d2f0ba533f4ab20f1bd",
+      "kind": "photo"
+    },
+    {
+      "path": "assets/jia/reference-photos/IMG-20260921-WA6216.jpg",
+      "bytes": 855445,
+      "gitBlobSha1": "1f3460290d63dc3dd5cc7443f114e2a55c1171d0",
+      "kind": "photo"
+    },
+    {
+      "path": "assets/jia/reference-photos/IMG-20260921-WA1399.jpg",
+      "bytes": 894143,
+      "gitBlobSha1": "4bdecffd108a4456c46c0fe4e0b3982aed9f1b08",
+      "kind": "photo"
+    },
+    {
+      "path": "assets/jia/reference-photos/IMG-20260921-WA9562.jpg",
+      "bytes": 937260,
+      "gitBlobSha1": "b94c4d9056c3f8e36967cae0b7bf905bd3cac3d0",
+      "kind": "photo"
+    }
+  ],
+  "clearance": "internal review only",
+  "production": false,
+  "originalApproved": false,
+  "compressed": 1893557
+}
