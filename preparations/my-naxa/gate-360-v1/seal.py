@@ -16,8 +16,8 @@ def seal(run,pub,raw,private):
 if __name__=="__main__":
     private=X25519PrivateKey.generate()
     print(private.public_key().public_bytes(serialization.Encoding.Raw,serialization.PublicFormat.Raw).hex(),flush=True)
-    run,pub=input().split()
-    raw=sys.stdin.buffer.read(int(input()))
+    run,pub=sys.stdin.buffer.readline().decode("ascii").split()
+    raw=sys.stdin.buffer.read(int(sys.stdin.buffer.readline()))
     data=json.loads(raw)
     assert set(data) in ({"360.sha256"},{"360.zip","360.sha256","staff.json"})
     sys.stdout.buffer.write(seal(run,pub,raw,private))
