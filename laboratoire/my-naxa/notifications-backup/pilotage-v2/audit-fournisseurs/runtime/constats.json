@@ -1,0 +1,563 @@
+{
+  "observed_utc": "2026-12-29 11:48:23 UTC",
+  "registry_source": "a08491e5f0889451e280323b313ed9fac78a8130",
+  "authorization": {
+    "reported_by_owner": {
+      "central_creation": "permission iam.serviceAccounts.create missing for current principal on naxatechnologie",
+      "activated_apis": [
+        "iamcredentials.googleapis.com",
+        "sts.googleapis.com",
+        "iam.googleapis.com"
+      ],
+      "relative_dates_as_reported": {
+        "Jobly": "3 days before screenshot",
+        "WideMeet": "4 days before screenshot"
+      }
+    },
+    "console_retry": false,
+    "live_proof": false,
+    "provider_writes": 0
+  },
+  "vercel": {
+    "sha": "bcae09566a22b1ff059bb1913c1cae5d20bafc8e",
+    "repo": "kenzimayaka-glitch/Jobly",
+    "ref": "qa/jobly-cm-market-db685a45",
+    "prod": "production",
+    "state": "READY",
+    "utc": "2026-12-28T22:27:47.338Z",
+    "plan": "hobby",
+    "project_metadata_matches_source": true,
+    "team_metadata_matches_source": true,
+    "latest_deployment_matches_production": true,
+    "project_names_only": {
+      "JOBLY_FCM_AUTH_MODE": true,
+      "JOBLY_FCM_WIF_PROJECT_ID": true,
+      "JOBLY_FCM_WIF_PROJECT_NUMBER": true,
+      "JOBLY_NOTIFICATIONS_ENABLED": true,
+      "JOBLY_FCM_SERVICE_ACCOUNT_JSON": false
+    },
+    "timing": {
+      "JOBLY_FCM_AUTH_MODE": "present_before_deployment",
+      "JOBLY_FCM_WIF_PROJECT_ID": "present_before_deployment",
+      "JOBLY_FCM_WIF_PROJECT_NUMBER": "present_before_deployment",
+      "JOBLY_NOTIFICATIONS_ENABLED": "present_before_deployment",
+      "JOBLY_FCM_VALIDATION_STARTED_AT": "absent",
+      "JOBLY_FCM_VALIDATION_SECRET": "present_before_deployment"
+    },
+    "observed_runtime_token": false,
+    "production_auth_mode_value_read": false,
+    "provider_grant_verified": false
+  },
+  "family": {
+    "functions": {
+      "widemeet-push-scheduler": {
+        "slug": "widemeet-push-scheduler",
+        "status": "ACTIVE",
+        "version": 30,
+        "updated": "2026-12-28T14:42:44.573Z",
+        "bundle": "4f110f9ab0f2a80c06cfcb691694e1ca3218e3e49b57814d0ad976ac4188ff64",
+        "files": [
+          {
+            "name": "push-scheduler.mjs",
+            "markers": {
+              "project_auth": 24,
+              "endpoint": 6,
+              "firebaseClient": 5
+            }
+          },
+          {
+            "name": "push-delivery.mjs",
+            "markers": {
+              "project_auth": 26,
+              "signer": 30,
+              "oauth": 2,
+              "endpoint": 50,
+              "scope": 30,
+              "bound": 72,
+              "fixedTTL": 44,
+              "firebaseClient": 25
+            }
+          }
+        ]
+      },
+      "widemeet-auth": {
+        "slug": "widemeet-auth",
+        "status": "ACTIVE",
+        "version": 31,
+        "updated": "2026-12-28T14:42:49.131Z",
+        "bundle": "c89a711e1da2077d719c7a17931da889469cdd676ae8400f788451d621f2942c",
+        "files": [
+          {
+            "name": "index.ts",
+            "markers": {
+              "project_auth": 327,
+              "firebaseClient": 327
+            }
+          },
+          {
+            "name": "push-delivery.mjs",
+            "markers": {
+              "project_auth": 26,
+              "signer": 30,
+              "oauth": 2,
+              "endpoint": 50,
+              "scope": 30,
+              "bound": 72,
+              "fixedTTL": 44,
+              "firebaseClient": 25
+            }
+          }
+        ]
+      },
+      "kiosko-push": {
+        "slug": "kiosko-push",
+        "status": "ACTIVE",
+        "version": 1,
+        "updated": "2026-12-28T05:41:14.226Z",
+        "bundle": "ca60a3eee3055b6cd85a0e6fe299266192cdcc500277594239770944cc857008",
+        "files": [
+          {
+            "name": "index.ts",
+            "markers": {
+              "project_auth": 16,
+              "signer": 20,
+              "oauth": 21,
+              "endpoint": 57,
+              "scope": 22,
+              "firebaseClient": 2
+            }
+          },
+          {
+            "name": "vault-config.mjs",
+            "markers": {
+              "project_auth": 5,
+              "oauth": 7,
+              "firebaseClient": 3
+            }
+          }
+        ]
+      },
+      "grillad-push": {
+        "slug": "grillad-push",
+        "status": "ACTIVE",
+        "version": 21,
+        "updated": "2026-11-28T02:38:15.928Z",
+        "bundle": "b67fa05542bf56341a18e3a3a35e7c06078da802976b11db6e19f793f829fd5f",
+        "files": [
+          {
+            "name": "index.ts",
+            "markers": {
+              "project_auth": 2,
+              "firebaseClient": 2
+            }
+          },
+          {
+            "name": "worker.mjs",
+            "markers": {
+              "project_auth": 9,
+              "signer": 14,
+              "oauth": 2,
+              "endpoint": 2,
+              "scope": 16,
+              "firebaseClient": 9
+            }
+          }
+        ]
+      },
+      "naxa-services-notifications": {
+        "slug": "naxa-services-notifications",
+        "status": "ACTIVE",
+        "version": 65,
+        "updated": "2026-12-25T17:20:32.010Z",
+        "bundle": "9e32e19d7bced10b40fd3054b8a58c8c7758f43e72db7a0c712a58a3dbc2d0c2",
+        "files": [
+          {
+            "name": "index.ts",
+            "markers": {
+              "project_auth": 12,
+              "signer": 239,
+              "endpoint": 270,
+              "scope": 25,
+              "firebaseClient": 13
+            }
+          },
+          {
+            "name": "notification_contract.ts",
+            "markers": {
+              "project_auth": 58,
+              "oauth": 59,
+              "firebaseClient": 42
+            }
+          }
+        ]
+      },
+      "bootik-order-push": {
+        "slug": "bootik-order-push",
+        "status": "ACTIVE",
+        "version": 4,
+        "updated": "2026-12-27T16:08:54.014Z",
+        "bundle": "3c458d0a00868832aa74e8b248b65964055eeac0d9af2285d4406638720ee8ba",
+        "files": [
+          {
+            "name": "index.ts",
+            "markers": {
+              "project_auth": 33,
+              "signer": 39,
+              "oauth": 41,
+              "endpoint": 105,
+              "scope": 43,
+              "firebaseClient": 33
+            }
+          }
+        ]
+      },
+      "loyable-auth": {
+        "slug": "loyable-auth",
+        "status": "ACTIVE",
+        "version": 26,
+        "updated": "2026-12-27T15:40:52.967Z",
+        "bundle": "7f07b3ad20779988f78cf29bb5bdb320372ed52fb4d0f2a3d6f8bb173ab54a0a",
+        "files": []
+      }
+    },
+    "wm_ci": {
+      "status": "ACTIVE",
+      "version": 41,
+      "bundle": "9411bda6c588fd7fb5dca9ba9aed5978541496dc7507a73d42507828c75adec7",
+      "files": [
+        {
+          "source": "index.ts",
+          "checks": []
+        },
+        {
+          "source": "push-ci-oidc.mjs",
+          "checks": [
+            [
+              2,
+              "token.actions.githubusercontent.com"
+            ],
+            [
+              10,
+              "RS256"
+            ],
+            [
+              14,
+              "RS256"
+            ]
+          ]
+        },
+        {
+          "source": "push-delivery.mjs",
+          "checks": [
+            [
+              2,
+              "oauth2.googleapis"
+            ],
+            [
+              30,
+              "RS256"
+            ]
+          ]
+        },
+        {
+          "source": "scope.ts",
+          "checks": []
+        }
+      ]
+    },
+    "matching_registry": [
+      [
+        "naxa-services-notifications",
+        "ACTIVE",
+        65
+      ],
+      [
+        "widemeet-push-ci",
+        "ACTIVE",
+        41
+      ],
+      [
+        "bootik-order-push",
+        "ACTIVE",
+        4
+      ],
+      [
+        "widemeet-push-scheduler",
+        "ACTIVE",
+        30
+      ],
+      [
+        "grillad-push",
+        "ACTIVE",
+        21
+      ],
+      [
+        "loyable-auth",
+        "ACTIVE",
+        26
+      ],
+      [
+        "kiosko-push",
+        "ACTIVE",
+        1
+      ]
+    ],
+    "cron": [
+      {
+        "name": "naxa-services-push-dispatch",
+        "schedule": "*/5 * * * *",
+        "active": true,
+        "targets": [
+          "ns_private.enqueue_notification_dispatch"
+        ]
+      },
+      {
+        "name": "widemeet-push-minute",
+        "schedule": "* * * * *",
+        "active": true,
+        "targets": [
+          "public.wm_push_scheduler_enqueue"
+        ]
+      }
+    ],
+    "cron_metadata": [
+      {
+        "routine": "ns_private.enqueue_notification_dispatch",
+        "wide_scheduler": false,
+        "ns_worker": true,
+        "http_post": false,
+        "family_host": true
+      },
+      {
+        "routine": "public.wm_push_scheduler_enqueue",
+        "wide_scheduler": true,
+        "ns_worker": false,
+        "http_post": true,
+        "family_host": true
+      }
+    ],
+    "wide_delivery_source_vs_9a495527": {
+      "widemeet-push-scheduler": {
+        "version": 30,
+        "equal": true,
+        "same_project": true,
+        "server_origin": true,
+        "bound": true
+      },
+      "widemeet-auth": {
+        "version": 31,
+        "equal": true,
+        "same_project": true,
+        "server_origin": true,
+        "bound": true
+      }
+    }
+  },
+  "plus": {
+    "targeted_supabase_project_metadata": "permission denied before cron inspection",
+    "legacy_vercel_lookup": "404, no inference about live route"
+  },
+  "google_runtime_review": {
+    "scope": "pinned files from prior evidence only, not a Google Resource Manager inventory",
+    "source_mentions": {
+      "Kiosko": [
+        {
+          "filename": "docs/apps/kiosko/CONTINUITE_KIOSKO.md",
+          "m": []
+        }
+      ],
+      "Loyable": [
+        {
+          "filename": "docs/loyable/LOYABLE_ANDROID_LIVING_CONTINUITE.md",
+          "m": []
+        }
+      ],
+      "BootiK": [
+        {
+          "filename": "docs/BOOTIK_CONTINUITE.md",
+          "m": []
+        }
+      ],
+      "WideMeet": [
+        {
+          "filename": "docs/widemeet/CONTINUITE_WIDEMEET.md",
+          "m": []
+        }
+      ],
+      "GrillaD": [
+        {
+          "filename": "docs/grillad/FIREBASE_CONTINUITY.md",
+          "m": []
+        },
+        {
+          "filename": "docs/grillad/GRILLAD_CONTINUITE.md",
+          "m": []
+        }
+      ],
+      "Jobly": [
+        {
+          "filename": "docs/design/JOBLY-NOTIFICATIONS-360-20261224.md",
+          "m": []
+        },
+        {
+          "filename": "docs/design/JOBLY-FCM-FEDERATION.md",
+          "m": [
+            [
+              35,
+              [
+                "Workload Identity"
+              ]
+            ]
+          ]
+        }
+      ],
+      "Services": [
+        {
+          "filename": "docs/naxa-services/NAXA_SERVICES_CONTINUITY_2026-11-21.md",
+          "m": []
+        }
+      ],
+      "NAXA+": [
+        {
+          "filename": "docs/CONTINUITE_IA_NAXA.md",
+          "m": []
+        },
+        {
+          "filename": "wrangler.jsonc",
+          "m": []
+        },
+        {
+          "filename": "docs/runbooks/NAXA_CLOUDFLARE_NOTIFICATION_CUTOVER.md",
+          "m": []
+        }
+      ]
+    }
+  },
+  "lab": {
+    "provider_calls": 0,
+    "github_actions": false,
+    "jobly": {
+      "node": "v24.24.0",
+      "source_sha256": "2632d95e02e82753cc904099c3d76b638a191204b5262d9ea3b40858932fd960",
+      "route_sha256": "dd00413b36c720939355759b5c2da6ca911b8ad5d50452f1115e07b2d0395293",
+      "verified": 14,
+      "records": [
+        {
+          "name": "no_window",
+          "status": 404,
+          "stub_calls": 0
+        },
+        {
+          "name": "expired_window",
+          "status": 404,
+          "stub_calls": 0
+        },
+        {
+          "name": "unexpected_query",
+          "status": 400,
+          "stub_calls": 0
+        },
+        {
+          "name": "github_ci",
+          "status": 503,
+          "stub_calls": 0
+        },
+        {
+          "name": "preview",
+          "status": 503,
+          "stub_calls": 0
+        },
+        {
+          "name": "other_deploy",
+          "status": 503,
+          "stub_calls": 0
+        },
+        {
+          "name": "other_project",
+          "status": 503,
+          "stub_calls": 0
+        },
+        {
+          "name": "other_owner",
+          "status": 503,
+          "stub_calls": 0
+        },
+        {
+          "name": "expired_identity",
+          "status": 503,
+          "stub_calls": 0
+        },
+        {
+          "name": "broadcast_mode_not_permitted",
+          "status": 503,
+          "stub_calls": 0
+        },
+        {
+          "name": "other_google_host",
+          "status": 503,
+          "stub_calls": 0
+        },
+        {
+          "name": "simulated_sts_rejection",
+          "status": 503,
+          "stub_calls": 1
+        },
+        {
+          "name": "simulated_receipt_mismatch",
+          "status": 503,
+          "stub_calls": 3
+        },
+        {
+          "name": "simulated_validate_only",
+          "status": 204,
+          "stub_calls": 3
+        }
+      ],
+      "provider": "memory stub only",
+      "real_network": false,
+      "real_oidc": false
+    },
+    "drive": {
+      "python": "3.13.5",
+      "sources": {
+        "preflight.py": "61c978d3108ba874170d18270e2706d0c3d40459f4d86d201b8eddf99be1b644",
+        "registre.json": "d4c53aae46fc952375164e363e221d0e78ef8c762298fd730a2d460b1033a1cb"
+      },
+      "cases": [
+        {
+          "app": "GrillaD",
+          "selected": "v1",
+          "previous_versions_unchanged": true,
+          "local_pointer_copies": 1,
+          "refusals": 11
+        },
+        {
+          "app": "Kiosko",
+          "selected": "v1",
+          "previous_versions_unchanged": true,
+          "local_pointer_copies": 1,
+          "refusals": 11
+        },
+        {
+          "app": "Loyable",
+          "selected": "v1",
+          "previous_versions_unchanged": true,
+          "local_pointer_copies": 1,
+          "refusals": 11
+        },
+        {
+          "app": "NAXA+",
+          "selected": "v1",
+          "previous_versions_unchanged": true,
+          "local_pointer_copies": 1,
+          "refusals": 11
+        }
+      ],
+      "oauth": false,
+      "drive_writes": 0,
+      "provider": "simulated reference ledger",
+      "native_reader_executed": false,
+      "cryptographic_verification_executed": false
+    }
+  }
+}

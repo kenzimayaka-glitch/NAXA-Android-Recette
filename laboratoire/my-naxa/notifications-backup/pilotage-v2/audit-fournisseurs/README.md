@@ -1,5 +1,16 @@
 # My NAXA · Notifications et sauvegardes Google · 29 décembre 2026
 
+## 29 décembre · décision après lecture des serveurs
+
+**Un seul pilote sur Jobly, aucune ouverture.** [Audit des identités d’exécution et prochaine lecture autorisée](runtime/README.md) · [preuves agrégées et limites](runtime/constats.json).
+
+Les identités de production et celles de GitHub Actions ont été distinguées. Le déploiement Vercel de Jobly contient le chemin WIF attendu et les noms des paramètres nécessaires sont présents. L’activation du mode et la liaison effective Google restent inconnues. WideMeet s’appuie sur le compte de son projet dans Supabase Edge. Le mécanisme GitHub de recette ne porte pas son planificateur. Aucun runtime central déjà habilité sans coût n’a été établi.
+
+La création du compte central reste suspendue. La session observée par le propriétaire ne dispose pas de la permission correspondante. La prochaine vérification porte exclusivement sur la fédération Jobly existante par l’administrateur d’origine, en lecture seule. Elle précède toute configuration des sept autres et remplace la consigne générale de création. Aucun essai sur la console refusée.
+
+14 scénarios locaux réussis sur le module et la route Jobly déployés, sans requête externe. Quatre sélections d’une ancienne version sur un registre Drive simulé, 44 refus attendus, aucun transfert réel. Le registre opérationnel reste inchangé.
+
+
 ## 29 décembre · tests hors ligne et attente de la session Google
 
 **3 tests réussis sur 3, aucun échec, aucune erreur et aucun test ignoré.** [Résultat, empreintes et transcription](preuve-hors-ligne.json) · [Protocole de lecture administrative](LECTURE_GOOGLE.md) · [source 553898f6](https://github.com/kenzimayaka-glitch/NAXA-Android-Recette/tree/553898f6b68a1f62015ad2a9b01eb46daa84308e/laboratoire/my-naxa/notifications-backup/pilotage-v2/audit-fournisseurs/).
