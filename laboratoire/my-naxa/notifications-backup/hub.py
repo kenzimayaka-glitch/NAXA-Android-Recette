@@ -75,7 +75,14 @@ def registry(providers):
     seen = set()
     for p in providers:
         require(p.environment in ("lab", "lab2") and p.app.startswith("fixture-"))
-        require(p.package.startswith("invalid.lab.") and p.project.startswith("fixture-"))
+        name = p.app.removeprefix("fixture-")
+        require(name in ("kiosko", "widemeet", "owner", "vendor"))
+        prefix = "fixture-" + p.environment + "-" + name
+        require(p.package == "invalid." + p.environment + "." + name)
+        require(p.project == prefix + "-project" and p.principal == prefix + "-worker")
+        require(p.certificate == prefix + "-cert")
+        if name in ("kiosko","widemeet"):
+            require(not p.drive_scope and not p.drive_approval)
         require(p.principal.startswith("fixture-") and p.receipt_evidence.startswith("fixture-"))
         require(all((p.brand, p.icon, p.certificate, p.routes)))
         require(p.drive_scope in ("", "drive.file", "drive.appdata"))
@@ -127,9 +134,10 @@ class Partition:
         with self.db:
             pin = digest(canonical(asdict(p)))
             self.db.execute("INSERT OR IGNORE INTO binding VALUES (1,?)", (pin,))
-            if self.db.execute("SELECT pin FROM binding").fetchone()[0] != pin:
-                self.db.close()
-                raise Refused("wrong partition")
+            bound = self.db.execute("SELECT pin FROM binding").fetchone()[0]
+        if bound != pin:
+            self.db.close()
+            raise Refused("wrong partition")
 
     def close(self):
         self.db.close()
