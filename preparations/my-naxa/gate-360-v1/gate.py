@@ -1,0 +1,238 @@
+import hashlib, http.client, json, os, re, time, sys, zipfile, pathlib, subprocess, tempfile, io
+from contextlib import closing
+from urllib.parse import urlsplit
+
+ROOT="naxa-control"
+DOMAIN=ROOT+".pages.dev"
+BRANCH="work/naxa-control-20261203"
+BASE="e2362440-c5e8-4c81-9356-f3bcd98552d8"
+OLD="5c94982cba5c1e53e4891d696a03536e45b2bc0f"
+NEW="eb418275cd06aae4fcde83e35237b438b9049216"
+ZIP="a0be5e2f42049a496feb3ab10361ade44b35ff863d590394368faab66675f237"
+LIST="74767d29eda86c3cb7d86c357b6b07145bbbd7c04ca26067f6b697b8b04747ba"
+MANIFEST="control-release.json"
+STATIC="2e8e11b25d7e035fcd9ccf79d4036c81955e646fc6f5e86ae8aa71a3eda68010"
+ORIGIN="https://"+DOMAIN
+PORT="idupfjbkwjcavyisxteo.supabase.co"
+STAFF_SHA="c90f36f2f9e16cea2d555a94f7258bfc0244311debdbe96822730f49e4c4bf7f"
+PRIOR={
+ MANIFEST:"8c3e745c29e9b92f14a79f8ae93b426d806bb4341178e1399333e2d36950a8ee",
+ "index.html":"2ec564a70ef751088416ed6bfb6f8da24e31d84eeec0109f59efa0f140b90d73",
+ "sw.js":"cbe32caa2bee1a031dfb0756586425f4d2f038cb2ff9baeb86cde3f9f021f561",
+ "assets/index-BvGY4RCT.js":"a3f75f405e65737a2dd59daeb693ea52ed71ce4385c5f8bfec56f706c7b98289",
+ "assets/ClientProvisionPanel-DT2mDYtD.js":"8b4a4e81f64bdf7e2d84f9cd5a2009a956674c55a714da7e9227f7777d250215"}
+UUID=r"[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}"
+class Stop(Exception): pass
+def need(value,reason):
+    if not value:raise Stop(reason)
+def sha(v):return hashlib.sha256(v).hexdigest()
+def emit(text):print("MN_"+text,flush=True)
+def files(manifest):
+    need(sha(manifest)==LIST,"INDEX")
+    rows=[line.split("  ") for line in manifest.decode().splitlines()]
+    out={p:h for h,p in rows}
+    need(len(rows)==len(out)==35 and "_headers" in out and out[MANIFEST]==STATIC,"INDEX_SET")
+    return out
+def unpack(blob,manifest,folder):
+    need(len(blob)==464290 and sha(blob)==ZIP,"ARCHIVE")
+    idx=files(manifest)
+    with zipfile.ZipFile(io.BytesIO(blob)) as z:
+        need(len(z.namelist())==35 and set(z.namelist())==set(idx),"ZIP_SET")
+        for name,digest in idx.items():
+            need(re.fullmatch(r"[\w.-]+(?:/[\w.-]+)*",name) and ".." not in name,"PATH")
+            raw=z.read(name)
+            need(sha(raw)==digest,"RESOURCE")
+            path=folder/name
+            path.parent.mkdir(parents=True,exist_ok=True)
+            with path.open("xb") as f:f.write(raw)
+    return idx
+def http(host,method,path,headers):
+    with closing(http.client.HTTPSConnection(host,timeout=12)) as c:
+        c.request(method,path,body=b"{}" if host==PORT and method=="POST" else None,headers=headers)
+        r=c.getresponse()
+        data=r.read(8000001)
+        need(len(data)<=8000000,"TOO_LARGE")
+        return r.status,{k.lower():v for k,v in r.getheaders()},data
+def staff():
+    def ask(method,origin):
+        h={"Origin":origin} if origin else {}
+        if method=="OPTIONS":
+            h.update({"Access-Control-Request-Method":"POST","Access-Control-Request-Headers":"authorization,apikey,content-type"})
+        else:h["Content-Type"]="application/json"
+        status,h,_=http(PORT,method,"/functions/v1/naxa-control-360",h)
+        return status,h
+    status,h=ask("OPTIONS",ORIGIN)
+    need(status==204 and h.get("access-control-allow-origin")==ORIGIN and "origin" in h.get("vary","").lower().replace(" ","").split(","),"STAFF_ORIGIN")
+    for other in ("https://invalid.example","https://c9af0bef."+DOMAIN,"null"):
+        status,h=ask("OPTIONS",other)
+        need(status==403 and not h.get("access-control-allow-origin"),"STAFF_FOREIGN")
+    for site in (None,ORIGIN):
+        status,h=ask("POST",site)
+        need(status==401 and not h.get("x-deno-execution-id"),"STAFF_ANON")
+def static(uid,idx):
+    need(re.fullmatch(UUID,uid),"ID")
+    for host in (uid[:8]+"."+DOMAIN,DOMAIN):
+        for name in [MANIFEST]+[k for k in idx if k not in (MANIFEST,"_headers")]:
+            status,h,data=http(host,"GET","/"+("" if name=="index.html" else name),{"Cache-Control":"no-cache","Accept-Encoding":"identity"})
+            need(status==200 and sha(data)==idx[name],"STATIC")
+            if name==MANIFEST:need(json.loads(data)["commit"]==(OLD if uid==BASE else NEW),"COMMIT")
+            if name in (MANIFEST,"index.html","sw.js","manifest.webmanifest"):
+                cache=set(h.get("cache-control","").lower().replace(" ","").split(","))
+                need({"no-cache","must-revalidate"}<=cache,"CACHE")
+            if name.startswith("assets/Control360Panel-"):need(b"data-control360" in data and b"v1" in data,"PANEL")
+def info(row):
+    uid=row["id"]
+    need(re.fullmatch(UUID,uid) and row["environment"]=="production","WRONG_ENV")
+    meta=row["deployment_trigger"]["metadata"]
+    return uid,meta.get("commit_hash"),row["latest_stage"]["status"],meta.get("branch")
+def canon(project):
+    need(project["name"]==ROOT and project["production_branch"]==BRANCH and project["subdomain"]==DOMAIN,"PROJECT")
+    a=info(project["canonical_deployment"])
+    need(a[2]=="success" and a[3]==BRANCH,"CANONICAL")
+    need((a[0]==BASE and a[1]==OLD) or (a[0]!=BASE and a[1]==NEW and not a[0].startswith("c9af0bef")),"DRIFT")
+    return a
+def snapshot(read):
+    current=canon(read("")["result"])
+    seen={}
+    total=None
+    for page in range(1,101):
+        response=read("/deployments?env=production&page=%d&per_page=25"%page)
+        rows=response["result"]
+        meta=response.get("result_info") or {}
+        if meta:
+            need(meta.get("page",page)==page and meta.get("count",len(rows))==len(rows),"PAGE")
+            if meta.get("total_count") is not None:
+                if total is None:total=meta["total_count"]
+                need(total==meta["total_count"],"RACE")
+        for item in rows:
+            uid,commit,state,ref=info(item)
+            need(uid not in seen,"PAGE_DRIFT")
+            need(state in ("success","failure","canceled","skipped"),"BUSY")
+            seen[uid]=(commit,state,ref)
+        if not rows or (total is not None and len(seen)==total):break
+    else:raise Stop("PAGINATION")
+    need(total is None or len(seen)==total,"INCOMPLETE")
+    need(seen.get(current[0])==current[1:] and seen.get(BASE)==(OLD,"success",BRANCH),"RESTORE")
+    need(canon(read("")["result"])==current,"RACE")
+    return current[0],seen
+def no_repeat(seen):
+    need(not any(v[0]==NEW for v in seen.values()),"PRIOR_TARGET")
+def flow(action,expected,read,stage,publish,revert,index,verify=static,cors=staff):
+    need(action in ("inspect","receive","publish-360","restore-360"),"MODE")
+    uid,history=snapshot(read)
+    emit("BASE_ACTIVE" if uid==BASE else "TARGET_ACTIVE_"+uid)
+    if action=="inspect":
+        if uid==BASE and any(v[0]==NEW for v in history.values()):emit("PRIOR_TARGET")
+        emit("P0_STABLE")
+        return
+    need(uid==expected,"STALE")
+    def restore(target):
+        current,_=snapshot(read)
+        need(current==target and current!=BASE,"RESTORE_RACE")
+        revert()
+        restored,_=snapshot(read)
+        need(restored==BASE,"RESTORE_PENDING")
+        verify(BASE,PRIOR)
+        emit("WEB_RESTORED_STAFF_REVIEW_REQUIRED")
+    if action=="restore-360":
+        restore(uid)
+        return
+    cors()
+    if uid!=BASE:
+        verify(uid,files(index))
+        need(snapshot(read)[0]==uid,"RACE")
+        emit("EXISTING_RECEIVED_NO_WRITE")
+        return
+    need(action=="publish-360","NOT_DEPLOYED")
+    no_repeat(history)
+    verify(BASE,PRIOR)
+    stage()
+    cors()
+    need(snapshot(read)==(uid,history),"STALE_AFTER_STAGE")
+    # A partial or timed-out write is ambiguous. Never issue a second upload.
+    try:created=publish()
+    except Exception:raise Stop("WRITE_UNCERTAIN_INSPECT_ONLY") from None
+    need(isinstance(created,str) and re.fullmatch(UUID,created) and created!=BASE,"WRITE_UNCERTAIN_INSPECT_ONLY")
+    after,rows=snapshot(read)
+    need(after==created and set(rows)-set(history)=={created} and all(rows.get(k)==v for k,v in history.items()),"WRITE_RACE_INSPECT_ONLY")
+    try:
+        verify(after,files(index))
+        cors()
+    except Exception:
+        restore(created)
+        raise Stop("VERIFICATION_FAILED_RESTORED") from None
+    need(snapshot(read)[0]==after,"RACE")
+    emit("WEB_RECEIVED_"+after)
+
+def api_call(account,token,suffix,method="GET"):
+    need(re.fullmatch("[0-9a-fA-F]{32}",account or "") and token,"NO_ACCESS")
+    need((method=="GET" and (not suffix or re.fullmatch(r"/deployments\?env=production&page=[1-9][0-9]{0,2}&per_page=25",suffix))) or
+         (method=="POST" and suffix=="/deployments/"+BASE+"/rollback"),"NOT_ALLOWED")
+    status,_,data=http("api.cloudflare.com",method,"/client/v4/accounts/"+account+"/pages/projects/"+ROOT+suffix,{"Authorization":"Bearer "+token,"Accept":"application/json"})
+    need(status==200,"CF_API_"+str(status))
+    result=json.loads(data)
+    need(result["success"] is True,"CF_REFUSED")
+    return result
+
+def wrangler(executable,folder,account,token,stamp,read):
+    args=[str(executable),"pages","deploy","dist","--project-name="+ROOT,"--branch="+BRANCH,
+          "--commit-hash="+NEW,"--commit-dirty=false","--commit-message="+stamp]
+    proc=subprocess.run(args,cwd=folder,env={"CI":"true","HOME":str(folder),"PATH":os.environ["PATH"],
+        "WRANGLER_SEND_METRICS":"false","CLOUDFLARE_ACCOUNT_ID":account,"CLOUDFLARE_API_TOKEN":token},
+        stdin=subprocess.DEVNULL,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL,timeout=150)
+    need(proc.returncode==0,"CLI")
+    for attempt in range(12):
+        project=read("")["result"]
+        if canon(project)[0]!=BASE:
+            dep=project["canonical_deployment"]
+            need(dep["deployment_trigger"]["metadata"].get("commit_message")==stamp,"WRONG_DEPLOYMENT")
+            return dep["id"]
+        time.sleep(4)
+    raise Stop("PENDING")
+
+def runtime():
+    account=os.environ.pop("CF_ACCOUNT","")
+    token=os.environ.pop("CF_TOKEN","")
+    mode=os.environ["OPERATION"]
+    expected=os.environ.get("EXPECTED","")
+    need(os.environ.get("GITHUB_REPOSITORY")=="kenzimayaka-glitch/NAXA" and
+         os.environ.get("GITHUB_REF")=="refs/heads/main" and os.environ.get("GITHUB_RUN_ATTEMPT")=="1","ORIGIN")
+    event=json.loads(pathlib.Path(os.environ['GITHUB_EVENT_PATH']).read_text())
+    if os.environ["GITHUB_EVENT_NAME"]=="push":
+        need(mode=="inspect" and event["before"]==os.environ["PARENT"] and
+             event["after"]==os.environ["GITHUB_SHA"] and event.get("forced") is False,"PUSH")
+    else:
+        need(os.environ["GITHUB_EVENT_NAME"]=="workflow_dispatch" and
+             os.environ["GITHUB_SHA"]==event["inputs"]["revision"] and
+             event["inputs"]["operation"]==mode and event["inputs"]["deployment"]==expected,"DISPATCH")
+    read=lambda suffix:api_call(account,token,suffix)
+    tmp=pathlib.Path(os.environ["RUNNER_TEMP"])
+    with tempfile.TemporaryDirectory(dir=tmp) as work:
+        folder=pathlib.Path(work)
+        index=(tmp/"360.sha256").read_bytes() if mode in ("publish-360","receive") else b""
+        def stage():
+            receipt=json.loads((tmp/"staff.json").read_bytes())
+            check_staff_receipt(receipt)
+            unpack((tmp/"360.zip").read_bytes(),index,folder/"dist")
+        def publish():
+            check_staff_receipt(json.loads((tmp/"staff.json").read_bytes()))
+            return wrangler(tmp/"publisher/node_modules/.bin/wrangler",folder,account,token,
+                "My NAXA 360 run "+os.environ["GITHUB_RUN_ID"],read)
+        def rollback():
+            api_call(account,token,"/deployments/"+BASE+"/rollback","POST")
+        flow(mode,expected,read,stage,publish,rollback,index)
+def check_staff_receipt(data):
+    need(set(data)=={"version","sha256","jwt","open_orders","windows","project","observed","run","preview","rollback","reviewed"} and
+         type(data["observed"]) is int and 0<=time.time()-data["observed"]<=600 and
+         data["project"]==PORT and data["version"]==5 and data["sha256"]==STAFF_SHA and
+         data["jwt"] is True and type(data["open_orders"]) is int and type(data["windows"]) is int and
+         data["open_orders"]==data["windows"]==0 and data["run"]==os.environ["GITHUB_RUN_ID"] and
+         data["preview"]==STATIC and data["rollback"]==BASE and data["reviewed"] is True,"STAFF_RECEIPT")
+if __name__=="__main__":
+    try: runtime()
+    except Stop as e:
+        emit("STOP_"+str(e))
+        sys.exit(1)
+    except Exception:
+        emit("STOP_STATE_UNKNOWN")
+        sys.exit(1)
