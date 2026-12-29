@@ -119,3 +119,11 @@ Reprendre sur `jobly/cumulatif-native-20261229` au [candidat cumulatif b37b330b]
 - 142 assertions réussies en isolation sur les gestionnaires GET et le prototype. Retour à l’identique du code Web et serveur et du fichier Kotlin de banc. Premier échec du banc JavaScript et retrait consignés. Contrôle de source Android uniquement, aucun nouveau binaire.
 - Les clients antérieurs gardent les mêmes identifiants sur un marché reconnu à autorisations identiques. Sans pays, ils n’ont pas le sélecteur requis. Le refus de protection testé ne convient pas à une activation immédiate. Un patch GET seul reste écarté. La décision proposée est une livraison coordonnée du sélecteur code 16 et Web, de la liste et de la fiche, conditionnée aux preuves de diffusion.
 - Zéro autorisation positive retrouvée pour les onze descriptions CM ou leurs fiches minimales. Les règles positives de l’essai sont synthétiques. Six pistes de diffusion supplémentaires documentées sans appel de flux. Aucun nouveau crédit pour l’objectif de 300 par mois. Aucun changement de production, collecte, compte, signature, calendrier ou droit.
+
+## Admission M/U/I/P/S · règle 3aabc92e
+
+[Règle commune du 29 décembre](https://github.com/kenzimayaka-glitch/NAXA-Android-Recette/blob/3aabc92e17f161addb741d380876a590e257f0f0/prompts-maitres/refonte-20261228/REGLES_ADMISSION_SIGNATURE_ANDROID_20261229.md) · [Dossier et responsables](../../candidats/jobly/audit16/lecture-v2/admission.md) · [117 identifiants](../../candidats/jobly/audit16/lecture-v2/registre-117.tsv).
+
+`Jobly | b37b330bc6458861cf7101b0aa0ba45dc07ad496 | 0.1.15 code 16 | M: à faire | U: à faire | I: à faire | P: à faire | J-073, J-072, J-080 | Mayak et pilote, décider la coordination du sélecteur et des deux GET. Équipe Jobly, conserver les restrictions de diffusion | 52515473194, registre 117 | S: non admis, aucune signature`
+
+La première décision concerne la livraison coordonnée du choix de pays. Les autres réserves documentées restent distinctes. La CI du prototype ne qualifie pas le binaire du candidat. Aucun nouvel essai, aucune activation ou signature.
