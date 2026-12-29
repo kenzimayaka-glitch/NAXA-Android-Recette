@@ -26,3 +26,18 @@ Le [cahier des charges](../../docs/qualification/JOBLY-CDC-AFRIQUE-54.md) et le 
 ### Traçabilité
 
 Les [empreintes SHA-256](EMPREINTES-20261229.sha256) sont calculées sur les fichiers relus dans le dépôt privé. Depuis la racine du dépôt de recette sur cette branche, `sha256sum --check recettes/jobly/EMPREINTES-20261229.sha256` vérifie les dix entrées Kotlin et correctifs archivés pour le contrôle du 29 décembre et la seule variante de test utilisée pour reprendre la comparaison de fonds. Le journal du banc énumère les fichiers réellement appliqués. Les fichiers de démonstration, serveurs de test, comptes fictifs, captures, modèles de revue et correctifs d’instrumentation ne sont pas destinés à la distribution.
+
+## Intégration privée Android et serveur · révision cumulative 16
+
+Reprendre la branche `jobly/cumulatif-native-20261229`, [source exacte](https://github.com/kenzimayaka-glitch/NAXA-Android-Recette/tree/99db24e22b3908cff4c93db74a540a501656852b/candidats/jobly) `99db24e22b3908cff4c93db74a540a501656852b`. [Montage et résultats](../../candidats/jobly/README.md) · [journal](../../candidats/jobly/mesures.txt) · [paramètres de comparaison et retour arrière](../../candidats/jobly/DECOUVERTE.md). Le code applicatif a été réuni en fichiers complets avec référence Git fixe. Le dossier de preuves historiques demeure inchangé sur la branche d’origine. Les anciens correctifs individuels ne doivent plus être appliqués par-dessus le candidat cumulé.
+
+[CI Jobly 52476792038](https://github.com/kenzimayaka-glitch/Jobly/actions/runs/52476792038) réussie. Les deux variantes compilées sont non signées. Les quatre scénarios d’instrumentation reposent sur un APK de débogage commun aux deux API. Aucun exercice sur un binaire de distribution. L’ancienne signature et les données du téléphone restent intactes. Aucun compte réel, publication, appel vers une source d’emploi, candidature réelle, collecte ou modification de droits.
+
+La trajectoire oculaire entraînée par deux articulations conserve le visage au repos. Les masques de peau n’équivalent pas à des globes indépendants. Les entrées livrées dans le banc sont privées. Rester hors distribution pour R2 tant que les conditions de qualification du modèle, des tenues, des surfaces et des droits ne sont pas réunies. Les repères labiaux sont silencieux. La synchronisation au son effectivement joué, les performances et la validation sur matériel restent distinctes. Aucun vert commercial.
+
+[Inventaire des quatre originaux PNG, poids et SHA-256](../../candidats/jobly/originals.json). La destination des quatre fichiers vérifiés est le dépôt de recette privé. Aucun identifiant de copie Bibliothèque confirmé.
+
+- [Jobly-C01-26.png](https://github.com/kenzimayaka-glitch/NAXA-Android-Recette/blob/f9cf934ee805c961a1734e646c7fe983699c17e3/recettes/jobly/jia/volume-20261229/m1/alpha/paire-26/C01-26.png) · 343706 octets · `2e7d2f61ba737763cfabf86dfff4fb592b44139d8de42791f3176fe85b2d2f17`
+- [Jobly-light-26.png](https://github.com/kenzimayaka-glitch/NAXA-Android-Recette/blob/f9cf934ee805c961a1734e646c7fe983699c17e3/recettes/jobly/jia/volume-20261229/m1/alpha/paire-26/light-26.png) · 350058 octets · `647cc1eced9c6f4ce3608bc26ab47056c9acb44a3be9e7ba4af363c62ab5b80c`
+- [Jobly-before-26.png](https://github.com/kenzimayaka-glitch/NAXA-Android-Recette/blob/f9cf934ee805c961a1734e646c7fe983699c17e3/recettes/jobly/offres-20261229/banc/before-26.png) · 138248 octets · `23c5f2b2c238a0ba7101f39525c7483b9d12cc1f0231b164acd339c8935f76e1`
+- [Jobly-after-26.png](https://github.com/kenzimayaka-glitch/NAXA-Android-Recette/blob/f9cf934ee805c961a1734e646c7fe983699c17e3/recettes/jobly/offres-20261229/banc/after-26.png) · 141120 octets · `537c301c940a7e5100b4f97f4c665229d58bd00602a455c20afcd3fd72d31f1f`

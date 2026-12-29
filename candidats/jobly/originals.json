@@ -1,0 +1,30 @@
+[
+  {
+    "file_name": "Jobly-C01-26.png",
+    "path": "recettes/jobly/jia/volume-20261229/m1/alpha/paire-26/C01-26.png",
+    "bytes": 343706,
+    "sha256": "2e7d2f61ba737763cfabf86dfff4fb592b44139d8de42791f3176fe85b2d2f17",
+    "source": "f9cf934ee805c961a1734e646c7fe983699c17e3"
+  },
+  {
+    "file_name": "Jobly-light-26.png",
+    "path": "recettes/jobly/jia/volume-20261229/m1/alpha/paire-26/light-26.png",
+    "bytes": 350058,
+    "sha256": "647cc1eced9c6f4ce3608bc26ab47056c9acb44a3be9e7ba4af363c62ab5b80c",
+    "source": "f9cf934ee805c961a1734e646c7fe983699c17e3"
+  },
+  {
+    "file_name": "Jobly-before-26.png",
+    "path": "recettes/jobly/offres-20261229/banc/before-26.png",
+    "bytes": 138248,
+    "sha256": "23c5f2b2c238a0ba7101f39525c7483b9d12cc1f0231b164acd339c8935f76e1",
+    "source": "f9cf934ee805c961a1734e646c7fe983699c17e3"
+  },
+  {
+    "file_name": "Jobly-after-26.png",
+    "path": "recettes/jobly/offres-20261229/banc/after-26.png",
+    "bytes": 141120,
+    "sha256": "537c301c940a7e5100b4f97f4c665229d58bd00602a455c20afcd3fd72d31f1f",
+    "source": "f9cf934ee805c961a1734e646c7fe983699c17e3"
+  }
+]

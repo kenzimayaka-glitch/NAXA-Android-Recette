@@ -1,0 +1,82 @@
+{
+  "supabase/functions/discover-jobs/cm-public.ts": [
+    "16b7899fe440c8f065dc20122608cdb9ed4b2368",
+    "16b7899fe440c8f065dc20122608cdb9ed4b2368"
+  ],
+  "supabase/functions/discover-jobs/country-url-resolver.ts": [
+    "ce442c43ea91ff06c75c879e6053e71fbd94093f",
+    "ce442c43ea91ff06c75c879e6053e71fbd94093f"
+  ],
+  "supabase/functions/discover-jobs/date-extraction.test.ts": [
+    "7c99b51dda51b19f6df496f091176147c1460086",
+    "7c99b51dda51b19f6df496f091176147c1460086"
+  ],
+  "supabase/functions/discover-jobs/date-extraction.ts": [
+    "a8784f934170973c16db783f57407b72044778ad",
+    "a8784f934170973c16db783f57407b72044778ad"
+  ],
+  "supabase/functions/discover-jobs/discovery-window.ts": [
+    "40fe02b1b6b5b19b11d008833f1071bcb1c51204",
+    "40fe02b1b6b5b19b11d008833f1071bcb1c51204"
+  ],
+  "supabase/functions/discover-jobs/exhaustive-crawler.ts": [
+    "0f0377e57bfa89f2544ad96085299b8110b37ddc",
+    "0f0377e57bfa89f2544ad96085299b8110b37ddc"
+  ],
+  "supabase/functions/discover-jobs/index.ts": [
+    "95ab049201d763c91d35dabc7d46381e2d1c72cd",
+    "95ab049201d763c91d35dabc7d46381e2d1c72cd"
+  ],
+  "supabase/functions/discover-jobs/publication-decision.test.ts": [
+    "de2934c18d3bea2906f7e835226f68d79cdadd5f",
+    "de2934c18d3bea2906f7e835226f68d79cdadd5f"
+  ],
+  "supabase/functions/discover-jobs/publication-decision.ts": [
+    "89797ad38c849767284a47e5e2b255c81d0fa7d9",
+    "89797ad38c849767284a47e5e2b255c81d0fa7d9"
+  ],
+  "supabase/functions/discover-jobs/shadow-crawl.ts": [
+    "2f248cea878a2526268106a459b016d30d327809",
+    "2f248cea878a2526268106a459b016d30d327809"
+  ],
+  "supabase/functions/discover-jobs/source-engine.ts": [
+    "35845b9058a21b8292c0e249518b1d94ee74a258",
+    "35845b9058a21b8292c0e249518b1d94ee74a258"
+  ],
+  "supabase/functions/discover-jobs/source-registry-smoke.ts": [
+    "a3aadf7a5891a2579a03f2ca764e3c8098beae16",
+    "a3aadf7a5891a2579a03f2ca764e3c8098beae16"
+  ],
+  "supabase/functions/discover-jobs/source-registry.test.ts": [
+    "b8b7719b0ca58032eae3820ab42df59b6bd1551d",
+    "b8b7719b0ca58032eae3820ab42df59b6bd1551d"
+  ],
+  "supabase/functions/discover-jobs/source-registry.ts": [
+    "501edb502619f8130f20e781a604590771968643",
+    "501edb502619f8130f20e781a604590771968643"
+  ],
+  "supabase/functions/discover-jobs/sources.ts": [
+    "6714254b3274609a5fd1e0f50945779c2e20f361",
+    "6714254b3274609a5fd1e0f50945779c2e20f361"
+  ],
+  "supabase/functions/_shared/application-readiness.ts": [
+    "25460b4653c1f199842a23e5b9dfcd0fb8a45d02",
+    "25460b4653c1f199842a23e5b9dfcd0fb8a45d02"
+  ],
+  "supabase/functions/job-harvest-process/harvest-core.ts": [
+    "ac30ae5651a509b9d5a111fa79312c9f6e78d004",
+    "ac30ae5651a509b9d5a111fa79312c9f6e78d004"
+  ],
+  "supabase/functions/job-harvest-process/processor-logic.ts": [
+    "a93d9e959bade6315b1ed37b30f69b6ee189481c",
+    "a93d9e959bade6315b1ed37b30f69b6ee189481c"
+  ],
+  "supabase/migrations/20261229021500_jobly_discovery_windows.sql": [
+    "982c22a8d9e48e73e2fa31b2e60085be0c3098d1",
+    "982c22a8d9e48e73e2fa31b2e60085be0c3098d1"
+  ],
+  "scripts/jobly-discovery-window.test.mjs": [
+    "fffd4667870516b9e3a0f110b29557be39539c90",
+    "fffd4667870516b9e3a0f110b29557be39539c90"
+  ]
+}
