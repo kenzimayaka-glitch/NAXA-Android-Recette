@@ -58,16 +58,30 @@ def block_channel(name):
     adb("uiautomator","dump",path)
     raw=adb("cat",path)
     adb("rm","-f",path)
-    nodes=[n.attrib for n in ET.fromstring(raw).iter("node")]
-    settings=[n for n in nodes if n.get("package")=="com.android.settings"]
+    tree=ET.fromstring(raw)
+    settings=[n for n in tree.iter("node") if n.get("package")=="com.android.settings"]
     switches=[n for n in settings if n.get("class")=="android.widget.Switch" and n.get("checked")=="true" and n.get("enabled")=="true"]
-    primary=[n for n in switches if n.get("resource-id","").startswith("com.android.settings:id/")]
-    if len(primary)==1: switches=primary
     expected=targets[name][0].casefold()
-    labels=[n.get("text","").casefold() for n in settings]
-    print("MN_SETTINGS",name,len(settings),len(switches),any(expected in label for label in labels),flush=True)
-    demand(len(switches)==1 and any(expected in label for label in labels),"channel_settings_"+name)
-    x,y,w,h=map(int,re.findall(r"\d+",switches[0]["bounds"]))
+    labels=[n.get("text","").strip().casefold() for n in settings]
+    demand(any(expected in label for label in labels),"channel_target_"+name)
+    # Oreo Settings contains separate switches for the badge and other preferences.
+    # Accept only the master SwitchBar or a unique enabled On row above Importance.
+    def top(n):
+        return int(re.findall(r"\d+",n.get("bounds"))[1])
+    master=set()
+    for row in settings:
+        group=[s for s in row.iter("node") if s in switches]
+        if len(group)!=1: continue
+        rid=row.get("resource-id","").split("/")[-1]
+        words=[s.get("text","").strip().casefold() for s in row.iter("node")]
+        if rid in ("switch_bar","switch_bar_container","switchbar","master_switch") or "on" in words:
+            master.add(group[0])
+    above=[top(n) for n in settings if n.get("text","").strip().casefold() in ("importance","sound","vibrate","show notification dot","advanced","behaviour","behavior")]
+    if not master and above:
+        master={s for s in switches if top(s)<min(above)}
+    print("MN_SETTINGS",name,len(switches),len(master),len(above),flush=True)
+    demand(len(master)==1 and min(switches,key=top) in master,"channel_settings_"+name)
+    x,y,w,h=map(int,re.findall(r"\d+",next(iter(master)).get("bounds")))
     adb("input","tap",str((x+w)//2),str((y+h)//2))
     time.sleep(.6)
     adb("input","keyevent","BACK")
@@ -77,9 +91,10 @@ for name,(_,icon,_) in targets.items():
     command(name,"start","permission_denied" if int(api)>=33 else "posted_"+icon)
 if api=="26":
     for name in targets: tap(name)
-    for name in targets:
-        for op,out in [("replay","reject_replay"),("switch","reject_account")]:
-            command(name,op,out)
+    if sys.argv[2:]!=["channel-only"]:
+        for name in targets:
+            for op,out in [("replay","reject_replay"),("switch","reject_account")]:
+                command(name,op,out)
     for name in targets:
         block_channel(name)
         command(name,"blocked","channel_denied")

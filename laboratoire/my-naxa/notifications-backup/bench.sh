@@ -4,4 +4,4 @@ for app in kiosko widemeet; do
   echo MN_APK "$1" "$app" "$(sha256sum "$apk" | cut -d' ' -f1)"
   adb install -r "$apk" | grep -q Success
 done
-python3 -B app/probe.py "$1"
+python3 -B app/probe.py "$@"
