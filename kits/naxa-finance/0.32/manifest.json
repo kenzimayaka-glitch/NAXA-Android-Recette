@@ -7,8 +7,8 @@
   "targetSdk": 36,
   "source": {
     "repository": "audreymendomo23-netizen/FAMILLE-NAXA",
-    "commit": "af5baa0bd3024ac0243c6056afc4a4bf81683204",
-    "financeTree": "4b197839dfeb807f724aa25776ed62d9c1c59f34"
+    "commit": "91ea496877c1772cf2e09d25857eea978ebd543c",
+    "financeTree": "068daba7c7505015648a4b49a3fb1ae89881d286"
   },
   "status": "inactive-ui-qualification-only",
   "activation": false,
@@ -236,6 +236,34 @@
       "artifact": 18115911528,
       "zipSha256": "e6f90ab1aafad6d607eeb72ede7f4a02f775618b908928040f55a744f6a76bad",
       "envelopeSha256": "ee8df53148cfbb4595517876298a01144a22a0cd8a32db2f79bc7f1b89f0b3d9"
+    },
+    {
+      "lot": "H",
+      "commit": "91ea496877c1772cf2e09d25857eea978ebd543c",
+      "tree": "068daba7c7505015648a4b49a3fb1ae89881d286",
+      "run": 52466724475,
+      "job": 162308410455,
+      "conclusion": "success",
+      "sourceTransferSha256": "3aed11ba2b26d65a6d2001d64dd8ba32885c690436661c7d467feba7e2b81aa8",
+      "workflowCommit": "438756cd7cb5a486a40fa6e63ebd1a35f05d6fa2",
+      "lines": [
+        "JVM FinanceDsfGraphHostTest 1 failed or skipped 0",
+        "JVM FinancePrivateTransportHostTest 1 failed or skipped 0",
+        "Emulator API 35",
+        "Passed 35 FinanceStartGraphDeviceTest#immediateSeries",
+        "Passed 35 FinanceStartGraphDeviceTest#pauseCancelsStartAndDataRemainsExact",
+        "TalkBack package present 35",
+        "Emulator API 26",
+        "Passed 26 FinanceStartGraphDeviceTest#immediateSeries",
+        "Passed 26 FinanceStartGraphDeviceTest#pauseCancelsStartAndDataRemainsExact",
+        "TalkBack package absent 26",
+        "Rendus 13 SHA256 b95111d5033cc94c5817f19a435ae63af64533e218500f481f79c20ab1904b60"
+      ],
+      "images": 13,
+      "retained": 13,
+      "artifact": 18122706771,
+      "zipSha256": "2af89b05bb9810854591cc2683b4f3eb6be6e59dda381384ae10517c0cb355e4",
+      "envelopeSha256": "b95111d5033cc94c5817f19a435ae63af64533e218500f481f79c20ab1904b60"
     }
   ],
   "approval": null,
