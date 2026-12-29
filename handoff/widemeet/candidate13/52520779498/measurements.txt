@@ -1,0 +1,18 @@
+WM_OFFLINE_DEBUG
+Verified files 94
+WM_CASE 35 0 ['arabicLight'] [] []
+WM_CASE 35 0 ['restoreAfterRefusal'] [] []
+WM_CASE 35 0 ['englishDark'] [] []
+WM_CASE 35 0 ['frenchDark'] [] []
+WM_CASE 35 0 ['revokedAndMemberChange'] [] []
+WM_CASE 35 0 ['englishLight'] [] []
+WM_CASE 35 0 ['frenchLight'] [] []
+WM_TOTAL batch0 7 7 True
+WM_CASE 26 0 ['arabicLight'] [] []
+WM_CASE 26 0 ['restoreAfterRefusal'] [] []
+WM_CASE 26 0 ['englishDark'] [] []
+WM_CASE 26 0 ['frenchDark'] [] []
+WM_CASE 26 0 ['revokedAndMemberChange'] [] []
+WM_CASE 26 0 ['englishLight'] [] []
+WM_CASE 26 0 ['frenchLight'] [] []
+WM_TOTAL batch0 7 7 True

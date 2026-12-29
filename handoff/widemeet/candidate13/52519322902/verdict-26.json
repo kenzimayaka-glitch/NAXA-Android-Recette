@@ -1,0 +1,1 @@
+{"events": [["batch0", "-2", ["restoreAfterRefusal"], ["FeedReplayTest.kt:117", "FeedReplayTest.kt:25", "FeedReplayTest.kt:117", "FeedReplayTest.kt:25"], ["AssertionError", "AssertionError"]], ["batch0", "0", ["revokedAndMemberChange"], [], []], ["batch0", "0", ["originalPositionLoss"], [], []]], "ok": false}

@@ -1,0 +1,10 @@
+WM_OFFLINE_DEBUG
+Verified files 94
+WM_CASE 35 -2 ['restoreAfterRefusal'] ['FeedReplayTest.kt:117', 'FeedReplayTest.kt:25', 'FeedReplayTest.kt:117', 'FeedReplayTest.kt:25'] ['AssertionError', 'Ass
+WM_CASE 35 0 ['revokedAndMemberChange'] [] []
+WM_CASE 35 0 ['originalPositionLoss'] [] []
+WM_TOTAL batch0 3 2 True
+WM_CASE 26 -2 ['restoreAfterRefusal'] ['FeedReplayTest.kt:117', 'FeedReplayTest.kt:25', 'FeedReplayTest.kt:117', 'FeedReplayTest.kt:25'] ['AssertionError', 'Ass
+WM_CASE 26 0 ['revokedAndMemberChange'] [] []
+WM_CASE 26 0 ['originalPositionLoss'] [] []
+WM_TOTAL batch0 3 2 True
