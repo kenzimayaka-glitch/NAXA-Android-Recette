@@ -36,11 +36,18 @@ class ReaderWideTest{
   }
   fun focus(k:Int) {
     val n=seek(k)
+    step(50+k)
+    if(n.isAccessibilityFocused){
+      check(n.performAction(AccessibilityNodeInfo.ACTION_CLEAR_ACCESSIBILITY_FOCUS))
+      SystemClock.sleep(350)
+    }
     val before=count(k)
-    if(!n.isAccessibilityFocused)check(n.performAction(AccessibilityNodeInfo.ACTION_ACCESSIBILITY_FOCUS))
+    check(seek(k).performAction(AccessibilityNodeInfo.ACTION_ACCESSIBILITY_FOCUS))
     repeat(45){
       SystemClock.sleep(135)
-      if(find(ui.rootInActiveWindow,k)?.isAccessibilityFocused==true&&count(k)>before){step(20+k);return}
+      val focused=find(ui.rootInActiveWindow,k)?.let{it.refresh() && it.isAccessibilityFocused}==true
+      if(focused&&it==1)step(70+k)
+      if(focused&&count(k)>before){step(20+k);return}
     }
     error("focus or label missing")
   }
@@ -55,8 +62,8 @@ class ReaderWideTest{
     val dark=lang*2
     val language=6+lang
     seek(dark);SystemClock.sleep(1150)
-    if(seek(dark).isAccessibilityFocused)seek(language).performAction(AccessibilityNodeInfo.ACTION_ACCESSIBILITY_FOCUS)
-    SystemClock.sleep(450)
+    seek(language).performAction(AccessibilityNodeInfo.ACTION_ACCESSIBILITY_FOCUS)
+    SystemClock.sleep(1000)
     focus(dark)
     check(seek(dark).performAction(AccessibilityNodeInfo.ACTION_CLICK))
     step(3)
