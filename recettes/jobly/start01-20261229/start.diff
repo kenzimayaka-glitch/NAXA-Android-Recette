@@ -1,0 +1,71 @@
+--- a/apps/android/app/src/main/java/com/jobly/android/JoblyDeskActivity.kt
++++ b/apps/android/app/src/main/java/com/jobly/android/JoblyDeskActivity.kt
+@@ -28,12 +28,29 @@
+ import org.json.JSONObject
+ 
+ internal class JoblyDeskActivity: ComponentActivity(){
++    private var coldStart:StartTicket?=null
++    override fun onUserInteraction(){
++        coldStart?.finish()
++        super.onUserInteraction()
++    }
++    override fun onConfigurationChanged(newConfig:android.content.res.Configuration){
++        coldStart?.finish()
++        super.onConfigurationChanged(newConfig)
++    }
+     override fun onCreate(savedInstanceState:Bundle?){
+         super.onCreate(savedInstanceState)
+         enableEdgeToEdge(androidx.activity.SystemBarStyle.dark(android.graphics.Color.TRANSPARENT),
+             androidx.activity.SystemBarStyle.auto(android.graphics.Color.TRANSPARENT,android.graphics.Color.TRANSPARENT))
+         if(android.os.Build.VERSION.SDK_INT>=29)window.isNavigationBarContrastEnforced=false
+         window.addFlags(WindowManager.LayoutParams.FLAG_SECURE)
++        val token=StartTicket.claim(savedInstanceState!=null || intent.action!=android.content.Intent.ACTION_MAIN ||
++            JoblyGoogle.callbackReady)
++        if(token!=null && StartTicket.allowed(this)){
++            coldStart=token
++            lifecycle.addObserver(token)
++            val app=applicationContext
++            kotlin.concurrent.thread(name="jobly-start-art",isDaemon=true){token.prepare(app)}
++        }
+         val selectedField=if(savedInstanceState==null)SelectedField.read(this) else null
+         if(intent.action==android.content.Intent.ACTION_PROCESS_TEXT && selectedField==null){
+             setResult(android.app.Activity.RESULT_CANCELED)
+@@ -60,7 +77,9 @@
+             val display=remember{IdentityAppearance(this)}
+             AlphaDesignTheme(display.mode,motion=motion){
+                 CompositionLocalProvider(LocalSelectedField provides selectedField,LocalAppearance provides display){
+-                    JoblyDesk(entry=incoming,onExit={finish()})
++                    JoblyStartHost(coldStart,alphaDark(display.mode)){
++                        CompositionLocalProvider(LocalStartTicket provides coldStart){JoblyDesk(entry=incoming,onExit={finish()})}
++                    }
+                 }
+             }
+         }
+--- a/apps/android/app/src/main/java/com/jobly/android/NativeAuthHero.kt
++++ b/apps/android/app/src/main/java/com/jobly/android/NativeAuthHero.kt
+@@ -113,7 +113,7 @@
+ // The official PNG already has an alpha channel. A narrow keyline follows only its silhouette.
+ @Composable private fun AuthWordmark(modifier: Modifier) {
+     val logo = ImageBitmap.imageResource(R.drawable.jobly_official_wordmark)
+-    Canvas(modifier.testTag("auth-logo").semantics { contentDescription = "Jobly" }) {
++    Canvas(modifier.joblyAnchor(LocalStartAnchor.current).testTag("auth-logo").semantics { contentDescription = "Jobly" }) {
+         val bounds = IntSize(size.width.roundToInt(),size.height.roundToInt())
+         val delta = 0.7.dp.roundToPx().coerceAtLeast(1)
+         val keyline = ColorFilter.tint(Color.White.copy(alpha = .68f))
+--- a/apps/android/app/src/main/java/com/jobly/android/EntrySheet.kt
++++ b/apps/android/app/src/main/java/com/jobly/android/EntrySheet.kt
+@@ -181,11 +181,14 @@
+             }catch(e:Exception){rejected(e)}
+         }
+     }
++    val launchTicket=LocalStartTicket.current
+     LaunchedEffect(session,access){
++        try{
+         if(access.isEmpty() && !session.googlePending && !JoblyGoogle.callbackReady && initialError.isEmpty()){
+             busy=true
+             try{if(session.restoreRemembered(ctx))ready()}catch(e:Exception){rejected(e)}finally{busy=false}
+         }
++        }finally{launchTicket?.finish()}
+     }
+     if(setup){
+         JoinJobly(t,google=session,profile=profile,onGoogleReady={receipt->
