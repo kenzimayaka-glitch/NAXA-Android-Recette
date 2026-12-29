@@ -110,7 +110,7 @@ public class Lab extends Activity {
         } else if ("replay".equals(cmd)) {
             require(!post(local,data));
             empty();
-            require(tapped!=null); tapped.send();
+            require(tapped!=null); resend(tapped);
         } else if ("switch".equals(cmd)) {
             require(post(local,second));
             single();
@@ -118,7 +118,7 @@ public class Lab extends Activity {
             require(state.edit().putBoolean("owner",false).remove("live").commit());
             Bridge.change(this);
             empty();
-            old.send();
+            resend(old);
         } else if ("blocked".equals(cmd)) {
             require(state.edit().putBoolean("owner",true).commit());
             require(allowed());
@@ -130,9 +130,21 @@ public class Lab extends Activity {
             report("channel_denied");
         } else throw new IllegalStateException();
     }
+    void resend(PendingIntent intent) {
+        report("pending");
+        getWindow().getDecorView().postDelayed(() -> {
+            try { intent.send(); } catch (PendingIntent.CanceledException e) { report("fail900"); }
+        }, 350);
+    }
+    @Override protected void onNewIntent(Intent next) {
+        super.onNewIntent(next);
+        setIntent(next);
+        try { setup(); run(next.getStringExtra("mode")); }
+        catch(Exception e) { report("fail"+e.getStackTrace()[e.getStackTrace().length>1 && "require".equals(e.getStackTrace()[0].getMethodName()) ? 1:0].getLineNumber()); }
+    }
     @Override protected void onCreate(Bundle b) {
         super.onCreate(b);
         try { setup(); run(getIntent().getStringExtra("mode")); }
-        catch(Exception e) { report("fail"+e.getStackTrace()[0].getLineNumber()); }
+        catch(Exception e) { report("fail"+e.getStackTrace()[e.getStackTrace().length>1 && "require".equals(e.getStackTrace()[0].getMethodName()) ? 1:0].getLineNumber()); }
     }
 }

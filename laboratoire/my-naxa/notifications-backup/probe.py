@@ -20,12 +20,12 @@ def result(name,expected):
         if expected==actual: break
         if re.fullmatch(r"fail[0-9]+",actual): break
         time.sleep(.15)
-    if not re.fullmatch("fail[0-9]+",actual): actual="unexpected" if actual!=expected else actual
+    if not re.fullmatch("fail[0-9]+|pending|opened_workspace|opened_inbox|reject_account|reject_replay",actual): actual="unexpected" if actual!=expected else actual
     demand(actual==expected,name+" "+expected+" "+actual)
     print("MN_ANDROID",api,name,expected,flush=True)
 
 def command(name,op,expected):
-    adb("am","start","-W","-n","invalid.lab."+name+"/invalid.lab.hub.Lab","--es","mode",op)
+    adb("am","start","-W","-f","0x10008000","-a","lab."+op,"-n","invalid.lab."+name+"/invalid.lab.hub.Lab","--es","mode",op)
     result(name,expected)
 
 def tap(name):
