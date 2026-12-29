@@ -1,0 +1,51 @@
+{
+  "product": "NAXA BTP",
+  "package": "cm.naxa.btp",
+  "version": "0.28",
+  "code": 28,
+  "source": "177dd053a46dac8ef9d2c15018e7bbb7c26adef0",
+  "assembly": "e44e21111b05a88a3de4d5874cd1db5dec9f1491",
+  "jobly": [
+    52547448825,
+    52555908073
+  ],
+  "signedArtifact": 18155267753,
+  "sealedArtifact": 18158618556,
+  "encryptedSHA256": "sha256:10e26b97a83025cb9949bd07c8a8734c9d71e6a081f7b8a0f7374fd0089c7a07",
+  "certificateSHA256": "a56c862edd5ef41f7bfc5c47fc07e254072a932959fbef29c1f6d19c7605cf7d",
+  "upgradeFrom": 27,
+  "apis": [
+    26,
+    35
+  ],
+  "tests": [
+    "BTP_SOURCE_JOBS_OK 52547448825",
+    "ARCHIVE_OK naxa-btp",
+    "BTP_P107_VERIFIED",
+    "SIGNER_OK naxa-btp a56c862edd5ef41f7bfc5c47fc07e254072a932959fbef29c1f6d19c7605cf7d APK_FINAL 9a847812d87b486ae8ffb1e478b633a65a4f4872adb844b6dd8381f93d20eac9",
+    "BTP_PRIOR_027_OK",
+    "CODE naxa-btp OK API26",
+    "INSTALL_EVENT",
+    "FRESH_OK",
+    "PRIOR_DER_OK",
+    "LIVE27",
+    "UID_OK",
+    "LIVE28",
+    "CODE naxa-btp OK API35",
+    "FRESH_OK",
+    "PRIOR_DER_OK",
+    "LIVE27",
+    "UID_OK",
+    "LIVE28",
+    "BTP_UPGRADE_LINKS_OK"
+  ],
+  "file": "btp/028/NAXA-BTP-0.28.apk",
+  "offer": "btp/028/NAXA-BTP-0.28.offer.txt",
+  "bytes": 10874680,
+  "sha": "9a847812d87b486ae8ffb1e478b633a65a4f4872adb844b6dd8381f93d20eac9",
+  "blob": "545f6cf35fd9d88e8b298d63a12007c8ca4b2ea3",
+  "offerSha": "a26266addcff96db981662e98e519fb44ff227759ddcc863f85d91c295599191",
+  "offerBlob": "ce1e24d15fd5db584061ef52cc5f675946374060",
+  "offerBytes": 637,
+  "signingBlocks": 2
+}
