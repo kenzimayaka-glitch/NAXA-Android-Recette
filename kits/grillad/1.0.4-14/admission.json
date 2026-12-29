@@ -1,0 +1,464 @@
+{
+  "candidate_sha": "6b38ff827097087bd4b350ad7117533be710f949",
+  "source_tree": "f8090ea572ae67304ca0c4f009434828f9c775a2",
+  "source_repository": "audreymendomo23-netizen/FAMILLE-NAXA",
+  "package": "cm.naxa.grillad",
+  "version_code": 14,
+  "version_name": "1.0.4",
+  "executable": false,
+  "release_authorized": false,
+  "apk": null,
+  "apk_sha256": null,
+  "certificate_sha256": null,
+  "bytes": null,
+  "source_branch": "qa/grillad-ret-360-20261229",
+  "historical_ref": "refs/heads/work/grillad-foundation-20261127",
+  "historical_head": "cb85d9435aa19f8c6deaa187a69218d04396d390",
+  "historical_distance": 202,
+  "historical_source_in_branch": false,
+  "private_repository_verified": false,
+  "official_success_count": 0,
+  "baseline": "2d6ed016b779b5d03e7d34b5b18ad8001139cd64",
+  "required_qualifications": {
+    ".github/workflows/grillad-android-connected.yml": {
+      "blob": "c477af18f109404d67a2684fb28d2245b2f2492e",
+      "required_sha": "6b38ff827097087bd4b350ad7117533be710f949",
+      "official_run": null
+    },
+    ".github/workflows/grillad-android-device.yml": {
+      "blob": "3fc5afd96a463e781425bb677f12221463219a62",
+      "required_sha": "6b38ff827097087bd4b350ad7117533be710f949",
+      "official_run": null
+    },
+    ".github/workflows/grillad-android-navigation3.yml": {
+      "blob": "829226955d91e394bfe980f0c2b6b3b312b979c8",
+      "required_sha": "6b38ff827097087bd4b350ad7117533be710f949",
+      "official_run": null
+    },
+    ".github/workflows/grillad-firebase.yml": {
+      "blob": "5e5715c03ce0972846172ce966b896c059820078",
+      "required_sha": "6b38ff827097087bd4b350ad7117533be710f949",
+      "official_run": null
+    },
+    ".github/workflows/grillad-foundation.yml": {
+      "blob": "3cd5150b1fbeb8b315c98eaf33ac25a1b9c726f9",
+      "required_sha": "6b38ff827097087bd4b350ad7117533be710f949",
+      "official_run": null
+    },
+    ".github/workflows/grillad-local-real.yml": {
+      "blob": "8bade235d61c37d1193522bd1c330aad53213de6",
+      "required_sha": "6b38ff827097087bd4b350ad7117533be710f949",
+      "official_run": null
+    },
+    ".github/workflows/grillad-naxa-replay.yml": {
+      "blob": "c62755c88d8ccba17a25d98bd2e495c48e74f69f",
+      "required_sha": "6b38ff827097087bd4b350ad7117533be710f949",
+      "official_run": null
+    }
+  },
+  "release_workflow": {
+    "path": ".github/workflows/grillad-commercial-release.yml",
+    "blob": "de7a4eff2a25bb32c6ad4d34a3454d701028be0a",
+    "required_sha": "6b38ff827097087bd4b350ad7117533be710f949",
+    "official_run": null,
+    "dispatch_permitted": false
+  },
+  "guards": [
+    {
+      "file": "apps/android/grillad/build.gradle.kts",
+      "original": "ecab1f52e194d3365b9fe6453878a0809355e171",
+      "current": "472401b1a67cda7f3dc0c78e4edde2046afc2e32",
+      "version_lines": [
+        72,
+        110
+      ]
+    },
+    {
+      "file": "scripts/grillad/android-connected-recipe.sh",
+      "original": "14d4b52c337e647c8a446906f8c7ce6658e19e9d",
+      "current": "14d4b52c337e647c8a446906f8c7ce6658e19e9d",
+      "version_lines": []
+    },
+    {
+      "file": "scripts/grillad/android-device-smoke.sh",
+      "original": "3a104f92db374d2246a1131268aab3dcd511538b",
+      "current": "3a104f92db374d2246a1131268aab3dcd511538b",
+      "version_lines": []
+    },
+    {
+      "file": "scripts/grillad/android-distribution-smoke.sh",
+      "original": "1ff1bd4fd766d6f90321d2c7e4047916237ac040",
+      "current": "1ff1bd4fd766d6f90321d2c7e4047916237ac040",
+      "version_lines": []
+    },
+    {
+      "file": "scripts/grillad/cloudflare-pages-build.mjs",
+      "original": "ac6f09a09310e15302bb5c7b1c5aa3b1e6877cf7",
+      "current": "ac6f09a09310e15302bb5c7b1c5aa3b1e6877cf7",
+      "version_lines": []
+    },
+    {
+      "file": "scripts/grillad/firebase-gradle-ci.sh",
+      "original": "b7d4124967c6c5e9e46647446a1ac49d76bb74a5",
+      "current": "b7d4124967c6c5e9e46647446a1ac49d76bb74a5",
+      "version_lines": []
+    },
+    {
+      "file": "scripts/grillad/gradle-ci.sh",
+      "original": "1d204200937ef15db4659bec8538c967fd157c9f",
+      "current": "1d204200937ef15db4659bec8538c967fd157c9f",
+      "version_lines": []
+    },
+    {
+      "file": "scripts/grillad/local-real-setup.sh",
+      "original": "b298e95a46b96ac7e1998416f48d767cbb9df611",
+      "current": "b298e95a46b96ac7e1998416f48d767cbb9df611",
+      "version_lines": []
+    }
+  ],
+  "physical_test_eligible": false,
+  "lab": {
+    "official": false,
+    "execution_repository": "kenzimayaka-glitch/NAXA",
+    "branch": "ci/grillad-ret-360-20261229",
+    "runs": [
+      {
+        "run": 52429420576,
+        "workflow": ".github/workflows/grillad-14-dates.yml",
+        "workflow_commit": "7ad8327e6f1398246aad80377a59314133f112f6",
+        "workflow_blob": "d25de517a47a35426152c8fc6fac0e15ee0480a1",
+        "job": 162184925087,
+        "source": "ad9f0c1608b339267f9fb66e8120e314798da1a3",
+        "source_tree": "8d2897e64bef2432a5d68571e7f1c4e5b7a754f4",
+        "verified_inputs": 0,
+        "changed_since": [],
+        "attempt": 1,
+        "finished": "2026-12-29T01:59:13Z",
+        "conclusion": "failure",
+        "steps": [
+          [
+            "Set up job",
+            "success"
+          ],
+          [
+            "Vérifier la révision publique de recette et son arbre sans jeton",
+            "failure"
+          ],
+          [
+            "Run actions/setup-java@v4",
+            "skipped"
+          ],
+          [
+            "Run gradle/actions/setup-gradle@v4",
+            "skipped"
+          ],
+          [
+            "Assembler uniquement le banc temporaire",
+            "skipped"
+          ],
+          [
+            "Dates RTL Android API 26",
+            "skipped"
+          ],
+          [
+            "Dates RTL Android API 35",
+            "skipped"
+          ],
+          [
+            "Complete job",
+            "success"
+          ]
+        ],
+        "proof": []
+      },
+      {
+        "run": 52429644739,
+        "workflow": ".github/workflows/grillad-14-rtl.yml",
+        "workflow_commit": "252f821af8a19a915b2ab979b0f24fdbeb5db408",
+        "workflow_blob": "be817f1aaf09de7bb61459e4b1dd5ea02610fc56",
+        "job": 162185632378,
+        "source": "ad9f0c1608b339267f9fb66e8120e314798da1a3",
+        "source_tree": "8d2897e64bef2432a5d68571e7f1c4e5b7a754f4",
+        "verified_inputs": 156,
+        "changed_since": [
+          "apps/android/grillad/src/main/res/drawable/grillad_symbol_backup.xml",
+          "apps/android/grillad/src/main/res/drawable/grillad_symbol_credit_card.xml",
+          "apps/android/grillad/src/main/res/drawable/grillad_symbol_group.xml",
+          "apps/android/grillad/src/main/res/drawable/grillad_symbol_home.xml",
+          "apps/android/grillad/src/main/res/drawable/grillad_symbol_info.xml",
+          "apps/android/grillad/src/main/res/drawable/grillad_symbol_link.xml",
+          "apps/android/grillad/src/main/res/drawable/grillad_symbol_menu.xml",
+          "apps/android/grillad/src/main/res/drawable/grillad_symbol_monitoring.xml",
+          "apps/android/grillad/src/main/res/drawable/grillad_symbol_more_vert.xml",
+          "apps/android/grillad/src/main/res/drawable/grillad_symbol_notifications.xml",
+          "apps/android/grillad/src/main/res/drawable/grillad_symbol_person.xml",
+          "apps/android/grillad/src/main/res/drawable/grillad_symbol_person_add.xml",
+          "apps/android/grillad/src/main/res/drawable/grillad_symbol_schedule.xml",
+          "apps/android/grillad/src/main/res/drawable/grillad_symbol_settings.xml",
+          "apps/android/grillad/src/main/res/drawable/grillad_symbol_shopping_cart.xml",
+          "apps/android/grillad/src/main/res/drawable/grillad_symbol_skillet.xml",
+          "apps/android/grillad/src/main/res/drawable/grillad_symbol_storefront.xml",
+          "apps/android/grillad/src/main/res/drawable/grillad_symbol_support_agent.xml",
+          "apps/android/grillad/src/main/res/drawable/grillad_symbol_verified_user.xml",
+          "apps/android/grillad/src/main/res/drawable/grillad_symbol_videocam.xml",
+          "apps/android/grillad/src/main/res/drawable/grillad_symbol_warning.xml"
+        ],
+        "attempt": 1,
+        "finished": "2026-12-29T02:09:47Z",
+        "conclusion": "success",
+        "steps": [
+          [
+            "Set up job",
+            "success"
+          ],
+          [
+            "Préparer le canal éphémère du runner",
+            "success"
+          ],
+          [
+            "Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02",
+            "success"
+          ],
+          [
+            "Run actions/checkout@v4",
+            "success"
+          ],
+          [
+            "Contrôler les empreintes de chaque entrée privée avant compilation",
+            "success"
+          ],
+          [
+            "Run actions/setup-java@v4",
+            "success"
+          ],
+          [
+            "Run gradle/actions/setup-gradle@v4",
+            "success"
+          ],
+          [
+            "Assembler uniquement le banc temporaire",
+            "success"
+          ],
+          [
+            "Dates RTL Android API 26",
+            "success"
+          ],
+          [
+            "Dates RTL Android API 35",
+            "success"
+          ],
+          [
+            "Complete job",
+            "success"
+          ]
+        ],
+        "proof": [
+          "RET_SHA_OK 156",
+          "G14_SOURCE ad9f0c1608b339267f9fb66e8120e314798da1a3",
+          "RET_ANDROID_API 26",
+          "OK (2 tests)",
+          "RET_ANDROID_OK 26",
+          "RET_ANDROID_API 35",
+          "OK (2 tests)",
+          "RET_ANDROID_OK 35"
+        ]
+      },
+      {
+        "run": 52429937527,
+        "workflow": ".github/workflows/grillad-14-gateway.yml",
+        "workflow_commit": "b8974152cec1e28eebee48f929971c179a9a958d",
+        "workflow_blob": "82d9786784ae5c7b0aafb80311386f4a40197b2e",
+        "job": 162186580415,
+        "source": "ad9f0c1608b339267f9fb66e8120e314798da1a3",
+        "source_tree": "8d2897e64bef2432a5d68571e7f1c4e5b7a754f4",
+        "verified_inputs": 231,
+        "changed_since": [
+          "apps/android/grillad/src/main/res/drawable/grillad_symbol_backup.xml",
+          "apps/android/grillad/src/main/res/drawable/grillad_symbol_credit_card.xml",
+          "apps/android/grillad/src/main/res/drawable/grillad_symbol_group.xml",
+          "apps/android/grillad/src/main/res/drawable/grillad_symbol_home.xml",
+          "apps/android/grillad/src/main/res/drawable/grillad_symbol_info.xml",
+          "apps/android/grillad/src/main/res/drawable/grillad_symbol_link.xml",
+          "apps/android/grillad/src/main/res/drawable/grillad_symbol_menu.xml",
+          "apps/android/grillad/src/main/res/drawable/grillad_symbol_monitoring.xml",
+          "apps/android/grillad/src/main/res/drawable/grillad_symbol_more_vert.xml",
+          "apps/android/grillad/src/main/res/drawable/grillad_symbol_notifications.xml",
+          "apps/android/grillad/src/main/res/drawable/grillad_symbol_person.xml",
+          "apps/android/grillad/src/main/res/drawable/grillad_symbol_person_add.xml",
+          "apps/android/grillad/src/main/res/drawable/grillad_symbol_schedule.xml",
+          "apps/android/grillad/src/main/res/drawable/grillad_symbol_settings.xml",
+          "apps/android/grillad/src/main/res/drawable/grillad_symbol_shopping_cart.xml",
+          "apps/android/grillad/src/main/res/drawable/grillad_symbol_skillet.xml",
+          "apps/android/grillad/src/main/res/drawable/grillad_symbol_storefront.xml",
+          "apps/android/grillad/src/main/res/drawable/grillad_symbol_support_agent.xml",
+          "apps/android/grillad/src/main/res/drawable/grillad_symbol_verified_user.xml",
+          "apps/android/grillad/src/main/res/drawable/grillad_symbol_videocam.xml",
+          "apps/android/grillad/src/main/res/drawable/grillad_symbol_warning.xml"
+        ],
+        "attempt": 1,
+        "finished": "2026-12-29T02:03:30Z",
+        "conclusion": "failure",
+        "steps": [
+          [
+            "Set up job",
+            "success"
+          ],
+          [
+            "Préparer le canal éphémère du runner",
+            "success"
+          ],
+          [
+            "Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02",
+            "success"
+          ],
+          [
+            "Run actions/checkout@v4",
+            "success"
+          ],
+          [
+            "Contrôler les empreintes de chaque entrée privée avant compilation",
+            "success"
+          ],
+          [
+            "Run actions/setup-node@v4",
+            "success"
+          ],
+          [
+            "Contrôler les révisions des articles et la caisse",
+            "success"
+          ],
+          [
+            "Vérifier les tracés des ressources Android",
+            "failure"
+          ],
+          [
+            "Distinguer les bornes civiles et les instants en arabe",
+            "success"
+          ],
+          [
+            "Complete job",
+            "success"
+          ]
+        ],
+        "proof": [
+          "RET_SHA_OK 231",
+          "G14_SOURCE ad9f0c1608b339267f9fb66e8120e314798da1a3",
+          "RET_DATABASE_READY",
+          "G14_DRIVE 8 gates denied, unrelated route denied, valid configuration requires session",
+          "G14_CARD transport binding, anonymous joining, no scan credit",
+          "G14_BASKET stale rejected atomically, earned 2 once, replay stable, reversal 0",
+          "RET_WEB_BUNDLE",
+          "  1 passed (2.2s)"
+        ]
+      },
+      {
+        "run": 52430607143,
+        "workflow": ".github/workflows/grillad-14-symbols.yml",
+        "workflow_commit": "47ccb68957f9210b11a89c18e4a08e95f91e3f96",
+        "workflow_blob": "fdbe904346ee35e51f8dd1eb0d5a563467d23bb7",
+        "job": 162188822370,
+        "source": "6b38ff827097087bd4b350ad7117533be710f949",
+        "source_tree": "f8090ea572ae67304ca0c4f009434828f9c775a2",
+        "verified_inputs": 158,
+        "changed_since": [],
+        "attempt": 1,
+        "finished": "2026-12-29T02:15:36Z",
+        "conclusion": "success",
+        "steps": [
+          [
+            "Set up job",
+            "success"
+          ],
+          [
+            "Préparer le canal éphémère du runner",
+            "success"
+          ],
+          [
+            "Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02",
+            "success"
+          ],
+          [
+            "Run actions/checkout@v4",
+            "success"
+          ],
+          [
+            "Contrôler les empreintes de chaque entrée privée avant compilation",
+            "success"
+          ],
+          [
+            "Run actions/setup-java@v4",
+            "success"
+          ],
+          [
+            "Run gradle/actions/setup-gradle@v4",
+            "success"
+          ],
+          [
+            "Assembler uniquement le banc temporaire",
+            "success"
+          ],
+          [
+            "Rendu Android API 26",
+            "success"
+          ],
+          [
+            "Rendu Android API 35",
+            "success"
+          ],
+          [
+            "Vérifier les tracés des ressources Android",
+            "success"
+          ],
+          [
+            "Contre-épreuves de la proposition inactive sans clé ni droit de signature",
+            "success"
+          ],
+          [
+            "Complete job",
+            "success"
+          ]
+        ],
+        "proof": [
+          "RET_SHA_OK 158",
+          "G14_SOURCE 6b38ff827097087bd4b350ad7117533be710f949",
+          "RET_ANDROID_API 26",
+          "OK (1 test)",
+          "RET_ANDROID_OK 26",
+          "RET_ANDROID_API 35",
+          "OK (1 test)",
+          "RET_ANDROID_OK 35",
+          "G14_VECTOR 29 23 27 no relative move after close",
+          "G14_IDENTICAL 105",
+          "G14_PREFLIGHT 63 reject only"
+        ]
+      }
+    ],
+    "cleanup": {
+      "base": "a4cd06a315772cb544e31e580980ed66ebf4cb48",
+      "head": "67474fddd999b865fd4e2aa607c42a8027157a68",
+      "tree": "c14aa7f9836537262cb283f2a019f9349bc39241"
+    }
+  },
+  "hosted_read_only": {
+    "grillad": {
+      "version": 34,
+      "status": "ACTIVE",
+      "sha256": "6e922273fa80616b52d6b60ed4a97f660c28bbcb92141ed5de6a1a0eeefae0d5"
+    },
+    "grillad_drive": {
+      "version": 5,
+      "status": "ACTIVE",
+      "sha256": "32fd11f06b470c9988ab56b45f412a51b20e630e45abdcd5367e68bf60b6402c"
+    },
+    "last_drive_probe": 52124396932,
+    "drive_retested": false,
+    "retention_route_verified": false,
+    "production_deployment": false,
+    "settings_inspected": false
+  },
+  "kit_verifier": {
+    "ref": "6b38ff827097087bd4b350ad7117533be710f949",
+    "path": "scripts/grillad/physical-kit/verify_bundle.py",
+    "sha256": "8ebb84325c1429f52ece0a756ce67d02f3584c7e9e2bde074974acabf1f8ed1c"
+  }
+}

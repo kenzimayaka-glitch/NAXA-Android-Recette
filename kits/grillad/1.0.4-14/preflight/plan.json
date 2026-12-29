@@ -1,0 +1,127 @@
+{
+  "activated": false,
+  "can_sign": false,
+  "package": "cm.naxa.grillad",
+  "code": 14,
+  "version": "1.0.4",
+  "source_sha": "6b38ff827097087bd4b350ad7117533be710f949",
+  "tree": "f8090ea572ae67304ca0c4f009434828f9c775a2",
+  "authority": {
+    "source_repo_id": null,
+    "executor_repo_id": null,
+    "executor_owner_id": null,
+    "controller": null,
+    "certificate": null,
+    "receiver_key": null,
+    "environment_id": null
+  },
+  "procedures": {
+    ".github/workflows/grillad-android-connected.yml": {
+      "blob": "c477af18f109404d67a2684fb28d2245b2f2492e",
+      "jobs": [
+        "native-connected"
+      ],
+      "approved_steps": null,
+      "assertions": null
+    },
+    ".github/workflows/grillad-android-device.yml": {
+      "blob": "3fc5afd96a463e781425bb677f12221463219a62",
+      "jobs": [
+        "emulator"
+      ],
+      "approved_steps": null,
+      "assertions": null
+    },
+    ".github/workflows/grillad-android-navigation3.yml": {
+      "blob": "829226955d91e394bfe980f0c2b6b3b312b979c8",
+      "jobs": [
+        "nav3-native-connected"
+      ],
+      "approved_steps": null,
+      "assertions": null
+    },
+    ".github/workflows/grillad-firebase.yml": {
+      "blob": "5e5715c03ce0972846172ce966b896c059820078",
+      "jobs": [
+        "configured-android"
+      ],
+      "approved_steps": null,
+      "assertions": null
+    },
+    ".github/workflows/grillad-foundation.yml": {
+      "blob": "3cd5150b1fbeb8b315c98eaf33ac25a1b9c726f9",
+      "jobs": [
+        "identity-v2-isolated-sql",
+        "infrastructure",
+        "web/unit-build",
+        "web/demo",
+        "web/connected",
+        "web/business-connected",
+        "android",
+        "server/business",
+        "server/attendance",
+        "server/lifecycle",
+        "server/backup",
+        "server/product-race",
+        "api-contracts",
+        "api-supplement/02",
+        "api-supplement/03",
+        "api-supplement/04"
+      ],
+      "approved_steps": null,
+      "assertions": null
+    },
+    ".github/workflows/grillad-local-real.yml": {
+      "blob": "8bade235d61c37d1193522bd1c330aad53213de6",
+      "jobs": [
+        "local-real/journey",
+        "local-real/identity",
+        "local-real/catalogue",
+        "local-real/cash",
+        "local-real/read-models",
+        "local-real/resilience",
+        "local-real/manager",
+        "local-real/zipple",
+        "local-real/security",
+        "local-real/billing-recovery",
+        "local-real/push",
+        "local-real/device",
+        "local-real/finance-review",
+        "local-real/attendance-review",
+        "local-real/push-worker",
+        "local-real/zipple-mobile",
+        "local-real/central-review",
+        "local-real/transverse",
+        "local-real/signup",
+        "local-real/replay"
+      ],
+      "approved_steps": null,
+      "assertions": null
+    },
+    ".github/workflows/grillad-naxa-replay.yml": {
+      "blob": "c62755c88d8ccba17a25d98bd2e495c48e74f69f",
+      "jobs": [
+        "endpoint-guards",
+        "replay"
+      ],
+      "approved_steps": null,
+      "assertions": null
+    },
+    "hosted-contract": {
+      "blob": "de7a4eff2a25bb32c6ad4d34a3454d701028be0a",
+      "jobs": [
+        "hosted-contract"
+      ],
+      "approved_steps": null,
+      "assertions": null
+    },
+    "signing-readiness": {
+      "blob": "de7a4eff2a25bb32c6ad4d34a3454d701028be0a",
+      "jobs": [
+        "signing-readiness"
+      ],
+      "approved_steps": null,
+      "assertions": null
+    }
+  }
+}

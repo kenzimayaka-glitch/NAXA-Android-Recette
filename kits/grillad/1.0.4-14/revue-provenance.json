@@ -1,0 +1,24 @@
+{
+  "status": "inactive",
+  "source": "6b38ff827097087bd4b350ad7117533be710f949",
+  "tree": "f8090ea572ae67304ca0c4f009434828f9c775a2",
+  "policy_base": "44012e0cd37e6360f8e098979558f2ed6530e2b6",
+  "policy_blob": "b0e809e2d75f856725be2fff7cbf85b8be01577e",
+  "previous_anchor": {
+    "sha": "07ef9155253043d908ece59845ca51f31da2e33e",
+    "tree": "85b08a3803026f14ea65c77d6ef01b201077060d",
+    "tip": "cb85d9435aa19f8c6deaa187a69218d04396d390",
+    "version": "1.0.4",
+    "version_code": 11,
+    "package": "cm.naxa.grillad"
+  },
+  "official_suites": 7,
+  "official_jobs": 42,
+  "additional_controls": [
+    "hosted-contract",
+    "signing-readiness"
+  ],
+  "review_input_sha256": "47b829adaae114a5146ab1591ceb729b1a9a7665ef873df2a058486d1df27c6d",
+  "receipt": null,
+  "approved": false
+}

@@ -1,0 +1,12 @@
+statut	contrôle	attendu
+INACTIF	Provenance et clé	sept succès et reçu indépendant, accord du propriétaire, certificat historique identique
+INACTIF	Installation puis mise à niveau sur émulateurs	même package, données préservées, absence de désinstallation
+INACTIF	Connexion et retour	langue, thème, réduction des animations, erreur lisible, clavier fermé au premier retour
+INACTIF	Vente et accessibilité	filtrer les découpes existantes et la cuisson, grand texte, TalkBack et rotation
+INACTIF	Recette modifiée	refus de confirmation obsolète sans double écriture
+INACTIF	Carte et panier	maintien pendant navigation, oubli après remise à zéro, aucune fuite entre sessions
+INACTIF	Carte hors connexion	refus après révocation, conservation après panne, rotation sans écrasement
+INACTIF	Sauvegarde et restauration	identité isolée préalablement autorisée uniquement, aucune donnée métier
+INACTIF	Téléphone	attribution du créneau par le pilote après signature et conformité visuelle
+INACTIF	Dates RTL	Saisie et réécriture sans décalage du calendrier, ordre début et fin
+INACTIF	Symboles	Lisibilité et contours à chacune des densités ciblées
