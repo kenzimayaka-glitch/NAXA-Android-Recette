@@ -1,0 +1,61 @@
+# Cahier commun proposé · NAXA Notifications et NAXA Backup
+
+**Lot privé de laboratoire. Aucune cible réelle activée.** Le [relevé figé des 22 produits](INVENTAIRE.md) prévaut sur l’existence d’un logo, d’une ligne de dépendance ou d’une branche pilote. Les APK, registres d’accès, règles OAuth et projets Firebase existants restent les références. Aucune modification des composants de ces applications.
+
+## Règles d’admission
+
+1. Exclure des deux lots tout produit sans notification Android démontrée. Un rappel local, une alarme, une boîte métier, une simulation, le Web Push, un projet Firebase ou un appel validate_only ne prouvent pas la réception FCM sur l’APK concerné. L’application témoin ZippLe dispose d’un transport Drive et d’une validation historique FCM côté serveur, mais pas de récepteur FCM dans la version Android examinée. Ne rien y ajouter.
+2. Pour admettre une révision, rapprocher le manifeste fusionné, les options de variante, la version et le SHA signé avec le certificat, le nom du paquet, le projet Firebase et l’identifiant d’application enregistré. Vérifier la réception sur le même binaire dans les états prévus, l’opt-in, le retrait et le clic avec droits relus. Conserver l’autorisation de l’opérateur et de la cible de recette. La réussite d’une ancienne version ne se transfère pas automatiquement.
+3. Backup exige en plus un parcours de sauvegarde ou une exigence validée, la preuve du propriétaire habilité, le consentement Drive distinct et un inventaire des archives et formats. Un import de fichier, un export local ou une autorisation FCM ne valent pas consentement Drive. Toute inconnue garde le registre fermé.
+4. Le registre actif est vide. Le code livré accepte uniquement des profils fictifs en lab et lab2, paquets invalid.lab.* et invalid.lab2.*. Aucun identifiant de production ne peut être activé par un drapeau. Les doubles Android sont sans accès Internet. L’interface d’administration est un contrat de fonctions côté serveur. Le client signé My NAXA ne contient pas de nouvel écran ni de nouveau service.
+
+## Administration et routage
+
+- Dans My NAXA, un opérateur qui dispose déjà du mandat exact et d’une authentification renforcée fraîche pourra demander la prise en charge d’un événement métier, lire son état ou le retirer avant départ. Dans le banc, submit, inspect et withdraw prennent uniquement une session validée et une référence opaque. Aucun choix libre de numéro, titre, contenu, lien, jeton, destinataire ou liste globale. Aucun nouveau rôle créé. L’accès aux archives ou aux clés personnelles est exclu du contrôle STAFF.
+- La source métier authentifiée de chaque produit fournit l’événement, le sujet, le site, le terminal et sa génération. Une politique par application et environnement relie org/site/utilisateur aux préférences par type, au mandat de l’émetteur et à la session. Refus de toute substitution. Relecture au départ et à l’ouverture. Une exigence de retrait impose de révoquer les références, annuler les avis locaux et les autorisations de présentation, y compris en cas de changement de profil ou de terminal. Un retrait ne garantit pas le rappel d’un message déjà accepté par le fournisseur.
+- Un moteur commun instancié par partition. Chaque base de file appartient au projet concerné, liée par empreinte au registre de son environnement. Séparer l’identité de travail du projet cible et l’identité STAFF. Conserver les ID de canaux, l’importance choisie, le consentement et l’icône Android. Un clic ouvre seulement une destination interne autorisée et nécessite une relecture des droits. Aucun lien utilisable par simple aperçu, aucune ouverture de route arbitraire.
+- Le port de distribution tient la correspondance de l’installation avec sa référence de livraison dans le coffre local du produit. Le moteur ne connaît aucun jeton FCM ou OAuth. La référence de réception et le projet désignent l’application, **pas** le titulaire. Lier le titulaire à son installation authentifiée et à la génération d’inscription, purger les inscriptions invalides et renouveler après rotation. Préserver les exigences spécifiques FID ou jeton du récepteur. Les intitulés sont générés côté Android, sans injecter de texte libre.
+- File SQLite de laboratoire, unicité de la référence par partition, empreinte de l’événement, réservation transactionnelle et plafonds par projet et site. Reprise sur refus explicitement non accepté, trois tentatives au plus, temporisation bornée par la validité. Timeout ambigu ou interruption après réservation expirée donnent unknown, avec rapprochement obligatoire sans nouvel envoi automatique. Une réponse acceptée par le fournisseur ne vaut ni affichage ni lecture. Une demande retirée n’est pas rejouée. Un transport réel devra respecter Retry-After, le budget et une temporisation avec dispersion. Journal limité aux transitions, compteurs et références opaques, rétention à valider par produit.
+- Ne jamais confier un accès universel à un compte de service. Pour le futur port HTTP v1, conserver un projet et une identité d’exécution par application et environnement. Cibler le projet existant par son identifiant, privilégier des identités de charge de travail à durée courte et la seule permission de création de messages requise après vérification IAM. Toute fédération interprojet est un changement explicite d’autorité à faire valider séparément. Pas de nouvelle délégation dans ce lot. Prévoir coupure par produit, suspension de départ, rotation puis rapprochement des événements incertains avant reprise.
+
+## Contrats Android comparés
+
+| Cible de référence | Canal et icône système existants | Message du banc | Limite |
+|---|---|---|---|
+| Kiosko | kiosko_attention · stat_notify_more | event=kiosko_attention, epoch et delivery UUID | Respect de l’époque de consentement, contrôle de validité et suppression locale. Ne pas réaffecter le canal des mises à jour kiosko_official_updates. |
+| WideMeet | widemeet-notices · ic_dialog_info | app_id=WIDEMEET, notification_id UUID | Bail de l’installation et durée maximale 120 s. Pas de champ notification distant qui court-circuiterait la vérification de consentement en arrière-plan. |
+
+Les icônes de statut relevées sont deux ressources système distinctes, pas une preuve d’icônes de marque personnalisées. Les extraits natifs ouvrent MainActivity par intention immuable générique. La résolution vers un écran dédié et la protection de l’action sont testées via deux activités de laboratoire. Il reste à établir ce contrôle jusqu’à la destination métier dans les binaires autorisés. Le registre d’acheminement de recette conserve projet fictif, paquet de laboratoire, canal et route hors de la charge data. Les noms et ressources sont comparés côté terminal. Ne jamais transmettre ces métadonnées de banc à FCM.
+
+### Action à contrôler avant toute intégration
+
+Dans les fonctions d’avis examinées, les deux appels à PendingIntent.getActivity utilisent le code de requête 0, la même activité au sein de leur propre application et les attributs IMMUTABLE et UPDATE_CURRENT. Le composant explicite isole les deux paquets. Cette construction ne suffit pas à distinguer deux avis successifs d’un même paquet. En particulier, l’immuabilité ne lie pas à elle seule un appui aux droits du titulaire initial.
+
+Le port de production devra résoudre une référence opaque et unique pour l’événement et la génération d’installation sur la session courante, dans une activité interne explicite. Ne pas injecter d’identité, jeton ou texte métier dans une URL. Si le port ne peut pas lier l’action à un avis unique, retourner au point d’entrée neutre sans ouvrir de dossier. Invalider les anciennes actions avant le changement de profil puis contrôler le cas suivant sur un binaire de test autorisé.
+
+1. Réserver un avis sous A. Changer de profil et révoquer la génération A.
+2. Publier un autre avis sous B, sur le même terminal de recette. Déclencher l’ancienne action A et exiger qu’aucun dossier de A ou B ne s’ouvre ou ne soit marqué lu.
+3. Ouvrir une seule fois l’avis B sous B et exiger le refus du rejeu après reprise. Répéter sur retrait du mandat, y compris hors connexion.
+
+Le banc actuel démontre le refus de l’action après changement de compte sans nouvelle publication sous B. La variante après publication sous B reste une condition d’admission explicite.
+
+## Sauvegarde sous l’autorité du propriétaire
+
+Le moteur OwnerBackup s’exécute du côté du propriétaire, jamais comme collecteur central de données. Chaque port local vérifie le compte, le rôle propriétaire ou promoteur, le site, le périmètre exact du projet/produit, le cycle de consentement et les droits d’accès au moment de l’action. Autorisation Google distincte par plateforme et paquet/certificat sur Android. Conserver drive.file si l’utilisateur crée ou choisit les fichiers. Utiliser drive.appdata seulement pour une exigence explicitement approuvée de dossier applicatif privé. Les deux portées ne sont pas substituables. Aucune portée globale, délégation de domaine ou copie de jeton dans le hub.
+
+- Le fournisseur métier extrait une liste d’objets portables avec schéma validé, sans session ni clé. Chiffrement côté propriétaire AES-256-GCM, nonce aléatoire de 96 bits par écriture, données associées authentifiant application, paquet, environnement, projet, organisation, site, utilisateur, portée, format, schéma, séquence, identifiant de clé et opération. Version immuable, quota, relecture par identifiant après perte de réponse. Le port doit garantir la création conditionnelle et conserver un index intègre. Les clés du laboratoire vivent en mémoire et ne sont jamais publiées.
+- Une clé indépendante par propriétaire et périmètre, gérée localement avec récupération préalablement approuvée. Rotation distincte du retrait. Conserver les anciennes clés autorisées en lecture. La perte ou révocation d’une clé bloque la restauration. Aucun effacement implicite. Réinstallation et récupération exigent une preuve réelle sur l’appareil avec le propriétaire.
+- Aperçu privé puis confirmation explicite et non rejouable, valable moins de 60 secondes sur le banc. Vérifier de nouveau l’autorité, la version locale et les octets. Refuser tout changement, substitution, archive inconnue, quota dépassé ou restauration dans un autre périmètre. Restauration en zone de préparation du port, sans écrasement de factures, données métier ou de la base distante. Les formats historiques restent en place. Conserver les lecteurs natifs, vérifier leurs jeux historiques avant tout raccordement. Aucun import ou déplacement automatique. Le format owner-v1 est un format de laboratoire uniquement.
+- Port d’essai en mémoire. Aucun transfert Google, aucune validation des sauvegardes historiques, du stockage matériel, du consentement réel ou de la réinstallation par une preuve locale. Seuls les profils fictifs owner et vendor servent aux essais de sauvegarde. Aucun droit Drive n’est attribué aux deux profils de notification.
+
+## Conditions de reprise et arrêt
+
+Avant une intégration, faire valider le produit, la version et les preuves d’admission par le coordinateur. Tester en parallèle sans double émission, en gardant le dispatcher actuel seul émetteur jusqu’à la bascule contrôlée. En cas d’écart, fermer uniquement la cible concernée, arrêter les nouveaux départs et les restaurations, garder l’index et les archives, réconcilier les tentatives inconnues puis rendre l’autorité au port d’origine. Aucun déploiement piloté ici. Une preuve de laboratoire ne valide pas l’IAM, le coût, le transport distant ni le client commercial.
+
+## Références officielles
+
+- [FCM HTTP v1 et autorisation interprojet](https://firebase.google.com/docs/cloud-messaging/send/v1-api)
+- [Séparation des produits et environnements Firebase](https://firebase.google.com/docs/projects/dev-workflows/general-best-practices)
+- [Réception Android et traitement en arrière-plan](https://firebase.google.com/docs/cloud-messaging/android/receive)
+- [Portées Google Drive](https://developers.google.com/workspace/drive/api/guides/api-specific-auth) et [dossier applicatif](https://developers.google.com/workspace/drive/api/guides/appdata)
+- [OAuth pour applications natives](https://developers.google.com/identity/protocols/oauth2/native-app)

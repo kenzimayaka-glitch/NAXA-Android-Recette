@@ -1,0 +1,367 @@
+{
+  "candidate": {
+    "commit": "3bf5f1992ea7cc3d81531a6ce05cb397621dec8f",
+    "tree": "86354b300d6ab6d8c73750019e1a21e339f3beae",
+    "h": [
+      [
+        "hub.py",
+        "d90f4a89901299e1dd7e4ae39779985f2eddf806"
+      ],
+      [
+        "fixtures.py",
+        "418c308690ec483538c7445363baec7e42b3d1ad"
+      ],
+      [
+        "test_lab.py",
+        "29fc06ef2e4bb21722f88eb31b4693e3aba5b9f3"
+      ],
+      [
+        "bench.sh",
+        "cc7f264878847cd51533bcd71ab1883333b31feb"
+      ],
+      [
+        "probe.py",
+        "13954251de9fb1265a1cf2b2012837559da7087d"
+      ],
+      [
+        "mobile/build.gradle",
+        "b311f2eab7d2bc01c7067732ed25d41f98ad1782"
+      ],
+      [
+        "mobile/settings.gradle",
+        "935563b030a20dfa414c434f5d9f523046a781fa"
+      ],
+      [
+        "mobile/src/main/AndroidManifest.xml",
+        "207db45e3196430c0f01538377b1d4562c06c4fe"
+      ],
+      [
+        "mobile/src/main/java/invalid/lab/hub/Lab.java",
+        "47afdfb95c57191ed2f49e9ae8c01684b9e464db"
+      ],
+      [
+        "mobile/src/main/java/invalid/lab/hub/Destination.java",
+        "6604e10b9c5da2e60a9029ea8efe4e127e3f1fe1"
+      ],
+      [
+        "mobile/gradle.properties",
+        "5bac8ac504623a676070370da81ec518639e4829"
+      ],
+      [
+        "mobile/src/kiosko/java/cm/naxa/kiosko/KioskoPushLocal.kt",
+        "a72e4025c5bf4a2c5504df6d1c307d16725fd453"
+      ],
+      [
+        "mobile/src/kiosko/java/cm/naxa/kiosko/KioskoPushContract.kt",
+        "c27b60b4da77340ae7f571cb5ad4d9bb737e5ed0"
+      ],
+      [
+        "mobile/src/kiosko/java/cm/naxa/kiosko/MainActivity.kt",
+        "b589d1e140651f712b0f9b95d540545f1afe1773"
+      ],
+      [
+        "mobile/src/kiosko/java/invalid/lab/hub/Bridge.kt",
+        "3945152be51b53a4d55bd2db5ecf5c9afb47937e"
+      ],
+      [
+        "mobile/src/widemeet/java/cm/naxa/widemeet/PushPreferences.kt",
+        "e0b921a86636b8dca2dfa7b3d69c1d8a68f4c9a1"
+      ],
+      [
+        "mobile/src/widemeet/java/cm/naxa/widemeet/MainActivity.kt",
+        "9172373251d711828c764515b0586fb63372794a"
+      ],
+      [
+        "mobile/src/widemeet/java/invalid/lab/hub/Bridge.kt",
+        "fcf2b112d4714453e65fff6750c4c6601164be2b"
+      ]
+    ]
+  },
+  "base": "5831fe4569c81eab029531d51bb2bae0ca7d710e",
+  "witness": {
+    "product": "ZippLe",
+    "ref": "104a9031f4aa8db4774b0d67a89091b6784d2312",
+    "objects": [
+      "f0dcf4d73d90f2ada600b243755335d155c79ff5",
+      "1a7b88d3aa8ab8f88374368ee1fac47dbe876704",
+      "d5f9a93183d1011ebfd0f511b9001ddef818d77e"
+    ],
+    "policy": "excluded",
+    "mutations": 0
+  },
+  "engine": {
+    "sourceB": "dcfc618acbf6cf8927a3150a595cf0d651545662",
+    "samePorts": true
+  },
+  "differenceAfterE": [
+    "bench.sh",
+    "probe.py"
+  ],
+  "workflows": [
+    {
+      "tag": "A",
+      "sourcePrivate": "0fff235bc10157e1cb0bcdb9aa3bddec21a75c13",
+      "jobly": {
+        "id": 52494423795,
+        "job": 162400418038,
+        "source": "af534ac3e0cdb628fd86c7e03cf72aa21b687b51",
+        "status": "failure",
+        "logs": [
+          "MN_ blobs 10",
+          "MN_UNIT_FAIL ERROR: test_registry_and_partition",
+          "MN_UNIT_FAIL line 132",
+          "MN_UNIT_FAIL Refused",
+          "MN_UNIT_FAIL Refused",
+          "MN_UNIT_FAIL line 36",
+          "MN_UNIT_FAIL line 19",
+          "MN_UNIT_FAIL Refused",
+          "MN_UNIT_FAIL line 778",
+          "MN_UNIT_FAIL line 238",
+          "MN_UNIT_FAIL line 136",
+          "MN_UNIT_FAIL line 127",
+          "MN_UNIT_FAIL ProgrammingError",
+          "MN_UNIT_FAIL ERROR: test_foreign_tenant_even_with_same_key",
+          "MN_UNIT_FAIL line 206",
+          "MN_UNIT_FAIL line 150",
+          "MN_UNIT_FAIL line 136",
+          "MN_UNIT_FAIL line 112",
+          "MN_UNIT_FAIL line 78",
+          "MN_UNIT_FAIL line 25",
+          "MN_UNIT_FAIL Refused",
+          "MN_UNIT_FAIL Refused",
+          "##[error]Process completed with exit code 1."
+        ]
+      },
+      "restored": {
+        "tag": "A",
+        "sha": "c439ca7dd9d2330ef9bd72a9058742c7a4bd53a0",
+        "tree": "36e026b0187519488d3cf44f4e8ef201c1d7438f"
+      }
+    },
+    {
+      "tag": "B",
+      "sourcePrivate": "dcfc618acbf6cf8927a3150a595cf0d651545662",
+      "jobly": {
+        "id": 52494690943,
+        "job": 162401320223,
+        "source": "b270807c57962e34eaa33a595d860186c8d3a1f5",
+        "status": "failure",
+        "logs": [
+          "MN_ blobs 10",
+          "MN_UNIT test_ambiguous_timeout (test_lab.Case.test_ambiguous_timeout) ... ok",
+          "MN_UNIT test_cancel_before_send (test_lab.Case.test_cancel_before_send) ... ok",
+          "MN_UNIT test_competing_dispatchers (test_lab.Case.test_competing_dispatchers) ... ok",
+          "MN_UNIT test_interrupt_no_repeat (test_lab.Case.test_interrupt_no_repeat) ... ok",
+          "MN_UNIT test_no_crossing (test_lab.Case.test_no_crossing) ... ok",
+          "MN_UNIT test_recheck_on_open (test_lab.Case.test_recheck_on_open) ... ok",
+          "MN_UNIT test_registry_and_partition (test_lab.Case.test_registry_and_partition) ... ok",
+          "MN_UNIT test_retry_quota_and_restart (test_lab.Case.test_retry_quota_and_restart) ... ok",
+          "MN_UNIT test_two_projects (test_lab.Case.test_two_projects) ... ok",
+          "MN_UNIT test_withdraw_and_mfa (test_lab.Case.test_withdraw_and_mfa) ... ok",
+          "MN_UNIT test_authenticated_envelope_and_rotation (test_lab.Owner.test_authenticated_envelope_and_rotation) ... ok",
+          "MN_UNIT test_conflict_expiry_and_cancel (test_lab.Owner.test_conflict_expiry_and_cancel) ... ok",
+          "MN_UNIT test_foreign_and_tampered (test_lab.Owner.test_foreign_and_tampered) ... ok",
+          "MN_UNIT test_foreign_tenant_even_with_same_key (test_lab.Owner.test_foreign_tenant_even_with_same_key) ... ok",
+          "MN_UNIT test_quota_and_lost_reply (test_lab.Owner.test_quota_and_lost_reply) ... ok",
+          "MN_UNIT test_restore_owner (test_lab.Owner.test_restore_owner) ... ok",
+          "MN_UNIT test_revocation_and_reauth (test_lab.Owner.test_revocation_and_reauth) ... ok",
+          "MN_UNIT Ran 17 tests in 0.104s",
+          "MN_UNIT OK",
+          "MN_BUILD_OK",
+          "MN_APK 26 kiosko 1dafd307af235ff61bd35b8685ada153b230ffebd34e790264c5ba4a1f5edfe7",
+          "MN_APK 26 widemeet 6ccb4c843f37fb26a93625ebb223d2baba3f342f15af1ccff128cdf1f4fd4986",
+          "MN_ANDROID 26 kiosko posted_stat_notify_more",
+          "MN_ANDROID 26 widemeet posted_ic_dialog_info",
+          "MN_ANDROID 26 kiosko opened_workspace",
+          "MN_ANDROID 26 widemeet opened_inbox",
+          "MN_STOP kiosko reject_replay unexpected",
+          "##[error]The process '/usr/bin/sh' failed with exit code 1",
+          "MN_APK 35 kiosko 1dafd307af235ff61bd35b8685ada153b230ffebd34e790264c5ba4a1f5edfe7",
+          "MN_APK 35 widemeet 6ccb4c843f37fb26a93625ebb223d2baba3f342f15af1ccff128cdf1f4fd4986",
+          "MN_ANDROID 35 kiosko permission_denied",
+          "MN_ANDROID 35 widemeet permission_denied",
+          "MN_MOBILE_OK 35"
+        ]
+      },
+      "restored": {
+        "tag": "B",
+        "sha": "ff8c4ceb6ed0d39fc3fff1f7aa04e34e393524c8",
+        "tree": "36e026b0187519488d3cf44f4e8ef201c1d7438f"
+      }
+    },
+    {
+      "tag": "D",
+      "sourcePrivate": "eb289f2a9ece1e9a28e5a17f0ebd472285aca674",
+      "jobly": {
+        "id": 52495556872,
+        "job": 162404197174,
+        "source": "6c50aec3c5ddf2b15af242a661a3f24943567c38",
+        "status": "failure",
+        "logs": [
+          "MN_ blobs 18",
+          "MN_NATIVE_PACKETS_OK",
+          "MN_BUILD_OK",
+          "MN_APK 26 kiosko b0433da9d10cbb95691b6ac0bc7418804d449df98cd133d586a6cf89d6dfc8f8",
+          "MN_APK 26 widemeet d7143bf2a6522043e22fcfab0accdb9719619b079d36ab021d97d3084bcfa654",
+          "MN_ANDROID 26 kiosko posted_stat_notify_more",
+          "MN_ANDROID 26 widemeet posted_ic_dialog_info",
+          "MN_ANDROID 26 kiosko opened_workspace",
+          "MN_ANDROID 26 widemeet opened_inbox",
+          "MN_ANDROID 26 kiosko reject_replay",
+          "MN_ANDROID 26 kiosko reject_account",
+          "MN_STOP kiosko channel_denied fail126",
+          "##[error]The process '/usr/bin/sh' failed with exit code 1",
+          "MN_APK 35 kiosko b0433da9d10cbb95691b6ac0bc7418804d449df98cd133d586a6cf89d6dfc8f8",
+          "MN_APK 35 widemeet d7143bf2a6522043e22fcfab0accdb9719619b079d36ab021d97d3084bcfa654",
+          "MN_ANDROID 35 kiosko permission_denied",
+          "MN_ANDROID 35 widemeet permission_denied",
+          "MN_MOBILE_OK 35"
+        ]
+      },
+      "restored": {
+        "tag": "D",
+        "sha": "14958cc222ba2be284e772eb02ba69ba78a17260",
+        "tree": "36e026b0187519488d3cf44f4e8ef201c1d7438f"
+      }
+    },
+    {
+      "tag": "E",
+      "sourcePrivate": "32eef70fcfe258d56e9013ca0cfa68b5a18e6325",
+      "jobly": {
+        "id": 52496471808,
+        "job": 162407310841,
+        "source": "0ec740802087e26008718d52234087efb53e04bd",
+        "status": "failure",
+        "logs": [
+          "MN_ blobs 18",
+          "MN_NATIVE_PACKETS_OK",
+          "MN_BUILD_OK",
+          "MN_APK 26 kiosko 618bb307a75bed34fd69065a2dc85ca94fe8ab2c40381d2cb389fa856b4b02dc",
+          "MN_APK 26 widemeet c291377660398fad4eb1387b1eae284b80fd7bcb445b8b178fb712e3d7fde769",
+          "MN_ANDROID 26 kiosko posted_stat_notify_more",
+          "MN_ANDROID 26 widemeet posted_ic_dialog_info",
+          "MN_ANDROID 26 kiosko opened_workspace",
+          "MN_ANDROID 26 widemeet opened_inbox",
+          "MN_ANDROID 26 kiosko reject_replay",
+          "MN_ANDROID 26 kiosko reject_account",
+          "MN_ANDROID 26 widemeet reject_replay",
+          "MN_ANDROID 26 widemeet reject_account",
+          "MN_ANDROID 26 kiosko ready_channel",
+          "MN_SETTINGS kiosko 63 3 True",
+          "MN_STOP channel_settings_kiosko",
+          "##[error]The process '/usr/bin/sh' failed with exit code 1",
+          "MN_APK 35 kiosko 618bb307a75bed34fd69065a2dc85ca94fe8ab2c40381d2cb389fa856b4b02dc",
+          "MN_APK 35 widemeet c291377660398fad4eb1387b1eae284b80fd7bcb445b8b178fb712e3d7fde769",
+          "MN_ANDROID 35 kiosko permission_denied",
+          "MN_ANDROID 35 widemeet permission_denied",
+          "MN_MOBILE_OK 35"
+        ]
+      },
+      "restored": {
+        "tag": "E",
+        "sha": "1823b36391c9faaa0eca7c9ba5fdcc90a35eb7f9",
+        "tree": "36e026b0187519488d3cf44f4e8ef201c1d7438f"
+      }
+    },
+    {
+      "tag": "F",
+      "sourcePrivate": "2eb73bf118cbc1e385fb20c33bbcc2860ffdfe82",
+      "jobly": {
+        "id": 52497679316,
+        "job": 162411314885,
+        "source": "98f20654d7b82e427c33282bc4908429c3efa9b7",
+        "status": "failure",
+        "logs": [
+          "MN_ blobs 18",
+          "MN_NATIVE_PACKETS_OK",
+          "MN_BUILD_OK",
+          "MN_APK 26 kiosko c3d2003b72659fba03b1db70b146661e85e7a94d0eefca1883068daee98f0daa",
+          "MN_APK 26 widemeet d42bda6cae1cdd6893368b57ada096454faeac649cd1bb2cfb61a0b1bd5a5242",
+          "MN_ANDROID 26 kiosko posted_stat_notify_more",
+          "MN_ANDROID 26 widemeet posted_ic_dialog_info",
+          "MN_ANDROID 26 kiosko opened_workspace",
+          "MN_ANDROID 26 widemeet opened_inbox",
+          "MN_ANDROID 26 kiosko ready_channel",
+          "MN_SETTINGS kiosko 3 2 3",
+          "MN_STOP channel_settings_kiosko",
+          "##[error]The process '/usr/bin/sh' failed with exit code 1"
+        ]
+      },
+      "restored": {
+        "tag": "F",
+        "sha": "2cb529f2906b5883f02805a3a39b4dff9faf0057",
+        "tree": "36e026b0187519488d3cf44f4e8ef201c1d7438f"
+      }
+    },
+    {
+      "tag": "G",
+      "sourcePrivate": "42ddcf551380226507d34757edcde1a1d9058944",
+      "jobly": {
+        "id": 52498539835,
+        "job": 162414225116,
+        "source": "c4de04b73d09ab63c20937e1e09be5d957177cd9",
+        "status": "failure",
+        "logs": [
+          "MN_ blobs 18",
+          "MN_NATIVE_PACKETS_OK",
+          "MN_BUILD_OK",
+          "MN_APK 26 kiosko 6cf90721c79c6dce045b6583ed5bf017ccb9bd9dc948e0216ba708800d2f5688",
+          "MN_APK 26 widemeet 2130eaa871cff0ce1c5927c9c6d2924f0a555553476c76a7dc34297cba1f5ab3",
+          "MN_ANDROID 26 kiosko posted_stat_notify_more",
+          "MN_ANDROID 26 widemeet posted_ic_dialog_info",
+          "MN_ANDROID 26 kiosko opened_workspace",
+          "MN_ANDROID 26 widemeet opened_inbox",
+          "MN_ANDROID 26 kiosko ready_channel",
+          "MN_SETTINGS kiosko 3 0 2 1 [184, 198, 376] 252",
+          "MN_STOP channel_settings_kiosko",
+          "##[error]The process '/usr/bin/sh' failed with exit code 1"
+        ]
+      },
+      "restored": {
+        "tag": "G",
+        "sha": "a7922b250bf4e1356b09759deab5e183c593a650",
+        "tree": "36e026b0187519488d3cf44f4e8ef201c1d7438f"
+      }
+    },
+    {
+      "tag": "H",
+      "sourcePrivate": "3bf5f1992ea7cc3d81531a6ce05cb397621dec8f",
+      "jobly": {
+        "id": 52499365056,
+        "job": 162417015995,
+        "source": "eb4a9e2bcae7dee67f7d6cee36e1b718561c5b8c",
+        "status": "success",
+        "logs": [
+          "MN_ blobs 18",
+          "MN_NATIVE_PACKETS_OK",
+          "MN_BUILD_OK",
+          "MN_APK 26 kiosko b210229e3c20d8ff29329e9c5342099db6858ef3179faf9630edb463703e42f4",
+          "MN_APK 26 widemeet bd9c7748409b855f70180e7c46de78cd33595fe64349c74f71c45c5ef0607392",
+          "MN_ANDROID 26 kiosko posted_stat_notify_more",
+          "MN_ANDROID 26 widemeet posted_ic_dialog_info",
+          "MN_ANDROID 26 kiosko opened_workspace",
+          "MN_ANDROID 26 widemeet opened_inbox",
+          "MN_ANDROID 26 kiosko ready_channel",
+          "MN_SETTINGS kiosko 3 0 2 1 [184, 198, 376] 252",
+          "MN_CHANNEL_ROW kiosko [(0, 184, 320, 240), (258, 198, 304, 225)]",
+          "MN_ANDROID 26 kiosko channel_denied",
+          "MN_ANDROID 26 widemeet ready_channel",
+          "MN_SETTINGS widemeet 3 0 2 1 [184, 198, 376] 252",
+          "MN_CHANNEL_ROW widemeet [(0, 184, 320, 240), (258, 198, 304, 225)]",
+          "MN_ANDROID 26 widemeet channel_denied",
+          "MN_MOBILE_OK 26"
+        ]
+      },
+      "restored": {
+        "tag": "H",
+        "sha": "134e2fd3b978d2366190047c3fb9bc02229b2f5f",
+        "tree": "36e026b0187519488d3cf44f4e8ef201c1d7438f"
+      }
+    }
+  ],
+  "labOnly": true,
+  "realNotifications": 0,
+  "remoteDriveTransfers": 0,
+  "enabledApplications": [],
+  "scope": "Disposable emulator profiles only. No credentials or production accounts. Captured lines are selected test assertions, not an attestation of real delivery."
+}
