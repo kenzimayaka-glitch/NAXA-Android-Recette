@@ -1,0 +1,118 @@
+{
+  "mode": "VIGIL-FIRST-DISTRIBUTION-5/1",
+  "decision": "owner confirms no client distribution of code 4",
+  "app": "cm.naxa.naxasecurity",
+  "versionCode": 5,
+  "versionName": "0.1.4",
+  "source": "d597ec70da3360d1711aac2a41fab30d4d35ef96",
+  "manifest": "1080f0c4b555f4ce1cdbe9c586d28b70409945c6e94e60a52e0dd1d042cfc61c",
+  "unsigned": "6598b00d825483200f90c15991d32fe7309201f9e086bf140b7687a4a7f607e9",
+  "bytes": 12158914,
+  "historicalSigner": "364970e2214382222f03dd71d32ecb86fdb104c836b31b35554edce9235a0f6c",
+  "officialWorkflow": {
+    "repo": "kenzimayaka-glitch/NAXA",
+    "path": ".github/workflows/audrey-famille-vigil-by-naxa-prod1.yml",
+    "commit": "6477569e3ad75ed25942ea85fe6b2a6ebfa181b1",
+    "blob": "cb095921f1db9e7365ca4355734a611d438619bb",
+    "stageOrder": [
+      "build",
+      "sign",
+      "install"
+    ],
+    "retainedJobPermissions": {
+      "actions": "read",
+      "contents": "read"
+    },
+    "allowedDelta": "Rebind source and configuration, pin exact candidate, extend installation evidence, replace only confirmation lines 706-766 with authenticated single-use Library readback. No IAM change.",
+    "neverUse": "HTTP relay, public release, other product signer, old signed package as delivery"
+  },
+  "template": "../queue-d597ec70/handoff.inactive.json",
+  "activation": false,
+  "admission": {
+    "requiredBeforeAnyRun": [
+      "UI",
+      "central-exclusive-slot",
+      "independent configured preflight",
+      "exact protected workflow review",
+      "identity and control channel approval",
+      "one-use ledger attestation",
+      "Library owner and privacy verification",
+      "readback adapter qualification",
+      "cleanup proof"
+    ],
+    "atRuntime": {
+      "repo": "kenzimayaka-glitch/NAXA",
+      "repoId": "1403444880",
+      "ref": "refs/heads/main",
+      "event": "push",
+      "attempt": 1,
+      "environment": "production",
+      "workflow": ".github/workflows/audrey-famille-vigil-by-naxa-prod1.yml",
+      "base": null,
+      "workflowSha": null,
+      "workflowBlob": null,
+      "run": null,
+      "buildJob": null,
+      "signJob": null,
+      "installJob": null,
+      "identityAuthority": null,
+      "issuer": null,
+      "audience": null,
+      "subject": null,
+      "issuerVerified": null,
+      "protected": null,
+      "upstream": null
+    },
+    "failClosed": "never accept unspecified bindings; phase-specific checks must precede the next phase; no self-asserted identity",
+    "verifiedNonSigning": [
+      "exact UI component integrated",
+      "immutable source manifest",
+      "two synthetic archive downloads with same Library connection and metadata verification only",
+      "configured unsigned Release reference, active client-only parameters verified"
+    ],
+    "stillRequired": [
+      "central allocation and protected job review",
+      "independent controller and immutable identities verified",
+      "authoritative destination and privacy attestation",
+      "durable reservation and exclusive creation guarantees",
+      "protected rebuild matches unsigned configured SHA-256",
+      "historical signer only; oldSha for lineage only",
+      "complete post-signing controls on API 26/35 and actual archive readback"
+    ],
+    "priorLabLedger": "b1a2a5aded044195bc635580919241a149c3122f",
+    "identityDecision": "HOLD"
+  },
+  "install": {
+    "jobs": [
+      "build",
+      "sign",
+      "install"
+    ],
+    "env": "production",
+    "apis": [
+      26,
+      35
+    ],
+    "runner": "fresh.sh",
+    "freshBaseMustEqualSigned": true,
+    "requireV2": true,
+    "requireV3": true,
+    "upgradeFrom4": "deferred-unverified",
+    "oldBytesRequiredForFirst": false,
+    "priorDigestForLineage": "1a3f79c5c5488b2c7986e2cfaf6d53435f3c6c0bde7ae4b5d8fb9c469a2e0781"
+  },
+  "delivery": {
+    "status": "HOLD",
+    "adapterReady": false,
+    "check": "first.py",
+    "controller": null,
+    "owner": null,
+    "authorityPublicKey": null,
+    "liveReadback": false,
+    "receipt": null,
+    "ttlMaximum": 900,
+    "allowRelay": false,
+    "syntheticIsEvidenceOfDelivery": false
+  },
+  "referencePackage": "9ae37e8f976638d55e5166a9a60b4584a93ff9e4"
+}

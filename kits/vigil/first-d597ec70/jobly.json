@@ -1,0 +1,32 @@
+{
+  "bench": {
+    "id": 52571157535,
+    "job": 162663306830,
+    "head": "a20661917dd85102756941ec4c54bc4f6eb0c4e3",
+    "markers": [
+      "EMPTY_DEVICE_AND_REJECTION_OK API26",
+      "EMPTY_DEVICE_AND_REJECTION_OK API35"
+    ]
+  },
+  "control": {
+    "id": 52571697582,
+    "job": 162665193651,
+    "head": "f26fc084b1932f15a038a4a6a82b4bad6ad12010",
+    "markers": [
+      "SEALED_REVIEW_OK",
+      "FIRST_SYNTHETIC_OK refusals=33 signedAPK=0 privateReceipt=0"
+    ],
+    "capsule": "1885ff36f012d9450452e5c32f02879b23b93de2024476736bce1754d694a8ad"
+  },
+  "cleanup": {
+    "branch": "ci/vigil-android-22b01305",
+    "base": "6eaefa71b0f00032eb450c8a04c749d9f8de605b",
+    "end": "d895807a5f208906ecc0acbe52ab2cda6d00f758",
+    "changedFiles": 0
+  },
+  "signed": false,
+  "installedVigil": false,
+  "upgradeProved": false,
+  "receiptIssued": false,
+  "privateServiceUsed": false
+}

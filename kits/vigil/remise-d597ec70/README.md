@@ -1,3 +1,9 @@
+# Historique de mise à niveau · procédure suspendue
+
+**Aucun téléchargement de la version 4 n’est requis pour la première distribution du code 5.** Le propriétaire confirme qu’elle n’a jamais été diffusée à des clients. [Dossier applicable](../first-d597ec70/README.md). La procédure antérieure ci-dessous reste réservée à une éventuelle vérification physique ultérieure. Ne pas l’exécuter pour la première distribution.
+
+---
+
 # Vigil 0.1.4 (5) · récupération et contrôle de remise
 
 **Décision du 29 décembre 2026 · HOLD.** Autorisation de signature du candidat [d597ec70](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/commit/d597ec70da3360d1711aac2a41fab30d4d35ef96) conservée. Le [kit source](../queue-d597ec70/README.md), ses trois jobs protégés et son verrou restent inchangés. Ce répertoire ne contient aucun APK, jeton, droit, clé ni workflow. Pas de test de l’application ni de signature dans cette passe. Ne pas publier le brouillon.
