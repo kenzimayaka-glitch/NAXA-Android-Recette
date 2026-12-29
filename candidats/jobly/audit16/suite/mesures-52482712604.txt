@@ -1,0 +1,6 @@
+System image API level: 35
+12-29 08:45:41.736  2311  2326 I JiaQa   : JU_FOCUS mask scroll 0.0 2450.0 0.0
+12-29 08:46:09.364  2501  2517 I JiaQa   : JU_FOCUS recruiter frames=44 buffers=5 colors=3607 clear=5149
+System image API level: 26
+12-29 08:48:10.031  3150  3168 I JiaQa   : JU_FOCUS mask scroll 0.0 2657.0 0.0
+12-29 08:48:24.073  3309  3327 I JiaQa   : JU_FOCUS recruiter frames=53 buffers=5 colors=3587 clear=5152

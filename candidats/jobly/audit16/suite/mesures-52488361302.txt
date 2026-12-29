@@ -1,0 +1,64 @@
+SOURCE 72a77945f91030fe00a41c5e2a5d0fae64d7f28f
+R2_EYES 27de08815669a03de9af8502dc8daeaada8e7a09d6a907fbbd839e46815db6c1 4590852 48 48
+d8ea365f844f302cd05089656cc1637788819837b4946f0adfecf7abd0b44c08  /home/runner/work/_temp/current-test.apk
+ca0320ecd3a3e55f4dd1d8a9847040b073c68723e8beebc9b0c5ef42bb0fb9af  /home/runner/work/_temp/current.apk
+System image API level: 35
+CASE current sourceCard
+OK (1 test)
+12-29 09:17:31.301  2323  2339 I JiaQa   : JU_V16 capture source 2026-12-29T09:17:31.157Z
+12-29 09:17:32.816  2323  2339 I JiaQa   : JU_V16 attribution fr cancel noNativeApply
+12-29 09:17:34.628  2323  2339 I JiaQa   : JU_V16 attribution en cancel noNativeApply
+12-29 09:17:36.153  2323  2339 I JiaQa   : JU_V16 capture sourceRTL 2026-12-29T09:17:36.006Z
+12-29 09:17:37.218  2323  2339 I JiaQa   : JU_V16 attribution ar cancel noNativeApply
+12-29 09:17:39.726  2323  2339 I JiaQa   : JU_V16 exact partner URL intercepted locally; expired disabled
+CASE current depth
+OK (1 test)
+12-29 09:17:48.515  2407  2423 I JiaQa   : JU_V16 retry loading LTR right portrait x=534.0 buttonRight=393.0
+12-29 09:17:49.143  2407  2423 I JiaQa   : JU_V16 capture mask 2026-12-29T09:17:48.942Z
+12-29 09:17:50.021  2407  2423 I JiaQa   : JU_V16 capture maskRTL 2026-12-29T09:17:49.807Z
+12-29 09:17:51.344  2407  2423 I JiaQa   : JU_V16 rtl 200 reduced; animated RTL push pop; absent ok
+CASE current coach
+OK (1 test)
+12-29 09:18:06.910  2469  2484 I JiaQa   : JU_V16 dark recruiter rtl frames=57 buffers=7 colors=3608 clear=5151
+12-29 09:18:12.376  2469  2484 I JiaQa   : JU_V16 capture coachRTL 2026-12-29T09:18:10.483Z
+12-29 09:18:17.273  2469  2484 I JiaQa   : JU_V16 200 reduced send disabled no prompt back detached
+System image API level: 26
+CASE current sourceCard
+OK (1 test)
+12-29 09:19:59.801  3165  3182 I JiaQa   : JU_V16 capture source 2026-12-29T09:19:59.607Z
+12-29 09:20:00.599  3165  3182 I JiaQa   : JU_V16 attribution fr cancel noNativeApply
+12-29 09:20:01.956  3165  3182 I JiaQa   : JU_V16 attribution en cancel noNativeApply
+12-29 09:20:03.272  3165  3182 I JiaQa   : JU_V16 capture sourceRTL 2026-12-29T09:20:03.090Z
+12-29 09:20:04.014  3165  3182 I JiaQa   : JU_V16 attribution ar cancel noNativeApply
+12-29 09:20:05.729  3165  3182 I JiaQa   : JU_V16 exact partner URL intercepted locally; expired disabled
+CASE current depth
+OK (1 test)
+12-29 09:20:09.344  3232  3250 I JiaQa   : JU_V16 retry loading LTR right portrait x=534.0 buttonRight=390.0
+12-29 09:20:10.025  3232  3250 I JiaQa   : JU_V16 capture mask 2026-12-29T09:20:09.777Z
+12-29 09:20:11.111  3232  3250 I JiaQa   : JU_V16 capture maskRTL 2026-12-29T09:20:10.807Z
+12-29 09:20:12.466  3232  3250 I JiaQa   : JU_V16 rtl 200 reduced; animated RTL push pop; absent ok
+CASE current coach
+OK (1 test)
+12-29 09:20:20.728  3278  3296 I JiaQa   : JU_V16 dark recruiter rtl frames=57 buffers=6 colors=3595 clear=5151
+12-29 09:20:24.032  3278  3296 I JiaQa   : JU_V16 capture coachRTL 2026-12-29T09:20:23.115Z
+12-29 09:20:26.140  3278  3296 I JiaQa   : JU_V16 200 reduced send disabled no prompt back detached
+IMAGE_CHECK source-26 1080 2160 PHOTO
+JU_TRANSFER source-26 ANDROID 97187 2d9c51476edaea054ceb74a9e4680ee6685cda597c5847545d517177a2742b7f ef4d084ade9afa4a4a006d7ffb6f55b52c1e603a18fc5eb754e121e6a642a27f
+IMAGE_CHECK source-35 1080 2160 PHOTO
+JU_TRANSFER source-35 ANDROID 97455 a396fd73fbca496e821488172f50a3ffded95d4a03452bf8b04cf3799537b292 43fc8230207906118b73a7d5dbaab7ccc4c1bffb83c03452301b3431067ab05e
+IMAGE_CHECK sourceRTL-26 1080 2160 PHOTO
+JU_TRANSFER sourceRTL-26 ANDROID 161414 6c84c881c497dc8adca359b90ad77d93d8574d36b8292b1c44efa751f1fc1b5d 819c78f19e7ac5e5c70a9ba0678e0d38c81c204edbd0c7de35c9494b7bc41d0c
+IMAGE_CHECK sourceRTL-35 1080 2160 PHOTO
+JU_TRANSFER sourceRTL-35 ANDROID 161342 59a9f7eb7288a05f6faec2f29795bcccc26ce6ffed0f59ad94e6b416dc896ed2 21bf12217f6b19f886180f3e849551065c991b7981cf2d1fcad9405c635a53e4
+IMAGE_CHECK mask-26 1080 2160 PHOTO
+JU_TRANSFER mask-26 ANDROID 297501 1c040175848c838410206f5883df7b44624b6584949820483f59fe5be39c457f 76cd9756f278699576a6f7d40086d9ffabca41e3b1d0c35ff1e509f205ddf28d
+IMAGE_CHECK mask-35 1080 2160 PHOTO
+JU_TRANSFER mask-35 ANDROID 284678 2ee5658f847e6847331f8b4302dc7ab54b2592c7f5ae8ec9a0bb475098b2213c c7183ee99c210c80c0956bc16642c4165feddc5e33dd6b1b6adf998b0452cf16
+IMAGE_CHECK maskRTL-26 1080 2160 PHOTO
+JU_TRANSFER maskRTL-26 ANDROID 406082 b1e07f270aaca724802c34f63df0553bdebaee255f6961270ef631d5d717ed1d 6df32d0647125ee23ca17588289bfa2c629e1397f26bdc35364aafbb91670951
+IMAGE_CHECK maskRTL-35 1080 2160 PHOTO
+JU_TRANSFER maskRTL-35 ANDROID 321308 556712d4288c72b8e123240c3c5c4b3955b2447f70326dcf7841487129d2d83c a333595f20b60214a39dab935dd752fceba5ba0d212bbf61873f6f64bf2f304b
+IMAGE_CHECK coachRTL-26 1080 2160 PHOTO
+JU_TRANSFER coachRTL-26 ANDROID 310126 fa5e473dc9112d4157a2f2c5ff0f20d44e8fbfa90e279f5dd0d723416663b868 9ae2f5d7f2ed2b4d137d7643a3a6f1ce6c8d70df92c8047520c320afe3194fe9
+IMAGE_CHECK coachRTL-35 1080 2160 PHOTO
+JU_TRANSFER coachRTL-35 ANDROID 370064 8254992af37c93bb858c1b93ea539517d746af28c53542d31cfe6f583055fd87 7ec372f3a8a53afebb18f2421bb9c6d1a1248067cbca78d0fc8efae7b0878e4c

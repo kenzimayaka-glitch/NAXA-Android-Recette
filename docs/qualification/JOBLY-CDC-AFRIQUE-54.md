@@ -64,3 +64,7 @@ L’expérience Cameroun reste réservée aux données autorisées du banc. Le t
 Conserver l’identifiant d’origine du reçu et utiliser l’horodatage complet de la version lue pour toute décision native. Ne pas réutiliser une date locale d’affichage comme version. Refuser la décision après retrait, même depuis un ancien écran, et protéger la mise à jour concurrente. Distinguer les états du suivi de candidature de ceux du module Recruitment360. Un favori local ne doit pas modifier les volumes envoyés ou reçus.
 
 [Registre des cinq flux documentés et restrictions par usage](../../candidats/jobly/audit16/sources-CM.md). Les droits de diffusion d’une annonce, l’éligibilité explicite au Cameroun, le droit d’utiliser une identité visuelle et l’habilitation à candidater sont indépendants. Aucun flux activé. Les seuils de laboratoire demeurent sans effet en production.
+
+## Mesure isolée du 29 décembre 2026 · Jobicy
+
+[Reçu et dossier de partenariat CM](../../candidats/jobly/audit16/suite/cameroun.md). Un seul GET public sur l’API d’emplois distants a donné 18 identifiants et liens distincts, aucune preuve de lieu local CM et aucune mention explicite de l’éligibilité CM dans le champ géographique. Crédit nul pour cette sélection. Conserver séparément le lieu local prouvé et les pays de télétravail explicitement autorisés. Un mot-clé, une langue ou une portée mondiale ne suffisent pas. Ne pas extrapoler au mois ni modifier la cible de 300. Aucune activation. Le dossier FNE, CCIMA et MinaJobs reste une proposition sans communication.

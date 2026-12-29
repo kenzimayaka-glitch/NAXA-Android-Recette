@@ -59,3 +59,14 @@ La variante de travail à configuration publique n’est jamais signée pour dis
 
 
 Les trois retraits du workflow temporaire Jobly ont rétabli l’arbre de base après chaque exécution. Révisions `089e5bf00f78c0e96f697529ff7625eaf59e8f6a`, `72e7c2c5ee101ff2772ba4a35efaa726a552dd08`, `83236f3891269813a462d817039690795aeceb08`.
+
+## Rectification du 29 décembre 2026 · ordre des appareils
+
+Le [journal de 52482712604](suite/mesures-52482712604.txt) montre que le banc a exécuté l’API 35 en premier, puis l’API 26. Les valeurs de la mire et de J’IA ont été attribuées dans l’ordre inverse dans le récit initial. Les mesures corrigées remplacent cette attribution.
+
+| API | Défilement en pixels | Soumissions | Horodatages distincts | Couleurs | Pixels transparents |
+| --- | --- | ---: | ---: | ---: | ---: |
+| 35 | 0 → 2 450 → 0 | 44 | 5 | 3 607 | 5 149 |
+| 26 | 0 → 2 657 → 0 | 53 | 5 | 3 587 | 5 152 |
+
+Les fichiers identifiés par le SDK de chaque émulateur, les empreintes et les verdicts sont inchangés. La [suite des contrôles](suite/README.md) documente les résultats suivants séparément.
