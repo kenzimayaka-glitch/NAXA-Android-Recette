@@ -145,7 +145,16 @@ def lab(root):
 
 assert os.getuid()!=0 and set(os.environ)<=set(['PATH','HOME','LC_CTYPE'])
 assert [l.split(':')[0].strip() for l in open('/proc/net/dev').read().splitlines()[2:]]==['lo']
-assert len(open('/proc/net/route').read().strip().splitlines())==1
+import subprocess
+# Validate route entries, independently of a procfs header or fixed-width padding.
+routes=open('/proc/net/route','rb').read().split(b'\n')
+rows=[row.split() for row in routes if row.strip()]
+print('CHECK PROC_ROWS',len(rows))
+assert not [r for r in rows if r[:2]!=[b'Iface',b'Destination']]
+for family in ('-4','-6'):
+    routes=json.loads(subprocess.check_output(['/usr/sbin/ip','-j',family,'route','show','table','all']))
+    assert all(r.get('dev')=='lo' and r.get('type')=='local' for r in routes)
+assert not os.path.exists('/sys/class/net/lo/device')
 print('CHECK NETWORK_NAMESPACE_LOOPBACK_ONLY')
 with tempfile.TemporaryDirectory(dir='.') as tmp:lab(pathlib.Path(tmp))
 for fault,why in dict(wrongOwner='owner',public='destination',write='write',read='read',missingId='locator',collision='collision',
