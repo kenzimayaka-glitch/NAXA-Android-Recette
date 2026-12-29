@@ -1,0 +1,60 @@
+{
+  "schema": 1,
+  "applicationId": "cm.naxa.finance",
+  "versionName": "0.33",
+  "versionCode": 33,
+  "minSdk": 26,
+  "targetSdk": 36,
+  "source": {
+    "repository": "audreymendomo23-netizen/FAMILLE-NAXA",
+    "commit": "df6d9827a2df10fa3f92158b4105e8fe2f2fa67a",
+    "financeTree": "60d25aa9c5352b22f3867af3b24b07b6b4178c22"
+  },
+  "status": "inactive-private-bridge-preflight",
+  "activation": false,
+  "adb": false,
+  "published": false,
+  "apk": null,
+  "signature": null,
+  "sha256": null,
+  "bytes": null,
+  "expectedSignerSha256": "bf466e564929e349de80e889dc774a18ca724d6b2da1866d16f2acf8d6ed0559",
+  "previous": {
+    "versionName": "0.31",
+    "versionCode": 31,
+    "sha256": "2d46a61a139cf00f8c17c27522bf981ecfd35e3a4e45123aab053deebca053fb",
+    "bytes": 54908135,
+    "library": "libfile_00d9c0edf5b88191b9fb45381da91f2d",
+    "filename": "NAXA-Finance-0.31-31-Audrey.apk",
+    "source": "9a1d873d141edd7d7593acf1b7f285f76831d5e9"
+  },
+  "prequalification": {
+    "variant": "unsigned-control-without-organisation",
+    "run": 52494414657,
+    "job": 162400388198,
+    "workflowCommit": "cd6a11db057512c117d2b8a23e2816727c10e672",
+    "testsCommit": "97905e901dfca845756d1303e3a74b4a5d2ab551",
+    "transferSha256": "231bc6c10fbaea15343ddebcf341dd93aa27b3f26d1753b459d797c9e83596f3",
+    "sha256": "b910c766ef1ff9db3d05847c18731e36e51dd6119df438c1e2684766adeeefb5",
+    "bytes": 55288643,
+    "manifestSha256": "4fbe7f3832a2f8f7a9237feb876c631cde532ab668781939e8b19a754b197cb0",
+    "jvm": {
+      "passed": 25,
+      "failed": 0,
+      "skipped": 0
+    }
+  },
+  "approval": null,
+  "channel": {
+    "decision": "private-only",
+    "firstStep": "owner-delivery-31-to-33-in-place",
+    "automaticFrom": 33,
+    "requiresStrictIncrease": true,
+    "enabled": false,
+    "service": null,
+    "clientGrants": [],
+    "officialNotice": null,
+    "proof": null,
+    "offlineVerifierBlob": "1170c82b1e89b6dbb3e4438ecca62803cfc4030d"
+  }
+}
