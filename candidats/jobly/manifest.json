@@ -31,5 +31,6 @@
   "apps/android/app/src/main/java/com/jobly/android/TalentMetrics.kt": "2bab7a9dbb8e519c11a025d0c364af45b795a3bd26bb6f00e8076fcd93b4a4e4",
   "apps/android/app/src/androidTest/java/com/jobly/android/DirectJoblyTest.kt": "3738e27889ddb986abd95d6fe3b71b736ba4fe62d16b2d781e3c3cac2fdda138",
   "apps/android/app/src/androidTest/java/com/jobly/android/JoblyTwoRoleCycleTest.kt": "d6ffa1c28551cded42cfbed41c1fd5595927cc27e861f52fae678336ffcadbe6",
-  "apps/android/app/src/androidTest/java/com/jobly/android/Focus16Test.kt": "0e67acb6c192e5cdda45f715947b709121b4987f610a73af7f898872ef0d62fe"
+  "apps/android/app/src/androidTest/java/com/jobly/android/Focus16Test.kt": "0e67acb6c192e5cdda45f715947b709121b4987f610a73af7f898872ef0d62fe",
+  "apps/android/app/src/androidTest/java/com/jobly/android/Variants16Test.kt": "68679dd30548356021f4ac108064bb963b29d2dcf2dc08199fc81797b31d3059"
 }
