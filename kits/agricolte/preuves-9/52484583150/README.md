@@ -1,0 +1,3 @@
+# Agricolte · Android 8, carnet proche de la limite d’export
+
+[Jobly 52484583150](https://github.com/kenzimayaka-glitch/NAXA/actions/runs/52484583150) · 5 contrôles réussis sur la variante de laboratoire. 9 800 observations initiales réelles du banc synthétique, 9 801 relues après ajout, export de 8 114 361 octets. Les deux films natifs montrent la sortie du splash vers NAXA et le carnet, sans déploiement visible de la famille complète. Aucune temporisation ajoutée. Aucun APK de distribution.
