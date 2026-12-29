@@ -1,0 +1,157 @@
+{
+  "state": "INACTIF",
+  "authorized": false,
+  "source": "99614ecb16079b47fc9d564033d42abd9fd3e669",
+  "tree": "cd03db6a2601a81890d66eb932949165add1992c",
+  "app": "cm.naxa.collect",
+  "versionCode": 29,
+  "organization": {
+    "project": null,
+    "publishable": null,
+    "bootstrap": null,
+    "authorized_site": false
+  },
+  "channel": {
+    "host": null,
+    "spki_der_base64": null,
+    "spki_sha256": null,
+    "source_approval": null,
+    "avoided_fallbacks": [
+      "project host",
+      "login URL",
+      "message URL",
+      "test key",
+      "APK signing key"
+    ],
+    "signature": "SHA256withRSA",
+    "public_key": "RSA SPKI DER, >=2048 bits",
+    "protocol": "collect-release-v1",
+    "status": "published",
+    "lookup": "/collect/v1/notice?challenge={UUID}",
+    "signature_header": "X-Collect-Signature",
+    "binary": "/collect/v1/{versionCode}.apk",
+    "fields": [
+      "protocol",
+      "package",
+      "channel",
+      "state",
+      "challenge",
+      "code",
+      "version",
+      "minSdk",
+      "byte_length",
+      "sha256",
+      "signer_der_sha256",
+      "source_git_sha",
+      "qa_reference",
+      "expected",
+      "executed",
+      "passed",
+      "fr",
+      "en"
+    ],
+    "wire_channel": "commercial"
+  },
+  "checks": {
+    "trusted_public_profile_digest": null,
+    "authenticated_notice": null,
+    "artifact_digest": null,
+    "qa_manifest": null,
+    "proof_of_install": null,
+    "proof_of_upgrade": null,
+    "download_digest": null
+  },
+  "review": "code29-v3",
+  "release": {
+    "name": "0.29",
+    "file": "NAXA-Collect-0.29-29.apk",
+    "package": "cm.naxa.collect",
+    "code": 29,
+    "min_sdk": 26,
+    "target_sdk": 36,
+    "expected_certificate_sha256": "edd24d6f2d638d471cfee2d303810985ee42581c2c7996307940a766850a1f9b",
+    "apk_sha256": null,
+    "bytes": null,
+    "workflow_commit": null,
+    "signature_run": null,
+    "manifest_sha256": null,
+    "download_url": null,
+    "verified_previous_release": null
+  },
+  "delivery": {
+    "audience": "private",
+    "method": null,
+    "access_authority": null,
+    "anonymous_download": false,
+    "consent_required": true,
+    "public_release": false,
+    "allow_redirect": false,
+    "physical_runner": false
+  },
+  "evidence": {
+    "candidate": "99614ecb16079b47fc9d564033d42abd9fd3e669",
+    "tree": "cd03db6a2601a81890d66eb932949165add1992c",
+    "check_distribution": "d680163c9d81652397e1af7b7792f1a3b9788f60",
+    "reader": "49995aa946771f408ba02b9bb5f564d27670b93f",
+    "installer": "61184a9ef82008c177469f804b9130fc807eeaba",
+    "update": "1f39dece1f90f0d9afffe1dcd0d87bf201f1b2cc",
+    "proposal_base": "86fd55ef536d272f3ea61af9cfd166f73eb26d5c",
+    "production_digest": null
+  },
+  "qualifications": {
+    "reference": null,
+    "required": null,
+    "executed": null,
+    "passed": null,
+    "withdrawn": null,
+    "approver_reference": null
+  },
+  "blockers": [
+    "institutional_profile",
+    "notice_verifier",
+    "private_access_boundary",
+    "authorized_payload_digest",
+    "maintainer_admission",
+    "official_signature",
+    "independent_verification",
+    "install_and_upgrade"
+  ],
+  "proposed_bindings": {
+    "NAXA_COLLECT_ORG_PROJECT": {
+      "profile_path": "organization.project",
+      "gradle_target": "ORG_PROJECT",
+      "wired_by_current_script": true,
+      "value": null,
+      "authorized": false
+    },
+    "NAXA_COLLECT_ORG_PUBLISHABLE_KEY": {
+      "profile_path": "organization.publishable",
+      "gradle_target": "ORG_PUBLIC",
+      "wired_by_current_script": true,
+      "value": null,
+      "authorized": false
+    },
+    "NAXA_COLLECT_ORG_SITE": {
+      "profile_path": "organization.bootstrap",
+      "gradle_target": "ORG_SITE",
+      "wired_by_current_script": true,
+      "value": null,
+      "authorized": false
+    },
+    "NAXA_COLLECT_NOTICE_HOST": {
+      "profile_path": "channel.host",
+      "gradle_target": "NOTICE_HOST",
+      "wired_by_current_script": false,
+      "value": null,
+      "authorized": false
+    },
+    "NAXA_COLLECT_NOTICE_SPKI": {
+      "profile_path": "channel.spki_der_base64",
+      "gradle_target": "NOTICE_SPKI",
+      "wired_by_current_script": false,
+      "value": null,
+      "authorized": false
+    }
+  },
+  "distribution_ready": false
+}
