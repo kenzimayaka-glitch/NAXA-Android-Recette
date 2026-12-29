@@ -1,5 +1,19 @@
 # My NAXA · Notifications et sauvegardes Google · 29 décembre 2026
 
+## 29 décembre · tests hors ligne et attente de la session Google
+
+**3 tests réussis sur 3, aucun échec, aucune erreur et aucun test ignoré.** [Résultat, empreintes et transcription](preuve-hors-ligne.json) · [Protocole de lecture administrative](LECTURE_GOOGLE.md) · [source 553898f6](https://github.com/kenzimayaka-glitch/NAXA-Android-Recette/tree/553898f6b68a1f62015ad2a9b01eb46daa84308e/laboratoire/my-naxa/notifications-backup/pilotage-v2/audit-fournisseurs/).
+
+Exécution locale le 2026-12-29 11:31:49 UTC avec Python 3.13.5 isolé, environnement vidé, sans installation ni job CI. Le poste étant en lecture seule, les deux modules exacts ont été chargés en mémoire. Seule la lecture du fichier registre.json a été fournie en mémoire à partir du blob intact. Les trois fichiers ont été comparés au contenu figé avant le test. Un contrôle Python bloquait les opérations de socket et le lancement de processus externes.
+
+| Cas | Résultat observé sur données synthétiques |
+|---|---|
+| test_plan_closed | Huit cibles uniques, quatre profils Drive, contrôles de projet, refus d’une cible inconnue et distinction entre droits inconnus, stricts, absents et élargis. |
+| test_widemeet_code12 | Projection limitée à la boîte, séparation entre référence de livraison et clé de lecture, refus en cas de changement de contexte, permission, consentement, réservation ou délai invalide. Un bail de deux secondes reste borné à deux secondes si le transport sait le réduire. |
+| test_drive_individual | Quatre produits seulement. Rejet des substitutions de titulaire, application, organisation, site, profil, compte, version et clé. Refus sans confirmation de restauration ou si la portée est élargie. |
+
+Ces tests valident les décisions de précontrôle sur des références factices. Ils ne mesurent ni l’état IAM, ni la réception sur appareil, ni un transfert, un déchiffrement ou une restauration Google. Le registre demeure fermé. Aucun nouvel accès à la console n’a été tenté. La prochaine étape dépend de la confirmation d’une session administrative légitime.
+
 ## Décision et limites
 
 Accord de Mayak du 29 décembre à 12 h 22, heure de Yaoundé. Un compte de service central NAXA pour les messages FCM, huit destinations maximum, un moteur Drive commun avec quatre autorisations individuelles distinctes. L’accord concerne la préparation et les seules liaisons administratives minimales vérifiées. Les émissions, transferts, changements d’identités historiques, élargissements et activations restent fermés.
@@ -65,6 +79,6 @@ La preuve du format dans le code ne prouve aucune écriture Google. Pour chaque 
 
 Les campagnes [52501670227](https://github.com/kenzimayaka-glitch/NAXA/actions/runs/52501670227) et [52502702035](https://github.com/kenzimayaka-glitch/NAXA/actions/runs/52502702035) comportent des réussites partielles et deux conclusions globales en échec. La reprise [52503737479](https://github.com/kenzimayaka-glitch/NAXA/actions/runs/52503737479) est réussie. Le [dossier de banc](../README.md) conserve le détail. Les preuves Android de WideMeet 12 sont ultérieures et distinctes. Les formats Kiosko et GrillaD ont été comparés sur transport simulé. Voir [le contrat Drive précédent](../BACKUP_V2.md).
 
-Le lot actuel ajoute un registre documentaire fermé, une comparaison de permissions, la projection WideMeet sans destinataire et le contrôle d’égalité des références Drive avant opération. Aucune identité réelle n’est admise par le registre de laboratoire historique et celui-ci n’a pas été modifié. Les cas ajoutés dans test_preflight.py restent à exécuter sur un créneau Jobly isolé autorisé avec Python 3.11 ou supérieur, depuis ce dossier, par `python3 -m unittest -v test_preflight`. Aucun workflow, secret ou job payant à créer. Ces contrôles ne constituent pas un déploiement.
+Le lot actuel ajoute un registre documentaire fermé, une comparaison de permissions, la projection WideMeet sans destinataire et le contrôle d’égalité des références Drive avant opération. Aucune identité réelle n’est admise par le registre de laboratoire historique et celui-ci n’a pas été modifié. Les trois tests de test_preflight.py ont été exécutés hors ligne sur le poste autorisé. Ils ne constituent pas un déploiement.
 
 **Répartition.** My NAXA prépare et vérifie le registre d’aiguillage, l’unicité de la réservation et le rapprochement des preuves. Chaque produit conserve la validation d’accès, les préférences, le cycle de l’installation, son identité graphique et sa boîte. Seuls les quatre produits Drive vérifient leurs lecteurs et autorisations individuelles. L’administrateur Google habilité rend accessible la session officielle, puis intervient uniquement si un choix de projet source ou une permission supplémentaire s’avère indispensable.

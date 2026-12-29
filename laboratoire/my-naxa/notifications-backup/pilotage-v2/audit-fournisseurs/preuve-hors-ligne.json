@@ -1,0 +1,33 @@
+{
+  "source": "553898f6b68a1f62015ad2a9b01eb46daa84308e",
+  "shaGit": {
+    "preflight.py": "bccfdb19ed11976770ec4cf83443d4fe04da5af6",
+    "test_preflight.py": "4cc9e855b0907aff77dcd743f602fd9bf185a0bd",
+    "registre.json": "729352ba81af655fc0cf431aec012efc06a0e506"
+  },
+  "stamp": "2026-12-29 11:31:49 UTC",
+  "python": "3.13.5",
+  "cases": [
+    "test_preflight.Review.test_drive_individual",
+    "test_preflight.Review.test_plan_closed",
+    "test_preflight.Review.test_widemeet_code12"
+  ],
+  "passed": 3,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "registry_reads": 122,
+  "sha256": {
+    "preflight.py": "61c978d3108ba874170d18270e2706d0c3d40459f4d86d201b8eddf99be1b644",
+    "test_preflight.py": "1a61955ad90fc2dffe815ee9092fb2d565b8df62dbc8a8e2a7515946be0bd1f6",
+    "registre.json": "d4c53aae46fc952375164e363e221d0e78ef8c762298fd730a2d460b1033a1cb"
+  },
+  "transcript": "test_drive_individual (test_preflight.Review.test_drive_individual) ... ok\ntest_plan_closed (test_preflight.Review.test_plan_closed) ... ok\ntest_widemeet_code12 (test_preflight.Review.test_widemeet_code12) ... ok\n\n----------------------------------------------------------------------\nRan 3 tests in 0.026s\n\nOK\n",
+  "mode": "offline_synthetic",
+  "command": "env -i PATH=/usr/local/bin:/usr/bin:/bin LC_ALL=C.UTF-8 python3 -I -B -S -c <in-memory harness>",
+  "isolation": "Python standard library. Read-only filesystem. Sources loaded verbatim into memory. Only pathlib.Path.read_text for /offline/registre.json is supplied in memory. Runtime audit hook rejects socket, subprocess, system, exec and spawn events.",
+  "provider_access": false,
+  "exit_code": 0,
+  "ci_run": null,
+  "source_directory": "laboratoire/my-naxa/notifications-backup/pilotage-v2/audit-fournisseurs/"
+}
