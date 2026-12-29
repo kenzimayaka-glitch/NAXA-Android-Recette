@@ -16,6 +16,7 @@ import org.junit.Rule
 import org.junit.Test
 
 import androidx.compose.ui.graphics.asImageBitmap
+import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.semantics.SemanticsProperties
 
 class Variants16Test {
@@ -213,5 +214,50 @@ class Variants16Test {
         ui.onNodeWithTag("jia-live").assertDoesNotExist()
         ui.runOnIdle{check(!show.value && !stage.isAttachedToWindow)}
         log("200 reduced send disabled no prompt back detached")
+    }
+
+    @Test fun navInsets(){
+        val ink=android.graphics.Bitmap.createBitmap(180,240,android.graphics.Bitmap.Config.ARGB_8888)
+        val canvas=android.graphics.Canvas(ink)
+        val paint=android.graphics.Paint().apply{color=android.graphics.Color.rgb(255,208,0)}
+        canvas.drawCircle(90f,122f,68f,paint)
+        paint.color=android.graphics.Color.rgb(10,50,106)
+        canvas.drawRoundRect(48f,80f,132f,164f,14f,14f,paint)
+        paint.color=android.graphics.Color.WHITE
+        canvas.drawCircle(90f,122f,16f,paint)
+        val probe=ink.asImageBitmap()
+
+        lateinit var owner:android.view.View
+        move.value=false
+        lang.value="en"
+        ui.setContent{Scene{
+            owner=LocalView.current
+            WorkspaceNavigation(listOf(Desk.HOME),{}){
+                NativeTalentHomeScreen(NativeTalentHomeData(firstName="QA",completion=73,applications=2,offers=4,
+                    portrait=probe,cutout=true),lang.value,{},{},{},
+                    modifier=Modifier.safeDrawingPadding().imePadding().clipToBounds().testTag("native-talent-direct"),onClose={})
+            }
+        }}
+        for(locale in listOf("en","ar")){
+            ui.runOnIdle{lang.value=locale;dark.value=locale=="ar";scale.value=if(locale=="ar")2f else 1f}
+            ui.onNodeWithTag("portrait-layer").performScrollTo().assertIsDisplayed()
+            val tabs=ui.onAllNodes(SemanticsMatcher.expectValue(SemanticsProperties.Role,androidx.compose.ui.semantics.Role.Tab))
+            tabs.assertCountEquals(5)
+            val rects=tabs.fetchSemanticsNodes().map{it.boundsInRoot}
+            val max=rects.maxOf{it.bottom}
+            val low=rects.minOf{it.top}
+            val range=ui.runOnIdle{
+                val offset=IntArray(2)
+                owner.getLocationInWindow(offset)
+                val bottom=checkNotNull(androidx.core.view.ViewCompat.getRootWindowInsets(root))
+                    .getInsets(androidx.core.view.WindowInsetsCompat.Type.navigationBars()).bottom
+                Triple(offset[1],bottom,root.height)
+            }
+            log("insets "+locale+" tabs="+rects.size+" root="+range.third+" origin="+range.first+
+                " bar="+range.second+" top="+low+" last="+max)
+            check(rects.all{it.width>0f && it.height>0f} && max+range.first<=range.third-range.second+1)
+            check(rects.sortedBy{it.left}.zipWithNext().all{(a,b)->a.right<=b.left+1})
+            capture(if(locale=="en")"bounds" else "boundsRTL")
+        }
     }
 }
