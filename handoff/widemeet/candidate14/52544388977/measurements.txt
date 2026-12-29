@@ -1,0 +1,8 @@
+WM_OFFLINE_DEBUG
+Verified files 93
+WM_CASE 35 0 ['newRatesEnglish'] [] []
+WM_CASE 35 0 ['newRatesArabic'] [] []
+WM_TOTAL batch0 2 2 True
+WM_CASE 26 0 ['newRatesEnglish'] [] []
+WM_CASE 26 0 ['newRatesArabic'] [] []
+WM_TOTAL batch0 2 2 True

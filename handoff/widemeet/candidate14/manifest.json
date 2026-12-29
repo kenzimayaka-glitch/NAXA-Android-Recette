@@ -1,0 +1,370 @@
+{
+  "source": "5b8e79305128f7db7ecd2bcd423f9f080fc756f7",
+  "production": {
+    "apps/android/widemeet/build.gradle.kts": "e1cbc4c7abf39489edc68771f9acbe0c82d10701",
+    "apps/android/widemeet/src/main/AndroidManifest.xml": "354488ed01ed7d63e3241e6cb3694c347b173da5",
+    "apps/android/widemeet/src/main/assets/legal-commercial.json": "e080d3975e23c14dddba8390453bfca6c82754c6",
+    "apps/android/widemeet/src/main/assets/wm-photos/analysis.jpg": "610a03bf9d2a41a0887b12d09c4565f7a96db40b",
+    "apps/android/widemeet/src/main/assets/wm-photos/archive.jpg": "790114ca4fdfedb896eceda6fb73325325dccf24",
+    "apps/android/widemeet/src/main/assets/wm-photos/home.jpg": "dd60aacad7cfbf97bc009d535050a83f4e83e3e3",
+    "apps/android/widemeet/src/main/assets/wm-photos/join.jpg": "9414f578864c653cd869c0fc6a3719bbaec60c34",
+    "apps/android/widemeet/src/main/assets/wm-photos/meeting.jpg": "63b62a392834a30ff67eeab2a344b001812d8b15",
+    "apps/android/widemeet/src/main/assets/wm-photos/presentation.jpg": "cd68163ebe1303ad36867db47aa00cea27134b5a",
+    "apps/android/widemeet/src/main/assets/wm-photos/report.jpg": "e7619799973334e286bbb0a7c5cabbd48059567e",
+    "apps/android/widemeet/src/main/assets/wm-photos/schedule.jpg": "dd6f888bc92b784c14e592730f972f54294ceea7",
+    "apps/android/widemeet/src/main/assets/wm-photos/signin.jpg": "65b62feee98000dd674942f58f93ad7eb1a66182",
+    "apps/android/widemeet/src/main/java/cm/naxa/widemeet/ArabicBusiness.kt": "0f7bb3f921b1cb71480b4b6316f1f756f4337de6",
+    "apps/android/widemeet/src/main/java/cm/naxa/widemeet/ArchiveEvidence.kt": "e322a528895b13415c0953461874fa9d9ff6bfa3",
+    "apps/android/widemeet/src/main/java/cm/naxa/widemeet/ChatMediaPanel.kt": "e86ea8f6a8a11c500914e35bc08a2241dd6cfda6",
+    "apps/android/widemeet/src/main/java/cm/naxa/widemeet/CompanyFeed.kt": "2c6dcb676ddb6af99fc84fc0407d127198d6f093",
+    "apps/android/widemeet/src/main/java/cm/naxa/widemeet/ConnectSource.kt": "06a2dc868cf7d66c0558e46a49a7c1080098c8dc",
+    "apps/android/widemeet/src/main/java/cm/naxa/widemeet/DirectCall.kt": "fe70598307aafa528a161ca6199bda2c9474a5e5",
+    "apps/android/widemeet/src/main/java/cm/naxa/widemeet/DirectCallPanel.kt": "273014e000be384c810c09b4b74119b26080c7e4",
+    "apps/android/widemeet/src/main/java/cm/naxa/widemeet/DirectMediaSession.kt": "2bf793fb2943facc91f6de0fbe0014c09bf523f5",
+    "apps/android/widemeet/src/main/java/cm/naxa/widemeet/ExternalInvite.kt": "fa2f68768fd58543f2273e22db32d691a9e83d35",
+    "apps/android/widemeet/src/main/java/cm/naxa/widemeet/GroupChat.kt": "916b0f0e771616e78c5daf9e341e31aae8281456",
+    "apps/android/widemeet/src/main/java/cm/naxa/widemeet/HelpCenter.kt": "9adf529ff46f370ca53314b6a47ec801ec60ad37",
+    "apps/android/widemeet/src/main/java/cm/naxa/widemeet/IdentityPanel.kt": "a1d2044e645a1bb72f4ba3a4359da5dcad56e1d0",
+    "apps/android/widemeet/src/main/java/cm/naxa/widemeet/InternalMail.kt": "8a0b1482d9ec1e72edf89c54edfe213144e5d44f",
+    "apps/android/widemeet/src/main/java/cm/naxa/widemeet/InternalMailPanel.kt": "247b5fd4f5372053f3a7462f6c1a4b4b0e323a4b",
+    "apps/android/widemeet/src/main/java/cm/naxa/widemeet/InternalMailService.kt": "356fa2832562cea5df01e6493d5c8eb33f7c399b",
+    "apps/android/widemeet/src/main/java/cm/naxa/widemeet/LanguageCenter.kt": "07e079bafaa1719b2a4ff565ffc2660338c3aba3",
+    "apps/android/widemeet/src/main/java/cm/naxa/widemeet/LiveListening.kt": "e3caf79912568b047a565eaaabdc21b24b17f41f",
+    "apps/android/widemeet/src/main/java/cm/naxa/widemeet/LiveSpeechPolicy.kt": "03efcc66c9b3b76261a62039d714cf6cca9d5df3",
+    "apps/android/widemeet/src/main/java/cm/naxa/widemeet/MainActivity.kt": "543446c97a3043a0c4067aa348e05052f9806ef7",
+    "apps/android/widemeet/src/main/java/cm/naxa/widemeet/MediaReadmission.kt": "be8c2a57625b6724cfb98e6690be2050d59f7247",
+    "apps/android/widemeet/src/main/java/cm/naxa/widemeet/MeetReadingPane.kt": "004c91c25363133cf4c51dd119bfc6eed2318714",
+    "apps/android/widemeet/src/main/java/cm/naxa/widemeet/MeetingCaptionLine.kt": "4ee38a2125dbc59811328cadf19b0a3a8916edd5",
+    "apps/android/widemeet/src/main/java/cm/naxa/widemeet/MeetingClock.kt": "b476ef796be1e4daaf2dea4be76af28139722425",
+    "apps/android/widemeet/src/main/java/cm/naxa/widemeet/MeetingDeadlineCard.kt": "a33ddbc976e678a6d45da8e05351d8769ab3265a",
+    "apps/android/widemeet/src/main/java/cm/naxa/widemeet/MeetingFeedback.kt": "bef5260c6807a565e44d5583f5f9ed5f7aff9d2a",
+    "apps/android/widemeet/src/main/java/cm/naxa/widemeet/MeetingFigure.kt": "35dafc4014557edad939ed5fd6a90d36a24b8826",
+    "apps/android/widemeet/src/main/java/cm/naxa/widemeet/MeetingInteraction.kt": "6037a90abaca898c11cbf38997f1a89a5166e201",
+    "apps/android/widemeet/src/main/java/cm/naxa/widemeet/MinutesPanel.kt": "d7dff04bc3f75ef6487fa44a005720979907e842",
+    "apps/android/widemeet/src/main/java/cm/naxa/widemeet/MinutesPdf.kt": "05fa38bc8ffb35025d631eec0b90b5149378ace1",
+    "apps/android/widemeet/src/main/java/cm/naxa/widemeet/NativeMediaPanel.kt": "6894e055560802b8692cb722221aca3401642f2b",
+    "apps/android/widemeet/src/main/java/cm/naxa/widemeet/NoticeInbox.kt": "312d4c24a1d3013f3fcfb9dc4f023b4107b10707",
+    "apps/android/widemeet/src/main/java/cm/naxa/widemeet/PresentationDisplayCard.kt": "d65f09f7b74912868df9ca3da270e62ff7701146",
+    "apps/android/widemeet/src/main/java/cm/naxa/widemeet/ProfilePhoto.kt": "550c30bc37608d28add30dae4fda82b648d8edbd",
+    "apps/android/widemeet/src/main/java/cm/naxa/widemeet/PushPreferences.kt": "83bcf09946795d2651dadab2e4b78d727ba02ad5",
+    "apps/android/widemeet/src/main/java/cm/naxa/widemeet/RoomPanel.kt": "adb24512fa5c9beb3f833fa769483b20025189d8",
+    "apps/android/widemeet/src/main/java/cm/naxa/widemeet/SharedDocumentService.kt": "c2e9d0a81ccfeaf7ca11bc8096ddfe069a8ee550",
+    "apps/android/widemeet/src/main/java/cm/naxa/widemeet/SharedDocuments.kt": "454152793cdb783b177970e0afe39ed8f1914991",
+    "apps/android/widemeet/src/main/java/cm/naxa/widemeet/SharedDocumentsPanel.kt": "0367549874bdf5942bf95f96629445d67cae14b2",
+    "apps/android/widemeet/src/main/java/cm/naxa/widemeet/SupportCenter.kt": "5a34c01425cffb7f779c7dce7d37dc474e6e1976",
+    "apps/android/widemeet/src/main/java/cm/naxa/widemeet/SupportFilters.kt": "9f3e3bf4c587f69c88b4127f97ddb26c89e2ae68",
+    "apps/android/widemeet/src/main/java/cm/naxa/widemeet/SupportMediaPanel.kt": "8b964e8e4e1c7a92f3c9692ac5f0d7070cd1ab12",
+    "apps/android/widemeet/src/main/java/cm/naxa/widemeet/SupportRecoveryReview.kt": "ee8f8206f7176dc96ed49219ec1d00c33da13c71",
+    "apps/android/widemeet/src/main/java/cm/naxa/widemeet/TasksPanel.kt": "3fbd5731d327a8416ff96ba79bce752055510380",
+    "apps/android/widemeet/src/main/java/cm/naxa/widemeet/TranscriptionPanel.kt": "fa47b8ecd215fb5100222b8ba1a10069c6372a8b",
+    "apps/android/widemeet/src/main/java/cm/naxa/widemeet/WideMeetAppearance.kt": "45157f4d84cb944453cf7d8fc7ff1752b2fc7ef0",
+    "apps/android/widemeet/src/main/java/cm/naxa/widemeet/WideMeetDiscovery.kt": "03e640349cb710a1bac63547121e717bad31df23",
+    "apps/android/widemeet/src/main/java/cm/naxa/widemeet/WideMeetIntro.kt": "0193ca734bc255f21506e744e1a3c9d09a1ab399",
+    "apps/android/widemeet/src/main/java/cm/naxa/widemeet/WideMeetNavigator.kt": "e5d3e3512e476997920692ca19828f3452ef8918",
+    "apps/android/widemeet/src/main/java/cm/naxa/widemeet/WideMeetPhoto.kt": "bf70ead8f42a989bfc6e55c04d0413bac9d21b3c",
+    "apps/android/widemeet/src/main/java/cm/naxa/widemeet/WideMeetQuote.kt": "0aa6a10daf2295f48058aff4ac5d98533f6f0622",
+    "apps/android/widemeet/src/main/java/cm/naxa/widemeet/WideMeetSessionTime.kt": "33427b416c5cea69dbc55f7306d942900ecb9890",
+    "apps/android/widemeet/src/main/java/cm/naxa/widemeet/WideMeetTabs.kt": "4a1cb60efd06e2eb1acacefc781a208a6a72d0d4",
+    "apps/android/widemeet/src/main/java/cm/naxa/widemeet/WorkspaceCenters.kt": "a19629225ce28094edebdab0490250b26ea1a6b0",
+    "apps/android/widemeet/src/main/java/cm/naxa/widemeet/auth/AuthGateway.kt": "65cdcb32ec0698e2300db8a9a70ad6247e2cd857",
+    "apps/android/widemeet/src/main/java/cm/naxa/widemeet/auth/BiometricUnlock.kt": "530d5be84cfa07683201d88ef1a5e431a40fc485",
+    "apps/android/widemeet/src/main/java/cm/naxa/widemeet/auth/ChangePassword.kt": "6e5874032c9d92faf88874924eafd66a2530f1c8",
+    "apps/android/widemeet/src/main/java/cm/naxa/widemeet/auth/CommercialLegal.kt": "242b5b812ffd152cbd0a1fd157307b06076b3481",
+    "apps/android/widemeet/src/main/java/cm/naxa/widemeet/auth/LiquidAccess.kt": "5f7e6ce529bef6354cee6df2c232f925bbf2baa5",
+    "apps/android/widemeet/src/main/java/cm/naxa/widemeet/auth/LocalUnlock.kt": "fac4b313b5c3816186f305a73b5f19b84c1c24bf",
+    "apps/android/widemeet/src/main/java/cm/naxa/widemeet/auth/RecoveryKey.kt": "2de29134a64acb924ed20bfdc2fa76db4cbaa3a8",
+    "apps/android/widemeet/src/main/java/cm/naxa/widemeet/auth/RoomGateway.kt": "a63d62aa305fe1f16aa9ed7561d41c7e0a710dfe",
+    "apps/android/widemeet/src/main/java/cm/naxa/widemeet/auth/SessionPolicy.kt": "42be56006abc3f96644cda624c3381314f54e8c7",
+    "apps/android/widemeet/src/main/java/cm/naxa/widemeet/auth/SessionVault.kt": "80969d168de4b37e7179c84c1802f5d0a6bd2586",
+    "apps/android/widemeet/src/main/java/cm/naxa/widemeet/auth/SignIn.kt": "6cb0de8bb8270e11127cdef62caad3d34319e5d3",
+    "apps/android/widemeet/src/main/java/cm/naxa/widemeet/auth/UnlockRemembered.kt": "8070260cfd19d3b4876e7d809ed259331680b0ca",
+    "apps/android/widemeet/src/main/java/cm/naxa/widemeet/auth/VaultSession.kt": "d5a7dfec03f52824d042523589dd00b07745eb3a",
+    "apps/android/widemeet/src/main/res/drawable-nodpi/widemeet_logo.png": "c6c21b9819efd8cdfc58244dff8d67d221cc2983",
+    "apps/android/widemeet/src/main/res/drawable-nodpi/wm_start_family.webp": "a54e2b7c8cd85098c8a33ac305d950849d1b249a",
+    "apps/android/widemeet/src/main/res/drawable-nodpi/wm_start_jour.webp": "42ef7bc07231a4d9041b5ad9f511687993f6f239",
+    "apps/android/widemeet/src/main/res/drawable-nodpi/wm_start_nuit.webp": "a841a0b7fc6501a376bbdf2f5992764a70f55966",
+    "apps/android/widemeet/src/main/res/drawable/widemeet_icon.xml": "daadeafd53dc162d66582890c6aab636f255930a",
+    "apps/android/widemeet/standalone/gradle.properties": "2c9f54543ee41a7ff06c733fa5805d6f429f72a8",
+    "apps/android/widemeet/standalone/settings.gradle.kts": "ed64feecd8082c831d4c2292e0afe4934b67af52",
+    "packages/core-android/build.gradle.kts": "766ad50b1da1b4284dfa98a4780aa8e0a3ad7652",
+    "packages/core-android/src/main/AndroidManifest.xml": "abe5f8c5e09df637512db5a9c5c2c94599a701e0",
+    "packages/core-android/src/main/java/cm/naxa/core/notifications/BriefingScheduler.kt": "b2aabc5ff12e49abb4e0b8a0477d1424c255a5c9",
+    "packages/core-android/src/main/java/cm/naxa/core/notifications/BriefingWorker.kt": "6ba190ad9a3ecb28395fc1ac50720e36deacf91e",
+    "packages/core-android/src/main/java/cm/naxa/core/notifications/NotificationChannels.kt": "db3bf1d6592d3b91b28014a85a4319d844519f1f",
+    "packages/core-android/src/main/java/cm/naxa/core/security/BiometricGate.kt": "8c04e42911b9f026b84afe5511aa37daf6c187a1",
+    "packages/core-android/src/main/java/cm/naxa/core/security/LocalAppLock.kt": "3c9c61874a84f46fb4c67ee6cc47aad01e05b5bf"
+  },
+  "baseline": "e9caae461a4ee0f9a7e2f9b90457c757860c203d",
+  "restored": "9c548840d74fa45dda3f54c5ef7bb93ae6a150a6",
+  "migration": [
+    {
+      "version": "20261229143902",
+      "name": "widemeet_monthly_premium_20261229"
+    }
+  ],
+  "database": [
+    {
+      "provolatile": "i",
+      "prosecdef": false,
+      "proconfig": [
+        "search_path=pg_catalog, public"
+      ],
+      "body_md5": "99edea351d432e7a6ad6d02f260c7134",
+      "access_month": 5000,
+      "premium_month": 20000,
+      "access_year": 50000,
+      "premium_year": 100000,
+      "beyond": null,
+      "passes": [
+        1000,
+        3000,
+        5000
+      ],
+      "anonymous": false,
+      "ordinary": false,
+      "service": true
+    }
+  ],
+  "edge": [
+    [
+      "widemeet-auth",
+      "ACTIVE",
+      31
+    ],
+    [
+      "widemeet-room",
+      "ACTIVE",
+      29
+    ],
+    [
+      "widemeet-push-scheduler",
+      "ACTIVE",
+      30
+    ],
+    [
+      "widemeet-push-ci",
+      "ACTIVE",
+      41
+    ]
+  ],
+  "jobs": [
+    {
+      "source": "5b8e79305128f7db7ecd2bcd423f9f080fc756f7",
+      "id": 52542753570,
+      "job": 162564502656,
+      "workflow": "9b65a854cfd5df419381e8dd91086aed037501cc",
+      "withdrawn": "245bcc567cd610927d894ba56ced9f70129c0adb",
+      "conclusion": "success",
+      "inputs": {
+        "apps/android/widemeet/build.gradle.kts": "e1cbc4c7abf39489edc68771f9acbe0c82d10701",
+        "apps/android/widemeet/src/main/java/cm/naxa/widemeet/WideMeetQuote.kt": "0aa6a10daf2295f48058aff4ac5d98533f6f0622",
+        "apps/android/widemeet/src/androidTest/java/cm/naxa/widemeet/WideMeetCommerceTest.kt": "f27f59d2c64a0ba8c9d18069a416ed0abca10438"
+      },
+      "measurements": "5c014c4e798dc503185db3679dc0f3e1101c0411e21344389ba3c96fb497c23a",
+      "tests": {
+        "26": {
+          "artifact": 18154371684,
+          "sha256": "918f6e061370a30b5ef34b9d960338a5f731a7cc8534db39dd3f4b29492101ff",
+          "ok": true
+        },
+        "35": {
+          "artifact": 18153128805,
+          "sha256": "918f6e061370a30b5ef34b9d960338a5f731a7cc8534db39dd3f4b29492101ff",
+          "ok": true
+        }
+      }
+    },
+    {
+      "source": "5b8e79305128f7db7ecd2bcd423f9f080fc756f7",
+      "id": 52543084827,
+      "job": 162565647328,
+      "workflow": "65e51f3405971a8b60eeae47218d61ac0ad17d8f",
+      "withdrawn": "78ae6045fce21a8436ec3a86b00683d77e0a30b3",
+      "conclusion": "success",
+      "inputs": {
+        "docs/widemeet/hosted-edge/v30/widemeet-auth/chat-media.mjs": "0e3d9c4d8b905f0e72afaf3f0c33053dc98a7b19",
+        "docs/widemeet/hosted-edge/v30/widemeet-auth/chat-media.ts": "2d8186ed8d9ac0bcb7672c5e6e465e2491d9c263",
+        "docs/widemeet/hosted-edge/v30/widemeet-auth/index.ts": "6d690f74de1d4cd2c4ae215007d8c58c382e4aac",
+        "docs/widemeet/hosted-edge/v30/widemeet-auth/push-delivery.mjs": "5a9400f202bda99904a167c0882da122f34dee3d",
+        "origin.sql": "d5fc5c7be276ee9b9feb1bde290251d099aebf08",
+        "audit.mjs": "a96523b2404a1a4bd917e434790ecac7192d5f7b",
+        "packages/billing-core/src/index.js": "da850b2a141f8d78eeb3a09a92c3681e2da3382f",
+        "supabase/drafts/widemeet_n1_billing.sql": "b80cdd27ab51ffc9ecefc443225190f84b99368f",
+        "packages/widemeet-domain/pricing.mjs": "0541992c890a45f258f2fc796676d6df661b1e2e",
+        "packages/widemeet-domain/pricing.test.mjs": "3d2379122af08f77337f690edce39dbffb83ef5e",
+        "scripts/widemeet/billing-path.mjs": "991e624abccdadd75b07b9f5da1db7d0b3792d48",
+        "docs/widemeet/hosted-migrations/widemeet_monthly_premium_20261229.sql": "7c37d42ac03d7e98533fbdb4c96a47a8ee662ab6"
+      },
+      "measurements": "71fbc80b5770968ba598ab22f43aafffe7ad114b1baa16966cbb20e5774a7c7a",
+      "tests": {}
+    },
+    {
+      "source": "5b8e79305128f7db7ecd2bcd423f9f080fc756f7",
+      "id": 52543368850,
+      "job": 162566640245,
+      "workflow": "4b279a93b4bf8997459f9f94fd55d5fb138e2546",
+      "withdrawn": "fd97856b99bf48f6c43a2a0d326aefc6bef1121c",
+      "conclusion": "failure",
+      "inputs": {
+        "docs/widemeet/hosted-edge/v29/widemeet-room/meeting-clock.mjs": "16d4407f7979fc5b96d256db242b87dc0b26a2a0",
+        "docs/widemeet/hosted-edge/v29/widemeet-room/report-xlsx.mjs": "8748f44987ebc252daf5105807d428f286b57088",
+        "docs/widemeet/hosted-edge/v29/widemeet-room/index.ts": "f36e01b2183858fec91133cd20294fced3976bb8",
+        "docs/widemeet/hosted-edge/v29/widemeet-room/presentation-display.mjs": "ceba9a91f4511f3eb0e89ed2c0f117d7ae85d534",
+        "docs/widemeet/hosted-edge/v29/widemeet-room/widemeet-receiver.mjs": "c6042d0169ac756835b9d015ca0f9741fd90f086",
+        "docs/widemeet/hosted-edge/v29/widemeet-room/room-policy.mjs": "9239a91ab5b5397e020ab54d58540f34c1b8f7a8",
+        "docs/widemeet/hosted-edge/v29/widemeet-room/series.mjs": "adc6e03203557eb306ac04edd182d7e6e9ac66ab",
+        "packages/media-core/signaling-policy.mjs": "fbfb75e7821a89a44644d10a0e3b67a88485ef1a",
+        "packages/media-core/widemeet-admission.mjs": "215e3ec7e9f3e8f738991709c8ead149fa2896db",
+        "packages/media-core/widemeet-live-captions.mjs": "1b4afac7df7bf4585ca70a11cb1542780e63186e",
+        "packages/media-core/signaling-proxy.mjs": "df8b000ceb398ec4842513761e64f6d04e52cceb",
+        "packages/media-core/widemeet-receiver.mjs": "bc9bcc1a5daa0c552637d662d0b63efe10ba8111",
+        "packages/widemeet-domain/presentation-display.mjs": "ceba9a91f4511f3eb0e89ed2c0f117d7ae85d534",
+        "packages/media-core/widemeet-transcription.mjs": "409e8e05e1dbb37dd15ad3dda9448e6a6e164513",
+        "packages/widemeet-domain/push-delivery.mjs": "6d9d91f8ec87e3d99fc363daee86c0b7e723005a",
+        "packages/widemeet-domain/meeting-clock.mjs": "16d4407f7979fc5b96d256db242b87dc0b26a2a0",
+        "scripts/widemeet/host/lab/voice.mjs": "5b551ee2e6fcabdd43b285ab2b0210a1701788f9",
+        "scripts/widemeet/asr-requirements.txt": "3429a20209c73168e0c9f37f1776b7dd5b0c8a10",
+        "scripts/widemeet/host/prepare.py": "9b696a81d2a596856712d2fc23246273c291cbaa",
+        "packages/widemeet-domain/room-policy.mjs": "9239a91ab5b5397e020ab54d58540f34c1b8f7a8",
+        "scripts/widemeet/private-relay.mjs": "f7aeff88fab7f6d8e624d5679c10d12fd64ad206",
+        "scripts/widemeet/local-asr.py": "aa1be5d8f0f03298a7334f269d34e68a9f47d3df",
+        "scripts/widemeet/host/lab/meeting-captions.mjs": "40cf1b4093821bb50fd4e3666870ae3aab09c3ae",
+        "scripts/widemeet/host/lab/meeting-captions.py": "1d44e176502a968a0a416d9e87b713823c819812",
+        "scripts/widemeet/host/lab/meeting-captions.sh": "11a7f8a7548185246a0bc6feedba3a7d5372cb2b",
+        "scripts/widemeet/host/lab/live-write.sql": "cfa9011deb203495e3cc34e4604d2a03964e72b0",
+        "scripts/widemeet/host/lab/live-read.sql": "a79611398831c7fa71c736043a1c94b16f8b17ba"
+      },
+      "measurements": "157ab412bc0e37dff27012bd9086aa5400a6e150f25274ca207e6664be278460",
+      "tests": {}
+    },
+    {
+      "source": "5b8e79305128f7db7ecd2bcd423f9f080fc756f7",
+      "id": 52543621704,
+      "job": 162567521861,
+      "workflow": "32b2d63b48b31ab443891471eecaa373d8610219",
+      "withdrawn": "db869c67cb168020f43e3daead661770cdb1864c",
+      "conclusion": "success",
+      "inputs": {
+        "apps/android/widemeet/build.gradle.kts": "e1cbc4c7abf39489edc68771f9acbe0c82d10701",
+        "apps/android/widemeet/src/main/java/cm/naxa/widemeet/WideMeetQuote.kt": "0aa6a10daf2295f48058aff4ac5d98533f6f0622",
+        "bench9/production.url": "11d270c68ca226f8cd8fb80bdc960f8ea7816514",
+        "bench9/check.py": "4f1f8d588d423d37cb0e908f8027b849b8dd45e1"
+      },
+      "measurements": "d43184e6d93945407f5029a586ce7fcbc49d6058f35e42313f1c51a161d6584d",
+      "tests": {}
+    },
+    {
+      "source": "5b8e79305128f7db7ecd2bcd423f9f080fc756f7",
+      "id": 52544063978,
+      "job": 162569048217,
+      "workflow": "33d01dd368114ddbf00a4b2f5459d77ca9745557",
+      "withdrawn": "95531768dc417049e0f43505a1326bee54d9366e",
+      "conclusion": "success",
+      "inputs": {
+        "docs/widemeet/hosted-edge/v29/widemeet-room/meeting-clock.mjs": "16d4407f7979fc5b96d256db242b87dc0b26a2a0",
+        "docs/widemeet/hosted-edge/v29/widemeet-room/report-xlsx.mjs": "8748f44987ebc252daf5105807d428f286b57088",
+        "docs/widemeet/hosted-edge/v29/widemeet-room/index.ts": "f36e01b2183858fec91133cd20294fced3976bb8",
+        "docs/widemeet/hosted-edge/v29/widemeet-room/presentation-display.mjs": "ceba9a91f4511f3eb0e89ed2c0f117d7ae85d534",
+        "docs/widemeet/hosted-edge/v29/widemeet-room/widemeet-receiver.mjs": "c6042d0169ac756835b9d015ca0f9741fd90f086",
+        "docs/widemeet/hosted-edge/v29/widemeet-room/room-policy.mjs": "9239a91ab5b5397e020ab54d58540f34c1b8f7a8",
+        "docs/widemeet/hosted-edge/v29/widemeet-room/series.mjs": "adc6e03203557eb306ac04edd182d7e6e9ac66ab",
+        "packages/media-core/signaling-policy.mjs": "fbfb75e7821a89a44644d10a0e3b67a88485ef1a",
+        "packages/media-core/widemeet-admission.mjs": "215e3ec7e9f3e8f738991709c8ead149fa2896db",
+        "packages/media-core/widemeet-live-captions.mjs": "1b4afac7df7bf4585ca70a11cb1542780e63186e",
+        "packages/media-core/signaling-proxy.mjs": "df8b000ceb398ec4842513761e64f6d04e52cceb",
+        "packages/media-core/widemeet-receiver.mjs": "bc9bcc1a5daa0c552637d662d0b63efe10ba8111",
+        "packages/widemeet-domain/presentation-display.mjs": "ceba9a91f4511f3eb0e89ed2c0f117d7ae85d534",
+        "packages/media-core/widemeet-transcription.mjs": "409e8e05e1dbb37dd15ad3dda9448e6a6e164513",
+        "packages/widemeet-domain/push-delivery.mjs": "6d9d91f8ec87e3d99fc363daee86c0b7e723005a",
+        "packages/widemeet-domain/meeting-clock.mjs": "16d4407f7979fc5b96d256db242b87dc0b26a2a0",
+        "scripts/widemeet/host/lab/voice.mjs": "5b551ee2e6fcabdd43b285ab2b0210a1701788f9",
+        "scripts/widemeet/asr-requirements.txt": "3429a20209c73168e0c9f37f1776b7dd5b0c8a10",
+        "scripts/widemeet/host/prepare.py": "9b696a81d2a596856712d2fc23246273c291cbaa",
+        "packages/widemeet-domain/room-policy.mjs": "9239a91ab5b5397e020ab54d58540f34c1b8f7a8",
+        "scripts/widemeet/private-relay.mjs": "f7aeff88fab7f6d8e624d5679c10d12fd64ad206",
+        "scripts/widemeet/local-asr.py": "aa1be5d8f0f03298a7334f269d34e68a9f47d3df",
+        "scripts/widemeet/host/lab/meeting-captions.mjs": "4e9c1493f4d3231178c4c9fcf24699a3fb833642",
+        "scripts/widemeet/host/lab/meeting-captions.py": "1d44e176502a968a0a416d9e87b713823c819812",
+        "scripts/widemeet/host/lab/meeting-captions.sh": "87e85ec94c519782d38bb4a75b84c06c3565671c",
+        "scripts/widemeet/host/lab/live-write.sql": "cfa9011deb203495e3cc34e4604d2a03964e72b0",
+        "scripts/widemeet/host/lab/live-read.sql": "a79611398831c7fa71c736043a1c94b16f8b17ba"
+      },
+      "measurements": "be537c68306eacbdb7d5dba234df29bab13e34ef143d12e2caed39a725f99acb",
+      "tests": {}
+    },
+    {
+      "source": "5b8e79305128f7db7ecd2bcd423f9f080fc756f7",
+      "id": 52544388977,
+      "job": 162570187931,
+      "workflow": "163c500f05d9c39db3342c55b679119804dc23de",
+      "withdrawn": "a9ab1148f462e4336112c59c813b639ac4ff88bd",
+      "conclusion": "success",
+      "inputs": {
+        "apps/android/widemeet/build.gradle.kts": "e1cbc4c7abf39489edc68771f9acbe0c82d10701",
+        "apps/android/widemeet/src/main/java/cm/naxa/widemeet/WideMeetQuote.kt": "0aa6a10daf2295f48058aff4ac5d98533f6f0622",
+        "apps/android/widemeet/src/androidTest/java/cm/naxa/widemeet/LocalizedOffersTest.kt": "8e9d33e49f7c79cf6d9de7abcef0ca58f716eab1"
+      },
+      "measurements": "1f2748bc362778f72824afba10913ec87dc51f8d21b3332e3284260f0bc91209",
+      "tests": {
+        "26": {
+          "artifact": 18154238170,
+          "sha256": "76493cce3205b7449fb035f50258298119d36cfcff3a8dc9c164de39c9528690",
+          "ok": true
+        },
+        "35": {
+          "artifact": 18153139205,
+          "sha256": "76493cce3205b7449fb035f50258298119d36cfcff3a8dc9c164de39c9528690",
+          "ok": true
+        }
+      }
+    },
+    {
+      "source": "5b8e79305128f7db7ecd2bcd423f9f080fc756f7",
+      "id": 52545068516,
+      "job": 162572532655,
+      "workflow": "747711257557384d4c543554ab58e47c1e72f766",
+      "withdrawn": "cf1aa3c212cad342002d379bcc7cefd042ecead1",
+      "conclusion": "success",
+      "inputs": {
+        "apps/android/widemeet/build.gradle.kts": "e1cbc4c7abf39489edc68771f9acbe0c82d10701",
+        "apps/android/widemeet/src/main/java/cm/naxa/widemeet/WideMeetQuote.kt": "0aa6a10daf2295f48058aff4ac5d98533f6f0622",
+        "docs/widemeet/hosted-edge/v29/widemeet-room/meeting-clock.mjs": "16d4407f7979fc5b96d256db242b87dc0b26a2a0",
+        "docs/widemeet/hosted-edge/v29/widemeet-room/report-xlsx.mjs": "8748f44987ebc252daf5105807d428f286b57088",
+        "docs/widemeet/hosted-edge/v29/widemeet-room/index.ts": "f36e01b2183858fec91133cd20294fced3976bb8",
+        "docs/widemeet/hosted-edge/v29/widemeet-room/presentation-display.mjs": "ceba9a91f4511f3eb0e89ed2c0f117d7ae85d534",
+        "docs/widemeet/hosted-edge/v29/widemeet-room/widemeet-receiver.mjs": "c6042d0169ac756835b9d015ca0f9741fd90f086",
+        "docs/widemeet/hosted-edge/v29/widemeet-room/room-policy.mjs": "9239a91ab5b5397e020ab54d58540f34c1b8f7a8",
+        "docs/widemeet/hosted-edge/v29/widemeet-room/series.mjs": "adc6e03203557eb306ac04edd182d7e6e9ac66ab",
+        "packages/media-core/signaling-policy.mjs": "fbfb75e7821a89a44644d10a0e3b67a88485ef1a",
+        "packages/media-core/widemeet-admission.mjs": "215e3ec7e9f3e8f738991709c8ead149fa2896db",
+        "packages/media-core/widemeet-live-captions.mjs": "1b4afac7df7bf4585ca70a11cb1542780e63186e",
+        "packages/media-core/signaling-proxy.mjs": "df8b000ceb398ec4842513761e64f6d04e52cceb",
+        "packages/media-core/widemeet-receiver.mjs": "bc9bcc1a5daa0c552637d662d0b63efe10ba8111",
+        "packages/widemeet-domain/presentation-display.mjs": "ceba9a91f4511f3eb0e89ed2c0f117d7ae85d534",
+        "packages/media-core/widemeet-transcription.mjs": "409e8e05e1dbb37dd15ad3dda9448e6a6e164513",
+        "packages/widemeet-domain/push-delivery.mjs": "6d9d91f8ec87e3d99fc363daee86c0b7e723005a",
+        "packages/widemeet-domain/meeting-clock.mjs": "16d4407f7979fc5b96d256db242b87dc0b26a2a0",
+        "scripts/widemeet/host/lab/voice.mjs": "5b551ee2e6fcabdd43b285ab2b0210a1701788f9",
+        "scripts/widemeet/asr-requirements.txt": "3429a20209c73168e0c9f37f1776b7dd5b0c8a10",
+        "scripts/widemeet/host/prepare.py": "9b696a81d2a596856712d2fc23246273c291cbaa",
+        "packages/widemeet-domain/room-policy.mjs": "9239a91ab5b5397e020ab54d58540f34c1b8f7a8",
+        "scripts/widemeet/private-relay.mjs": "f7aeff88fab7f6d8e624d5679c10d12fd64ad206",
+        "scripts/widemeet/local-asr.py": "aa1be5d8f0f03298a7334f269d34e68a9f47d3df",
+        "scripts/widemeet/host/lab/meeting-captions.mjs": "a14fa3001a41b2f65421a41483d1784af088c059",
+        "scripts/widemeet/host/lab/meeting-captions.py": "1d44e176502a968a0a416d9e87b713823c819812",
+        "scripts/widemeet/host/lab/meeting-captions.sh": "87e85ec94c519782d38bb4a75b84c06c3565671c",
+        "scripts/widemeet/host/lab/live-write.sql": "cfa9011deb203495e3cc34e4604d2a03964e72b0",
+        "scripts/widemeet/host/lab/live-read.sql": "a79611398831c7fa71c736043a1c94b16f8b17ba",
+        "apps/android/widemeet/src/androidTest/java/cm/naxa/widemeet/MeetingDeliveryTest.kt": "7e80a8c53955895dc9d2308f64baa4d3c6323704"
+      },
+      "measurements": "3c9d75e98f1c58431d6de19dcf6a6b66c7aa8a87b967f67cbd7acfb1c5d79ab8",
+      "tests": {
+        "35": {
+          "artifact": 18155497215,
+          "sha256": "bd543e37ed36d9d67dbfb486ac24c33df1be41bb4a23688d5167086f66d5021e",
+          "ok": true
+        }
+      }
+    }
+  ]
+}

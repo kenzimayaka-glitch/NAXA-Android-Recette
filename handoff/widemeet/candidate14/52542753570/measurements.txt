@@ -1,0 +1,10 @@
+WM_OFFLINE_DEBUG
+Verified files 93
+WM_CASE 35 0 ['monthlyEnterpriseOffers'] [] []
+WM_CASE 35 0 ['prepareRetryAndCancelWithoutCollection'] [] []
+WM_CASE 35 0 ['oldMonthlyAckIsNotConfirmed'] [] []
+WM_TOTAL batch0 3 3 True
+WM_CASE 26 0 ['monthlyEnterpriseOffers'] [] []
+WM_CASE 26 0 ['prepareRetryAndCancelWithoutCollection'] [] []
+WM_CASE 26 0 ['oldMonthlyAckIsNotConfirmed'] [] []
+WM_TOTAL batch0 3 3 True

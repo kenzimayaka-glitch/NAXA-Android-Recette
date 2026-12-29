@@ -1,0 +1,5 @@
+Verified files 12
+WM_QUOTES_OK 505 ACCESS 5000 PREMIUM 20000 YEARS 50000 100000 ACL_OK DRIFT_REFUSED
+WM_BILLING_REPLAY requests=17 cancellations=2 rights=0
+WM_RECEIPTS_ISOLATED invalid=7 confirmations=2 idempotent=1 conflicts=2 filtered_histories=2 client_settlement=denied
+WM_PRICE_PASS
