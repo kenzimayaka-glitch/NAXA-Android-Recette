@@ -39,3 +39,13 @@ Le fichier sonde-code30.py fournit l'instrumentation jetable. Les identifiants d
 | Sombre 200 % | 280 → 280 px | 280.0 px | 126 px | non |
 
 Les cinq mesures de la révision corrigée sont distinctes du relevé 0.29. TalkBack n'est pas détecté sur cette image. Aucune synthèse vocale ni validation physique n'est revendiquée.
+
+## Conditions des 47 repères sous session
+
+Le [registre des 47 repères](sessions-47.tsv) ne comprend que les variantes encore absentes du candidat 0.30, code 30, source `f6ed55e45e44d4845092cb9296234720b30a0f5f`. Les 16 classes utilisent des profils locaux éphémères. S077 et S081 demandent chacune le parcours de tournée et celui de relève. S133 demande le contrôle indépendant et celui de période. Les 50 associations scénario–repère ne valent que 47 repères distincts.
+
+Les bases des [premiers scénarios](https://github.com/kenzimayaka-glitch/NAXA/actions/runs/52414539180/job/162134624159) et du [complément ciblé](https://github.com/kenzimayaka-glitch/NAXA/actions/runs/52417058790/job/162143242273) ont toutes deux terminé leur étape de fermeture. Les artefacts de ces exécutions ne contiennent que la clé publique de transfert. Aucun banc local réutilisable avec identités, droits et sessions préexistants n'a été identifié. Le [générateur de recette](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/blob/f6ed55e45e44d4845092cb9296234720b30a0f5f/apps/android/naxa-collect/tests/seed.py#L3-L17) créerait de nouveaux comptes. Il n'a pas été exécuté.
+
+Pour mesurer ces variantes, il faut un banc Jobly isolé contenant déjà les profils synthétiques et affectations indiqués, sans appel à un établissement hébergé. Pour la verbalisation, il faut aussi un émulateur disposant de TalkBack actif et une observation effective du texte prononcé, du focus et de l'ordre de parcours. Le [contrôle du code 30](https://github.com/kenzimayaka-glitch/NAXA/actions/runs/52433508688/job/162198716755) n'a pas détecté TalkBack sur l'image API 35. L'arbre des libellés ne prouve pas la restitution vocale.
+
+Aucune nouvelle exécution. Aucun compte, droit, migration, changement du candidat ni signature. Les observations antérieures conservent leur version et leur verdict.
