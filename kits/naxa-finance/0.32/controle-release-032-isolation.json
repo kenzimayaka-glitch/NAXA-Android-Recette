@@ -1,0 +1,51 @@
+{
+  "postTransferChecks": {
+    "historical": [
+      0,
+      10
+    ],
+    "logic": [
+      0,
+      15
+    ],
+    "active": [
+      5,
+      5
+    ],
+    "otherQa": 0
+  },
+  "previousReceipt": "controle-release-032.json",
+  "previousApkSha256": "685a2fe4964326239a3f0ac8dede6c90d3fdef950ef1a1c1d95946ff08a303e9",
+  "scope": "ephemeral-unsigned-offline-only",
+  "source": {
+    "repository": "audreymendomo23-netizen/FAMILLE-NAXA",
+    "commit": "42818a9a48546bdf8ebe9c1734a023473b748550",
+    "financeTree": "af2e50d50e91d2eb69bda10b709280af46d64247"
+  },
+  "applicationId": "cm.naxa.finance",
+  "versionCode": 32,
+  "versionName": "0.32",
+  "activation": false,
+  "organizationProfile": false,
+  "installable": false,
+  "productionManifest": false,
+  "signed": false,
+  "receipt": {
+    "sha256": "bb7902639dbccb3de87214a279b475e0412f405ecc7d7108fda36f581171ae9e",
+    "bytes": 55288643,
+    "compiledManifest": "899385147b7874e4115c8152ceb7ed5f4078d6c83568aa6076354e59b4df5c2f",
+    "dexCount": 3,
+    "entryCount": 543,
+    "testMarkers": false,
+    "labTokens": 0,
+    "qaReferenceNames": false,
+    "containsSigBlock": false,
+    "artifact": 18128476668,
+    "source": "42818a9a48546bdf8ebe9c1734a023473b748550",
+    "run": 52480850824,
+    "zipSha256": "5cdf023f7e82a2562890e79e2f70f6b1830032fbd247b35bdced3933ec70c2b5",
+    "envelopeSha256": "97ea44dff0d279ef80411f91126622c8506f6a159b0463633429331af4bd53a3"
+  },
+  "jobly": "74c3716a281019a4181c7ae28f8d76bbdf4caa98",
+  "updatedAt": "2026-12-29 08:37:46 UTC"
+}

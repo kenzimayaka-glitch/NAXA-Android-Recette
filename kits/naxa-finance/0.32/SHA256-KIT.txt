@@ -1,7 +1,8 @@
 2ef8436c9b24d89b695e603bfe3fd38f130cbc9915ccb9fbdc2e590e350cd976  kits/naxa-finance/0.32/PREVOL_031_032.md
-3ed8432c087bb15e5884e20ff89c12ed1fc15a3d69f40d3b1c5a0c685c5184c9  kits/naxa-finance/0.32/README.md
+278d2ccacc7c876c4f6065a2bb9afa48d1dab5f0e025ff45814cec28487035bd  kits/naxa-finance/0.32/README.md
+254217dae8ea7c67bf8e837abf99588642233e5401e6462b448cbe6f2cf9e0d7  kits/naxa-finance/0.32/controle-release-032-isolation.json
 afa8dfa064b8b98168ecdd1f32a8975e79b24170e5f9da5cc045663eae0a3c09  kits/naxa-finance/0.32/controle-release-032.json
-73bdabd513ddf823af52628cb32f34f1dbe5344023c2200b7c13dbded27a3279  kits/naxa-finance/0.32/manifest.json
+d71250fdf676dfddb9ff731e74a895cd45a8282746682ebc3134eb50d4d7926b  kits/naxa-finance/0.32/manifest.json
 9247f867ae490e3aafe64220d94bfe82b2d8e168f4b5d59beae50eda0f51fad6  kits/naxa-finance/0.32/rendus/C.tsv
 0b7c86f42e0dd038d8bda203e7b94686b25b0d5bf51e0009c800a8a9f97f6ec4  kits/naxa-finance/0.32/rendus/C/DSF-NORMAL.png
 e85bbd73d39cc95d94239ebb51bb36ecee18faae6ce38db9631bf105977fb69c  kits/naxa-finance/0.32/rendus/C/DSF-SMT.png
