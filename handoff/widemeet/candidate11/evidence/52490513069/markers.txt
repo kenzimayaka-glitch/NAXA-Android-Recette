@@ -1,0 +1,16 @@
+WM_OFFLINE_DEBUG
+Verified files 146
+WM_CASE 35 0 ['returnFocusToSelectedPeer'] [] []
+WM_CASE 35 0 ['longListCommittedBackRestoresPosition'] [] []
+WM_CASE 35 0 ['languageRoundTripRestoresTranslationFocus'] [] []
+WM_CASE 35 0 ['noSpeechWhenPermissionFallsDuringFetch'] [] []
+WM_CASE 35 0 ['malformedOrRevokedGrantsNeverReachConnector'] [] []
+WM_CASE 35 0 ['freshReconnectionAcrossRolesWithoutRealCall'] [] []
+WM_CASE 35 0 ['delayedAndUncertainCaptionsStaySilent'] [] []
+WM_CASE 35 0 ['bindingRequiresRoomAccountAndQuietTracks'] [] []
+WM_CASE 35 -2 ['rateStepsAccessibleInRtlAndReducedMotion'] ['InteractionLabTest.kt:65', 'InteractionLabTest.kt:65'] ['IllegalStateException', 'Check failed', 'IllegalStateException']
+WM_CASE 35 0 ['commonDenominatorAndExhaustivePartition'] [] []
+WM_CASE 35 -2 ['guideReturnsToExactPositionAfterReverseGesture'] ['InteractionLabTest.kt:112', 'InteractionLabTest.kt:112'] ['IllegalStateException', 'Check failed', 'IllegalStateException']
+WM_CASE 35 0 ['resetHoldCancelsOrOpensOnlyReview'] [] []
+WM_CASE 35 0 ['onlyConfirmedToggleChangesAndRoleRemainsStable'] [] []
+WM_TOTAL batch0 13 11 True

@@ -1,0 +1,42 @@
+package cm.naxa.widemeet
+import android.Manifest
+import android.app.*
+import android.content.*
+import android.content.pm.PackageManager
+import android.os.*
+import cm.naxa.widemeet.auth.*
+import com.google.firebase.messaging.RemoteMessage
+import java.util.UUID
+
+/** One isolated process posts the local fixture, never the production application. */
+class ColdSeed:Activity(){
+ override fun onCreate(state:Bundle?){
+  super.onCreate(state)
+  window.addFlags(android.view.WindowManager.LayoutParams.FLAG_SECURE)
+  check(BuildConfig.DEBUG && Build.HARDWARE in setOf("ranchu","goldfish"))
+  check(BuildConfig.WIDEMEET_AUTH_URL=="https://127.0.0.1:1/functions/v1/widemeet-auth")
+  check(checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS)==PackageManager.PERMISSION_GRANTED)
+  val app=applicationContext
+  val w=Workspace(UUID.randomUUID().toString(),"enterprise","Local","staff",true)
+  val now=System.currentTimeMillis()
+  val s=Session("WIDEMEET","z".repeat(48),UUID.randomUUID().toString(),UUID.randomUUID().toString(),
+    now+300000L,now,now,SystemClock.elapsedRealtime(),false,w.id,listOf(w))
+  check(bindWideMeetNotices(app,s,pushEpoch()))
+  val ts=getSharedPreferences("wm-push-consent",MODE_PRIVATE).getLong("since",0L)
+  check(ts>0)
+  val service=WideMeetMessagingService()
+  ContextWrapper::class.java.getDeclaredMethod("attachBaseContext",Context::class.java).apply{
+   isAccessible=true;invoke(service,app)
+  }
+  service.onMessageReceived(RemoteMessage.Builder("local@example.invalid")
+   .addData("from",BuildConfig.WM_FIREBASE_SENDER_ID).addData("google.sent_time",ts.toString())
+   .setTtl(120).addData("app_id","WIDEMEET").addData("notification_id",UUID.randomUUID().toString())
+   .addData("body","PRIVATE-LAB").build())
+  Handler(Looper.getMainLooper()).postDelayed({
+    val n=getSystemService(NotificationManager::class.java).activeNotifications.single().notification
+    check(n.contentIntent.isImmutable && n.visibility==Notification.VISIBILITY_PRIVATE)
+    check(!n.extras.toString().contains("PRIVATE-LAB"))
+    finishAndRemoveTask()
+  },1200)
+ }
+}
