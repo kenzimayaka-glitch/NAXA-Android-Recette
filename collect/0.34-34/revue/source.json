@@ -1,0 +1,65 @@
+{
+  "candidate": "08f718f4d85093141798f268440ba2ef03475b91",
+  "tree": "dc6759aca8499be87c2fdd2dbb26441904c750ed",
+  "version": "0.34",
+  "code": 34,
+  "reference": "a9c18cef0b849c306288fc90210b9284489c6a68",
+  "firstJoin": true,
+  "signing": false,
+  "activation": false,
+  "assets": [
+    {
+      "from": "apps/android/kiosko/src/main/res/drawable-nodpi/kiosko_start_family.webp",
+      "path": "app/src/main/res/drawable-nodpi/collect_start_family.webp",
+      "sha": "a54e2b7c8cd85098c8a33ac305d950849d1b249a"
+    },
+    {
+      "from": "apps/android/kiosko/src/main/res/drawable-nodpi/kiosko_start_jour.webp",
+      "path": "app/src/main/res/drawable-nodpi/collect_start_jour.webp",
+      "sha": "42ef7bc07231a4d9041b5ad9f511687993f6f239"
+    },
+    {
+      "from": "apps/android/kiosko/src/main/res/drawable-nodpi/kiosko_start_nuit.webp",
+      "path": "app/src/main/res/drawable-nodpi/collect_start_nuit.webp",
+      "sha": "a841a0b7fc6501a376bbdf2f5992764a70f55966"
+    }
+  ],
+  "changed": [
+    [
+      "app/build.gradle.kts",
+      "fd50e7bc41a5b8f7ec57ee03191287f54903952a"
+    ],
+    [
+      "app/src/androidTest/java/LocaleOpeningTest.kt",
+      "8a7193c1435b37879a80317306bd432412048a4f"
+    ],
+    [
+      "app/src/receiptTest/java/DepositReviewTraceTest.kt",
+      "d4b5838afc73711151584d09668c105023174a63"
+    ],
+    [
+      "tests/check_distribution.py",
+      "f16cbfee080ccfc74525a03bf878fbd048f90e1a"
+    ],
+    [
+      "app/src/main/java/JoinService.kt",
+      "42118aaf322305d0b49014949e71e1c806c8bf88"
+    ],
+    [
+      "app/src/main/java/FirstJoin.kt",
+      "15e6f622e8509ad4260d3b806096737eff731c38"
+    ],
+    [
+      "app/src/main/java/Pilot.kt",
+      "4a10328cbf5defa171d6df36212500fd3ababeb9"
+    ],
+    [
+      "app/src/main/java/DraftSession.kt",
+      "ef05b9edf77fef01f5af3a724b9ae18ed2c76c5b"
+    ],
+    [
+      "app/src/main/java/Workspace.kt",
+      "9701b367439b5e89ab0be608d3a61c3769dd368b"
+    ]
+  ]
+}

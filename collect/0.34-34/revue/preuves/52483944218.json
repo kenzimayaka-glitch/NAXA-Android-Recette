@@ -1,0 +1,81 @@
+{
+  "job": 162365144605,
+  "status": "success",
+  "steps": [
+    [
+      "Set up job",
+      "success"
+    ],
+    [
+      "Run actions/checkout@v4",
+      "success"
+    ],
+    [
+      "Session",
+      "success"
+    ],
+    [
+      "Run actions/upload-artifact@v4",
+      "success"
+    ],
+    [
+      "Verify Collect",
+      "success"
+    ],
+    [
+      "Run actions/setup-java@v4",
+      "success"
+    ],
+    [
+      "Run gradle/actions/setup-gradle@v4",
+      "success"
+    ],
+    [
+      "Compile Android",
+      "success"
+    ],
+    [
+      "KVM",
+      "success"
+    ],
+    [
+      "Late assignment API 26",
+      "success"
+    ],
+    [
+      "Remove local lab",
+      "success"
+    ],
+    [
+      "Post Run gradle/actions/setup-gradle@v4",
+      "success"
+    ],
+    [
+      "Post Run actions/setup-java@v4",
+      "success"
+    ],
+    [
+      "Post Run actions/checkout@v4",
+      "success"
+    ],
+    [
+      "Complete job",
+      "success"
+    ]
+  ],
+  "marks": [
+    "Verified 08f718f4d85093141798f268440ba2ef03475b91 dc6759aca8499be87c2fdd2dbb26441904c750ed",
+    "LaunchOffline verified",
+    "LaunchSample MembershipTest small_dark_available",
+    "LaunchSample MembershipTest invalid_proof",
+    "LaunchSample MembershipTest stop_drops_signed_reply",
+    "LaunchSample MembershipTest erased_pending",
+    "MembershipTest passed",
+    "Collect ephemeral lab removed"
+  ],
+  "sha": "1620533c0e30b41b5a9e30dcb5d2734c282cb907",
+  "url": "https://github.com/kenzimayaka-glitch/NAXA/actions/runs/52483944218/job/162365144605",
+  "run": 52483944218,
+  "candidate": "08f718f4d85093141798f268440ba2ef03475b91",
+  "tree": "dc6759aca8499be87c2fdd2dbb26441904c750ed"
+}
