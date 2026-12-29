@@ -72,3 +72,8 @@ Le workflow temporaire et les six fragments chiffrés ont été retirés. [Arbre
 ## Suite du code 16 · branche privée
 
 La section M2 précédente est historique. Le dernier [rapport de préparation](audit16/README.md) décrit les 33 fichiers du manifeste cumulatif, le lancement natif des deux variantes sous joblyPublicDistribution=true et les empreintes correspondantes. Les commandes du montage restent valides. Aucun fichier à distribuer.
+
+
+## Gel cumulatif du code 16
+
+Le manifeste couvre désormais 36 fichiers. Voir le [rapport de gel](audit16/gel16/README.md), les [empreintes](audit16/gel16/verification.json) et le [diagnostic du catalogue camerounais](audit16/gel16/historique-CM.md). Les nombres mentionnés dans les sections précédentes documentent les révisions antérieures. Aucun APK de distribution dans ce lot.

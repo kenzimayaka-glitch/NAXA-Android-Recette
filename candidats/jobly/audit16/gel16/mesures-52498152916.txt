@@ -1,0 +1,79 @@
+SOURCE 222f6f35a79d822d31dad52c4ab3eaef7b85bf53
+RELEASE_CHECK package OK min24 target36 deskLauncher internet noDebug noFcmInput
+RELEASE release 121011418 90f1240a50cae2eeaee3add8c02e03ce44f8184145f031da3ccd7dfede07264a version16 unsigned originOK noLab
+601140596bc51104f8d5538bf4859adaf446b2b5ba61a571e33aa1de9bc84a47  /home/runner/work/_temp/current-test.apk
+12ee394d5cec33d645b01e8eb810a0c1da0c6ea7b25f7e6ed728af736e377f8c  /home/runner/work/_temp/current.apk
+System image API level: 35
+CASE current portraitGesture
+IllegalStateException
+Variants16Test.kt:431
+IllegalStateException
+Variants16Test.kt:431
+IllegalStateException
+Variants16Test.kt:431
+12-29 10:21:27.212  2336  2350 I JiaQa   : JU_V16 capture portraitFR 2026-12-29T10:21:27.059Z
+12-29 10:21:27.493  2336  2350 I JiaQa   : JU_V16 subject alpha=2047 delta=0.0
+CASE current batchCompact
+OK (1 test)
+12-29 10:21:34.847  2410  2424 I JiaQa   : JU_V16 capture bilan 2026-12-29T10:21:34.740Z
+12-29 10:21:34.878  2410  2424 I JiaQa   : JU_V16 compact 284dp AR200 FR 4 selected 3 internal requests 1 retry 2 synthetic receipts 1 closed 1 external untouched
+CASE current boardSweep
+OK (1 test)
+12-29 10:21:41.836  2464  2478 I JiaQa   : JU_V16 capture atsRTL 2026-12-29T10:21:41.591Z
+12-29 10:21:42.578  2464  2478 I JiaQa   : JU_V16 ATS RTL200 swipe outward=876.0 inverse EN dark press no write
+CASE current coachSilence
+OK (1 test)
+12-29 10:22:01.199  2517  2532 I JiaQa   : JU_V16 capture silence 2026-12-29T10:21:59.691Z
+12-29 10:22:09.166  2517  2532 I JiaQa   : JU_V16 capture neutral 2026-12-29T10:22:09.007Z
+12-29 10:22:12.313  2517  2532 I JiaQa   : JU_V16 R2 silent cues 620 910 delta=6919 commonClear=14246 commonSolid=10902 partial=547 frames=135 timestamps=44
+12-29 10:22:13.166  2517  2532 I JiaQa   : JU_V16 capture neutralDark 2026-12-29T10:22:13.007Z
+Failure at 92
+System image API level: 26
+CASE current portraitGesture
+IllegalStateException
+Variants16Test.kt:431
+IllegalStateException
+Variants16Test.kt:431
+IllegalStateException
+Variants16Test.kt:431
+12-29 10:23:28.640  3123  3141 I JiaQa   : JU_V16 capture portraitFR 2026-12-29T10:23:28.468Z
+12-29 10:23:28.807  3123  3141 I JiaQa   : JU_V16 subject alpha=2047 delta=0.0
+CASE current batchCompact
+OK (1 test)
+12-29 10:23:32.401  3191  3209 I JiaQa   : JU_V16 capture bilan 2026-12-29T10:23:32.284Z
+12-29 10:23:32.436  3191  3209 I JiaQa   : JU_V16 compact 284dp AR200 FR 4 selected 3 internal requests 1 retry 2 synthetic receipts 1 closed 1 external untouched
+CASE current boardSweep
+OK (1 test)
+12-29 10:23:35.336  3232  3249 I JiaQa   : JU_V16 capture atsRTL 2026-12-29T10:23:35.153Z
+12-29 10:23:36.238  3232  3249 I JiaQa   : JU_V16 ATS RTL200 swipe outward=876.0 inverse EN dark press no write
+CASE current coachSilence
+OK (1 test)
+12-29 10:23:45.971  3275  3292 I JiaQa   : JU_V16 capture silence 2026-12-29T10:23:45.483Z
+12-29 10:23:50.827  3275  3292 I JiaQa   : JU_V16 capture neutral 2026-12-29T10:23:50.662Z
+12-29 10:23:52.574  3275  3292 I JiaQa   : JU_V16 R2 silent cues 620 910 delta=6924 commonClear=14246 commonSolid=10902 partial=547 frames=137 timestamps=32
+12-29 10:23:53.160  3275  3292 I JiaQa   : JU_V16 capture neutralDark 2026-12-29T10:23:52.996Z
+Failure at 92
+IMAGE_CHECK portraitFR-26 1080 2160 PHOTO
+JU_TRANSFER portraitFR-26 ANDROID 259918 9c817ccb0210748a2145c82f6f341bbb8457cc7227de9c9024906bb688259bc4
+IMAGE_CHECK portraitFR-35 1080 2160 PHOTO
+JU_TRANSFER portraitFR-35 ANDROID 262440 292c176e51903be161e9804b2c309cb26c4a4a6807d6c4c96967a379b0c71054
+IMAGE_CHECK bilan-26 1080 2160 PHOTO
+JU_TRANSFER bilan-26 ANDROID 114465 b622d8b8e0167d4e38fbaf89ed8216f9afb9a1650707052addd0e125e56c1fcf
+IMAGE_CHECK bilan-35 1080 2160 PHOTO
+JU_TRANSFER bilan-35 ANDROID 115120 6e5947bfd8bc97a7fbdc14251ce06480d7084b848cc8f17ecaf55ef524ea23c9
+IMAGE_CHECK atsRTL-26 1080 2160 PHOTO
+JU_TRANSFER atsRTL-26 ANDROID 60479 66b71df66196bbaa479fb99fbf0c2fbc196edf668a157bc1822462e060b56a9a
+IMAGE_CHECK atsRTL-35 1080 2160 PHOTO
+JU_TRANSFER atsRTL-35 ANDROID 55184 fe9b3e8f0ddcfaf747354a923455fc73da1f30123635ff38c55a0eed960e1c34
+IMAGE_CHECK silence-26 1080 2160 PHOTO
+JU_TRANSFER silence-26 ANDROID 312069 bed96f0243d09f023b881e280933e7a4a191411aeba34762b82974ffbecf4f18
+IMAGE_CHECK silence-35 1080 2160 PHOTO
+JU_TRANSFER silence-35 ANDROID 340631 0ff5f1ba337e6a0df03e79bc116c34783d9f623eec4fb1ed8904a412ebc41094
+IMAGE_CHECK neutral-26 1080 2160 PHOTO
+JU_TRANSFER neutral-26 ANDROID 306526 c50e3b6745a381137092ba0159b18090785d74c840a079b5ee700419f73bd801
+IMAGE_CHECK neutral-35 1080 2160 PHOTO
+JU_TRANSFER neutral-35 ANDROID 334038 a5accb2c6b03d9f2d5e3059ea8f6d86217f410225a589ab0d04e1c8c21885d6e
+IMAGE_CHECK neutralDark-26 1080 2160 PHOTO
+JU_TRANSFER neutralDark-26 ANDROID 297991 23aa287c7b73064bc99c37bafa9b1d4b193a2c8b0de8fd498a55f32e19c141f2
+IMAGE_CHECK neutralDark-35 1080 2160 PHOTO
+JU_TRANSFER neutralDark-35 ANDROID 323548 5f4cf9bfb0f69d537489502ca3fc9a231b71955c15c9984a06200386e9870b83

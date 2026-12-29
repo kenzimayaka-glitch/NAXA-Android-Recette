@@ -72,3 +72,8 @@ Conserver l’identifiant d’origine du reçu et utiliser l’horodatage comple
 ## 29 décembre 2026 · portée des licences et affichage natif
 
 [Complément documentaire CM](../../candidats/jobly/audit16/cameroun-interface/sources.md). Le lien d’orientation d’un employeur reste hors du compteur des annonces. Une licence ouverte sur des données d’API n’ouvre ni l’accès au service ni une présomption d’éligibilité géographique. Conserver la séparation entre le lieu de travail, le pays de télétravail admis, la capacité à postuler et le statut de soumission. Pour les cartes recommandées, afficher la valeur réelle même à zéro et supprimer le groupe de score lorsqu’il est absent ou invalide. [Contrôles du code 16](../../candidats/jobly/audit16/cameroun-interface/README.md). Aucun changement des seuils de sélection, des règles d’expiration, du planificateur ou des droits de publication.
+
+
+## 29 décembre 2026 · preuve et récupération ciblée CM
+
+[État historique agrégé](../../candidats/jobly/audit16/gel16/historique-CM.md) · [Registre des 70 pistes documentaires](../../candidats/jobly/audit16/gel16/inventaire-CM.tsv). La cible par mois civil est conservée. Mesurer en parallèle les 30 jours glissants. Au relevé, aucune nouvelle publication source CM dans les 30 derniers jours, 11 offres actives dans la fenêtre de fraîcheur et aucune inactivation justifiant une restauration immédiate. Exiger identifiant de réquisition, première publication, lieu admissible, droit de présentation, preuve de disponibilité individuelle et rapprochement des republications avant toute restauration. Une page de liste ne peut jamais devenir une offre. Le pays du profil non reconnu doit être distingué du stock local vide. Aucun élargissement automatique des droits ni des seuils.

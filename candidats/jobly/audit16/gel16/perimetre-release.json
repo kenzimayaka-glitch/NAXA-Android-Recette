@@ -1,0 +1,23 @@
+{
+  "package": "com.jobly.android",
+  "versionName": "0.1.15",
+  "versionCode": 16,
+  "minSdk": 24,
+  "targetSdk": 36,
+  "entry": "com.jobly.android.JoblyDeskActivity",
+  "distributionFlag": true,
+  "signing": false,
+  "origin": "https://jobly-c0651.vercel.app",
+  "fcmConfigurationProvided": false,
+  "reviewModelBundled": false,
+  "size": 121011418,
+  "sha256": "90f1240a50cae2eeaee3add8c02e03ce44f8184145f031da3ccd7dfede07264a",
+  "ci": 52498152916,
+  "ciConclusion": "failure",
+  "releaseAssembly": "success",
+  "artifactRetained": false,
+  "ciTrigger": "fdf47eeaa9c8e68ba3b43217c2dac0b66da77c73",
+  "cleanup": "0ce9a90bf18f4702ce369e0c6d9c12905d70b32f",
+  "source": "222f6f35a79d822d31dad52c4ab3eaef7b85bf53",
+  "manifestSha256": "0e5c0e27ca8e37c13d258037bacc5728fc7268c6c4a965b79471ffaa8bd1137d"
+}

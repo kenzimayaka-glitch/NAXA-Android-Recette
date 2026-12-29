@@ -1,0 +1,53 @@
+SOURCE 31e39f8287282b6ae4491fb75e92ba49b4173674
+57d965f7c33ddd395547252ed18feb54393bb22c75208453bbf5e63d5ef42573  /home/runner/work/_temp/current-test.apk
+1254f114b3d239f913bceae6b268fb88b3b0d0da13387b97f5cd1a9daac7d285  /home/runner/work/_temp/current.apk
+System image API level: 35
+CASE current portraitGesture
+OK (1 test)
+12-29 10:33:49.881  2310  2325 I JiaQa   : JU_V16 capture origin 2026-12-29T10:33:49.704Z
+12-29 10:33:49.972  2310  2325 I JiaQa   : JU_V16 track origin mask=19897 centroid=628.6915 panel=978.0 scroll=0.0
+12-29 10:33:50.797  2310  2325 I JiaQa   : JU_V16 capture forward 2026-12-29T10:33:50.652Z
+12-29 10:33:50.854  2310  2325 I JiaQa   : JU_V16 track forward mask=19834 centroid=478.4895 panel=834.0 scroll=144.0
+12-29 10:33:50.854  2310  2325 I JiaQa   : JU_V16 subject alpha=2047 delta=-6.2020264
+12-29 10:33:51.733  2310  2325 I JiaQa   : JU_V16 capture reverse 2026-12-29T10:33:51.569Z
+12-29 10:33:51.803  2310  2325 I JiaQa   : JU_V16 track reverse mask=19897 centroid=628.6915 panel=978.0 scroll=0.0
+12-29 10:33:53.223  2310  2325 I JiaQa   : JU_V16 capture stationary 2026-12-29T10:33:53.069Z
+12-29 10:33:53.286  2310  2325 I JiaQa   : JU_V16 track stationary mask=19897 centroid=628.6915 panel=978.0 scroll=0.0
+12-29 10:33:53.970  2310  2325 I JiaQa   : JU_V16 capture reduced 2026-12-29T10:33:53.819Z
+12-29 10:33:54.036  2310  2325 I JiaQa   : JU_V16 track reduced mask=19896 centroid=485.70282 panel=835.0 scroll=143.0
+12-29 10:33:54.092  2310  2325 I JiaQa   : JU_V16 portrait FR forward JIA pop reduced touch stationary original unchanged
+System image API level: 26
+CASE current portraitGesture
+OK (1 test)
+12-29 10:36:54.046  3557  3575 I JiaQa   : JU_V16 capture origin 2026-12-29T10:36:53.822Z
+12-29 10:36:54.137  3557  3575 I JiaQa   : JU_V16 track origin mask=19907 centroid=628.6831 panel=906.0 scroll=0.0
+12-29 10:36:54.996  3557  3575 I JiaQa   : JU_V16 capture forward 2026-12-29T10:36:54.802Z
+12-29 10:36:55.069  3557  3575 I JiaQa   : JU_V16 track forward mask=19833 centroid=478.48978 panel=762.0 scroll=144.0
+12-29 10:36:55.070  3557  3575 I JiaQa   : JU_V16 subject alpha=2047 delta=-6.193329
+12-29 10:36:55.953  3557  3575 I JiaQa   : JU_V16 capture reverse 2026-12-29T10:36:55.752Z
+12-29 10:36:56.036  3557  3575 I JiaQa   : JU_V16 track reverse mask=19907 centroid=628.6831 panel=906.0 scroll=0.0
+12-29 10:36:57.469  3557  3575 I JiaQa   : JU_V16 capture stationary 2026-12-29T10:36:57.269Z
+12-29 10:36:57.552  3557  3575 I JiaQa   : JU_V16 track stationary mask=19907 centroid=628.6831 panel=906.0 scroll=0.0
+12-29 10:36:58.300  3557  3575 I JiaQa   : JU_V16 capture reduced 2026-12-29T10:36:58.102Z
+12-29 10:36:58.369  3557  3575 I JiaQa   : JU_V16 track reduced mask=19907 centroid=485.68314 panel=763.0 scroll=143.0
+12-29 10:36:58.372  3557  3575 I JiaQa   : JU_V16 portrait FR forward JIA pop reduced touch stationary original unchanged
+IMAGE_CHECK origin-26 1080 2160 PHOTO
+JU_TRANSFER origin-26 ANDROID 259918 9c817ccb0210748a2145c82f6f341bbb8457cc7227de9c9024906bb688259bc4
+IMAGE_CHECK origin-35 1080 2160 PHOTO
+JU_TRANSFER origin-35 ANDROID 262440 292c176e51903be161e9804b2c309cb26c4a4a6807d6c4c96967a379b0c71054
+IMAGE_CHECK forward-26 1080 2160 PHOTO
+JU_TRANSFER forward-26 ANDROID 248877 a573a494cf448508631d3a14426051ca88365d980f80b40fea3bf0a112d82511
+IMAGE_CHECK forward-35 1080 2160 PHOTO
+JU_TRANSFER forward-35 ANDROID 229154 389624375c51cf2a73151eeb72b18ad9214ce1df22a45da975762b7ccdc2dd87
+IMAGE_CHECK reverse-26 1080 2160 PHOTO
+JU_TRANSFER reverse-26 ANDROID 259918 9c817ccb0210748a2145c82f6f341bbb8457cc7227de9c9024906bb688259bc4
+IMAGE_CHECK reverse-35 1080 2160 PHOTO
+JU_TRANSFER reverse-35 ANDROID 262440 292c176e51903be161e9804b2c309cb26c4a4a6807d6c4c96967a379b0c71054
+IMAGE_CHECK stationary-26 1080 2160 PHOTO
+JU_TRANSFER stationary-26 ANDROID 260684 b438b559a74ee854c55ee4dd5e184b58616ed8c99ee51eba959ac250e010d344
+IMAGE_CHECK stationary-35 1080 2160 PHOTO
+JU_TRANSFER stationary-35 ANDROID 263508 7d7a74c8e7b31b082170125f72d47865916fd3c70398f93364b0b80585d80196
+IMAGE_CHECK reduced-26 1080 2160 PHOTO
+JU_TRANSFER reduced-26 ANDROID 247824 ce0fa6c7954ac4ed7ad556958cd90f929db8474aab8dc881c9c9e237ff548d5a
+IMAGE_CHECK reduced-35 1080 2160 PHOTO
+JU_TRANSFER reduced-35 ANDROID 252058 4db1d73057bcd4d4988d85651e8ff6d6595fea62a08a6fb6a509f43298a110e0
