@@ -145,7 +145,7 @@ status=410;const removal=await fneLoad.discoverSlice(htmlSource,"CM",{...lease,s
 eq(removal.items.length+removal.review.length,0);eq(removal.stats.skipped,1);eq(htmlCalls,6);
 area="queue";console.log("AREA",area);
 const worker=load("supabase/functions/job-harvest-process/harvest-core.ts","runHarvestProcessorBatch,persistCaptureState",{
- ...fresh,...load("supabase/functions/job-harvest-process/processor-logic.ts","decodeHtmlEntities,isGenericRecruitmentTitle,mapOpportunityType,normalizeLanguage,normalizeRemoteMode,normalizePipelineCaptureMode,resolveCountryCode,safeHttpUrl,safeInteger"),
+ ...fresh,...load("supabase/functions/job-harvest-process/processor-logic.ts","decodeHtmlEntities,isGenericRecruitmentTitle,mapOpportunityType,normalizeLanguage,normalizeRemoteMode,normalizePipelineCaptureMode,resolveCountryCode,safeHttpUrl,safeInteger,vacancyLocality"),
  ...load("supabase/functions/_shared/application-contact.ts","extractApplicationContact,resolveSourceDisplayModel"),
  ...load("supabase/functions/_shared/application-readiness.ts","resolveApplicationReadiness")
 });

@@ -9,6 +9,7 @@ import {
   normalizeRemoteMode,
   normalizePipelineCaptureMode,
   resolveCountryCode,
+  vacancyLocality,
   safeHttpUrl,
   safeInteger,
 } from "./processor-logic.ts";
@@ -175,6 +176,38 @@ async function claimCapture(db: any, row: AnyRecord): Promise<AnyRecord | null> 
   return data ?? null;
 }
 
+// A flattened posting can still contain an explicit work-location field.
+// Never guess from an employer address, the country of the feed or a city
+// mentioned in prose. A second place field invalidates this fallback.
+export function confirmedVacancyPlace(value:unknown,country:string):string {
+  if(typeof value!=="string" || value.length>30000)return "";
+  const fields=/(?:^|[\s•|])((?:lieu(?: de travail| du poste| de mission| d['’]affectation)?|localisation(?: du poste)?|ville(?: du poste)?|job location|location|work location|duty station|place of work|local de trabalho|cidade))\s*[:：]\s*/giu;
+  const hits=[...value.matchAll(fields)];
+  if(hits.length!==1)return "";
+  const label=hits[0];
+  if(/^(?:lieu|localisation|ville|location|cidade)$/iu.test(label[1]))return "";
+  const before=value.slice(0,label.index).trimEnd();
+  if(before && !/[.;|•!?]$/u.test(before) && !/[\r\n]\s*$/u.test(value.slice(0,label.index+1)))return "";
+  const tail=value.slice(label.index!+label[0].length);
+  const boundary=/(?:[|;•\r\n]|\.(?=\s|$)|\s+(?:type de contrat|contrat|durée|date limite|salaire|expérience|missions?|responsabilités|formation|description|fonction|secteur|profil|niveau|pays|emploi|référence|qualifications?|job type|salary|company|deadline|employer|experience)\s*[:：])/iu;
+  const place=tail.split(boundary,1)[0].trim();
+  // Keep the shared, market-specific city allowlist and reject multiple cities.
+  if(!place || place.length>90 || /[,()]/.test(place))return "";
+  return vacancyLocality("Job location: "+place,country);
+}
+
+// The legacy non-null Job column defaults to NO. It is not evidence that
+// on-site work is required. Expose origin evidence independently of ranking.
+export function declaredMode(raw:unknown):"YES"|"PARTIAL"|"NO"|null {
+  if(typeof raw!=="string")return null;
+  switch(raw.trim().toUpperCase()){
+    case "NO":case "ONSITE":case "ON_SITE":case "ON-SITE":case "ON SITE":case "SUR SITE":return "NO";
+    case "YES":case "REMOTE":case "TELEWORK":case "WORK FROM HOME":case "TÉLÉTRAVAIL":return "YES";
+    case "HYBRID":case "HYBRIDE":case "PARTIAL":case "PARTIEL":return "PARTIAL";
+    default:return null;
+  }
+}
+
 async function processCapture(db: any, capture: AnyRecord, counts: AnyRecord): Promise<void> {
   const now = new Date();
   const nowIso = now.toISOString();
@@ -315,7 +348,9 @@ async function processCapture(db: any, capture: AnyRecord, counts: AnyRecord): P
     profile.language ?? payload.language ?? payload.languageOriginal,
     title + " " + description,
   );
-  const remoteMode = normalizeRemoteMode(capture.remoteMode ?? payload.remoteMode);
+  const inputMode=capture.remoteMode ?? payload.remoteMode;
+  const explicitMode=declaredMode(inputMode);
+  const remoteMode=explicitMode ?? normalizeRemoteMode(inputMode);
   const minExperienceYears = safeInteger(
     payload.minExperienceYears ?? payload.minimumExperienceYears ?? payload.experienceYears,
     0,
@@ -345,6 +380,7 @@ async function processCapture(db: any, capture: AnyRecord, counts: AnyRecord): P
     salary: { min: salaryMin, max: salaryMax, currency: clean(payload.salaryCurrency, 8) || null },
     minExperienceYears,
     remoteMode,
+    remoteModeConfirmed: explicitMode!==null,
     skills: safeTextArray(payload.skills),
     tags: safeTextArray(payload.tags),
     publishedAt: freshness.effectivePublishedAt,
@@ -463,6 +499,18 @@ async function processCapture(db: any, capture: AnyRecord, counts: AnyRecord): P
     }
     const refresh={...jobValues};
     delete refresh.sourcePublishedAt;delete refresh.deadline;delete refresh.isActive;
+    // Lack of metadata is not a withdrawal of an existing field.
+    const sameMarket=previousNormalized.countryCode===countryCode;
+    if(!location && sameMarket){
+      delete refresh.location;
+      refresh.normalizedContent={...refresh.normalizedContent,location:previousNormalized.location??null};
+    }
+    if(sameMarket && (inputMode==null || String(inputMode).trim()==="")){
+      delete refresh.remoteMode;
+      refresh.normalizedContent={...refresh.normalizedContent,remoteMode:previousNormalized.remoteMode??null,
+        remoteModeConfirmed:previousNormalized.remoteModeConfirmed===true};
+    }
+    jobValues.normalizedContent=refresh.normalizedContent;
     const {data:owner,error}=await db.from("Job").update(refresh).eq("id",existing.id)
       .eq("isActive",true).eq("sourceUrl",sourceUrl).eq("externalId",externalId).select("id").maybeSingle();
     if(!owner && !error)throw new Error("JOB_UPDATE_FAILED: invalid input or retired");
@@ -470,6 +518,15 @@ async function processCapture(db: any, capture: AnyRecord, counts: AnyRecord): P
     jobId = existing.id;
     counts.updated++;
   } else {
+    // Run only for a new, independently eligible vacancy. Never change an
+    // existing offer, its fingerprint, dates, country or application channel.
+    if(!location && kind.sourceType==="EMPLOI" && remoteMode==="NO"){
+      const place=confirmedVacancyPlace(capture.description ?? capture.extractedText ?? payload.description,countryCode);
+      if(place){
+        jobValues.location=place;
+        jobValues.normalizedContent={...jobValues.normalizedContent,location:place,locationEvidence:"EXPLICIT_VACANCY_FIELD"};
+      }
+    }
     const { data, error } = await db.from("Job")
       .insert({ createdAt: nowIso, ...jobValues })
       .select("id")

@@ -126,10 +126,10 @@ if(process.argv[2]==="--receipt-delta"){
  }
  eq(tables.Application.length,0);
  db.rpc=original;
- const fresh=await send("north","apply",body);
- eq([fresh.status,fresh.body.replayed,fresh.body.offerId],[200,false,"north"]);
+ const firstAck=await send("north","apply",body);
+ eq([firstAck.status,firstAck.body.replayed,firstAck.body.offerId],[200,false,"north"]);
  const again=await send("north","apply",body);
- eq([again.status,again.body.reference,again.body.replayed],[200,fresh.body.reference,true]);
+ eq([again.status,again.body.reference,again.body.replayed],[200,firstAck.body.reference,true]);
  area="race";
  // The other writer commits after preflight and before this transaction takes its lock.
  db.rpc=async(name,x)=>original(name,{...x,candidate_id:"00000000-0000-4000-8000-000000000777"});
@@ -143,12 +143,43 @@ if(process.argv[2]==="--receipt-delta"){
    .GET({url:"https://example.org/api/recruiter/applications?markViewed=0"});
  for(const history of [await actor.GET({}),await inbox("company")]){
    eq(history.status,200);
-   eq(history.body.applications.map(x=>x.id).sort(),[fresh.body.reference,other.body.reference].sort());
+   eq(history.body.applications.map(x=>x.id).sort(),[firstAck.body.reference,other.body.reference].sort());
    ok(history.body.applications.every(x=>x.viewedAt===null));
  }
  eq((await inbox("elsewhere")).body.applications,[]);
  tables.jobly_direct_receipts[0].sent_at="invalid";
  eq((await send("north","prepare")).status,503);
+ area="location";
+ const worker=load("supabase/functions/job-harvest-process/harvest-core.ts","confirmedVacancyPlace,declaredMode,runHarvestProcessorBatch",{
+   ...fresh,...load("supabase/functions/job-harvest-process/processor-logic.ts","decodeHtmlEntities,isGenericRecruitmentTitle,mapOpportunityType,normalizeLanguage,normalizeRemoteMode,normalizePipelineCaptureMode,resolveCountryCode,safeHttpUrl,safeInteger,vacancyLocality"),
+   ...load("supabase/functions/_shared/application-contact.ts","extractApplicationContact,resolveSourceDisplayModel"),
+   ...load("supabase/functions/_shared/application-readiness.ts","resolveApplicationReadiness")
+ });
+ for(const text of ["À Douala","Adresse de la société : Douala","Ville : Douala","Job location: Dakar",
+   "Previous job location: Douala","Lieu de travail : Douala et Yaoundé","Lieu de travail : Douala. Job location: Garoua",
+   "Lieu du poste : Douala, Sénégal","Job location: Douala/Yaoundé","Lieu de mission : Douala à confirmer"]){
+   eq(worker.confirmedVacancyPlace(text,"CM"),"");
+ }
+ eq(worker.confirmedVacancyPlace("Poste disponible. Lieu de travail : Douala Contrat : CDI","CM"),"Douala");
+ eq(worker.confirmedVacancyPlace("Job location: Yaoundé\nSalary: undisclosed","CM"),"Yaoundé");
+ eq(worker.confirmedVacancyPlace("Duty station: Lomé","TG"),"Lomé");
+ eq([undefined,"","unknown","not remote","NO","YES","Hybrid"].map(worker.declaredMode),
+    [null,null,null,null,"NO","YES","PARTIAL"]);
+ const state={Job:[],JobOfferPipeline:[],Company:[],JobHarvestCapture:["A","B"].map((key,i)=>({
+   id:"cap"+key,status:"PENDING",attempts:0,updatedAt:iso(-9000),sourceKey:"fixture_cm",
+   sourceUrl:"https://example.org/openings/"+key,externalId:"req"+key,title:"Logistique "+key,
+   company:"Atelier QA",location:null,remoteMode:i?"YES":null,
+   description:"Gérer les stocks et les opérations de transport entre les différentes agences. Lieu du poste : Douala.",
+   payload:{countryCode:"CM",opportunityType:"EMPLOI"},applicationProfile:{},captureMode:"http",
+   publishedAt:iso(-43200000),discoveredAt:iso(-400000),deadline:iso(43200000)
+ }))};
+ const batch=async()=> (await worker.runHarvestProcessorBatch(dbFor(state),{limit:2,sourceKeys:["fixture_cm"]})).json();
+ eq((await batch()).created,2);
+ const onsite=state.Job.find(x=>x.externalId==="reqA");
+ const remoteJob=state.Job.find(x=>x.externalId==="reqB");
+ eq([onsite.location,onsite.normalizedContent.remoteModeConfirmed,onsite.applicationReady],["Douala",false,false]);
+ eq([remoteJob.location,remoteJob.remoteMode,remoteJob.normalizedContent.remoteModeConfirmed],[null,"YES",true]);
+ eq((await batch()).selected,0);eq(state.Job.length,2);
  area="cm-excerpt";
  const {createHash}=await import("node:crypto");
  const feed=load("lib/joblyPublisherFeed.ts","parseFeed,display,publisherExcerpt",{createHash});

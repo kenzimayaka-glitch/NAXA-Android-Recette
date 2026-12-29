@@ -217,6 +217,14 @@ internal fun offerParagraphs(text:String):List<String>{
     return result
 }
 
+// The discovery column defaults to NO even if a source omits work mode.
+internal fun listedMode(info:JSONObject,source:String,t:DeskLanguage):String {
+    val raw=info.offerString("remoteMode")
+    val proof=info.optJSONObject("normalizedContent")?.opt("remoteModeConfirmed")
+    if(source!="recruiter" && (proof==false || raw.equals("NO",ignoreCase=true) && proof!=true))return ""
+    return offerMode(raw,t)
+}
+
 internal fun offerMode(raw:String,t:DeskLanguage)=when(raw.trim().uppercase()){
     "NO","ONSITE","ON_SITE"->t.talentText("Sur site","On site","في مقر العمل")
     "YES","REMOTE"->t.talentText("À distance","Remote","عن بُعد")
@@ -402,7 +410,7 @@ private data class ReadingLine(val text:String,val bullet:Boolean)
         .orEmpty().ifBlank{target?.host?:if(source=="recruiter")"Jobly" else ""}
     val sections=remember(info,title){offerParts(info,title)}
     val label=title.ifBlank{t.talentText("Offre d’emploi","Job opening","فرصة عمل")}
-    val summary=listOf(info.offerString("location"),offerMode(info.offerString("remoteMode"),t))
+    val summary=listOf(info.offerString("location"),listedMode(info,source,t))
         .filter{it.isNotBlank()}.distinct().joinToString(" · ")
     val contract=info.firstText("contractType","contract").takeUnless{
         it.uppercase() in setOf("UNKNOWN","UNSPECIFIED","NULL")

@@ -1272,6 +1272,22 @@ class Variants16Test {
         check(attempts==listOf("alpha","beta","beta") && signed==jobs.map{it.key})
     }
 
+    @Test fun undisclosedMode(){
+        val data=JSONObject().put("remoteMode","NO")
+        val proof=JSONObject()
+        val fr=DeskLanguage(false,false)
+        check(listedMode(data,"discovery",fr).isEmpty())
+        check(listedMode(data,"recruiter",fr)=="Sur site")
+        data.put("normalizedContent",proof)
+        proof.put("remoteModeConfirmed",true)
+        check(listedMode(data,"discovery",fr)=="Sur site")
+        data.put("remoteMode","YES")
+        check(listedMode(data,"discovery",DeskLanguage(true,false))=="Remote")
+        proof.put("remoteModeConfirmed",false)
+        check(listedMode(data,"discovery",DeskLanguage(false,true)).isEmpty())
+        check(listedMode(data,"recruiter",DeskLanguage(false,true))=="عن بُعد")
+    }
+
     @Test fun partnerExpiryAndSections(){
         val session=isolatedTalent{_,_->error("offline")}
         val now=checkNotNull(session.serverTime.bounds()).latest
