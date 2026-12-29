@@ -1,4 +1,5 @@
-1fd0a3e23f49a70094b48b26465ae86e9e44c384a716c8ebe922868cd092a1e8  kits/naxa-finance/0.32/README.md
+2ef8436c9b24d89b695e603bfe3fd38f130cbc9915ccb9fbdc2e590e350cd976  kits/naxa-finance/0.32/PREVOL_031_032.md
+ec7d41bd0d0bc0e3738674d8a8480dc3bc4ed99202d9b28d94df348b3a9244b1  kits/naxa-finance/0.32/README.md
 0473aee97bc8ff2a2025d0e93c63befae82ee2d846463014a03bdd4c81a7e7f4  kits/naxa-finance/0.32/manifest.json
 9247f867ae490e3aafe64220d94bfe82b2d8e168f4b5d59beae50eda0f51fad6  kits/naxa-finance/0.32/rendus/C.tsv
 0b7c86f42e0dd038d8bda203e7b94686b25b0d5bf51e0009c800a8a9f97f6ec4  kits/naxa-finance/0.32/rendus/C/DSF-NORMAL.png
@@ -90,4 +91,5 @@ c250ab9022c80763e28809929e73f3f0861e3f2ec68038ff7a4fe7c68bcc2a82  kits/naxa-fina
 a17fe9f8ea04906516a5546c492b2aa4f5140d4ae6a20bc173d2c8a0ae0ac21c  kits/naxa-finance/0.32/rendus/G/api35_G09_receiving.png
 c14595f18b19b3b7c1a4a035482d072452e51ec601f81593e13ec1a690ef2155  kits/naxa-finance/0.32/rendus/G/api35_G10_hash.png
 f7290d561a1860de38e3f40f84f6160ed6f10bf8ff16b095e89238d38ffbab0d  kits/naxa-finance/0.32/rendus/G/api35_G11_blocked.png
+4e042b9e49ba5ae1ea36347cd80243004dc607e1155861bcd2e5bffb41c6c8c9  kits/naxa-finance/0.32/verify_detached_032.py.txt
 7487a69fa1773d7539908a828e0662c5f05b533f615cc3aef52da457f89b597f  preuves/naxa-finance/0.31/upgrade.json

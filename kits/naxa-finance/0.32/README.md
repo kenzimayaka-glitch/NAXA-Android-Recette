@@ -7,3 +7,5 @@ Conserver cm.naxa.finance et le certificat historique. La 0.31 reste le paquet d
 Le lot E documente le chevauchement sur trois routes invitées. Le lot F vérifie le correctif par mesure de géométrie. La validité du résultat dépend du verdict Jobly de chaque exécution.
 
 Le lot G ajoute les vues du budget, les montants, les refus et l’affichage du transfert. Recette des composants sur données synthétiques et compilation Kotlin release. Aucune offre officielle, notification, installation, conservation de données internes ou reprise de transfert réelle démontrée. Voir le rapport DELTA_UI_032_G.md côté produit. Kit de qualification uniquement.
+
+[Prévol privé 0.31 → 0.32](PREVOL_031_032.md). Ne pas réserver de créneau pour une recette native privée intégrale. Le remplacement externe et le téléchargement depuis la 0.31 demandent des autorisations distinctes. Aucun changement du candidat ou du manifeste inactif.
