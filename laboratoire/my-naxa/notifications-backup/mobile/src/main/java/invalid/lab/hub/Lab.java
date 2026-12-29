@@ -53,28 +53,20 @@ public class Lab extends Activity {
             && manager.getNotificationChannel(channel).getImportance()!=NotificationManager.IMPORTANCE_NONE;
     }
     boolean audience(JSONObject meta, JSONObject data) throws Exception {
-        return data.length()==2 && app.equals(data.getString("app_id"))
+        return Bridge.valid(meta,data)
             && project.equals(meta.getString("project")) && getPackageName().equals(meta.getString("package"))
             && route.equals(meta.getString("route")) && channel.equals(meta.getString("channel"))
             && brand.equals(meta.getString("brand")) && getResources().getResourceEntryName(icon).equals(meta.getString("icon"));
     }
-    PendingIntent pending(String id) {
-        return PendingIntent.getActivity(this, id.hashCode(), new Intent(this,Destination.class)
-            .setAction("lab.open."+id).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK|Intent.FLAG_ACTIVITY_CLEAR_TOP),
-            PendingIntent.FLAG_IMMUTABLE|PendingIntent.FLAG_UPDATE_CURRENT);
-    }
+    static PendingIntent tapped;
     boolean post(JSONObject meta,JSONObject data) throws Exception {
         if (!audience(meta,data)||!allowed()||!state.getBoolean("owner",true)) return false;
-        String id = data.getString("notification_id");
+        String id = Bridge.id(data);
         require(UUID.fromString(id).toString().equals(id));
         if (state.contains("seen:"+id)) return false;
         require(state.edit().putBoolean("seen:"+id,true).putString("live",id)
                .putLong("deadline",SystemClock.elapsedRealtime()+115000).commit());
-        Notification notification=new Notification.Builder(this,channel)
-            .setSmallIcon(icon).setContentTitle(brand).setContentText("Test local")
-            .setVisibility(Notification.VISIBILITY_SECRET).setOnlyAlertOnce(true)
-            .setTimeoutAfter(115000).setContentIntent(pending(id)).setAutoCancel(true).build();
-        manager.notify(1,notification);
+        Bridge.post(this,data);
         return true;
     }
     void single() throws Exception {
@@ -85,8 +77,10 @@ public class Lab extends Activity {
         require(n.icon==icon && n.getChannelId().equals(channel));
         require(n.contentIntent.getCreatorPackage().equals(getPackageName()));
         require(brand.contentEquals(n.extras.getCharSequence(Notification.EXTRA_TITLE)));
-        require("Test local".contentEquals(n.extras.getCharSequence(Notification.EXTRA_TEXT)));
-        require(n.visibility==Notification.VISIBILITY_SECRET);
+        String text=n.extras.getCharSequence(Notification.EXTRA_TEXT).toString();
+        require((brand.equals("Kiosko")?"Ouvrez Kiosko pour consulter votre espace.":"Nouvelle notification / New notification").equals(text));
+        tapped=n.contentIntent;
+        require(n.visibility==(brand.equals("Kiosko")?Notification.VISIBILITY_SECRET:Notification.VISIBILITY_PRIVATE));
     }
     void empty() throws Exception {
         for(int i=0;i<40 && manager.getActiveNotifications().length!=0;i++) Thread.sleep(40);
@@ -103,10 +97,12 @@ public class Lab extends Activity {
             empty();
             if (Build.VERSION.SDK_INT>=33) {
                 require(checkSelfPermission("android.permission.POST_NOTIFICATIONS")==PackageManager.PERMISSION_DENIED);
+                Bridge.post(this,data);
                 require(!post(local,data));
                 empty();
                 report("permission_denied");
             } else {
+                Bridge.setup(this,local);
                 require(post(local,data) && !post(local,data));
                 single();
                 report("posted_"+getResources().getResourceEntryName(icon));
@@ -114,13 +110,13 @@ public class Lab extends Activity {
         } else if ("replay".equals(cmd)) {
             require(!post(local,data));
             empty();
-            pending(data.getString("notification_id")).send();
+            require(tapped!=null); tapped.send();
         } else if ("switch".equals(cmd)) {
             require(post(local,second));
             single();
             PendingIntent old=manager.getActiveNotifications()[0].getNotification().contentIntent;
             require(state.edit().putBoolean("owner",false).remove("live").commit());
-            manager.cancelAll();
+            Bridge.change(this);
             empty();
             old.send();
         } else if ("blocked".equals(cmd)) {
@@ -128,8 +124,8 @@ public class Lab extends Activity {
             require(allowed());
             manager.createNotificationChannel(new NotificationChannel(channel,brand,NotificationManager.IMPORTANCE_NONE));
             require(manager.getNotificationChannel(channel).getImportance()==NotificationManager.IMPORTANCE_NONE);
-            JSONObject fresh=new JSONObject(data.toString()).put("notification_id",UUID.randomUUID().toString());
-            require(!post(local,fresh));
+            JSONObject fresh=new JSONObject(data.toString()).put(brand.equals("Kiosko")?"delivery":"notification_id",UUID.randomUUID().toString());
+            require(audience(local,fresh) && !allowed() && !post(local,fresh));
             empty();
             report("channel_denied");
         } else throw new IllegalStateException();

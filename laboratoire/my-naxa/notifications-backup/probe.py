@@ -45,7 +45,7 @@ def tap(name):
     adb("input","tap",str((x+w)//2),str((y+h)//2))
     result(name,"opened_"+route)
     focus=adb("dumpsys","activity","activities")
-    demand(any("ResumedActivity" in l and "invalid.lab."+name+"/invalid.lab.hub.Destination" in l for l in focus.splitlines()),"destination_"+name)
+    demand(any("ResumedActivity" in l and "invalid.lab."+name+"/cm.naxa."+name+".MainActivity" in l for l in focus.splitlines()),"destination_"+name)
 
 for name,(_,icon,_) in targets.items():
     command(name,"start","permission_denied" if int(api)>=33 else "posted_"+icon)

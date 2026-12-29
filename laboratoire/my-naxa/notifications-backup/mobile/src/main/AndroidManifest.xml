@@ -2,6 +2,6 @@
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>
     <application android:label="${label}" android:icon="${icon}" android:allowBackup="false" android:usesCleartextTraffic="false">
         <activity android:name="invalid.lab.hub.Lab" android:exported="true" />
-        <activity android:name="invalid.lab.hub.Destination" android:exported="false" />
+        <activity android:name="${target}" android:exported="false" />
     </application>
 </manifest>

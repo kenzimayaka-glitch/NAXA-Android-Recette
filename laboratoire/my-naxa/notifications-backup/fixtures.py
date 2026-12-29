@@ -156,6 +156,16 @@ def export_packets():
                         "icon":p.icon,"route":dict(p.routes)["notice"],"data":data})
         hub.close()
     for pos,packet in enumerate(packets):
+        # Provider-specific data payload, no notification block or remote UI instructions.
+        epoch=ref()
+        for field in ("data","second"):
+            event_id=packet[field]["notification_id"]
+            packet[field] = ({"event":"kiosko_attention","epoch":epoch,"delivery":event_id}
+                if packet["package"]=="invalid.lab.kiosko" else
+                {"app_id":"WIDEMEET","notification_id":event_id})
+        if pos==0:
+            packet["binding"]=epoch
+    for pos,packet in enumerate(packets):
         name = packet["package"].split(".")[-1]
         folder = Path("mobile/src") / name / "assets"
         folder.mkdir(parents=True,exist_ok=True)
