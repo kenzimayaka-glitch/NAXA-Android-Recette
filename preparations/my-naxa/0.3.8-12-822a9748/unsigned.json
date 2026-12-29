@@ -1,0 +1,126 @@
+{
+  "status": "unsigned-internal-qualification-only",
+  "distribution": false,
+  "installation": false,
+  "source": "822a974882206e15978826c429d381135eaf1305",
+  "run": 52520362985,
+  "packageId": "cm.naxa.mynaxa.nativeqa",
+  "versionName": "0.3.8",
+  "versionCode": 12,
+  "sha256": "6fd5901d14faef830c8ef514abac498f12c237f05f917e7f37d002cd95bb59b6",
+  "bytes": 10999351,
+  "androidManifestSha256": "2f12180d5ae0a156e17387dc9b4c7f59a43a58863a33c70231a2116bb089f91f",
+  "parts": [
+    {
+      "path": "payload/part00.bin",
+      "sha": "6f8c328ccaab2cc1317d24c05abaf57b12050f43",
+      "size": 516096
+    },
+    {
+      "path": "payload/part01.bin",
+      "sha": "fcda60c3dbd9e8d8d5ea5263bca4e874310c9c13",
+      "size": 516096
+    },
+    {
+      "path": "payload/part02.bin",
+      "sha": "d28cb95fe303407cb1b60e2482dc7e0a80b6f5f4",
+      "size": 516096
+    },
+    {
+      "path": "payload/part03.bin",
+      "sha": "0b0c28a6070a87eaaacd96e6b089732066ddb753",
+      "size": 516096
+    },
+    {
+      "path": "payload/part04.bin",
+      "sha": "f6198f31b1ffec3af7ebf9f8011a8dab6848fa50",
+      "size": 516096
+    },
+    {
+      "path": "payload/part05.bin",
+      "sha": "eb98febd03bbb8b73fc31dd5b496180bdb023fb5",
+      "size": 516096
+    },
+    {
+      "path": "payload/part06.bin",
+      "sha": "5fa5c1214b6cb67885256cc809273f23136bcebd",
+      "size": 516096
+    },
+    {
+      "path": "payload/part07.bin",
+      "sha": "a99a581e77ceb1b8a04e46a604da36d07fb8583d",
+      "size": 516096
+    },
+    {
+      "path": "payload/part08.bin",
+      "sha": "031410d96b3b5594e23d5e6e3eb57791ec1a2304",
+      "size": 516096
+    },
+    {
+      "path": "payload/part09.bin",
+      "sha": "a98831cbe5f81f0dc81e86b801ae2c8a6b0ab874",
+      "size": 516096
+    },
+    {
+      "path": "payload/part10.bin",
+      "sha": "09ccedc4d1802f4300e8bf58e617e448a72fd990",
+      "size": 516096
+    },
+    {
+      "path": "payload/part11.bin",
+      "sha": "29aa70d96791ba7a1ec33fe62d538c34cca7c7f0",
+      "size": 516096
+    },
+    {
+      "path": "payload/part12.bin",
+      "sha": "eba8b50d7ec39e8ec6eab5f09748974684f00efc",
+      "size": 516096
+    },
+    {
+      "path": "payload/part13.bin",
+      "sha": "15b288119bd48324e564b21b6caf4668e00c1a9c",
+      "size": 516096
+    },
+    {
+      "path": "payload/part14.bin",
+      "sha": "1f2c277c1299dde42538238ba6090fc419f43fba",
+      "size": 516096
+    },
+    {
+      "path": "payload/part15.bin",
+      "sha": "fb8f89aa2fda2d82c0a8ffe6680c7730b7426678",
+      "size": 516096
+    },
+    {
+      "path": "payload/part16.bin",
+      "sha": "6a2a3380c688e46d8571812279081c9cf1262abc",
+      "size": 516096
+    },
+    {
+      "path": "payload/part17.bin",
+      "sha": "b874c7348730b4d8b3aed2faf0540cbb2780e9f4",
+      "size": 516096
+    },
+    {
+      "path": "payload/part18.bin",
+      "sha": "472a25e845bac802c2121203e798481873f0e54a",
+      "size": 516096
+    },
+    {
+      "path": "payload/part19.bin",
+      "sha": "dbc67eed0bbe7fe8e4042b1c051989dc930b7478",
+      "size": 516096
+    },
+    {
+      "path": "payload/part20.bin",
+      "sha": "ab82d51c0cf460d55b20632e481c137c96af6d0e",
+      "size": 516096
+    },
+    {
+      "path": "payload/part21.bin",
+      "sha": "cde7fa4bcd0633e6c323a64e71b8607c216496d9",
+      "size": 161335
+    }
+  ],
+  "requiredCertificateSha256": "efab8f4986bb36824b4f45679ef995bdf01aa7c618e0c0ba4e960213de9206d6"
+}
