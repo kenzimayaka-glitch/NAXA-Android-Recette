@@ -1,5 +1,9 @@
 # NAXA Finance 0.34 · dossier privé inactif
 
+[Admission de la Release configurée](ADMISSION_034.md) · [Contrôle S4](https://github.com/kenzimayaka-glitch/NAXA/actions/runs/52512741424) · [Texte inactif](finance-qualification-officielle.yml.txt)
+
+La source est gelée. Le contrôle R7 sans profil est conservé pour l’historique. La nouvelle référence technique de préqualification est S4 avec le profil mobile historique. Elle n’autorise aucune signature ou diffusion.
+
 - [Prévol 31 → 34 et successeur](PREVOL_031_034.md) · [Fiche d’identité inerte](manifest.json) · [Contrôle hors ligne](private_verify_034.py.txt)
 - [Source exacte](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/tree/65c20dbadad4e3a706756fe760e4c0bcdae0c7f5/apps/android/naxa-finance/) · [Banc et contrôles R7](https://github.com/kenzimayaka-glitch/NAXA/actions/runs/52504523331/job/162434617416)
 - applicationId cm.naxa.finance, code 34. L’original 0.31 reste le dernier APK remis. Ne pas présenter 0.34 comme disponible. Pas d’APK ou de clé dans ce kit. Aucune activation de service ou de signature.

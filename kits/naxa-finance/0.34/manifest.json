@@ -29,15 +29,17 @@
     "source": "9a1d873d141edd7d7593acf1b7f285f76831d5e9"
   },
   "prequalification": {
-    "variant": "unsigned-control-without-organisation",
-    "run": 52504523331,
-    "job": 162434617416,
-    "workflowCommit": "92a89d913ac8eda3a82131b8e1d8b66ee1501a88",
-    "testsCommit": "4a2cfa3f40d01b4821e5d458b23d022b4776744d",
-    "transferSha256": "9956d9ecc428ba53d11d9090548fef3f6f17e1f1b98ebc67189c540542423629",
-    "sha256": "3df1bcbc49454c5631f510c6fe2d11279fb3cb954573faa1c26a9878771e7f8d",
-    "bytes": 55288643,
-    "manifestSha256": "258290f6669f94bd762623010159b934d89b81e2c2a9e1853af50db9e0353732"
+    "variant": "unsigned-configured-historical-organisation-offline",
+    "run": 52512741424,
+    "job": 162462330052,
+    "workflowCommit": "43c52d0309f38604b8fa7360259934920f57bedc",
+    "transferSha256": "1cc8cdc4be5e484cd52dbc9fed1d4f8bab36cb7f710c81080dea60184f6cb2c8",
+    "manifestSha256": "258290f6669f94bd762623010159b934d89b81e2c2a9e1853af50db9e0353732",
+    "bytes": 55305027,
+    "sha256": "a3d0c8f94374cca88f0149d30808222016b77ba1d2768cac58db8329a102dde3",
+    "profileCheckedInDex": true,
+    "liveServiceChecked": false,
+    "apkRetained": false
   },
   "approval": null,
   "channel": {
@@ -65,7 +67,7 @@
     "pending": [
       "First animated sequence P95 on API 35 remains elevated",
       "Role variants and human accessibility assessment",
-      "Explicit protected slot with accepted organisation profile and owner provenance",
+      "Explicit protected slot, owner admission and delivery certificate check",
       "Private signed replacement of 31 by 34 and business retention",
       "Separately authorised service, admission and private update to a higher official version"
     ],
@@ -320,5 +322,32 @@
     ],
     "branchAfterCleanup": "9b556a73fa998629d4cf2d54d43a7e858ed14ee9",
     "reader": "TalkBack 16.2, silent TTS checks for budget denial and graph selection. R8 API 26 compatibility adaptation in open-source reader on test bench only, R12 API 35. Six cases per API. No human listening."
+  },
+  "controlWithoutProfile": {
+    "variant": "unsigned-control-without-organisation",
+    "run": 52504523331,
+    "job": 162434617416,
+    "workflowCommit": "92a89d913ac8eda3a82131b8e1d8b66ee1501a88",
+    "testsCommit": "4a2cfa3f40d01b4821e5d458b23d022b4776744d",
+    "transferSha256": "9956d9ecc428ba53d11d9090548fef3f6f17e1f1b98ebc67189c540542423629",
+    "sha256": "3df1bcbc49454c5631f510c6fe2d11279fb3cb954573faa1c26a9878771e7f8d",
+    "bytes": 55288643,
+    "manifestSha256": "258290f6669f94bd762623010159b934d89b81e2c2a9e1853af50db9e0353732"
+  },
+  "reviewOnly": {
+    "locked": true,
+    "executable": false,
+    "admission": null,
+    "templateSha256": "cb5fa793152e20fbba36f5fc85d4dfa15535ec14f619da05da2fb69bed237c82",
+    "gateSha256": "e9f1b153a28e8fd1fe10c643bbf86e5fe1eca2f818539ca63760b213c5c151c0",
+    "baseJobly": "b7bdfe55ed82aad7d5a1c9738dc272732bb1a39d",
+    "historicRun": 52435303240,
+    "historicWorkflow": "8aa4883849eab42d8c05d973b4b3be45804ea636",
+    "transferSha256": "110132c9700b29c93768d36a0101046b18369fb5dc8d811defc50a47ae98d61f",
+    "transferBytes": 1102648,
+    "files": 515,
+    "registryBlob": "f2ef8338f9f5388d43ca47f5000cda8408551e45",
+    "releaseBlob": "0744dd84a948831edd2cc5a28139b6dcbab70b84",
+    "recipient": null
   }
 }
