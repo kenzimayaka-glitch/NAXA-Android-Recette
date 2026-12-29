@@ -1,0 +1,56 @@
+{
+  "status": "CONFIGURED_UNSIGNED_CHECK_PASSED",
+  "authorizesSignature": false,
+  "retainedAPK": false,
+  "source": "90149e68f14d4eabcbeb9a77b159d93beb0321ac",
+  "manifestCommit": "ac1f140e29229fd06739c924f1d785886ab3bd77",
+  "manifestSHA256": "25959b73154277d84d2c4e0044a5c156a2d6269fb96fc14ed0421a1a98c2caec",
+  "release": {
+    "configured": true,
+    "officialClientMetadataVerified": true,
+    "keysStored": false,
+    "params": [
+      "securityPublishableKey",
+      "securityMediaOrigin"
+    ],
+    "sha256": "1fede339a95a451b2514b2288fee362d6c4054b0fb8e842d92721aa95f890204",
+    "bytes": 12158914,
+    "definedClasses": 1556,
+    "inputCount": 105,
+    "signed": false
+  },
+  "jobly": {
+    "repository": "kenzimayaka-glitch/NAXA",
+    "job": 162447642134,
+    "run": 52508402540,
+    "workflow": ".github/workflows/vigil-android-22b01305.yml",
+    "workflowCommit": "fe697c1584e1f420f484e2a870d0105912e75a12",
+    "workflowBlob": "05ea28affaeb116b1486d656d769ac1ca3e64579",
+    "branch": "ci/vigil-android-22b01305",
+    "conclusion": "success",
+    "isolation": "no protected environment",
+    "markers": [
+      "CHECK SYNTHETIC_ONLY 12158942 8741e265b4c160c50d28e58609791ff68e16457068e73358b6a32b5c85842c04",
+      "CHECK EXACT_MANIFEST",
+      "CHECK PROPS_FORMAT_HOST",
+      "SOURCE_OK 105",
+      "CHECK GENERATED_FIELDS",
+      "CHECK PACKAGE unsigned",
+      "CHECK NO_SIGNATURE",
+      "CHECK CAMERA_DECLARED_QR",
+      "CHECK ZIP_CRC",
+      "CHECK REPORT_COMPONENT",
+      "CHECK RELEASE_FIELDS",
+      "CHECK UNSIGNED 12158914 1fede339a95a451b2514b2288fee362d6c4054b0fb8e842d92721aa95f890204 CLASS_COUNT 1556 INPUTS 105",
+      "CHECK RELEASE_ISOLATION",
+      "CHECK PRIVATE_CLEANUP"
+    ],
+    "cleanup": {
+      "branch": "ci/vigil-android-22b01305",
+      "base": "e3bf17d860c67a23a6c6fa278e88244a393c4def",
+      "head": "e7e5f22dd8ee2cebaa3c4a1bda8da10754d9f8f6",
+      "netChanges": 0
+    }
+  },
+  "kitPriorCommit": "618d678f822f878763d6db769f616cdb13f62236"
+}
