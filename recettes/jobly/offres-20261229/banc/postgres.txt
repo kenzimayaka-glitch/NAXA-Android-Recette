@@ -1,0 +1,6 @@
+4bca20f6fb4dc2a6ea7f3877ec24b20051dc8de370f79371ff6be5bc967f4545  pg.sql
+54c05bccd847585cf0f6a28ffef69750f4feab7df679b64c359a22010e7debf6  pg.sh
+SOURCE ab5788b5b6b842bdb639ee97f2dc8e68567dfd1c
+b116ad76cf989050463101162467115aa1a7a544d0f9cd30be275bc0b12279e4  supabase/release/jobly-native-offers.sql
+747cda69a0c4e1caf27dd881206d38e7b4c015cd95fb690b53cf0e97164c9656  supabase/20260918204700_application_quota_atomic.sql
+RPC_OK postgres=16.16 single=1 bulk=2 closed=1 replay=0 denied=1 staleCV=1 quota=1 concurrent=4:1 receipts=4 rows=4 directPublicRead=0
