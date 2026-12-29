@@ -1,5 +1,9 @@
 # Continuité du circuit Android partagé — 29 décembre 2026
 
+## Décision du 29 décembre 2026, 22 h 23 — nouvelle sauvegarde automatique Drive
+
+La nouvelle extension Google Drive automatique est distincte de la livraison commerciale conformément à la recommandation que le propriétaire a demandé d'exécuter. Le [kit manuel Android gratuit](https://github.com/kenzimayaka-glitch/NAXA-Android-Recette/blob/d3e4ea584eb06fda31d64302d2b3f1ef1a44544f/laboratoire/my-naxa/extensions-14/drive-saf/README.md) est disponible ; intégration et qualification par produit encore nécessaires. Aucun APK historique ou déjà admissible ne doit être repris pour cette extension seule. Conserver les quatre raccordements historiques, les exigences de sauvegarde métier préexistantes, droits, signatures et autres portes. Aucune déclaration d'exploitation automatique et aucun nouvel envoi de données sans qualification réelle. Aucun lancement Codex.
+
 ## Décision de livraison du 29 décembre 2026, 22 h 05
 
 Le raccordement FCM nouvellement demandé pour les 14 produits de l'extension n'est pas une réserve bloquante à la signature et livraison de l'APK commercial ni à la recette physique. [Décision et périmètre détaillés](https://github.com/kenzimayaka-glitch/NAXA-Android-Recette/blob/7eae2b93e6f5111f36d88dda9dfffbaaa2013b90/laboratoire/my-naxa/extensions-14/CONTINUITE.md). L'activation distante attend la qualification fournisseur réelle ; ne pas l'annoncer opérationnelle par anticipation. Les 8 intégrations historiques restent indépendantes, sans régression. Les autres portes M/U/I/P/S, certificats, provenance, droits de distribution et contrôles nécessaires demeurent exigés ; les APK déjà admis ou signés ne doivent pas être reconstruits pour cette seule extension. Évaluer chaque candidat sans relancer les recettes acquises ; cette décision documentaire ne déclenche aucune recette, signature ou conversation Codex.
