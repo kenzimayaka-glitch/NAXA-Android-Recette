@@ -44,3 +44,42 @@ Les quatre contrôles de rendu et de pause sont passés. Le faible nombre d’ho
 - Restent à traiter sur ce buste, après la revue, la dissociation du regard et des paupières, les raccords du cou et des mains, la pose de repos des bras et le portage du contrôle d’occlusion. Pour la parole, une recette séparée devra suivre le son effectivement joué et la présentation des lèvres, mesurer la latence et contrôler les consonnes et les arrondis. Aucun test de voix dans ces deux exécutions.
 - Vérifier ensuite la charge en utilisation continue, la sortie, la réouverture, le changement d’assemblage, les gestes de pointage et la fluidité physique sous coordination du pilote. Les vues du buste correspondent au périmètre frontal à ±15°. La scène n’atteste ni la fidélité en profil à 90°, ni les 79 combinaisons, ni une qualification de distribution.
 - Préserver l’application approuvée jusqu’à cette décision. Aucune modification des droits, des clés, du catalogue, de la collecte ou du téléphone.
+
+
+## J’IA R2 · correctif M1 et composition transparente
+
+La direction R2 a été retenue par Mayak le 29 décembre à 07 h 28, avec détourage exigé. Référence inchangée [C01 R2](r2/JIA-C01-R2.glb), SHA-256 `f9b669ecb1442fbccdc9f6f9c02a5d522b0dd17f928ce5a1bf10b5425d1c8958`, 4 587 888 octets, 63 972 triangles, 40 os, 13 commandes. Le [kit technique](m1/KIT.md) sépare les changements de moteur, les éléments de démonstration et les conditions de diffusion.
+
+- [52464591800](https://github.com/kenzimayaka-glitch/Jobly/actions/runs/52464591800) a validé les poses du premier delta de mouvement avant détourage. [52465801296](https://github.com/kenzimayaka-glitch/Jobly/actions/runs/52465801296) a détecté des valeurs alpha non nulles dans les coins. Les preuves de ce défaut restent conservées.
+- [Source M1 alpha](https://github.com/kenzimayaka-glitch/NAXA-Android-Recette/tree/e069920be864ea723ec30d2d9b0d72241d80c142/recettes/jobly/jia/volume-20261229/m1/alpha). La surface TextureView et son aide Filament sont transparentes. Ciel supprimé, effacement transparent, mélange translucide, tramage de sortie désactivé. La composition retire l’aplat coloré du banc. Aucun changement du visage, de la coiffure, des lunettes, des proportions, de la texture ou de la charte de fond.
+- [52467293022](https://github.com/kenzimayaka-glitch/Jobly/actions/runs/52467293022) a réussi les deux exécutions instrumentées, avec six poses par API et zéro coin contaminé, puis échoué à l’export des deux vues Android 8. Le shell a refusé `run-as … test`. Le [journal](m1/alpha/mesures.txt) et les quatre originaux récupérés restent versionnés. [52469008575](https://github.com/kenzimayaka-glitch/Jobly/actions/runs/52469008575) a confirmé les deux fonds sur API 26 avant un échec indépendant de transfert de la série des offres. Aucune capture de fenêtre sécurisée, seule l’activité de démonstration privée sans compte réel a été utilisée.
+- Les deux [séquences API 26](m1/alpha/sequence-26.webp) et [API 35](m1/alpha/sequence-35.webp) regroupent les six images alpha réellement rendues aux repères 0, 430, 995, 1 550, 1 880 et 2 400 ms. Le dernier repos est maintenu 600 ms dans la lecture de contrôle. [Emballage sans perte](m1/alpha/relecture.py) avec vérification de chaque pixel visible après décodage. Aucun mouvement interpolé entre les captures. Ce sont des échantillons à temps piloté, distincts d’une mesure de cadence en direct.
+
+| Mesure dans 52467293022 | API 26 | API 35 |
+|---|---:|---:|
+| Images soumises / horodatages de surface distincts | 30 / 6 | 8 / 4 |
+| Fenêtre de mesure | 3 637 ms | 4 450 ms |
+| Commande → soumission | 31 ms | 49 ms |
+| Commande → tampon observé suivant | 518 ms | 571 ms |
+| PSS du processus avant / chargé / fin du scénario en Kio | 36 067 / 108 443 / 106 811 | 125 258 / 198 066 / 205 042 |
+| Soumissions pendant la pause de contrôle | 0 | 0 |
+
+Le rendu logiciel du banc ne prouve aucune cadence physique. La PSS en fin de scénario ne mesure pas une désallocation complète après fermeture. Les 231 interruptions et 3 001 instants de repères muets sont vérifiés sur chaque API. Le repos replace les mains devant le buste, le salut mobilise le bras et le visage, le clignement à 1 550 ms est visible. La visée indépendante est calculée, mais le mouvement des iris reste absent de R2. Les yeux peints ne sont pas des nœuds autonomes. Le geste observé ne prouve pas l’ensemble des mouvements des doigts ou du vestiaire.
+
+La suite concerne la séparation réelle des yeux, des cheveux, de la tenue et des accessoires, les cartes de normales et de rugosité/métallicité du visage, la voix autorisée synchronisée au son effectivement joué, les autres assemblages, la durée de vie GPU, la fluidité sur matériel et les droits de distribution. Garder le modèle dans le kit privé. Le registre de diffusion et le garde de qualification demeurent en place.
+
+### Comparaison sur deux fonds
+
+Les cadres de contrôle sont le bleu nuit (8,27,51) et le blanc cassé (245,247,250). Le [script de lecture](m1/alpha/contours.py) prend les six poses alpha de chaque API, ses deux images PixelCopy et la position réelle de la surface. Il mesure les écarts aux deux fonds sur une couronne de six pixels. Dans les 38 % supérieurs, il projette la différence des couleurs sur le vecteur entre les fonds pour estimer la transmission. Le résidu P95 concerne les pixels partiels. Il s’exprime en niveaux de canal 8 bits, sans rapport avec une latence. Ce test localisé ne garantit pas chaque pixel du personnage en mouvement.
+
+- Android 15, vues [sombre](m1/alpha/C01-35.png) et [claire](m1/alpha/light-35.png). [Résultat](m1/alpha/contours-35.json) de 0 écart sur 15 408 pixels périphériques, 3 045 pixels partiels mesurés en haut, P95 de 0,78, aucun dépassement de la plage avec la tolérance de 0,02.
+- Premier couple Android 8, vues [sombre](../../start01-20261229/controle/C01-26.png) et [claire](../../start01-20261229/controle/light-26.png). [Résultat initial](m1/alpha/contours-26-avant.json) de 0 écart sur 13 848 pixels périphériques, résidu P95 de 8,25 et 4 099 dépassements supérieurs. Les bords du rectangle sont transparents, la comparaison fine de la coiffure reste douteuse.
+- [52472965596](https://github.com/kenzimayaka-glitch/Jobly/actions/runs/52472965596) a fixé le temps de pose à 2 400 ms et contrôlé le budget de pixels. [Le journal](../../offres-20261229/final/mesures.txt) prouve qu’entre les deux lectures la limite passe de la taille native de la vue (583 px) à 540 px. Échec attendu du contrôle d’égalité. [Résidu P95 de 7 et 1 925 dépassements](m1/alpha/contours-26-instable.json). Les points des deux images ne correspondent pas exactement. Conserver cette paire comme diagnostic.
+- Le nouveau [contrôle de banc](m1/alpha/paire-26/C01StudioTest.kt) rejette une paire entière dès que le budget change. Le nombre de nouvelles mesures est limité aux deux transitions réelles possibles, vers 540 puis vers 432 pixels. Ni la résolution ni la politique adaptative de l’application ne sont forcées. Aucun changement du moteur ni du modèle.
+
+- [52474125736](https://github.com/kenzimayaka-glitch/Jobly/actions/runs/52474125736) **réussi sur API 26**, source de test `22f95bd83bfdaf52a9f945ee857fe186177e43d3`. La première paire a changé de résolution et a été rejetée. La seconde conserve 432 px sur une surface de 583 × 583, pose de 2 400 ms. [Mesures](m1/alpha/paire-26/mesures.txt), [sombre](m1/alpha/paire-26/C01-26.png), [clair](m1/alpha/paire-26/light-26.png), [résultat d’analyse](m1/alpha/contours-26.json). Les deux vues laissent passer exactement le fond sur 188 953 pixels, sans écart sur les 13 848 pixels périphériques. Le haut de la silhouette comporte 2 394 pixels partiels, P95 du résidu de 0,77 et zéro dépassement dans les deux sens. La lecture des deux PNG confirme la continuité du fond au bord des cheveux et des épaules, sans plaque rectangulaire. Seule la variante du test C01 a changé parmi les dix fichiers Kotlin ou correctifs du contrôle précédent. Aucun rejeu du parcours START ni des offres.
+
+Le test prouve le détourage dans la surface Talent du banc privé. Il ne prouve pas chaque pose, chaque tenue ni le rendu sur le Honor. La comparaison requiert une paire de même résolution et de même pose. Garder le budget adaptatif en fonctionnement normal.
+
+
+[Suite des fiches et candidatures](../../offres-20261229/RESULTATS.md) · [Démarrage START-01](../../start01-20261229/RESULTATS.md) · [Continuité cumulative](../../CONTINUITE-JOBLY-20261229.md)

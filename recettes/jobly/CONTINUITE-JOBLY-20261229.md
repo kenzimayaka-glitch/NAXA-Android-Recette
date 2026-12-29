@@ -1,0 +1,28 @@
+# Jobly Android · continuité privée du 29 décembre 2026
+
+## Point de reprise
+
+Branche `jobly/jia-photo-volume-20261229` du dépôt privé de recette. Les correctifs sont fournis sous forme de fichiers natifs et de différences contrôlées sur la base [Jobly 2fe020b1](https://github.com/kenzimayaka-glitch/Jobly/tree/2fe020b17c219b71614be083064020414c8f6d7b). Les preuves portent sur les changements décrits ci-dessous. Aucun verdict de distribution. La version installée sur le téléphone reste inchangée.
+
+| Périmètre | Révision du banc privé | Preuve et portée |
+|---|---|---|
+| R2, gestes et transparence | `e069920be864ea723ec30d2d9b0d72241d80c142` | [Moteur, six poses par API, mesures et limites](jia/volume-20261229/CONTINUITE.md) |
+| Critères CM, fiche, candidatures individuelles et par lot | `44d7dbd0e653f238989f8e64f0d182be97a67eeb` | [Tests Android → routes HTTP → SQLite, 18 contrôles serveur et 7 du filtre](offres-20261229/RESULTATS.md) |
+| Validation SQL séparée | `ab5788b5b6b842bdb639ee97f2dc8e68567dfd1c` | [PostgreSQL 16.16 isolé](offres-20261229/banc/postgres.txt) |
+| START-01, Jobly au premier plan | `b16342c2ad14b396fa65bdc5ebc47d1a51dea35b` | [14/14 sur Android 8 et 15, 23 logos, mesures de lancement et d’animation](start01-20261229/RESULTATS.md) |
+| Fiche courte, indication de lecture externe, comparaison R2 à pose contrôlée | `63f8755047df44d74fc3423aaae0aecc39a058d7` | [Dernier contrôle ciblé](offres-20261229/RESULTATS.md#contrôle-de-la-fiche-courte) |
+
+Le contrôle de résolution Android 8 est isolé dans la révision de test `22f95bd83bfdaf52a9f945ee857fe186177e43d3`. [Résultat et limites de la comparaison](jia/volume-20261229/CONTINUITE.md#comparaison-sur-deux-fonds).
+
+Le [cahier des charges](../../docs/qualification/JOBLY-CDC-AFRIQUE-54.md) et le [prompt Jobly](../../docs/design/JOBLY-PROMPT-MAITRE-IMMERSIVE-360-20261210.md) ont été complétés sur cette branche [par ajout](https://github.com/kenzimayaka-glitch/NAXA-Android-Recette/commit/1e9c8b33ece8fb2b74c5279dbfc40de66f6063c2). La décision de 08 h 01 fixe **1 500 ms au maximum**. Elle ne retarde jamais une destination prête. Le calage de START sur le logo et le signal de fin de résolution de session laissent la présentation et les contrats de connexion inchangés.
+
+## Décisions et suites
+
+- Garder les critères actifs et la cadence existante. [Les deux hypothèses sur 38 cas](offres-20261229/AUDIT-CM.md) ouvrent trois consultations supplémentaires, toutes de simple lecture. La cause du renouvellement insuffisant en production n’est pas démontrée par cette expérience. Le premier passage observé a renvoyé HTTP 546. Aucune collecte supplémentaire, aucune activation du worker corrigé ni mesure de volume réel depuis le banc. Les 300 nouvelles annonces uniques en 30 jours par pays restent une cible.
+- Pour les candidatures, une confirmation distincte vaut pour la liste récapitulée. L’envoi individuel et le lot disposent de reçus vérifiés sur base isolée. Le passage de deux offres sur trois exclut celle dont la fermeture vient d’être attestée. Une redirection, une annonce consultable ou une demande de pièce supplémentaire ne compte jamais comme envoi. L’intégration en ligne, l’exercice réel des droits sur données de production et les parcours hors Jobly sont exclus de la preuve.
+- Conserver R2 dans le kit privé. La direction visuelle a été validée, la disponibilité commerciale du modèle, des assemblages et du son reste à établir. Les séquences d’échantillons ne qualifient ni fluidité de téléphone ni synchronisation vocale.
+- Les dossiers techniques détaillent la pose et le retrait de chaque correctif. Les tests antérieurs sur les 117 destinations restent référencés dans l’historique. Ils n’ont pas été répétés. Aucun changement de droits, de fournisseur, de clé, de branche principale, de service de production ou de l’appareil physique. Aucun APK commercial construit ou signé.
+
+### Traçabilité
+
+Les [empreintes SHA-256](EMPREINTES-20261229.sha256) sont calculées sur les fichiers relus dans le dépôt privé. Depuis la racine du dépôt de recette sur cette branche, `sha256sum --check recettes/jobly/EMPREINTES-20261229.sha256` vérifie les dix entrées Kotlin et correctifs archivés pour le contrôle du 29 décembre et la seule variante de test utilisée pour reprendre la comparaison de fonds. Le journal du banc énumère les fichiers réellement appliqués. Les fichiers de démonstration, serveurs de test, comptes fictifs, captures, modèles de revue et correctifs d’instrumentation ne sont pas destinés à la distribution.

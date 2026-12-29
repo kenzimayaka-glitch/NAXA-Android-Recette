@@ -56,3 +56,20 @@ Pour annuler dans une copie isolée, inverser les correctifs avec `git apply -R`
 Le [run 52470953883](https://github.com/kenzimayaka-glitch/Jobly/actions/runs/52470953883) a réussi sur PostgreSQL 16.16. Le [banc](pg.sql) crée un schéma synthétique minimal sur un serveur temporaire sans écoute réseau et installe directement les fichiers Jobly de quota hebdomadaire et de candidature native. [Empreintes et compteurs](banc/postgres.txt). Les contrôles s’exécutent avec les rôles isolés et des sessions séparées pour les écritures concurrentes.
 
 Une candidature seule, deux réussites sur trois en lot, la fermeture, la répétition, le quota, la perte de rôle et le CV devenu différent ont été vérifiés. Quatre appels simultanés pour une nouvelle offre retournent la même référence. État final de cette base indépendante, quatre dossiers et quatre reçus. Les rôles anonymes et authentifiés ne disposent pas du droit de lecture directe des reçus ni d’exécution de la fonction. Le banc détruit la base en sortie. Ce résultat vérifie le SQL du dépôt séparément du trajet Android → HTTP → SQLite et ne qualifie pas la configuration d’un projet Supabase en ligne.
+
+## Contrôle de la fiche courte
+
+Le [candidat intégré 63f87550](https://github.com/kenzimayaka-glitch/NAXA-Android-Recette/tree/63f8755047df44d74fc3423aaae0aecc39a058d7/recettes/jobly/offres-20261229) contient l’adaptation START, le contrôle à pose constante de R2 et les corrections de la fiche courte. Il conserve les routes, les contrôles d’accès et les contrats du lot testé. Le [run Jobly 52472965596](https://github.com/kenzimayaka-glitch/Jobly/actions/runs/52472965596) a vérifié uniquement le dernier écart et les interactions adjacentes. [Journal et empreintes](final/mesures.txt).
+
+L’intertitre « Candidature » apparaissait sans contenu au-dessus du bouton. Le [test](controle-fiche/OfferLabTest.kt) vérifie maintenant son absence dans ce cas. « Postuler » reste visible au pied de l’écran, ouvre le récapitulatif et permet de revenir sans envoi. Le contrôle de lecture seule exige l’absence des commandes d’envoi et de panier. Le lien d’origine reste accessible. Le texte explique que Jobly n’envoie aucune candidature pour cette annonce. Aucun lien externe ouvert pendant cette vérification.
+
+| État | Android 8 | Android 15 |
+|---|---|---|
+| Lecture sur données identiques | [Avant](banc/before-26.png) · [Après](banc/after-26.png) | [Avant](../start01-20261229/controle/before-35.png) · [Après](../start01-20261229/controle/after-35.png) |
+| Annonce courte, action ancrée | [Corrigée](final/solo-26.png) | [Avant correction](../start01-20261229/controle/solo-35.png) · [Corrigée](final/solo-35.png) |
+| Consultation seule, français | [Source](final/origin-26.png) | [Source](final/origin-35.png) |
+| Consultation seule, arabe RTL et texte 200 % | [Source](final/rtl-26.png) | [Source](final/rtl-35.png) |
+
+Les six captures datent des deux exécutions de la fiche sur le même APK de débogage `ea8460747f489dd701bd942c944fe9a4a133f3417e1475a398ad27e213a354de`. En français le titre, le lieu, la provenance et le bouton ancré tiennent dans le premier écran de la fiche courte. En arabe, la capture suit le déplacement jusqu’au lien. Le haut du titre est alors au-delà de la fenêtre de défilement. Le texte français de l’offre synthétique reste fidèle à la source. Les libellés d’interface et le sens de lecture suivent la langue choisie.
+
+**Conclusion globale du run en échec.** Les deux scénarios de fiche sont réussis. Le test indépendant de résolution de J’IA sur API 26 a détecté un changement de budget entre les vues. Les [deux images de diagnostic](final/) avec préfixes C01 et light ne constituent pas une paire de résolution égale. [Analyse et reprise ciblée de J’IA](../jia/volume-20261229/CONTINUITE.md). Aucun changement de logique de candidature après la qualification du lot.

@@ -1,0 +1,47 @@
+# Jobly · START-01 · adaptation native privée
+
+Référence pilote [fb0df3e9](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/commit/fb0df3e9444d60040b1b999cf3c91d03ced23cec), [addendum de mise en scène](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/blob/24ab538e157a48583f66cb22930c38c74d67630e/docs/apps/kiosko/ADDENDUM_START01.md). Décision de 08 h 01 du 29 décembre 2026, **1 500 ms au maximum**, sans jamais différer la disponibilité d’une destination. Les anciens plafonds 464 et 592 ms ne sont plus utilisés.
+
+## Provenance et calage
+
+Archive de 7 630 995 octets provenant de la bibliothèque privée, SHA-256 `d6db7e97e261641737fda2fcae227558bbaa8f73bd2014d85620bc4c3e8504b9` vérifié. Les 40 entrées de son manifeste et les 23 empreintes de calques du registre correspondent. Le composant Kiosko et le test du pilote ont été rapprochés du commit de référence octet par octet. Revue de 36 images de chacune des deux séquences originales, sans piste sonore. Le mot-symbole Jobly déjà présent dans l’application correspond au SHA-256 `460c3c6a4bc9d4d968a3ca80f73587e86b3cfb7ab7128393b995a204d69244e8` du registre.
+
+Le [composant natif](JoblyFamilyLaunch.kt) reprend les deux couronnes, les décalages, la fonction quintique, la profondeur, la montée et la révélation par le bas. Le J du calque 02 conserve toute sa définition fournie, 132 × 119, avec alpha de 0 à 250. L’ancien atlas limitait ce calque à 111 × 100. Kiosko est replacé au centre (793,1111), sa flèche conservée. Les 21 autres rectangles et pixels du pilote sont repris. L’atlas WebP est sans perte. Les deux reliefs jour et nuit restent ceux du pilote. [Atlas et empreintes](atlas.json). Le premier plan est agrandi à partir de ce tracé existant. La source limite sa netteté au plus fort du zoom.
+
+Le [contrôle géométrique](geometry.py) échantillonne les marques toutes les millisecondes de la progression normalisée. Un recouvrement des cadres de NAXA Finance et de NAXA au retrait ne touche aucune encre visible. La destination mesurée est le J à l’intérieur de la boîte du mot-symbole réel de 400 × 120. La lecture arabe déplace le point d’arrivée avec la composition sans retourner le dessin. Le fond révélé est la vraie photo du parcours d’accès. Aucun changement de photo ni de formulaire.
+
+## Entrée et réversibilité
+
+Dans les manifestes nativeRc et publicRc, JoblyDeskActivity est la destination de démarrage. Le [correctif](start.diff) conserve le splash système et FLAG_SECURE. La première résolution de session libère l’affichage même en erreur. Un lancement avec données de lien, une activité restaurée, un démarrage à chaud, une interaction, une rotation, une interruption ou une demande d’accessibilité excluent ou retirent l’animation. Le décodage des trois WebP se fait hors du fil UI. L’arrivée tardive des ressources ne fait pas apparaître l’animation par-dessus une page déjà visible. Le composant n’effectue aucun appel réseau. Une session locale vide peut donc rendre la connexion avant même la première image.
+
+Le kit se monte sur Jobly `2fe020b17c219b71614be083064020414c8f6d7b`. Depuis une copie dédiée, appliquer d’abord le delta des offres puis `start.diff`, ajouter JoblyFamilyLaunch.kt au paquet com.jobly.android de main et les trois WebP dans main/res/drawable-nodpi. JoblyStartTest.kt, les sondes, les contrôles d’images et l’adaptation de l’activité de démonstration restent exclusivement réservés au banc. L’inverse de `start.diff` et le retrait des quatre ajouts suffisent pour retirer START. Aucun ajout de permission, de média audio ou vidéo ni de délai au moteur d’authentification.
+
+## Qualification du candidat consolidé
+
+[Source privée b16342c2](https://github.com/kenzimayaka-glitch/NAXA-Android-Recette/tree/b16342c2ad14b396fa65bdc5ebc47d1a51dea35b/recettes/jobly/start01-20261229), adaptation [bc15d0e3](https://github.com/kenzimayaka-glitch/NAXA-Android-Recette/commit/bc15d0e3b83774a04f543374cb300d223783b5ab). Le [run Jobly 52470569702](https://github.com/kenzimayaka-glitch/Jobly/actions/runs/52470569702) a réussi, y compris le transfert chiffré et le nettoyage. Les trois WebP correspondent au manifeste. Les deux émulateurs emploient le même APK de test de SHA-256 `e56ad5cdc33be8bacd4594ee48318fcb79ebeb5d3fd0d92fa1bf2eaf221fd335` et la même instrumentation `dea9e164d599a34728c2593f30e2274a06dd51bdf92ff9ab5e76a7729870fb87`. Aucune version commerciale signée.
+
+**14 tests START réussis**, sept par API. [Scénarios](JoblyStartTest.kt) et [journal](controle/mesures.txt). Sur activité de démonstration, le français en clair et l’arabe RTL en sombre exercent le mouvement complet avec une résolution maintenue en attente uniquement par le banc. Les contrôles comparent la géométrie avant/après, l’identité de la cible, la disparition de la scène et les pixels de phases consécutives. L’anglais couvre la disponibilité immédiate. L’activation de la réduction de mouvement, la sortie à la première interaction, la pause suivie de reprise et le jeton unique sont vérifiés. Le test de résolution immédiate n’avance pas l’horloge de l’animation.
+
+La dernière image animée est bornée par le code à une progression inférieure à 1 500 ms. Avec le pas virtuel de 16 ms, la première image de retrait arrive à **1 504 ms** dans les quatre mesures. C’est une mesure d’horloge Compose. Aucun ralentissement, délai plancher ou lecture de vidéo dans le produit.
+
+| Android | Démarrage à froid | Deuxième appel | Retour au premier plan |
+|---|---:|---:|---:|
+| 8, API 26 | 1 045 ms | 215 ms | 264 ms |
+| 15, API 35 | 1 646 ms | 577 ms | 133 ms |
+
+Temps TotalTime du gestionnaire d’activité, un échantillon par condition sur émulateur. Le lanceur de débogage transmet ACTION_MAIN à la vraie activité sécurisée. Son PID a été conservé aux deux rappels. Android 15 qualifie les deux reprises de HOT. Android 8 n’indique pas de LaunchState. Ces valeurs comprennent le lanceur de test. Elles ne mesurent ni le moment du premier geste possible ni une fréquence de rafraîchissement physique. L’exploration tactile est contrôlée dans le code Android. L’écoute humaine de TalkBack et une rotation physique restent hors de cette preuve. La protection d’écran n’est jamais abaissée.
+
+Le journal complet dépasse les capacités de lecture du connecteur. Les lectures auxiliaires 52472083206 et 52472235158 se sont arrêtées sur les séquences de contrôle du journal puis la fragmentation de lignes. [52472451844](https://github.com/kenzimayaka-glitch/Jobly/actions/runs/52472451844) a reconstitué et vérifié **les 30 empreintes de données chiffrées** de l’exécution d’origine, sans relancer le produit. Le contrôle des 23 marques vérifie la composition sur le canevas de référence. La boîte de réception éphémère utilisée pour ce passage conserve huit originaux déchiffrés au plus. Le journal rassemble les empreintes des autres prises, sans les présenter comme des images relues. Les colonnes PHOTO et LIMITED_PALETTE décrivent uniquement le nombre de couleurs. Les deux fiches courtes se classent dans la seconde catégorie. Les images ont été vérifiées par décodage PNG indépendamment de cette classification.
+
+## Lecture des captures
+
+- [Famille en français, API 26](controle/start-fr1-26.png) et [famille en arabe, API 35](controle/start-ar1-35.png). Le J est au centre sous NAXA. Kiosko occupe le petit emplacement à droite, les deux plans conservent l’orientation de la référence. Les tracés du registre restent sans disque. Le vert très clair d’Agricolte reste peu contrasté dans le relief clair. Aucune encre de marque n’a été modifiée.
+- [Révélation sur Android 15, arabe](controle/start-ar3-35.png). Le J avance sur le fond avant de rejoindre son ancrage, l’entrée apparaît par le bas. La navigation système de l’activité de démonstration couvre une bande claire en bas sur cette capture. Cette image ne qualifie pas la couleur des barres de l’activité sécurisée.
+- [Fiche avant](controle/before-35.png) et [fiche après](controle/after-35.png), même jeu de données que sur API 26. La [fiche courte initiale](controle/solo-35.png) a permis de repérer un intertitre isolé. Voir le contrôle correctif dans le dossier des offres.
+- [J’IA sombre](controle/C01-26.png) et [claire](controle/light-26.png), Android 8. La comparaison est documentée dans la continuité du personnage.
+
+La preuve est limitée au banc. Le cartouche d’accueil d’Android n’est pas remplacé par un film, aucune image de la session protégée n’a été capturée. L’activation du mouvement reste conditionnée au temps de résolution de la vraie session et à la disponibilité des ressources avant la première composition.
+
+## Référence commune définitive
+
+[Addendum START-01 et index des 22 prompts, dd03d5db](https://github.com/kenzimayaka-glitch/NAXA-Android-Recette/blob/dd03d5dba638ed540ec7fc52fe4e6940b9011320/prompts-maitres/refonte-20261228/ADDENDUM_START01.md). Kit de référence [NAXA-START01-pilote-279038fa.zip](https://chatgpt.com/library?file_id=libfile_e3f34848ce48819198cd3841d5d4ecbd&account_id=personal), SHA-256 communiqué par le pilote `67be40f1fd67a273fabfe492254b9fbc4a4bab35c0060ad903a1f5d44e3ccae6`. La lecture de l’addendum confirme le focus `jobly`, la position d’origine (793, 1111), les marques et le seul changement de tempo. Cette référence ne remplace pas la provenance du kit effectivement utilisé ci-dessus. L’adaptation Jobly a été éprouvée directement à 1 500 ms, sans nouvelle compilation pour ce référencement.

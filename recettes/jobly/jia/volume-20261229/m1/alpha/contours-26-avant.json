@@ -1,0 +1,64 @@
+{
+  "hashes": [
+    "0dafcccc652b758b9c9e9b15ba48e2c5bdd41338898c3b8bc2bbff38313960fe",
+    "3a492e4f3134c4d0d9eb0ab6883fe6213d2f1b3a67ad79a061673d267bf1bd41",
+    "162590756ae9f69ea21b3fab81f5257d7eb6f4d73e12bf1190f137e91c30a5a0"
+  ],
+  "poseAlphaClearPartialSolid": [
+    [
+      36567,
+      1109,
+      27860
+    ],
+    [
+      36933,
+      1170,
+      27433
+    ],
+    [
+      36377,
+      1379,
+      27780
+    ],
+    [
+      36741,
+      1269,
+      27526
+    ],
+    [
+      36739,
+      1188,
+      27609
+    ],
+    [
+      36544,
+      1173,
+      27819
+    ]
+  ],
+  "window": [
+    449,
+    282,
+    583,
+    583
+  ],
+  "dark": [
+    8,
+    27,
+    51
+  ],
+  "light": [
+    245,
+    247,
+    250
+  ],
+  "exactClear": 188947,
+  "outer6px": 13848,
+  "outsideDiff": 0,
+  "hairBand": {
+    "partial": 8633,
+    "underflow": 0,
+    "overflow": 4099,
+    "p95ColorResidual": 8.25
+  }
+}
