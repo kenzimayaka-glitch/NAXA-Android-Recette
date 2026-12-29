@@ -1,0 +1,203 @@
+{
+  "schema": 1,
+  "applicationId": "cm.naxa.finance",
+  "versionName": "0.37",
+  "versionCode": 37,
+  "minSdk": 26,
+  "targetSdk": 36,
+  "source": {
+    "repository": "audreymendomo23-netizen/FAMILLE-NAXA",
+    "commit": "c94975c6635e9acf0a21710aa8a8deea1cd052ab",
+    "financeTree": "61bae94c6557fd20b14ba5879e1dafe098c6cc2e"
+  },
+  "status": "inactive-private-bridge-preflight",
+  "activation": false,
+  "adb": false,
+  "published": false,
+  "apk": null,
+  "signature": null,
+  "sha256": null,
+  "bytes": null,
+  "expectedSignerSha256": "bf466e564929e349de80e889dc774a18ca724d6b2da1866d16f2acf8d6ed0559",
+  "previous": {
+    "versionName": "0.31",
+    "versionCode": 31,
+    "sha256": "2d46a61a139cf00f8c17c27522bf981ecfd35e3a4e45123aab053deebca053fb",
+    "bytes": 54908135,
+    "library": "libfile_00d9c0edf5b88191b9fb45381da91f2d",
+    "filename": "NAXA-Finance-0.31-31-Audrey.apk",
+    "source": "9a1d873d141edd7d7593acf1b7f285f76831d5e9"
+  },
+  "prequalification": {
+    "variant": "unsigned-configured-historical-organisation-offline",
+    "run": 52578224642,
+    "job": 162687965221,
+    "workflowCommit": "7794ce35959c03bccac3a41f52510a4a3d032254",
+    "transferSha256": "a82fb513e32e9e33e213ce16fed5cf683f115a8a1c5044a0cd19a3159250f971",
+    "manifestSha256": "b1f58dfcc7ba509acbdc4cb93dc5d2ae39f1bf02f7833f794337fe04a749c019",
+    "bytes": 55354179,
+    "sha256": "8289d3988f5f512bb84c135268ef2196a6179aca635512dc99ff04d3ac758e36",
+    "profileCheckedInDex": true,
+    "liveServiceChecked": false,
+    "apkRetained": false
+  },
+  "approval": null,
+  "channel": {
+    "decision": "private-only",
+    "firstStep": "owner-delivery-31-to-37-in-place",
+    "requiresStrictIncrease": true,
+    "enabled": false,
+    "service": null,
+    "clientGrants": [],
+    "officialNotice": null,
+    "proof": null,
+    "offlineVerifierBlob": "bf1714d2f34e5ca690ed493b7c252f076a2e6d44",
+    "verifierSha256": "b99d7c716796a2148f1f560742b45be2806939d68475f7be7e4ec774f478d813",
+    "integratedClientFrom": 33
+  },
+  "qualification": {
+    "uiComplete": false,
+    "physical": false,
+    "previousKitRevision": "5876c9924512b0d539667599570d201b4b8778bb",
+    "reportPath": "docs/apps/naxa-finance/recensement/QUALIFICATION_037.md",
+    "tracePath": "docs/apps/naxa-finance/recensement/TRACES_JOBLY_037.tsv",
+    "admissionPath": "docs/apps/naxa-finance/recensement/REGISTRE_ADMISSION_037.tsv",
+    "pending": [
+      "M: confirm complete current authorised workbook mapping, R1–R3 and document coverage. No assumption of regulatory approval.",
+      "U: observations limited to the states and roles in ECARTS_UI_037.tsv.",
+      "I: deployment and rights of dossier and status services, authorised publishers and recipient admission. No changes to notification systems.",
+      "P: immutable inputs, owner-triggered workflow, protected environments, recipient certificate and signature slot must be confirmed.",
+      "S: coordinated signing and private in-place upgrade from 31 with data verification, no public delivery."
+    ],
+    "reportRevision": "fe4bdcfdd4bd82ddffb603a16a7d4a5e80b7e570",
+    "branchAfterCleanup": "8ce36770a104c4e3757be608c6a664e45ee85b24",
+    "runs": [
+      {
+        "lot": "W1",
+        "run": 52575952123,
+        "job": 162680046885,
+        "joblySha": "93fc603b3e7813f06dcb3ad4230d25b6a5bfe90a",
+        "source": "d152d4e34693a977f6d9baa373c024fb759a0a94",
+        "tests": "d152d4e34693a977f6d9baa373c024fb759a0a94",
+        "zip": "7fdf5a19668b0a1ef22f21ad3e0354aea2c45712945c6175fe221554a6ec0f2f",
+        "status": "success",
+        "androidPasses": 4,
+        "cases": [
+          "Passed 35 FinanceOrganisation37Test#scopeRights",
+          "Passed 35 FinanceOrganisation37Test#privateDossierReduced",
+          "Passed 26 FinanceOrganisation37Test#scopeRights",
+          "Passed 26 FinanceOrganisation37Test#privateDossierReduced"
+        ],
+        "apk": [
+          "d92508d6e52d341e3d30e0e1df8b412651ba2f48109bd75f08c1b975954c39a4",
+          "e533829bad3857b9d5fc62fcb885b08d224148dbe318af6815b2083c582db3f1"
+        ]
+      },
+      {
+        "lot": "W2",
+        "run": 52576473186,
+        "job": 162681855100,
+        "joblySha": "1d48644b8e0e035cf2910028a4e9965d1873333a",
+        "source": "d152d4e34693a977f6d9baa373c024fb759a0a94",
+        "tests": "3e27bd3fa06803329494fe798936fea2267e3193",
+        "zip": "f4ad32de429966d54ec478bb2f9990837ffb67c2d0d73eb703eacb12ac0fd717",
+        "status": "success",
+        "androidPasses": 0,
+        "cases": [
+          "Gate 2 RPC 8 denials 1 immutable receipt 2 restricted views pass"
+        ],
+        "apk": []
+      },
+      {
+        "lot": "W3",
+        "run": 52577037455,
+        "job": 162683852164,
+        "joblySha": "c78e4601caee5e020184483337f7cd43e721a24f",
+        "source": "d152d4e34693a977f6d9baa373c024fb759a0a94",
+        "tests": "3e27bd3fa06803329494fe798936fea2267e3193",
+        "zip": "c352e9511ffeeaa0922ed11c26cb1db557b7a47caac216f761f69eac6a8771f6",
+        "status": "success",
+        "androidPasses": 0,
+        "cases": [
+          "Gate 5 classes 4 actions 3 exclusions pass"
+        ],
+        "apk": [
+          "11126f1e739dbdc14c0590fff9527411533799af3388e9dfecb407054012ee2d"
+        ]
+      },
+      {
+        "lot": "W4",
+        "run": 52577952633,
+        "job": 162687036188,
+        "joblySha": "1746a1dbbfc4819b57d5ca9d67cda271f19c80a2",
+        "source": "c94975c6635e9acf0a21710aa8a8deea1cd052ab",
+        "tests": "c94975c6635e9acf0a21710aa8a8deea1cd052ab",
+        "zip": "c9af5514aa1d00d610aff8925d61b879eab7881414fb4cf3d89a89d3a785c0b7",
+        "status": "success",
+        "androidPasses": 4,
+        "cases": [
+          "Passed 35 FinanceOrganisation37Test#originalSheets",
+          "Passed 35 FinanceOrganisation37Test#privateDossierReduced",
+          "Passed 26 FinanceOrganisation37Test#originalSheets",
+          "Passed 26 FinanceOrganisation37Test#privateDossierReduced"
+        ],
+        "apk": [
+          "0403a25a10ba10338185e695ee3a421e6d2ea6815cfe8f756df74a2d27a053f0"
+        ]
+      },
+      {
+        "lot": "W5",
+        "run": 52578224642,
+        "job": 162687965221,
+        "joblySha": "7794ce35959c03bccac3a41f52510a4a3d032254",
+        "source": "c94975c6635e9acf0a21710aa8a8deea1cd052ab",
+        "tests": "c94975c6635e9acf0a21710aa8a8deea1cd052ab",
+        "zip": "a82fb513e32e9e33e213ce16fed5cf683f115a8a1c5044a0cd19a3159250f971",
+        "status": "success",
+        "androidPasses": 0,
+        "cases": [
+          "Gate 5 classes 4 actions 3 exclusions pass"
+        ],
+        "apk": [
+          "8289d3988f5f512bb84c135268ef2196a6179aca635512dc99ff04d3ac758e36"
+        ]
+      },
+      {
+        "lot": "W6",
+        "run": 52578713353,
+        "job": 162689663965,
+        "joblySha": "14a43b853f5d8d4561303b7fef2acb26b6a469d6",
+        "source": "c94975c6635e9acf0a21710aa8a8deea1cd052ab",
+        "tests": "115a92897b7a4a6c534a4f548a58009f763c67d3",
+        "zip": "1d2d6d3e5263951a44d1d8355015c62a50988a97e17e8762b966343efe96dab4",
+        "status": "success",
+        "androidPasses": 1,
+        "cases": [
+          "Gate bridge ready",
+          "Passed 35 FinanceBridge37Test#authorizedSession",
+          "Gate bridge receipt and revocation pass"
+        ],
+        "apk": [
+          "55869cc20b018945fb281fd6b755c15293e8478b8ed36ae0c33321badf3b08bb"
+        ]
+      }
+    ],
+    "sharedRule": "3aabc92e17f161addb741d380876a590e257f0f0"
+  },
+  "reviewOnly": {
+    "locked": true,
+    "executable": false,
+    "admission": null,
+    "templateSha256": "c1e7968a73efffd067e40f0eb55d2dd7e924293878b0cf242a46e034c8638c87",
+    "gateSha256": "e190ee4e202d118bb39c8538a00fe4b3294de393a111570f1a7eecce85b6dc92",
+    "baseJobly": "b7bdfe55ed82aad7d5a1c9738dc272732bb1a39d",
+    "historicRun": 52435303240,
+    "historicWorkflow": "8aa4883849eab42d8c05d973b4b3be45804ea636",
+    "transferSha256": "5c1e3b7b2bfa11e2abe3759cf042553d05d5db4354efd2df1f7071196bf6c876",
+    "transferBytes": 1112604,
+    "files": 519,
+    "registryBlob": "3c1628eed8584d043cfa36f4c3cbfddc99cc0fa0",
+    "releaseBlob": "1f7db2495a9d750f4f297450cde183d58920d847",
+    "recipient": null
+  }
+}

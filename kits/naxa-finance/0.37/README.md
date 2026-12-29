@@ -1,0 +1,20 @@
+# NAXA Finance · 0.37 · Remise privée uniquement
+
+**En attente.** Le lot coordonné ne peut être demandé pour Finance qu’après admission M/U/I/P. [Règles du propriétaire](https://github.com/kenzimayaka-glitch/NAXA-Android-Recette/blob/3aabc92e17f161addb741d380876a590e257f0f0/prompts-maitres/refonte-20261228/REGLES_ADMISSION_SIGNATURE_ANDROID_20261229.md) · [Prompt consolidé](https://github.com/kenzimayaka-glitch/NAXA-Android-Recette/blob/dd03d5dba638ed540ec7fc52fe4e6940b9011320/prompts-maitres/refonte-20261228/applications/NAXA-FINANCE.md) · [Dossier d’admission et limites](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/blob/fe4bdcfdd4bd82ddffb603a16a7d4a5e80b7e570/docs/apps/naxa-finance/recensement/QUALIFICATION_037.md).
+
+Paquet `cm.naxa.finance`, version 0.37, code 37. Révision Audrey `c94975c6635e9acf0a21710aa8a8deea1cd052ab`, arbre `61bae94c6557fd20b14ba5879e1dafe098c6cc2e`. Le [manifeste](manifest.json) est interne à la recette. Il n’émet ni avis ni autorisation de déploiement.
+
+## Entrées vérifiées
+
+1. Partir de l’export propre de la source. Vérifier le profil client publiable historique par le canal privé du pilote. [Le contrôle de reconstruction hors ligne](rebuild_transfer_037.py.txt) est un texte pour revue. Il définit le SHA-256 d’entrée de 519 fichiers `5c1e3b7b2bfa11e2abe3759cf042553d05d5db4354efd2df1f7071196bf6c876` sur 1112604 octets. Vérifier [le delta des deux copies de fabrication](admission.diff.txt) sans modifier les scripts communs.
+2. [W5](https://github.com/kenzimayaka-glitch/NAXA/actions/runs/52578224642/job/162687965221) vérifie les octets reçus, le texte inactif, la syntaxe et les gardes sans activer le circuit. Le [contrôle hors réseau](control_configured_037.py.txt) a identifié l’APK non signé de 55354179 octets, SHA-256 `8289d3988f5f512bb84c135268ef2196a6179aca635512dc99ff04d3ac758e36`. Empreinte du manifeste Android compilé `b1f58dfcc7ba509acbdc4cb93dc5d2ae39f1bf02f7833f794337fe04a749c019`. La sortie a été supprimée. Toute différence lors de la fabrication protégée devra être expliquée avant signature.
+3. Le [texte de référence](finance-qualification-officielle.yml.txt) n’est pas exécutable en l’état. Ne pas pousser séparément sur main. Les 3 gardes d’environnement, l’identité propriétaire, la première tentative et la provenance ne sont pas modifiables. Contrôler les protections effectives et la nouvelle empreinte du certificat temporaire de réception après contrôle croisé du pilote, indépendamment de la signature Android. Aucun destinataire préapprouvé pour 37. Aucune réutilisation implicite du certificat de réception de 31.
+4. Pour la fabrication approuvée, conserver l’entrée non signée et son empreinte sous protection, puis signer cette entrée uniquement avec l’identité historique. Vérifier v2/v3, alignement, package et `bf466e564929e349de80e889dc774a18ca724d6b2da1866d16f2acf8d6ed0559`. Appliquer le [prévol 31 → 37](PREVOL_031_037.md) incluant installation et remplacement en place sur les deux API, intégrité des données, empreinte et relecture privée après remise.
+5. Le [vérificateur détaché](private_verify_037.py.txt) concerne la révision ultérieure strictement supérieure à 37. Le changement du plancher est préparé pour revue, sans nouvelle signature d’essai. Il ne constitue pas un test d’un registre actif. L’identifiant GitHub canonique du contrat signé reste une chaîne, jamais une autorisation de publication.
+
+Pas de profil mobile, clé privée, binaire, avis, droit ni capsule stockés dans ce kit. Le correctif serveur P127 est extérieur à l’arbre Android et n’a pas été appliqué en production.
+
+
+## Statut des services
+
+W6 relie le client à PostgreSQL par un relais de recette à identité synthétique sur API 35. Les contrôles du classeur et du retrait de droits sur les deux API ne valent pas ouverture des fonctions de service. Vérifier séparément le périmètre du modèle par exercice, les projections autorisées, les habilitations, le service de remise et l’admission du pilote. Les deux classeurs historiques sont absents du paquet de diffusion. Aucune clé de réception antérieure n’est réutilisée.

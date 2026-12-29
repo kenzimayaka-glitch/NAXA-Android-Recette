@@ -1,0 +1,73 @@
+"""Offline validator for the private transport from Finance 0.37 onwards.
+Only verify in a protected workspace. This script does not install, sign, send
+or fetch anything. Verify APK signatures and provenance independently.
+Arguments: successor APK, detached signature, certificate DER, exact manifest
+fields JSON, independently approved HTTPS origin in a single-line UTF-8 file.
+"""
+from pathlib import Path
+from datetime import datetime
+from uuid import UUID
+import hashlib,json,re,sys
+from cryptography import x509
+from cryptography.hazmat.primitives import hashes
+from cryptography.hazmat.primitives.asymmetric import rsa,padding
+
+PIN="bf466e564929e349de80e889dc774a18ca724d6b2da1866d16f2acf8d6ed0559"
+
+def guard(ok):
+    if not ok:
+        raise ValueError()
+
+def unique(pairs):
+    guard(len(pairs)==len(dict(pairs)))
+    return dict(pairs)
+
+def payload(manifest,origin):
+    guard(set(manifest)==set("id package code version bytes sha256 certificate notes reference published valid_until".split()))
+    guard(type(manifest["code"]) is int and 37<manifest["code"]<=2100000000)
+    guard(type(manifest["bytes"]) is int and 0<manifest["bytes"]<=536870912)
+    for k,v in manifest.items():
+        if k not in ("code","bytes"):
+            guard(isinstance(v,str) and v.strip() and "\0" not in v)
+    guard(manifest["package"]=="cm.naxa.finance" and manifest["certificate"]==PIN)
+    guard(re.fullmatch("[0-9a-f]{64}",manifest["sha256"]))
+    guard(re.fullmatch(r"https://[a-z0-9]{20}\.supabase\.co",origin))
+    guard(str(UUID(manifest["id"]))==manifest["id"])
+    times=[datetime.fromisoformat(manifest[k].replace("Z","+00:00")) for k in ("published","valid_until")]
+    guard(all(t.tzinfo for t in times) and times[0]<times[1])
+    code=str(manifest["code"])
+    canonical="https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/releases/download/naxa-finance-"+code+"/NAXA-Finance-"+code+".apk"
+    url=origin+"/functions/v1/finance-private-update/"+manifest["id"]+"/"+manifest["sha256"]+".apk"
+    fields=["NAXA-FINANCE-PRIVATE-1",url,manifest["id"],manifest["published"],manifest["valid_until"],manifest["reference"],
+        "NAXA-FINANCE-RELEASE-1","commercial",manifest["package"],code,manifest["version"],str(manifest["bytes"]),
+        manifest["sha256"],PIN,canonical,manifest["notes"]]
+    return "\0".join(fields).encode("utf-8")
+
+def verify(apk,signature,cert,metadata,approved):
+    for path in (apk,signature,cert,metadata,approved):
+        guard(path.is_file() and not path.is_symlink())
+    guard(metadata.stat().st_size<=32768 and approved.stat().st_size<=120)
+    guard(cert.stat().st_size<=65536 and signature.stat().st_size==384)
+    der=cert.read_bytes()
+    guard(hashlib.sha256(der).hexdigest()==PIN)
+    key=x509.load_der_x509_certificate(der).public_key()
+    guard(isinstance(key,rsa.RSAPublicKey) and key.key_size==3072)
+    m=json.loads(metadata.read_bytes().decode("utf-8"),object_pairs_hook=unique)
+    raw=payload(m,approved.read_bytes().decode("utf-8").removesuffix("\n"))
+    key.verify(signature.read_bytes(),raw,padding.PKCS1v15(),hashes.SHA256())
+    guard(apk.stat().st_size==m["bytes"])
+    checksum=hashlib.sha256()
+    size=0
+    with apk.open("rb") as stream:
+        for part in iter(lambda:stream.read(1048576),b""):
+            size+=len(part)
+            guard(size<=m["bytes"])
+            checksum.update(part)
+    guard(size==m["bytes"] and checksum.hexdigest()==m["sha256"])
+    print("PRIVATE_ENVELOPE_VERIFIED",m["code"],size,checksum.hexdigest())
+
+if __name__=="__main__":
+    try:
+        verify(*map(Path,sys.argv[1:]))
+    except Exception:
+        raise SystemExit("PRIVATE_ENVELOPE_NOT_VERIFIED") from None
