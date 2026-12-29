@@ -9,6 +9,12 @@ Ce kit est une brique native de transport d'archives déjà chiffrées, **pas un
 
 Exécution directe : `java CompileAndRun.java`. Aucun réseau, aucune Action, aucune conversation Codex. Les fichiers relus sur GitHub sont identiques au contenu préparé. Le test précédent de dépôt et relecture réels sur Drive est documenté dans [DRIVE.md](../DRIVE.md) ; il ne qualifie pas le client Android.
 
+## Premier contrôle Drive Android, sans reconstruction
+
+Ne pas reproduire le kit sur les sept autres applications avant d'obtenir une preuve native supplémentaire sur un périmètre compatible lors d'une recette physique déjà autorisée. Agricolte 12 possède aussi un mode historique **« Format JSON non chiffré »**, d'après [les lignes 199–227 de sa source signée](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/blob/7a528ccd72aa4ebfc3adddf034cd8bbbcc02bec7/apps/android/kultiva/src/main/java/cm/naxa/kultiva/NativeBackupScreen.kt#L199-L227). Ne jamais utiliser cette option pour Drive ; elle expose les données privées. Sélectionner exclusivement « Exporter le carnet chiffré », fichier `agricolte-carnet.agri`, et conserver la phrase de récupération séparément.
+
+Recette unique, sur carnet fictif et seulement après admission à l'essai : sélectionner Google Drive si proposé par Android ; vérifier que l'archive est visible depuis une session Drive indépendante correctement habilitée ; après connexion dans un contexte de recette distinct, sélectionner l'archive puis restaurer **dans un carnet vide et isolé**. Comparer les champs du jeu synthétique et démontrer que le carnet de départ reste intact. Ne pas employer de données réelles, ni demander un mot de passe ou une clé au propriétaire. Si Drive n'est pas proposé, si la visibilité distante n'est pas prouvée ou si la récupération échoue, identifier exactement l'étape manquante. Le retour de l'écriture locale, le test fournisseur du pilote et les 16 tests JVM ne remplacent pas cette preuve. Aucune nouvelle signature ni relance Codex.
+
 ## Raccordements
 Conserver le package Java `cm.naxa.shared.backup` dans les sources du module ou extraire une bibliothèque Android commune. Ne pas écraser la crypto, les droits, les schémas existants ou les quatre clients historiques.
 
