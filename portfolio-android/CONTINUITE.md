@@ -1,0 +1,22 @@
+# Continuité du circuit Android partagé — 29 décembre 2026
+
+Branche privée [qa/android-portfolio-v1](https://github.com/kenzimayaka-glitch/NAXA-Android-Recette/tree/qa/android-portfolio-v1/portfolio-android). [Mode opératoire complet et retour arrière](README.md). [Registre](registre.tsv). [Historique](history.json).
+
+## Point de reprise
+
+- Base privée 6bb2b2f1300217aa0129ff6385272b798701d9ed. [Code revu 404c101aa2c11393f1a8a31aca428d989ef8472c](https://github.com/kenzimayaka-glitch/NAXA-Android-Recette/tree/404c101aa2c11393f1a8a31aca428d989ef8472c/portfolio-android). Aucune écriture sur main, aucune modification de protection, de compte, de clé, de code produit ou de signature. Le HEAD public a évolué pendant la passe depuis 4d194be3 vers ef189f27 par une autre opération. Le relire seulement au moment du passage de relais.
+- 16 fichiers du commit relus et comparés individuellement avec le contenu préparé. Contrôle du code Python en mémoire sur ces objets, PyYAML 6.0.3, 13 tests réussis en 22,428 s. Empreinte SHA-256 de la sérialisation du contrôleur par yaml.safe_dump, sans retour à la ligne ajouté par print, 9204bee2cf1ddd04a4b52a35b309905f9f0585fa697deaf2a3d89fcb61a56981. Pour la transition comparer au contenu exact de review.json.
+- [Tests exécutés](test_portfolio.py) couvrant lot parallèle de deux produits fictifs, absence d'approbation, dérive des portes et des révisions, provenance du build, intégrité des artefacts, relance de la seule vérification après succès partiel, retour arrière, relecture d'archive, résultats BTP observés, contrôleur, génération de 18 recettes hors BTP, CMS sur certificat public et exécution de la sélection avec refus du rejeu. Les tests contrôlent la forme des scripts générés, sans compilation des 18 APK. Les réponses API de test ne sont pas des admissions.
+- Contrôle Git complémentaire avec git apply --numstat sur les deux paires de correctifs de test. Première installation puis restauration de 621 lignes de workflow et d'une ligne de verrou. Rotation puis restauration du seul verrou, une ligne modifiée. Aucun correctif appliqué à un dépôt.
+- [Premier run privé 52559087353](https://github.com/kenzimayaka-glitch/NAXA-Android-Recette/actions/runs/52559087353), job 162621221782 et [dernier run 52560052395](https://github.com/kenzimayaka-glitch/NAXA-Android-Recette/actions/runs/52560052395/job/162624594487) en échec. Dernière tentative 16:08:02–16:08:04 UTC, ubuntu-24.04, aucun runner attribué, zéro étape. Aucun résultat d'exécution Actions à comptabiliser. Le connecteur ne fournit pas les annotations, accès navigateur refusé. Aucune conclusion sur le quota ou la politique sans l'annotation. Le propriétaire ou administrateur Jobly doit lire l'annotation du dernier job et confirmer un runner Linux privé autorisé sans coût nouveau. Rejouer alors uniquement le contrat au SHA 404c101a. Aucun runner physique ou public de substitution.
+- La recette Android de bout en bout du nouveau circuit sur Actions et le passage de relais restent ouverts. Ne pas activer le contrôleur avant qualification sur Jobly, libération explicite du lot et décision du pilote sur la cible protégée. Les noms des références de clés proviennent de la matrice historique et ne démontrent pas la présence effective des clés. Six produits conservent leur circuit spécifique hors catalogue. Ne jamais leur attribuer une autre identité. Aucun lot approuvé créé.
+
+## Cas réel conservé en lecture seule
+
+NAXA BTP 0.28, code 28, source 177dd053a46dac8ef9d2c15018e7bbb7c26adef0. [Compilation](https://github.com/kenzimayaka-glitch/NAXA/actions/runs/52547448825/job/162580739024) et [signature](https://github.com/kenzimayaka-glitch/NAXA/actions/runs/52547448825/job/162583612732) réussies, première installation en échec, puis [installation seule 52555908073](https://github.com/kenzimayaka-glitch/NAXA/actions/runs/52555908073/job/162610146097) réussie. Marqueurs de provenance, de contrôle P107, de l'archive antérieure et des liens de mise à niveau relus. [Extrait factuel des jobs](evidence/jobly.json).
+
+- BTP_RELEASE_PROFILE_OK 659babf630705478951bc4782270a4d6c83ca63410b79d1c88c8d82ecacc3301
+- APK_VERIFIED SHA1_OK SHA256_OK 9a847812d87b486ae8ffb1e478b633a65a4f4872adb844b6dd8381f93d20eac9
+- Installation BTP_SOURCE_JOBS_OK 52547448825, BTP_P107_VERIFIED, BTP_PRIOR_027_OK, BTP_UPGRADE_LINKS_OK.
+
+Ces preuves appartiennent au circuit historique. Ne pas signer BTP 28 à nouveau. Elles ne certifient ni la nouvelle chaîne ni une nouvelle remise au propriétaire.
