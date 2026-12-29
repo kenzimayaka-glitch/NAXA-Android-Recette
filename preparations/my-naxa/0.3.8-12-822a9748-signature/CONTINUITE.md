@@ -25,3 +25,9 @@ Les 14 contrôles API 26 et 35 sont passés sur le même APK de test, à 200 %. 
 Le manifeste de production Pages du 29 décembre à 12 h 22 UTC est encore l’historique. L’archive 360 seule reste celle du [dossier privé](https://github.com/kenzimayaka-glitch/NAXA-Android-Recette/tree/36052249362c8be5a4d7042740daae8f870a7d80/preparations/my-naxa/web-875922bd). Le projet est lié à Git. Ne pas déployer la tête ni le cumul Services par erreur. Vérifier l’ID courant depuis la session Pages habilitée et exclure une bascule en cours avant tout changement. Aucun code émis, aucune nouvelle authentification demandée.
 
 Les prérequis de [l’admission Collect](https://github.com/kenzimayaka-glitch/NAXA-Android-Recette/blob/636f79a02ea8ba093385ac02730c699f9a329694/preparations/my-naxa/collect-035-preflight/REMISE_COLLECT.md) et de Logistics restent séparés du panneau 360. Les habilitations de production et les accès aux comptes n’ont pas changé.
+
+### Complément de qualification du 29 décembre 2026
+
+[Parcours STAFF et résultats](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/blob/331aa679a1a36fcc41516f2c9362bd5e697890e8/docs/naxa-control/qualification/final-038-822a9748/parcours/README.md). 16/16 contrôles supplémentaires à 200 % sur API 26 et 35 avec deux produits actifs de laboratoire. La vérification de l’arbre applicatif complet `0ef75468a6a1ef97cd05d3703936eb4caae9b4be` confirme l’absence de modification du candidat. Les deux types de paquets, débogage et distribution, restent distincts. Le dossier ne change ni la provenance du code 12, ni le contenu du plan, ni le certificat requis.
+
+Maintenir HOLD. Il manque la réception Pages avec identité de déploiement et restauration vérifiées, les preuves hébergées et la coordination de signature. La publication Web 360 n’ouvre pas Services. La recette physique est réservée au propriétaire et ne conditionne pas ce maintien. Aucune habilitation de production ni remise d’accès n’a résulté de cet exercice.
