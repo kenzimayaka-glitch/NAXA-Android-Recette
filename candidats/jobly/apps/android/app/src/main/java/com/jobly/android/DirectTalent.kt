@@ -132,21 +132,23 @@ internal fun talentProfileCompletion(data:JSONObject):Int? {
             catch(e:Exception){if((e as? JoblyFailure)?.status==401)expired()}
         }
     }
-    LaunchedEffect(session,portraitOwner,attempt){
+    val selection=LocalTalentRegion.current?.value?.takeIf{it.scope=="local"}?.countries.orEmpty()
+    LaunchedEffect(session,portraitOwner,attempt,selection){
         if(session.role!="talent" || session.institutionOnly || portraitOwner.isBlank())return@LaunchedEffect
         val sourceTicket=session.photoTicket()
-        suspend fun read(page:Desk):JSONObject?=try{session.readDesk(page)}
+        suspend fun read(page:Desk):JSONObject?=try{if(page==Desk.JOBS)session.readDesk(page,jobCountries=selection) else session.readDesk(page)}
         catch(e:CancellationException){throw e}
         catch(e:Exception){if(e is JoblyFailure && e.status==401)expired();null}
         launch{
             val jobs=read(Desk.JOBS)
+            val needsMarket=jobs?.optJSONObject("market")?.optBoolean("selectionRequired")==true
             val recommendations=jobs?.takeIf{it.optJSONArray("jobs")!=null}?.rows("jobs")?.mapNotNull{row->
                 val item=NativeTalentOffer(row.field("id"),row.field("source"),row.field("title"),
                     row.optJSONObject("company")?.field("name").orEmpty().ifBlank{row.field("companyName")},row.field("location"),
                     row.optInt("matchPercent",-1).takeIf{it in 0..100})
                 item.takeIf{it.title.isNotBlank() && NativeTalentHomeContract.offerRoute(it)!=null}
             }?.take(3)
-            model=model.copy(loading=false,offers=jobs?.optInt("totalAvailable",-1)?.takeIf{it>=0},recommendations=recommendations)
+            model=model.copy(loading=false,chooseMarket=needsMarket,offers=if(needsMarket)null else jobs?.optInt("totalAvailable",-1)?.takeIf{it>=0},recommendations=recommendations)
         }
         launch{
             val count=read(Desk.FILES)?.let(::talentSentCount)

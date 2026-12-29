@@ -107,7 +107,10 @@ internal fun jobFeedQuery(page:Int,term:String,scope:String,countries:List<Strin
     require(page>0)
     val codes=countries.map{it.trim().uppercase(java.util.Locale.ROOT)}.distinct()
     val market=when(scope){
-        "local" -> ""
+        "local" -> if(codes.isEmpty())"" else {
+            require(codes.size==1 && codes.single() in localMarkets)
+            "&localCountry="+codes.single()
+        }
         "africa" -> "&scope=africa"
         "countries" -> {
             require(codes.size>=2 && codes.all{it.matches(Regex("[A-Z]{2}"))})
@@ -128,6 +131,19 @@ internal fun projectJobFeed(data:JSONObject,page:Int,scope:String,countries:List
         if(scope=="countries")check(market.strings("targetCountryCodes").toSet()==
             countries.map{it.trim().uppercase(java.util.Locale.ROOT)}.toSet())
     }else check(scope=="local")
+    if(scope=="local" && countries.isNotEmpty()){
+        val selected=countries.single()
+        check(market?.field("countryCode")==selected && selected in localMarkets)
+        check(data.rows("jobs").all{it.field("countryCode").uppercase(java.util.Locale.ROOT)==selected})
+    }
+    if(scope=="local" && market!=null && (market.optBoolean("selectionRequired") ||
+            market.field("countryCode").isBlank() || market.field("countryCode") !in java.util.Locale.getISOCountries())){
+        // Never display the legacy global fallback as local, including cached partner cards.
+        market.put("selectionRequired",true)
+        data.put("jobs",org.json.JSONArray()).put("count",0).put("totalAvailable",0)
+            .put("matchingCount",0).put("hasMore",false)
+        data.remove("remoteCM");data.remove("partnerOffers")
+    }
     val rows=data.rows("jobs")
     if(data.has("page"))check(data.getInt("page")==page)
     if(data.has("count"))check(data.getInt("count")==rows.size)
@@ -150,7 +166,7 @@ internal suspend fun JoblySession.readDesk(tab:Desk,page:Int=1,talentSearch:Stri
     if(tab.api.isBlank())return JSONObject()
     val suffix=when{
         tab==Desk.JOBS->jobFeedQuery(page,talentSearch,jobScope,jobCountries)+
-            if(role=="talent" && page==1 && jobScope=="local" && talentSearch.isBlank())"&remoteCard=af2" else ""
+            if(role=="talent" && page==1 && jobScope=="local" && jobCountries.isEmpty() && talentSearch.isBlank())"&remoteCard=af2" else ""
         tab==Desk.ACCOUNTS->"?nativePage=$page"
         tab==Desk.PEOPLE->"?nativePage=$page"+if(talentSearch.isBlank())"" else "&search="+java.net.URLEncoder.encode(talentSearch,"UTF-8")
         tab==Desk.PAY->"&page=$page"

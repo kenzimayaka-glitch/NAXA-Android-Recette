@@ -634,4 +634,146 @@ class Variants16Test {
         back()
         ui.runOnIdle{check(!stage.isAttachedToWindow && !show.value)}
     }
+
+    @Test fun marketSelection(){
+        val listing=JSONObject().put("id","cm-qa").put("title","Gestion des stocks").put("source","discovery")
+            .put("sourcePlatform","QA").put("companyName","Atelier QA").put("countryCode","CM")
+            .put("location","Douala").put("matchPercent",12).put("applicationReady",false)
+            .put("sourceUrl","https://example.org/jobs/cm-qa").put("offerStatus","ACTIVE")
+            .put("description","Suivre les entrées et les sorties.").put("contractType","CDI")
+        val paths=java.util.concurrent.CopyOnWriteArrayList<String>()
+        fun results(cm:Boolean):JSONObject{
+            val n=if(cm)1 else 0
+            return JSONObject().put("count",n).put("totalAvailable",n).put("matchingCount",0)
+                .put("jobs",if(cm)org.json.JSONArray().put(listing) else org.json.JSONArray())
+                .put("matchingPolicy",JSONObject().put("matchingThreshold",50))
+                .put("market",JSONObject().put("scope","local").put("countryCode",if(cm)"CM" else JSONObject.NULL)
+                    .put("canSelect",true).put("selectionRequired",!cm))
+        }
+        val wire=object:JoblyTransport{
+            override suspend fun request(path:String,method:String,body:JSONObject?,bearer:String):JSONObject{
+                if(path=="/auth/username/login")return JSONObject().put("access_token","test")
+                check(method=="GET" && bearer=="test")
+                if(path=="/me")return JSONObject().put("user",JSONObject().put("authUserId","user").put("role","talent"))
+                paths.add(path)
+                return when(path){
+                    "/jobs?page=1&limit=20&remoteCard=af2"->results(false)
+                    "/jobs?page=1&limit=20&localCountry=CM"->results(true)
+                    "/jobs/cm-qa?source=discovery"->JSONObject().put("source","discovery").put("job",listing)
+                    else->error("request not allowed")
+                }
+            }
+        }
+        val session=JoblySession(wire)
+        runBlocking{session.login("fixture","local","talent")}
+        val unknown=results(true).also{it.getJSONObject("market").put("countryCode","ZZ")}
+        projectJobFeed(unknown,1,"local",emptyList())
+        check(unknown.getJSONArray("jobs").length()==0 && unknown.getJSONObject("market").getBoolean("selectionRequired"))
+        check(runCatching{projectJobFeed(results(true),1,"local",listOf("SN"))}.isFailure)
+        check(runCatching{jobFeedQuery(1,"","local",listOf("CM","SN"))}.isFailure)
+        check(jobFeedQuery(2,"CDI","local",listOf("CM"))=="?page=2&limit=20&q=CDI&localCountry=CM")
+        val selected=mutableStateOf(TalentRegion())
+        val feed=JobFeedOptions()
+        val tick=session.serverTime.tick()
+        check(session.serverTime.observe(tick,tick,java.time.Instant.now().epochSecond*1000L,null,"no-store",null))
+        move.value=false
+        ui.setContent{Scene{t->CompositionLocalProvider(LocalJobFeed provides feed,LocalTalentRegion provides selected){
+            DeskContent(session,t,Desk.JOBS,{error("route")}){error("expired")}
+        }}}
+        fun ready(tag:String){ui.waitUntil(12000){ui.onAllNodesWithTag(tag).fetchSemanticsNodes().isNotEmpty()}}
+        ready("choose-local")
+        ui.onNodeWithText("Aucun résultat.").assertDoesNotExist()
+        ui.onNodeWithTag("choose-local").assertIsDisplayed()
+        capture("country")
+        ui.onNodeWithTag("choose-local").performClick()
+        ui.onNodeWithTag("local-query").performTextInput("CM")
+        ui.onNodeWithTag("local-CM").performScrollTo().performClick()
+        ready("score-rule")
+        val list=ui.onNodeWithTag("ready/jobs")
+        ui.onNodeWithTag("market-count").assertTextEquals("Offres disponibles · CM · 1")
+        list.performScrollToNode(hasText("Gestion des stocks",substring=true))
+        capture("local")
+        ui.onNodeWithText("Gestion des stocks",substring=true).assertIsDisplayed().performClick()
+        ready("offer-back")
+        ui.waitUntil(12000){paths.contains("/jobs/cm-qa?source=discovery")}
+        ui.onNodeWithTag("desk-apply").assertDoesNotExist()
+        ui.onNodeWithTag("offer-back").performClick()
+        ready("score-rule")
+        check(selected.value==TalentRegion("local",listOf("CM")))
+        check(paths.size==3 && opened.isEmpty())
+        ui.runOnIdle{lang.value="ar";dark.value=true;scale.value=2f}
+        list.performScrollToIndex(0)
+        list.performScrollToNode(hasTestTag("score-rule"))
+        ui.onNodeWithTag("score-rule").assertIsDisplayed()
+        capture("localRTL")
+        log("CM picker list detail return RTL200 score retained no external or write")
+    }
+
+    @Test fun marketBatch(){
+        val attempts=mutableListOf<String>()
+        val acknowledgements=mutableListOf<String>()
+        val catalog=listOf("alpha","beta","gamma","partner").map{JobBookmark(
+            if(it=="partner")"discovery" else "recruiter",it,
+            when(it){"alpha"->"اختبار ١";"beta"->"اختبار ٢";"gamma"->"اختبار ٣";else->"اختبار ٤"},null)}
+        var dismissed=false
+        val wire=object:JoblyTransport{
+            override suspend fun request(path:String,method:String,body:JSONObject?,bearer:String):JSONObject{
+                if(path=="/auth/username/login")return JSONObject().put("access_token","demo")
+                check(bearer=="demo")
+                if(path=="/jobs?page=1&limit=20&localCountry=CM")return JSONObject().put("market",JSONObject().put("scope","local").put("countryCode","CM")).put("jobs",org.json.JSONArray(catalog.map{it.reference().put("countryCode","CM").put("title",it.title)}))
+                if(path=="/me")return JSONObject().put("user",JSONObject().put("authUserId","qa").put("role","talent").put("firstName","QA"))
+                check(method=="POST")
+                val req=checkNotNull(body)
+                if(path=="/applications/bulk-check"){
+                    check(req.getInt("selectedCount")==3)
+                    return JSONObject().put("ok",true).put("selectedCount",3).put("weeklyRemaining",4)
+                }
+                val key=path.substringAfterLast("/")
+                check(path.startsWith("/jobs/") && key in setOf("alpha","beta","gamma"))
+                if(req.getString("action")=="prepare")return JSONObject().put("state","READY").put("revision","v1").put("version","2026-12-28T04:00:00Z").put("file","QA.pdf")
+                check(req.getString("action")=="apply" && req.getBoolean("consent") && req.getInt("bulkCount")==3)
+                attempts.add(key)
+                if(key=="beta" && attempts.count{it=="beta"}==1)throw java.io.IOException("offline")
+                if(key=="gamma")return JSONObject().put("state","CLOSED")
+                return JSONObject().put("state","RECEIVED").put("reference","QA-"+key).put("submittedAt","2026-12-29T00:00:00Z")
+            }
+        }
+        val session=JoblySession(wire)
+        runBlocking{session.login("fixture","local","talent")}
+        val offers=runBlocking{session.readDesk(Desk.JOBS,jobCountries=listOf("CM"))}.rows("jobs").map{
+            JobBookmark(it.getString("source"),it.getString("id"),it.getString("title"),null)}
+        check(offers==catalog)
+        val clock=session.serverTime
+        val tick=clock.tick()
+        check(clock.observe(tick,tick,java.time.Instant.now().epochSecond*1000L,null,"no-store",null))
+        move.value=false;lang.value="ar";scale.value=2f;dark.value=true
+        var compact by mutableStateOf(true)
+        ui.setContent{Scene{t->
+            Column(Modifier.fillMaxSize().safeDrawingPadding()){
+                Box(if(compact)Modifier.height(284.dp).fillMaxWidth() else Modifier.fillMaxSize()){
+                    ReviewApplications(session,t,offers,{error("expired")},{key,_->acknowledgements.add(key)},{dismissed=true})
+                }
+            }
+        }}
+        val submit=ui.onNodeWithTag("confirm-apply")
+        ui.onNodeWithTag("result-partner-EXTERNAL").performScrollTo().assertIsDisplayed()
+        submit.performScrollTo().assertIsDisplayed()
+        check(attempts.isEmpty())
+        submit.performClick()
+        val summary=ui.onNodeWithTag("review-finished")
+        summary.performScrollTo().assertIsDisplayed()
+        ui.onNodeWithTag("result-gamma-CLOSED").performScrollTo().assertIsDisplayed()
+        check(attempts==listOf("alpha","beta","gamma") && acknowledgements==listOf("recruiter:alpha"))
+        submit.performScrollTo().assertIsDisplayed().performClick()
+        ui.onNodeWithTag("result-beta-RECEIVED").performScrollTo().assertIsDisplayed()
+        check(attempts==listOf("alpha","beta","gamma","beta") && acknowledgements==listOf("recruiter:alpha","recruiter:beta"))
+        submit.assertDoesNotExist()
+        ui.runOnIdle{compact=false;lang.value="fr";scale.value=1f;dark.value=false}
+        summary.performScrollTo().assertTextEquals("Envoyées 2 · déjà reçues 0 · à finaliser 1 · échecs 1")
+        capture("countryBatch")
+        ui.onNodeWithTag("review-back").assertIsDisplayed().performClick()
+        check(dismissed)
+        log("compact 284dp AR200 FR 4 selected 3 internal requests 1 retry 2 synthetic receipts 1 closed 1 external untouched")
+    }
+
 }

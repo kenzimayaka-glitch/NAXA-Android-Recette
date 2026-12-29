@@ -52,7 +52,7 @@ internal data class NativeTalentHomeData(
     val firstName:String="",val offers:Int?=null,val applications:Int?=null,val completion:Int?=null,
     val recommendations:List<NativeTalentOffer>?=null,val portrait:ImageBitmap?=null,
     val cutout:Boolean=false,val welcomeBonus:String?=null,val loading:Boolean=false,val allowMotion:Boolean=true,val canSwitchAdmin:Boolean=false,
-    val portraitLoading:Boolean=false,val portraitFailed:Boolean=false
+    val portraitLoading:Boolean=false,val portraitFailed:Boolean=false,val chooseMarket:Boolean=false
 )
 internal object NativeTalentHomeContract {
     val routes=setOf("/jobs","/candidatures","/career-os","/ai/companion","/talent/cvs","/ai/learning",
@@ -306,6 +306,9 @@ internal object NativeTalentHomeContract {
         }
         Text(copy("Offres recommandées","Recommended jobs"),Modifier.semantics{heading()},style=MaterialTheme.typography.titleLarge)
         when{
+            data.chooseMarket -> TextButton(onClick=onExplore,modifier=Modifier.heightIn(min=48.dp)){
+                Text(if(lang=="ar")"اختر بلدًا لعرض الوظائف" else copy("Choisir un pays pour voir les offres","Choose a country to see jobs"))
+            }
             data.recommendations==null -> {
                 Text(copy("Recommandations indisponibles","Recommendations unavailable"))
                 if(onRetry!=null) TextButton(onClick=onRetry,modifier=Modifier.heightIn(min=48.dp)){

@@ -258,7 +258,7 @@ private val LocalJobPosting = compositionLocalOf { "" }
         dismissButton={TextButton(onClick={confirmExit=false}){Text(t("Annuler","Cancel"))}})
     WorkspaceNavigation(history,back){page->
         if(page==Desk.HOME && dashboard){
-            CompositionLocalProvider(LocalJobFeed provides feed){
+            CompositionLocalProvider(LocalJobFeed provides feed,LocalTalentRegion provides marketState){
                 DirectTalent(session,t,routes,open,{dashboard=false},{switchSpace=true},{logout(true)})
             }
             return@WorkspaceNavigation
@@ -563,7 +563,7 @@ private fun entryTitle(tab:Desk,r:JSONObject):String=when(tab){
     if((row!=null || creating)&&page!=Desk.NEW)BackHandler{if(!saving)close()}
     if(current==null){
         if(talent){
-            if(page==Desk.JOBS && failure!=null && market.scope!="local"){
+            if(page==Desk.JOBS && failure!=null && (market.scope!="local" || market.countries.isNotEmpty())){
                 TextButton(modifier=Modifier.padding(horizontal=alphaContentGutter()).testTag("market-return-local"),
                     onClick={changeMarket(TalentRegion())}){
                     Text(t.talentText("Revenir aux offres de mon pays","Return to jobs in my country","العودة إلى وظائف بلدي"))
@@ -651,7 +651,7 @@ private fun entryTitle(tab:Desk,r:JSONObject):String=when(tab){
             }
             if(talentSearch.isNotEmpty())Text(t("Recherche active","Active search")+" · "+talentSearch)
         }
-        if(page==Desk.JOBS && talent && number==1 && market.scope=="local" && talentSearch.isBlank() && query.isBlank() && filter.isBlank()){
+        if(page==Desk.JOBS && talent && number==1 && market.scope=="local" && market.countries.isEmpty() && talentSearch.isBlank() && query.isBlank() && filter.isBlank()){
             val partnerRows=current.optJSONArray("partnerOffers")
             if(partnerRows!=null && partnerRows.length() in 1..100){
                 val country=current.optJSONObject("market")?.field("countryCode").orEmpty()
@@ -663,7 +663,12 @@ private fun entryTitle(tab:Desk,r:JSONObject):String=when(tab){
             }
         }
         if(page==Desk.JOBS)item{
+            MarketContext(t,market,current,::changeMarket)
             TalentRegionPicker(t,market,::changeMarket)
+            if(current.optJSONObject("market")?.optBoolean("selectionRequired")==true){
+                if(!talent || jobLinkVisible)OfferLink(t){selected=it}
+                return@item
+            }
             if(talent)TalentWatch(session,t,market,expired)
             if(!talent || jobLinkVisible)OfferLink(t){selected=it}
             OutlinedTextField(talentInput,{talentInput=it.take(100)},Modifier.fillMaxWidth().keepFieldVisible(),singleLine=true,
@@ -712,7 +717,7 @@ private fun entryTitle(tab:Desk,r:JSONObject):String=when(tab){
                     }
                 }
             }
-            if(shown.isEmpty() && !(page in listOf(Desk.MATCH, Desk.RADAR) && current.optJSONObject("matching")?.optBoolean("unavailable")==true))item{
+            if(shown.isEmpty() && !(page==Desk.JOBS && current.optJSONObject("market")?.optBoolean("selectionRequired")==true) && !(page in listOf(Desk.MATCH, Desk.RADAR) && current.optJSONObject("matching")?.optBoolean("unavailable")==true))item{
                 Column(Modifier.padding(vertical=12.dp).semantics(mergeDescendants=true){liveRegion=LiveRegionMode.Polite},verticalArrangement=Arrangement.spacedBy(6.dp)){
                     if(talent && query.isBlank() && filter.isBlank() && talentSearch.isBlank())TalentEmptyPhoto(page)
                     Text(if(talent)t.talentText("Aucun résultat.","No results.","لا نتائج.") else t("Aucun résultat.","No results."),style=MaterialTheme.typography.titleMedium)
