@@ -1,0 +1,121 @@
+{
+  "kind": "LAB_ONLY_DURABLE_CAS",
+  "commercialReceipt": false,
+  "candidate": "90149e68f14d4eabcbeb9a77b159d93beb0321ac",
+  "referenceSHA256": "1fede339a95a451b2514b2288fee362d6c4054b0fb8e842d92721aa95f890204",
+  "unchangedKit": "7002d485262befd371e22b2fbb2dc702b5abfff5",
+  "repo": "kenzimayaka-glitch/NAXA-Android-Recette",
+  "branch": "kit/vigil-1665e3d9",
+  "api": "GitHub Git database via existing connector",
+  "actionsRun": false,
+  "operation": "Two sibling commits per phase. Same expected_sha, force=false. No retry. Read winning branch contents after each transition.",
+  "reserve": {
+    "phase": "reserve",
+    "base": "7002d485262befd371e22b2fbb2dc702b5abfff5",
+    "head": "ecdbc4d44bb66c98c0223511ab865689a629368a",
+    "path": "kits/vigil/lab-once-90149e68/reserve.json",
+    "blob": "d4e9eed699ebed3746451e9ac5a1c59d636be3be",
+    "chosen": "lab-a",
+    "challenger": "557950c4cde86a867d9d9579c4f644df65b2ccc3",
+    "states": [
+      "identical",
+      "diverged"
+    ],
+    "start": "2026-12-29 11:21:27 UTC",
+    "end": "2026-12-29 11:21:35 UTC",
+    "results": [
+      {
+        "id": "lab-a",
+        "success": true,
+        "keys": [
+          "success"
+        ]
+      },
+      {
+        "id": "lab-b",
+        "error": "Action failed"
+      }
+    ]
+  },
+  "consume": {
+    "phase": "consume",
+    "base": "ecdbc4d44bb66c98c0223511ab865689a629368a",
+    "head": "d479b65c91b213225eab20203dd43711283e6094",
+    "path": "kits/vigil/lab-once-90149e68/consume.json",
+    "blob": "9860f0d7ac3b69ef0d18e296b94c6b90eedfa630",
+    "chosen": "lab-b",
+    "challenger": "79728d110c2c581a38d6911e089123e4434ff9eb",
+    "states": [
+      "diverged",
+      "identical"
+    ],
+    "start": "2026-12-29 11:21:47 UTC",
+    "end": "2026-12-29 11:21:55 UTC",
+    "results": [
+      {
+        "id": "lab-a",
+        "error": "Action failed"
+      },
+      {
+        "id": "lab-b",
+        "success": true,
+        "keys": [
+          "success"
+        ]
+      }
+    ]
+  },
+  "terminalCheck": {
+    "pinReads": 2,
+    "branchReads": 2,
+    "bothVersionsUnchanged": true,
+    "claimantMatches": true,
+    "shaMatchesProbe": true,
+    "terminalState": "CONSUMED_TEST_ONLY",
+    "reservationReplayAllowed": false,
+    "consumptionReplayAllowed": false,
+    "realReceiptAllowed": false,
+    "actualReceiptCreated": false
+  },
+  "identityCheck": {
+    "sameFile": true,
+    "contentReread": false,
+    "personalContext": true,
+    "fields": [
+      "read_locator",
+      "result_index",
+      "result_id",
+      "file_id",
+      "version_id",
+      "library_file_id",
+      "library_file_url",
+      "name",
+      "mime_type",
+      "score",
+      "snippets",
+      "locators",
+      "document_chunk_id",
+      "created_at",
+      "modified_at",
+      "size_bytes",
+      "image_taken_at",
+      "image_location",
+      "surface",
+      "metadata",
+      "match_source",
+      "id",
+      "kind",
+      "path",
+      "library_artifact_type",
+      "model_generated"
+    ],
+    "identitySourceCount": 1,
+    "secondIndependentIdentity": false,
+    "aclAttestation": false,
+    "recipientBound": false,
+    "gate": "HOLD"
+  },
+  "providerConflictReasonKnown": false,
+  "productionGuarantee": false,
+  "otherDelivery": false
+}
