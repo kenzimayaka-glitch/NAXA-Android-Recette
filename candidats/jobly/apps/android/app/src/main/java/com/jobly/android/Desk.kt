@@ -232,7 +232,11 @@ internal suspend fun JoblySession.changeApplication(id:String,status:String,expe
     require(expectedUpdatedAt.isNotBlank() && !institutionOnly)
     require(role=="recruiter" && status in setOf("INTERVIEW","OFFER","REJECTED"))
     val result=call("/recruiter/applications/"+localId(id),"PATCH",JSONObject().put("status",status).put("expectedUpdatedAt",expectedUpdatedAt)).getJSONObject("application")
-    check(result.field("id")==id && result.field("status")==status)
+    val after=result.field("updatedAt")
+    check(result.field("id")==id && result.field("status")==status && result.field("statusSource")=="RECRUITER" &&
+        after.isNotBlank() && after!=expectedUpdatedAt && runCatching{
+            java.time.OffsetDateTime.parse(after).toInstant().isAfter(java.time.OffsetDateTime.parse(expectedUpdatedAt).toInstant())
+        }.getOrDefault(false))
 }
 
 internal fun parseJobLink(input:String,base:String):Pair<String,String>{

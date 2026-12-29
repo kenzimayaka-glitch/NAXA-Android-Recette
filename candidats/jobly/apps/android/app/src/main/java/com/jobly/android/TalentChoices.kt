@@ -6,6 +6,7 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.drawscope.clipPath
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.*
 import androidx.compose.ui.unit.dp
@@ -63,7 +64,7 @@ internal class TalentChoices {
     FlowRow(horizontalArrangement=Arrangement.spacedBy(8.dp)){
         FilterChip(selected=star,onClick={
             if(star)shelf.favorites.remove(key) else shelf.favorites[key]=offer
-        },label={Text(t.talentText("Favori","Favorite","المفضلة"))},modifier=Modifier.testTag("job-favorite"))
+        },leadingIcon={key(key){SavedHeart(star)}},label={Text(t.talentText("Favori","Favorite","المفضلة"))},modifier=Modifier.testTag("job-favorite"))
         if(picked || (!closed && info.opt("applicationReady")==true)){
             FilterChip(selected=picked,enabled=!busy && (picked || shelf.basket.size<10),onClick={
                 error=""
@@ -202,5 +203,39 @@ internal class TalentChoices {
         }
         if(busy)LinearProgressIndicator(Modifier.fillMaxWidth())
         if(error.isNotBlank())Text(error,Modifier.semantics{liveRegion=LiveRegionMode.Polite},color=MaterialTheme.colorScheme.error)
+    }
+}
+
+/** Local choice only. The chip owns its single semantic action and selected state. */
+@Composable private fun SavedHeart(saved:Boolean) {
+    val ink=LocalContentColor.current
+    val move=metricMotion()
+    val fill by androidx.compose.animation.core.animateFloatAsState(
+        targetValue=if(saved)1f else 0f,
+        animationSpec=if(move)androidx.compose.animation.core.tween(240) else androidx.compose.animation.core.snap(),
+        label="favorite-fill"
+    )
+    androidx.compose.foundation.Canvas(Modifier.size(19.dp)){
+        val u=size.minDimension/24f
+        val heart=androidx.compose.ui.graphics.Path().apply{
+            moveTo(12*u,21*u)
+            cubicTo(9*u,18*u,2*u,13.8f*u,2*u,8.2f*u)
+            cubicTo(2*u,2.1f*u,9*u,1.4f*u,12*u,6.1f*u)
+            cubicTo(15*u,1.4f*u,22*u,2.1f*u,22*u,8.2f*u)
+            cubicTo(22*u,13.8f*u,15*u,18*u,12*u,21*u)
+            close()
+        }
+        val f=if(move)fill.coerceIn(0f,1f) else if(saved)1f else 0f
+        if(f>0f)clipPath(heart){
+            val y=(23f-22f*f)*u
+            val crest=12f*f*(1f-f)*u
+            val liquid=androidx.compose.ui.graphics.Path().apply{
+                moveTo(0f,y)
+                cubicTo(8*u,y-crest,16*u,y+crest,24*u,y)
+                lineTo(24*u,24*u);lineTo(0f,24*u);close()
+            }
+            drawPath(liquid,ink)
+        }
+        drawPath(heart,ink,style=androidx.compose.ui.graphics.drawscope.Stroke(width=1.8f*u,join=androidx.compose.ui.graphics.StrokeJoin.Round))
     }
 }

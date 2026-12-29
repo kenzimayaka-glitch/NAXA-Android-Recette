@@ -130,6 +130,7 @@ android {
 
     if (publicDistribution) {
         sourceSets.maybeCreate("nativeRc").manifest.srcFile("src/publicRc/AndroidManifest.xml")
+        sourceSets.maybeCreate("release").manifest.srcFile("src/publicRc/AndroidManifest.xml")
     }
     buildFeatures {
         buildConfig = true

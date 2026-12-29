@@ -28,7 +28,9 @@ class Focus16Test {
         .put("job",JSONObject().put("title","Gestion de stock").put("companyName","Atelier test"))
         .put("createdAt","2026-12-27T11:30:00Z").put("submittedAt","2026-12-27T11:35:00Z")
         .put("viewedAt","2026-12-28T11:40:00Z").put("updatedAt",version).put("status","WITHDRAWN")
-    private var decisions=0
+    @Volatile private var decisions=0
+    private var receiptMode=0
+    private val after="2026-12-29T06:30:01.310Z"
     private fun account(role:String):JoblySession{
         val wire=object:JoblyTransport{
             override suspend fun request(path:String,method:String,body:JSONObject?,bearer:String):JSONObject{
@@ -39,7 +41,12 @@ class Focus16Test {
                 if(path=="/recruiter/applications/rcp-402" && role=="recruiter" && method=="PATCH"){
                     check(body?.getString("expectedUpdatedAt")==version && body.getString("status")=="INTERVIEW")
                     decisions++
-                    return JSONObject().put("application",JSONObject().put("id","rcp-402").put("status","INTERVIEW"))
+                    val saved=JSONObject().put("id","rcp-402").put("status","INTERVIEW")
+                      .put("updatedAt",when(receiptMode){1->version;2->"2026-12-29T06:30:00.209Z";else->after})
+                      .put("statusSource",if(receiptMode==3)"CANDIDATE" else "RECRUITER")
+                    if(receiptMode==4)throw JoblyFailure(409)
+                    if(row.optString("id")=="rcp-402" && receiptMode==0)row.put("status","INTERVIEW").put("updatedAt",after)
+                    return JSONObject().put("application",saved)
                 }
                 check(method=="GET" && path==(if(role=="talent")Desk.FILES.api else Desk.INBOX.api))
                 return JSONObject().put("applications",org.json.JSONArray().put(row))
@@ -140,6 +147,62 @@ class Focus16Test {
         report("mask scroll "+start+" "+end+" "+offset())
     }
 
+    @Test fun decision(){
+        val recruiter=account("recruiter")
+        runBlocking{
+            for(mode in 1..4){
+                receiptMode=mode
+                val result=runCatching{recruiter.changeApplication("rcp-402","INTERVIEW",version)}
+                check(result.isFailure)
+                if(mode==4)check((result.exceptionOrNull() as? JoblyFailure)?.status==409)
+            }
+        }
+        check(decisions==4)
+        report("unchanged stale candidate conflict rejected")
+        receiptMode=0
+        row.put("id","rcp-402").put("status","ACKNOWLEDGED")
+        ui.setContent{Host{DeskContent(recruiter,DeskLanguage(false),Desk.INBOX,{},{error("expired")})}}
+        val tag="ready"+Desk.INBOX.route
+        ui.waitUntil(15000){ui.onAllNodesWithTag(tag).fetchSemanticsNodes().isNotEmpty()}
+        ui.onNodeWithTag(tag).performScrollToNode(hasText("Profil test"))
+        ui.onNodeWithText("Profil test").performClick()
+        ui.waitUntil(12000){ui.onAllNodesWithText("Référence · rcp-402").fetchSemanticsNodes().isNotEmpty()}
+        ui.onNodeWithText("Entretien").performScrollTo().performClick()
+        ui.onNodeWithText("Annuler").performClick()
+        check(decisions==4)
+        ui.onNodeWithText("Entretien").performScrollTo().performClick()
+        ui.onNodeWithText("Confirmer").performClick()
+        ui.waitUntil(15000){ui.onAllNodesWithText("Enregistrement confirmé.").fetchSemanticsNodes().isNotEmpty()}
+        check(decisions==5 && row.getString("updatedAt")==after)
+        ui.onNodeWithTag(tag).performScrollToNode(hasText("Entretien"))
+        ui.onNodeWithText("Entretien").assertIsDisplayed()
+        capture("decision")
+        report("recruiter canceled=0 validated=1 confirmed refreshed")
+    }
+
+    @Test fun favorite(){
+        val t=DeskLanguage(false,true)
+        val talent=account("talent")
+        val feed=JobFeedOptions()
+        val motion=mutableStateOf(true)
+        val record=JSONObject().put("title","اختبار").put("applicationReady",false)
+        ui.setContent{Host{CompositionLocalProvider(LocalJobFeed provides feed,LocalAlphaMotion provides motion.value,
+            LocalLayoutDirection provides LayoutDirection.Rtl){
+            Column{OfferActions(talent,t,"discovery","qa-01",record,null,false,{error("expired")})}
+        }}}
+        val chip=ui.onNodeWithTag("job-favorite")
+        chip.assertIsNotSelected().performClick()
+        chip.assertIsSelected()
+        ui.runOnIdle{
+            check(feed.choices.favorites["discovery:qa-01"]?.title=="اختبار")
+            check(feed.choices.basket.isEmpty())
+            motion.value=false
+        }
+        chip.performClick()
+        chip.assertIsNotSelected()
+        ui.runOnIdle{check(feed.choices.favorites.isEmpty() && decisions==0)}
+        report("favorite rtl selected cleared motion-off no-submit")
+    }
     @Test fun adviser(){
         val session=account("recruiter")
         val file=java.io.File(context.filesDir,"bench.glb")
