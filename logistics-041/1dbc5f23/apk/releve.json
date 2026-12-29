@@ -1,0 +1,135 @@
+{
+  "name": "NAXA-Logistics-0.41-41-qa-unsigned.apk",
+  "source": "1dbc5f238d86a7c4538cb021949a4292ecaea6b9",
+  "run": 52491494163,
+  "size": 13104907,
+  "sha256": "d29aac0cf633d6a856574fa4cb3bf9822e78df79b77166790ac95204fe9ff2dc",
+  "parts": [
+    {
+      "filename": "paquet.001",
+      "size": 630000,
+      "sha256": "277e85307ecad4128095819c912b025d52bbcd6997bad9a91156b4460e237cf8",
+      "git": "d3e6859638980d8b6b2a0d1409a4eb6538df3e6d"
+    },
+    {
+      "filename": "paquet.002",
+      "size": 630000,
+      "sha256": "003a35c8347df899231a4b3d2845f4f91134d34ca90608cf4b9286eb7c4663d5",
+      "git": "1567893fa55520d16cc036cefacfca4a51ed0b5b"
+    },
+    {
+      "filename": "paquet.003",
+      "size": 630000,
+      "sha256": "6225bd81d80da135cc787e00e5c29543e13463a5e888139b44e2d8bcf8270946",
+      "git": "ffb4dfea4277e8d5ef283e87a881277b8d7239ec"
+    },
+    {
+      "filename": "paquet.004",
+      "size": 630000,
+      "sha256": "2bf4da012225151f54fe2ac9729db03b78fc59eb486912b8535d6bc6812dddab",
+      "git": "ab71071d56c419f9218db55633047d0c641eac0a"
+    },
+    {
+      "filename": "paquet.005",
+      "size": 630000,
+      "sha256": "afda3a3bca12388bb46820a3e1ec6e8343da87f988624242bb1108f378deda9c",
+      "git": "3b1f04556c0d136532c7e7bed8e19ea9467f5424"
+    },
+    {
+      "filename": "paquet.006",
+      "size": 630000,
+      "sha256": "d01c0e5375c4a14b8dda482b0e0bd82a39a77ebc20d600096d3c22b17e4eb230",
+      "git": "8701d99603557876b73b84cb9799e10b6569491e"
+    },
+    {
+      "filename": "paquet.007",
+      "size": 630000,
+      "sha256": "66b87dcdc89db7808e0cd6edb92ea9a2947650766d8b992a1b5d5e4d56ca0549",
+      "git": "39b14e529ad89eb38cbd8fd8a5bc632146a8181d"
+    },
+    {
+      "filename": "paquet.008",
+      "size": 630000,
+      "sha256": "da875c69ab82c1e822189335207a1a071e23103d93b0a7b8f8977bfd9450b571",
+      "git": "07fd869fc06661eb59faa154652951acba0d1800"
+    },
+    {
+      "filename": "paquet.009",
+      "size": 630000,
+      "sha256": "e7d5daf8d6cdc22cdbdc868504a6503517c769ff72ecb44fe0916dcc70d37903",
+      "git": "46c5f0ac2abeb604469c68450b04613dabb72a1f"
+    },
+    {
+      "filename": "paquet.010",
+      "size": 630000,
+      "sha256": "00d06db68bcbf88102058fb5cd8f417f5119a455d01a3f887a3778c73a42a3fc",
+      "git": "d09bb8fbba93bd1d6f5d7726db4642788d18e117"
+    },
+    {
+      "filename": "paquet.011",
+      "size": 630000,
+      "sha256": "6e9ac4e474fe6f63718fc682ab3efbede6b75ba7285e49f30be86f11ec7f9958",
+      "git": "9bb757083484deb902d6eb922609ebb5f3db43e5"
+    },
+    {
+      "filename": "paquet.012",
+      "size": 630000,
+      "sha256": "7d10876af1cea1e7c7403fbd35c6d5e5657ebbfa837417e508adb095572ed589",
+      "git": "395b194c0b171c29961ed36874e99df284299b7a"
+    },
+    {
+      "filename": "paquet.013",
+      "size": 630000,
+      "sha256": "d5e9ccfa51941e0c9cd63fd4a3d25addd67fd5203417e15e3ec55a005742c6b8",
+      "git": "e61bd5e4383a6c281655106a08fa894a2513cf0b"
+    },
+    {
+      "filename": "paquet.014",
+      "size": 630000,
+      "sha256": "dd29d30615577acc7f25b759f013ab324a20cac76f40355ba58c36dad2a7d5fd",
+      "git": "f919a0e13cc11f246f186d6c50f076860fe98730"
+    },
+    {
+      "filename": "paquet.015",
+      "size": 630000,
+      "sha256": "c747862a7ba6d27bbea55ccff7db85c1c1c0e005f5a38d406f8d314897845c56",
+      "git": "e9b50547002329803702012f282a2ec3a7e7c5b0"
+    },
+    {
+      "filename": "paquet.016",
+      "size": 630000,
+      "sha256": "c29a80f774459aae491052b1ff327d94dbab610bdb9b01d0084755f5c33c8058",
+      "git": "1e8174091a73ea65ba38ab69c35515dd17e8fe2d"
+    },
+    {
+      "filename": "paquet.017",
+      "size": 630000,
+      "sha256": "e0b431540ae462372a595ac4c14410cb9eb219de5955d892abd40331a7eb7ca3",
+      "git": "0b6850b8a7c2893ce463e3b175a9ed351782b1e9"
+    },
+    {
+      "filename": "paquet.018",
+      "size": 630000,
+      "sha256": "e7e989ac14f7999714873e348accd5712d01154beab6c7f2075764612771a137",
+      "git": "235ebb596ac7967812682031409a8cfaf1192740"
+    },
+    {
+      "filename": "paquet.019",
+      "size": 630000,
+      "sha256": "16c4bc44edba65f6544eca4db21b8594dd136549cdd4b89109f6ab21cbb28201",
+      "git": "9edc474047882a863f59c8fd0cd069ce1ce761fd"
+    },
+    {
+      "filename": "paquet.020",
+      "size": 630000,
+      "sha256": "36c72771b7fd41f0ab073102f9dec302681a02043b8d572fd587b83431210b73",
+      "git": "3f679611fd93d1889d588633811bbf2ea2e1704f"
+    },
+    {
+      "filename": "paquet.021",
+      "size": 504907,
+      "sha256": "7515233cf8b88cfc4a7ab0d53db7ddbe59558f7e90c1a0d88b1683f20803390b",
+      "git": "365ef503663252d7d4b0f2c6bf23c8db2d93a024"
+    }
+  ]
+}
