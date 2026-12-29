@@ -1,0 +1,61 @@
+{
+  "kit": "d52a281075adf29fe12e88b8db705b6ac2d153b0",
+  "unchanged": [
+    {
+      "path": "0.3.6-10",
+      "sha": "3c0695644ffe0ca82cc72f03f9697a66ec4a7723"
+    },
+    {
+      "path": "0.3.7-11",
+      "sha": "3ef5927373c050400bfb34ced2c349ad7fafc175"
+    },
+    {
+      "path": "0.3.8-12-unsigned",
+      "sha": "0b637ff4d0ece1e0f162b6bf6e3c829984bcee01"
+    },
+    {
+      "path": "collect-034-admission",
+      "sha": "6e8e7e064267f5aef7f1879a3a0fe8e8a86332e7"
+    },
+    {
+      "path": "web-875922bd",
+      "sha": "93ebabc43e2f2fa5d60a95ea8c866c1660e87259"
+    }
+  ],
+  "sourceTree": "9c224cbb7cd54cba2bb70587e834d8428500e747",
+  "run": 52490389829,
+  "job": 162386778253,
+  "head": "1d4c51b936de7db8f6e9cf773e59a86f197710bf",
+  "cleanup": "07c8360cce8da7702d47683db9824a0f14c22be3",
+  "restoredTree": "36e026b0187519488d3cf44f4e8ef201c1d7438f",
+  "applicationDebug": "a419362ed5c74c27e477e278721d338c2a61710f6a9cb09821730c7cdeba9e03",
+  "instrumentation": "344acabc65c491dc4055762a3ba8d5fcf89c3ecdc7c7f216fd80e3af71583bc0",
+  "suiteBlob": "c0d4027c752f3eaff187f7c0f6e3655849ade0aa",
+  "launcherBlob": "d419936fd29e4b9b387474c1d376cb79f692fb59",
+  "passed": [
+    [
+      "26",
+      "servicesLostResponseIsReviewOnly"
+    ],
+    [
+      "26",
+      "twoSitesArabicRtlDark"
+    ],
+    [
+      "26",
+      "servicesEnglishLight"
+    ],
+    [
+      "35",
+      "servicesLostResponseIsReviewOnly"
+    ],
+    [
+      "35",
+      "twoSitesArabicRtlDark"
+    ],
+    [
+      "35",
+      "servicesEnglishLight"
+    ]
+  ]
+}
