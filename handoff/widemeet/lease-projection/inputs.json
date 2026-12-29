@@ -1,0 +1,19 @@
+{
+  "source": "b50ed299abfeb86e69327846a8fae6d01b9d060b",
+  "hub": "3852f8ac1b92a87ab84f3a05a2f3004d5bfd397e",
+  "workflow": "9d956390f4bc941f9314f22e4ede385911feae89",
+  "job": 162485642385,
+  "inputs": {
+    "probe/verify.mjs": "b5bd8fbeeea4f01cac5775ef13d5961c95897f97",
+    "probe/projection.py": "453fdbebf101f51092a4ee70dcc556a5c0c46981",
+    "probe/push-delivery.mjs": "6d9d91f8ec87e3d99fc363daee86c0b7e723005a",
+    "probe/registre.json": "729352ba81af655fc0cf431aec012efc06a0e506",
+    "probe/preflight.py": "bccfdb19ed11976770ec4cf83443d4fe04da5af6"
+  },
+  "markers": [
+    "Verified files 5",
+    "WM_FIXED_LAB 18 2 15 1",
+    "WM_ONCE 18",
+    "WM_PROJECTED_ONLY 7"
+  ]
+}
