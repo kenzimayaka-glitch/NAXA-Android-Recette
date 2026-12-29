@@ -635,6 +635,30 @@ class Variants16Test {
         ui.runOnIdle{check(!stage.isAttachedToWindow && !show.value)}
     }
 
+    @Test fun openUndated(){
+        val item=JSONObject().put("title","Gestion des stocks").put("companyName","Atelier QA")
+            .put("sourcePlatform","QA").put("countryCode","CM").put("location","Douala")
+            .put("publicationDateEstimated",true).put("publishedAt","2026-12-01T05:00:00Z")
+            .put("sourceOpenVerifiedAt","2026-12-29T10:00:00Z").put("applicationReady",false)
+        ui.setContent{Scene{t->
+            Column(Modifier.fillMaxSize().safeDrawingPadding().verticalScroll(rememberScrollState()).padding(18.dp)){
+                TalentOfferContent(item,item,t,"discovery",false){false}
+            }
+        }}
+        for(l in listOf("fr","en","ar")){
+            ui.runOnIdle{lang.value=l;dark.value=l!="fr";scale.value=if(l=="ar")2f else 1f}
+            val labels=when(l){
+                "fr"->listOf("Date de publication non communiquée","Date limite non communiquée","Dernière vérification")
+                "en"->listOf("Publication date not provided","Deadline not provided","Last checked")
+                else->listOf("تاريخ النشر غير محدد","الموعد النهائي غير محدد","آخر تحقق")
+            }
+            labels.forEach { ui.onNodeWithText(it,substring=true).performScrollTo().assertIsDisplayed() }
+            ui.onNodeWithText("1 décembre",substring=true).assertDoesNotExist()
+            ui.onNodeWithTag("offer-external-apply").assertDoesNotExist()
+            if(l!="en")capture(if(l=="fr")"undated" else "undatedRTL")
+        }
+    }
+
     @Test fun marketSelection(){
         val listing=JSONObject().put("id","cm-qa").put("title","Gestion des stocks").put("source","discovery")
             .put("sourcePlatform","QA").put("companyName","Atelier QA").put("countryCode","CM")

@@ -390,7 +390,8 @@ private data class ReadingLine(val text:String,val bullet:Boolean)
     }.orEmpty()
     val salary=remember(info,t){offerSalary(info,t)}
     val published=remember(info,source,t){offerDate(offerPublication(info,source),t,false)}
-    val deadline=remember(info,t){offerDate(info.field("deadline"),t,true)}
+    val deadline=remember(info,row,t){offerDate(info.field("deadline").ifBlank{row.field("deadline")},t,true)}
+    val checked=remember(info,t){offerDate(info.field("sourceOpenVerifiedAt"),t,true)}
     val visibility=remember(info,t){offerDate(info.field("expirationAt"),t,true)}
     val identity=info.firstText("id","sourceKey","sourceUrl").ifBlank{title}
     Column(Modifier.fillMaxWidth().testTag("talent-offer-content"),verticalArrangement=Arrangement.spacedBy(12.dp)){
@@ -410,8 +411,16 @@ private data class ReadingLine(val text:String,val bullet:Boolean)
             if(expired)Text(t.talentText("Offre expirée","Expired job","انتهت صلاحية العرض"),
                 color=MaterialTheme.colorScheme.error,style=MaterialTheme.typography.titleMedium,modifier=Modifier.semantics{liveRegion=LiveRegionMode.Polite})
             OfferFact(t.talentText("Rémunération","Salary","الراتب"),salary)
-            OfferFact(t.talentText("Publication","Published","تاريخ النشر"),published)
-            OfferFact(t.talentText("Date limite de candidature","Application deadline","آخر موعد للتقديم"),deadline)
+            if(published.isEmpty() && (info.optBoolean("publicationDateEstimated") ||
+                info.field("publicationDateStatus")=="NOT_PROVIDED"))
+                Text(t.talentText("Date de publication non communiquée","Publication date not provided","تاريخ النشر غير محدد"),
+                    style=MaterialTheme.typography.bodyMedium)
+            else OfferFact(t.talentText("Publication","Published","تاريخ النشر"),published)
+            if(info.field("deadline").isBlank() && row.field("deadline").isBlank())
+                Text(t.talentText("Date limite non communiquée","Deadline not provided","الموعد النهائي غير محدد"),
+                    style=MaterialTheme.typography.bodyMedium)
+            else OfferFact(t.talentText("Date limite de candidature","Application deadline","آخر موعد للتقديم"),deadline)
+            OfferFact(t.talentText("Dernière vérification","Last checked","آخر تحقق"),checked)
             info.field("minExperienceYears").toIntOrNull()?.takeIf{it>=0}?.let{
                 OfferFact(t.talentText("Expérience minimale (années)","Minimum experience (years)","الحد الأدنى للخبرة (سنوات)"),it.toString())
             }
