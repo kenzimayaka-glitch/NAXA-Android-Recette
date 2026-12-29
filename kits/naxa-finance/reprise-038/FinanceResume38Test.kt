@@ -81,7 +81,7 @@ class FinanceResume38Test {
      }
      "/rest/v1/rpc/finance_continue"->reply(200,JSONObject().put("actor",actor).put("site",site).put("edition",TERMS_EDITION)
       .put("accepted_at","2026-12-01T10:00:00Z").toString())
-     "/auth/v1/logout?scope=local"->{if(auth=="Bearer "+bearer(2))exits.incrementAndGet();reply(200)}
+     "/auth/v1/logout?scope=local"->{if(auth=="Bearer "+bearer(2) || mode=="offline")exits.incrementAndGet();if(mode=="offline")reply(503) else reply(200)}
      else->reply(403)
     }
    }
@@ -220,6 +220,28 @@ class FinanceResume38Test {
    ui.onNodeWithTag("financeRetry").assertDoesNotExist()
    tap("financeLeaveLocked")
    menu("financeSignIn")
+  }
+ }
+ @Test fun signOutChoicesAndUnconfirmedRemote(){
+  ActivityScenario.launch(MainActivity::class.java).use{sc->
+   login(true)
+   val current=who(sc)
+   current.local.saveChecked(emptyList(),listOf(note))
+   menu("financeSiteMenu").performClick()
+   waitTag("financeExitTitle").performScrollTo().assertIsDisplayed().assertTextEquals("Déconnexion")
+   waitTag("financeExitRetention").performScrollTo().assertTextContains("conserve les copies chiffrées",substring=true)
+   waitTag("financeSignOut").performScrollTo().assertIsDisplayed().assertTextContains("conserver les copies",substring=true)
+   ui.onNodeWithTag("financeEraseConfirm").assertDoesNotExist()
+   tap("financeEraseChoice")
+   waitTag("financeEraseConfirm").performScrollTo().assertIsDisplayed().assertTextEquals("Effacer et quitter")
+   check(current.local.read()==listOf(note) && saved.exists() && !current.closed)
+   mode="offline"
+   tap("financeSignOut")
+   waitTag("signInError").performScrollTo().assertTextContains("distante non confirmée",substring=true)
+   check(exits.get()==1 && current.closed && current.local.read()==listOf(note) && !saved.exists())
+   sc.recreate()
+   menu("financeSignIn")
+   check(logins.get()==1 && ids.get()==0 && changes.get()==0)
   }
  }
  @Test fun rotationRejectsChangedClaims(){
