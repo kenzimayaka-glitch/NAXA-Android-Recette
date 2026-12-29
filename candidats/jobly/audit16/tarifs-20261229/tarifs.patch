@@ -1,0 +1,71 @@
+diff --git a/app/abonnement/page.tsx b/app/abonnement/page.tsx
+--- a/app/abonnement/page.tsx
++++ b/app/abonnement/page.tsx
+@@ -121,7 +121,7 @@
+       window.removeEventListener("focus", refresh);
+     };
+   }, [paymentId, productType]);
+-  async function choose(code: string) {
++  async function choose(code: PlanCode) {
+     setMessage("");
+     if (!phone.trim()) { setMessage("Saisissez le numéro Mobile Money à débiter."); return; }
+     const g=startOperation();if(g===null){setMessage("Connectez-vous et attendez la fin de l’opération en cours.");return;}
+@@ -129,7 +129,9 @@
+     try {
+       const token=await actionToken(g);
+       if (!token) { if(g===epoch.current)setMessage("Connectez-vous pour lancer un paiement."); return; }
+-      const body={plan:code,productType,interval:annual?"ANNUAL":"MONTHLY",provider:paymentMethod==="MTN MoMo"?"SMS_MTN":"SMS_ORANGE",phone:phone.trim(),paymentMethod};
++      const plan = (productType==="RECRUITER" ? RECRUITER_PLAN_CATALOG : PLAN_CATALOG)[code];
++      const quotedXaf = annual ? plan.annualPriceXaf : plan.monthlyPriceXaf;
++      const body={plan:code,productType,quotedXaf,interval:annual?"ANNUAL":"MONTHLY",provider:paymentMethod==="MTN MoMo"?"SMS_MTN":"SMS_ORANGE",phone:phone.trim(),paymentMethod};
+       const fingerprint=JSON.stringify(body);
+       if(attempt.current?.fingerprint!==fingerprint)attempt.current={fingerprint,key:crypto.randomUUID()};
+       const r = await fetch("/api/subscription", {
+@@ -283,7 +285,7 @@
+     <div className="mt-8 text-center"><p className="text-xs font-black uppercase tracking-[.25em] text-slate-500">JOBLY</p><h1 className="mt-2 text-4xl font-black text-slate-900">Choisissez votre niveau {productType==="RECRUITER"?"Recruteur":"Talent"}</h1><p className="mx-auto mt-3 max-w-2xl text-slate-600">FREE → START → PREMIUM → PRO. Paiement direct MTN Mobile Money ou Orange Money. Le code de paiement s'affiche dans Jobly et la confirmation opérateur active automatiquement l'abonnement.</p>
+       <div className="mx-auto mt-6 grid max-w-xl gap-3 rounded-2xl bg-white p-4 text-left shadow-sm"><label className="text-sm font-bold text-slate-700">Numéro Mobile Money<input value={phone} onChange={e=>setPhone(e.target.value)} placeholder="2376XXXXXXXX" className="mt-1 w-full rounded-xl border border-slate-200 px-4 py-3 outline-none"/></label><label className="text-sm font-bold text-slate-700">Mode de paiement<select value={paymentMethod} onChange={e=>setPaymentMethod(e.target.value)} className="mt-1 w-full rounded-xl border border-slate-200 px-4 py-3"><option>MTN MoMo</option><option>Orange Money</option></select></label></div>
+       <div className="mx-auto mt-4 max-w-xl rounded-2xl bg-slate-900 p-4 text-left text-white shadow-sm"><div className="text-sm font-black">Vous avez un code partenaire / institutionnel ?</div><div className="mt-1 text-xs text-slate-300">Un code autorisé peut donner temporairement accès au mode Pro selon votre profil.</div><div className="mt-3 flex gap-2"><input value={promoCode} onChange={e=>setPromoCode(e.target.value.toUpperCase())} placeholder="JOBLY-PRO-..." className="min-w-0 flex-1 rounded-xl px-4 py-3 font-mono text-sm text-slate-900"/><button onClick={redeemPromo} disabled={blocked} className="rounded-xl bg-white px-4 py-3 text-sm font-black text-slate-900 disabled:opacity-50">{promoBusy?"…":"Activer"}</button></div>{promoMessage&&<div className="mt-3 text-sm font-bold text-emerald-200">{promoMessage}</div>}{promo?.endsAt&&<div className="mt-2 text-xs text-slate-300">Accès Pro actif jusqu'au {new Date(promo.endsAt).toLocaleDateString("fr-FR")}.</div>}</div>
+-      <div className="mx-auto mt-4 inline-flex rounded-full bg-white p-1 shadow-sm"><button onClick={()=>setAnnual(false)} className={`rounded-full px-5 py-2 text-sm font-bold ${!annual?"bg-slate-900 text-white":"text-slate-600"}`}>Mensuel</button><button onClick={()=>setAnnual(true)} className={`rounded-full px-5 py-2 text-sm font-bold ${annual?"bg-slate-900 text-white":"text-slate-600"}`}>Annuel</button></div>
++      <div className="mx-auto mt-4 inline-flex rounded-full bg-white p-1 shadow-sm"><button onClick={()=>setAnnual(false)} className={`rounded-full px-5 py-2 text-sm font-bold ${!annual?"bg-slate-900 text-white":"text-slate-600"}`}>Mensuel</button><button onClick={()=>setAnnual(true)} className={`rounded-full px-5 py-2 text-sm font-bold ${annual?"bg-slate-900 text-white":"text-slate-600"}`}>Annuel · 12 mois au prix de 10</button></div>
+     </div>
+     <div className="mt-10 grid gap-5 md:grid-cols-4">{ORDER.map(code=>{
+       const isCurrent=currentPlan===code,isPending=pendingPlan===code;
+diff --git a/lib/billingCatalog.ts b/lib/billingCatalog.ts
+--- a/lib/billingCatalog.ts
++++ b/lib/billingCatalog.ts
+@@ -32,19 +32,19 @@
+     features: ["Profil et CV", "Recherche illimitée", "15 candidatures / semaine", "Matching de base", "Mobility de base", "Career Brain limité", "30 crédits J’IA de bienvenue", "CV ATS : 500 FCFA / accès 2 h", "CV optimisé : 500 FCFA / accès 2 h"],
+   },
+   START: {
+-    code: "START", name: "Start", tagline: "Accélérer sa recherche.", monthlyPriceXaf: 1800, annualPriceXaf: 5000,
++    code: "START", name: "Start", tagline: "Accélérer sa recherche.", monthlyPriceXaf: 1000, annualPriceXaf: 10000,
+     aiCredits: 30, storageMb: 100, applicationsPerWeek: 30, bulkApplicationLimit: 1, cvVersions: 3, savedJobs: 100, alerts: 5,
+     atsConversionIncluded: true, atsConversionPriceXaf: 0, cvDownloadPriceXaf: 0, cvAtsDownloadPriceXaf: 0, cvOptimizedDownloadPriceXaf: 0, recruiterEmailConnect: 0, recruiterAtsFilters: "limited",
+     features: ["Tout Free", "30 candidatures / semaine", "Matching amélioré", "Analyse CV 10/mois", "Alertes personnalisées", "Career Brain amélioré", "Conversion CV → ATS incluse", "Téléchargements CV ATS et optimisés inclus"],
+   },
+   PREMIUM: {
+-    code: "PREMIUM", name: "Premium", tagline: "JOBLY travaille avec moi.", monthlyPriceXaf: 3500, annualPriceXaf: 15500,
++    code: "PREMIUM", name: "Premium", tagline: "JOBLY travaille avec moi.", monthlyPriceXaf: 4000, annualPriceXaf: 40000,
+     aiCredits: 120, storageMb: 250, applicationsPerWeek: 100, bulkApplicationLimit: 10, cvVersions: Infinity, savedJobs: Infinity, alerts: 20,
+     atsConversionIncluded: true, atsConversionPriceXaf: 0, cvDownloadPriceXaf: 0, cvAtsDownloadPriceXaf: 0, cvOptimizedDownloadPriceXaf: 0, recruiterEmailConnect: 1, recruiterAtsFilters: "full",
+     features: ["Tout Start", "100 candidatures / semaine", "Multi-postulation jusqu'à 10 offres", "Matching avancé", "Optimisation CV", "Lettre de motivation", "Career Brain complet", "Préparation entretien", "Job Search Assistant", "Connexion boîte mail recruteur", "ATS & matching recruteur", "CV → ATS inclus", "Téléchargements CV inclus"],
+   },
+   PRO: {
+-    code: "PRO", name: "Pro", tagline: "JOBLY pilote activement ma stratégie de carrière.", monthlyPriceXaf: 5000, annualPriceXaf: 25800,
++    code: "PRO", name: "Pro", tagline: "JOBLY pilote activement ma stratégie de carrière.", monthlyPriceXaf: 5000, annualPriceXaf: 50000,
+     aiCredits: 300, storageMb: 500, applicationsPerWeek: 200, bulkApplicationLimit: 10, cvVersions: Infinity, savedJobs: Infinity, alerts: Infinity,
+     atsConversionIncluded: true, atsConversionPriceXaf: 0, cvDownloadPriceXaf: 0, cvAtsDownloadPriceXaf: 0, cvOptimizedDownloadPriceXaf: 0, recruiterEmailConnect: Infinity, recruiterAtsFilters: "advanced",
+     features: ["Tout Premium", "200 candidatures / semaine", "Career Brain avancé", "Career Twin avancé", "Simulation entretien", "Adaptation avancée des candidatures", "Recherche priorisée", "Mobility avancée", "Automatisations recruteur avancées", "Support prioritaire", "Opérations CV incluses"],
+@@ -67,9 +67,9 @@
+ /** Recruiter pricing is intentionally independent from the Talent catalog. */
+ export const RECRUITER_PLAN_CATALOG: Record<PlanCode, RecruiterPlanDefinition> = {
+   FREE: { code: "FREE", name: "Free", tagline: "Recruter simplement sur JOBLY.", monthlyPriceXaf: 0, annualPriceXaf: 0, aiCredits: 5, multiCountryDraft: false, marketOptimization: false, panAfricanDistribution: false, features: ["Profil entreprise", "Publication et gestion de base", "Recherche Talent de base", "Publication sur un marché"] },
+-  START: { code: "START", name: "Start", tagline: "Structurer son recrutement.", monthlyPriceXaf: 15000, annualPriceXaf: 50000, aiCredits: 30, multiCountryDraft: true, marketOptimization: false, panAfricanDistribution: false, features: ["Tout Free", "Recherche Talent améliorée", "ATS de base", "Matching J’IA", "Préparation de plusieurs marchés"] },
+-  PREMIUM: { code: "PREMIUM", name: "Premium", tagline: "Accélérer ses recrutements.", monthlyPriceXaf: 30000, annualPriceXaf: 80000, aiCredits: 120, multiCountryDraft: true, marketOptimization: true, panAfricanDistribution: false, features: ["Tout Start", "Talent Intelligence", "ATS avancé", "Matching avancé", "Gmail ATS", "Multiposting", "Optimisation d’une offre pour un marché"] },
+-  PRO: { code: "PRO", name: "Pro", tagline: "Piloter son recrutement avec J’IA.", monthlyPriceXaf: 50000, annualPriceXaf: 100000, aiCredits: 300, multiCountryDraft: true, marketOptimization: true, panAfricanDistribution: true, features: ["Tout Premium", "J’IA recrutement avancée", "Automatisations", "Talent 360", "Recherche avancée", "Support prioritaire", "Diffusion multi-pays et panafricaine"] },
++  START: { code: "START", name: "Start", tagline: "Structurer son recrutement.", monthlyPriceXaf: 2000, annualPriceXaf: 20000, aiCredits: 30, multiCountryDraft: true, marketOptimization: false, panAfricanDistribution: false, features: ["Tout Free", "Recherche Talent améliorée", "ATS de base", "Matching J’IA", "Préparation de plusieurs marchés"] },
++  PREMIUM: { code: "PREMIUM", name: "Premium", tagline: "Accélérer ses recrutements.", monthlyPriceXaf: 10000, annualPriceXaf: 100000, aiCredits: 120, multiCountryDraft: true, marketOptimization: true, panAfricanDistribution: false, features: ["Tout Start", "Talent Intelligence", "ATS avancé", "Matching avancé", "Gmail ATS", "Multiposting", "Optimisation d’une offre pour un marché"] },
++  PRO: { code: "PRO", name: "Pro", tagline: "Piloter son recrutement avec J’IA.", monthlyPriceXaf: 15000, annualPriceXaf: 150000, aiCredits: 300, multiCountryDraft: true, marketOptimization: true, panAfricanDistribution: true, features: ["Tout Premium", "J’IA recrutement avancée", "Automatisations", "Talent 360", "Recherche avancée", "Support prioritaire", "Diffusion multi-pays et panafricaine"] },
+ };
+ 
+ export const RECRUITER_BA_COMMISSION_RATES: Record<Exclude<PlanCode, "FREE">, number> = {
