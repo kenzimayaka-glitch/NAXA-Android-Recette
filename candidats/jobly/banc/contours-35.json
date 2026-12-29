@@ -1,0 +1,31 @@
+{
+  "hashes": [
+    "866918e0e7759eee769610d4243b927eb2cc8b1f30467211834d941bfba71839",
+    "1186255f49c1e1305c46ab8b815dd0b48927d453bfde7f7df240b43700cfd514"
+  ],
+  "window": [
+    384,
+    282,
+    648,
+    648
+  ],
+  "dark": [
+    8,
+    27,
+    51
+  ],
+  "light": [
+    245,
+    247,
+    250
+  ],
+  "exactClear": 233419,
+  "outer6px": 15408,
+  "outsideDiff": 0,
+  "hairBand": {
+    "partial": 3045,
+    "underflow": 0,
+    "overflow": 0,
+    "p95ColorResidual": 0.78
+  }
+}
