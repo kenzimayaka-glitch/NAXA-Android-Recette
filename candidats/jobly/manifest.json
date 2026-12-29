@@ -36,5 +36,11 @@
   "apps/android/app/src/main/java/com/jobly/android/NativePublicPages.kt": "5e4aef5646a6de8f2deb2e54bfe201549b8c308827b2a02252541044f7da9569",
   "apps/android/app/src/main/java/com/jobly/android/DeskRecruitmentActions.kt": "37224194b9b8e0dd0a602bbe012026112726020b0b8519ce88c51af8b4afea85",
   "app/api/jobs/route.ts": "079198c5569bc3c11ab4c0d5d7fb1e818bd0af2725bedc107aa2940954804b99",
-  "apps/android/app/src/main/java/com/jobly/android/TalentRegionPicker.kt": "5908e5eb34006027831bd5fd0db880c2d07c3b89e01e5f624426d09c8d8ab6d5"
+  "apps/android/app/src/main/java/com/jobly/android/TalentRegionPicker.kt": "5908e5eb34006027831bd5fd0db880c2d07c3b89e01e5f624426d09c8d8ab6d5",
+  "supabase/functions/discover-jobs/discovery-window.ts": "73c74191c76ae8f859ae7e9f77dacbc35c1bc5a326d3b8fdc964bf599f834d28",
+  "supabase/functions/discover-jobs/index.ts": "d443c242d990b473e6e5af4896c8b3c3386bd14f787343d5dc1fd404e72c2a34",
+  "supabase/functions/job-harvest-process/harvest-core.ts": "0ea59eb9fabc70774a1e68bd545ddc1aa43b0f4fc23941fc132a50b96397b6c8",
+  "supabase/functions/job-harvest-ingest/recapture.mjs": "d02f68642344d31d56de1689fc8ec733efd912b77a118ec16a68f4cb38274b94",
+  "lib/jobly/verified-index.mjs": "9c1b27560a5cae8095f63f47bdfdb835832e01f4a9776919e8a6bc270f9de4af",
+  "qa/jobly/cm-renewal.mjs": "f1930b3b3af63faa66200e19e73323185ce9af4b8e3f32891f1dca006e948340"
 }
