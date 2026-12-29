@@ -1,5 +1,10 @@
 # Collect 0.30 code 30 · dossier privé d'examen
 
+[TalkBack 16.2 sur API 35](TALKBACK-35.md) · [Mesures ciblées à 200 %](talkback-35.tsv) · [Décisions d'admission et onze dépendances](ADMISSION-CONTRATS.md)
+
+Le [contrôle Jobly 52462254432](https://github.com/kenzimayaka-glitch/NAXA/actions/runs/52462254432/job/162293699792) complète la campagne antérieure avec quatre scénarios sous lecteur réel et synthèse silencieuse. Aucun changement du candidat ni de l'archive de revue.
+
+
 **Inactif.** Aucun APK, aucune signature et aucune autorisation de publication dans cette archive. La source est f6ed55e45e44d4845092cb9296234720b30a0f5f et l'arbre est f4971d46875b01f6b70c2e7db68a6e5fa72a9301. L'ancienne révision reste conservée au parent bd07b139070b9dcfcde0fd16435d96abce663cbe. L'administrateur doit écarter le présent dossier en cas de nouvelle révision du candidat.
 
 ## Vérifier la provenance

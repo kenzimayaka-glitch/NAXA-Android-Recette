@@ -1,0 +1,178 @@
+{
+  "id": 52460723016,
+  "wc": "4656724aafd23a81ea34bce41faffdbed48c25a8",
+  "sha": "f6ed55e45e44d4845092cb9296234720b30a0f5f",
+  "tree": "f4971d46875b01f6b70c2e7db68a6e5fa72a9301",
+  "cases": [
+    "ReaderfrTest",
+    "ReaderenTest",
+    "ReaderarTest",
+    "ReaderRolesTest"
+  ],
+  "job": 162288739412,
+  "result": "failure",
+  "withdrawal": "b04b745ff2f9c3b2019f47e6d0f703d573afea31",
+  "url": "https://github.com/kenzimayaka-glitch/NAXA/actions/runs/52460723016/job/162288739412",
+  "frames": [],
+  "trees": [],
+  "marks": [
+    "Verified f6ed55e45e44d4845092cb9296234720b30a0f5f f4971d46875b01f6b70c2e7db68a6e5fa72a9301",
+    "Reader verified 229212fdf5842191d0a93fc95d9ca1423b346866",
+    "Verified reader APK 919931794c4a253bd1c0ba011a1843975e4db3ab1f425ff4993fb102355988c8",
+    "Spoken ReaderfrTest bound",
+    "Spoken ReaderfrTest start_fr_dark",
+    "Spoken ReaderfrTest focus_fr_dark",
+    "Spoken ReaderfrTest tts_fr_dark",
+    "Spoken ReaderfrTest action_fr_dark",
+    "Spoken ReaderfrTest start_fr_light",
+    "Spoken ReaderfrTest focus_fr_light",
+    "Spoken ReaderfrTest silent_fr_light",
+    "Spoken ReaderfrTest focus_fr_light",
+    "Spoken ReaderfrTest silent_fr_light",
+    "Spoken ReaderfrTest focus_fr_light",
+    "Spoken ReaderfrTest silent_fr_light",
+    "ReaderfrTest failed",
+    "IllegalStateException",
+    "CollectSpoken.kt:67",
+    "CollectSpoken.kt:37",
+    "ReaderfrTest.kt:23",
+    "IllegalStateException",
+    "CollectSpoken.kt:67",
+    "CollectSpoken.kt:37",
+    "ReaderfrTest.kt:23",
+    "Spoken ReaderenTest bound",
+    "Spoken ReaderenTest start_en_dark",
+    "Spoken ReaderenTest focus_en_dark",
+    "Spoken ReaderenTest tts_en_dark",
+    "Spoken ReaderenTest action_en_dark",
+    "Spoken ReaderenTest start_en_light",
+    "Spoken ReaderenTest focus_en_light",
+    "Spoken ReaderenTest silent_en_light",
+    "Spoken ReaderenTest focus_en_light",
+    "Spoken ReaderenTest silent_en_light",
+    "Spoken ReaderenTest focus_en_light",
+    "Spoken ReaderenTest silent_en_light",
+    "ReaderenTest failed",
+    "IllegalStateException",
+    "CollectSpoken.kt:67",
+    "CollectSpoken.kt:37",
+    "ReaderenTest.kt:23",
+    "IllegalStateException",
+    "CollectSpoken.kt:67",
+    "CollectSpoken.kt:37",
+    "ReaderenTest.kt:23",
+    "Spoken ReaderarTest bound",
+    "Spoken ReaderarTest start_ar_dark",
+    "Spoken ReaderarTest focus_ar_dark",
+    "Spoken ReaderarTest tts_ar_dark",
+    "Spoken ReaderarTest action_ar_dark",
+    "Spoken ReaderarTest start_ar_light",
+    "Spoken ReaderarTest focus_ar_light",
+    "Spoken ReaderarTest silent_ar_light",
+    "Spoken ReaderarTest focus_ar_light",
+    "Spoken ReaderarTest silent_ar_light",
+    "Spoken ReaderarTest focus_ar_light",
+    "Spoken ReaderarTest silent_ar_light",
+    "ReaderarTest failed",
+    "IllegalStateException",
+    "CollectSpoken.kt:67",
+    "CollectSpoken.kt:37",
+    "ReaderarTest.kt:23",
+    "IllegalStateException",
+    "CollectSpoken.kt:67",
+    "CollectSpoken.kt:37",
+    "ReaderarTest.kt:23",
+    "Spoken ReaderRolesTest bound",
+    "Spoken ReaderRolesTest start_agent",
+    "Spoken ReaderRolesTest focus_agent",
+    "Spoken ReaderRolesTest tts_agent",
+    "Spoken ReaderRolesTest start_admin",
+    "Spoken ReaderRolesTest absent_admin",
+    "Spoken ReaderRolesTest absent_admin",
+    "Spoken ReaderRolesTest absent_admin",
+    "ReaderRolesTest failed",
+    "IllegalStateException",
+    "CollectSpoken.kt:67",
+    "CollectSpoken.kt:37",
+    "ReaderRolesTest.kt:70",
+    "IllegalStateException",
+    "CollectSpoken.kt:67",
+    "CollectSpoken.kt:37",
+    "ReaderRolesTest.kt:70",
+    "Collect ephemeral lab removed"
+  ],
+  "steps": [
+    [
+      "Set up job",
+      "success"
+    ],
+    [
+      "Run actions/checkout@v4",
+      "success"
+    ],
+    [
+      "Session",
+      "success"
+    ],
+    [
+      "Run actions/upload-artifact@v4",
+      "success"
+    ],
+    [
+      "Verify Collect",
+      "success"
+    ],
+    [
+      "Run actions/setup-java@v4",
+      "success"
+    ],
+    [
+      "Run gradle/actions/setup-gradle@v4",
+      "success"
+    ],
+    [
+      "Google TalkBack 16.2",
+      "success"
+    ],
+    [
+      "Run supabase/setup-cli@v1",
+      "success"
+    ],
+    [
+      "Prepare isolated database",
+      "success"
+    ],
+    [
+      "Compile Android",
+      "success"
+    ],
+    [
+      "KVM",
+      "success"
+    ],
+    [
+      "Collect API 35",
+      "failure"
+    ],
+    [
+      "Close local database",
+      "success"
+    ],
+    [
+      "Post Run gradle/actions/setup-gradle@v4",
+      "success"
+    ],
+    [
+      "Post Run actions/setup-java@v4",
+      "success"
+    ],
+    [
+      "Post Run actions/checkout@v4",
+      "success"
+    ],
+    [
+      "Complete job",
+      "success"
+    ]
+  ]
+}

@@ -1,0 +1,13 @@
+Jobly	commit	classe	code	motif_recherché_minuscules	texte	focus_observé	requête_TalkBack	activation_accessible
+52462254432	f6ed55e45e44d4845092cb9296234720b30a0f5f	ReaderfrTest	fr_dark	mode sombre	200 %	oui	oui	oui
+52462254432	f6ed55e45e44d4845092cb9296234720b30a0f5f	ReaderfrTest	fr_light	mode clair	200 %	oui	oui	sans objet
+52462254432	f6ed55e45e44d4845092cb9296234720b30a0f5f	ReaderenTest	en_dark	dark mode	200 %	oui	oui	oui
+52462254432	f6ed55e45e44d4845092cb9296234720b30a0f5f	ReaderenTest	en_light	light mode	200 %	oui	oui	sans objet
+52462254432	f6ed55e45e44d4845092cb9296234720b30a0f5f	ReaderarTest	ar_dark	الوضع الداكن	200 %	oui	oui	oui
+52462254432	f6ed55e45e44d4845092cb9296234720b30a0f5f	ReaderarTest	ar_light	الوضع الفاتح	200 %	oui	oui	sans objet
+52462254432	f6ed55e45e44d4845092cb9296234720b30a0f5f	ReaderRolesTest	agent	agent	200 %	oui	oui	sans objet
+52462254432	f6ed55e45e44d4845092cb9296234720b30a0f5f	ReaderRolesTest	admin	admin	200 %	oui	oui	sans objet
+52462254432	f6ed55e45e44d4845092cb9296234720b30a0f5f	ReaderRolesTest	remove	retirer	200 %	oui	oui	oui
+52462254432	f6ed55e45e44d4845092cb9296234720b30a0f5f	ReaderRolesTest	confirm	confirmer le retrait	200 %	oui	oui	oui
+52462254432	f6ed55e45e44d4845092cb9296234720b30a0f5f	ReaderRolesTest	cancel	annuler	200 %	oui	oui	oui
+52462254432	f6ed55e45e44d4845092cb9296234720b30a0f5f	ReaderRolesTest	revoked	accès retiré	200 %	oui	oui	sans objet
