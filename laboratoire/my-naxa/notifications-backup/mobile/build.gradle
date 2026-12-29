@@ -1,0 +1,25 @@
+plugins { id 'com.android.application' version '8.10.1' }
+android {
+    namespace "invalid.lab.hub"
+    compileSdk 35
+    defaultConfig {
+        minSdk 26
+        targetSdk 35
+        versionCode 1
+        versionName "0.0.1-lab"
+    }
+    flavorDimensions += "target"
+    productFlavors {
+        kiosko {
+            dimension "target"
+            applicationId "invalid.lab.kiosko"
+            manifestPlaceholders = [label:"Kiosko", icon:"@android:drawable/stat_notify_more"]
+        }
+        widemeet {
+            dimension "target"
+            applicationId "invalid.lab.widemeet"
+            manifestPlaceholders = [label:"WideMeet", icon:"@android:drawable/ic_dialog_info"]
+        }
+    }
+    buildFeatures { buildConfig true }
+}

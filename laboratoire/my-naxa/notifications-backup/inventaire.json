@@ -1,0 +1,1063 @@
+{
+  "apps": [
+    {
+      "name": "Agricolte",
+      "repo": "audreymendomo23-netizen/FAMILLE-NAXA",
+      "branch": "work/agricolte-immersion-09-20261229",
+      "sha": "4de0daab0598167bd277630dbe0084fba4ef80ca",
+      "code": 10,
+      "androidIdOrNamespace": "cm.naxa.kultiva",
+      "stage": "local",
+      "postPermission": true,
+      "fcmEvent": false,
+      "fcmDependency": false,
+      "push": "Rappels terrain, publication Android locale. Aucun transport FCM natif attesté.",
+      "drive": "Sauvegarde locale, pas de mandat Drive démontré.",
+      "notificationAdmission": false,
+      "backupAdmission": false,
+      "native": [
+        {
+          "file": "apps/android/kultiva/build.gradle.kts",
+          "blob": "3cc9d2fb9593293428c3841f585cfd19b5de16f4"
+        },
+        {
+          "file": "apps/android/kultiva/src/main/AndroidManifest.xml",
+          "blob": "54df79decc7af54951cd57fe83ced9f3b1a190cc"
+        },
+        {
+          "file": "apps/android/kultiva/src/main/java/cm/naxa/kultiva/FieldReminders.kt",
+          "blob": "ca368dd55934b2eeec5ccc453889001253d2a4de"
+        },
+        {
+          "file": "apps/android/kultiva/src/main/java/cm/naxa/kultiva/NativeBackupScreen.kt",
+          "blob": "f56d41a74a6830fb903764d128b34177508e042a"
+        }
+      ],
+      "documents": [
+        "docs/apps/kultiva/CONTINUITE.md",
+        "docs/apps/kultiva/QA_ANDROID_CONTINUITE_20261221.md",
+        "docs/apps/kultiva/CAHIER_DES_CHARGES_360.md"
+      ],
+      "proof": "https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/blob/4de0daab0598167bd277630dbe0084fba4ef80ca/docs/apps/kultiva/CONTINUITE.md#L1",
+      "manifest": "https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/blob/4de0daab0598167bd277630dbe0084fba4ef80ca/apps/android/kultiva/src/main/AndroidManifest.xml",
+      "gradle": "https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/blob/4de0daab0598167bd277630dbe0084fba4ef80ca/apps/android/kultiva/build.gradle.kts",
+      "entry": "https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/blob/4de0daab0598167bd277630dbe0084fba4ef80ca/apps/android/kultiva/src/main/java/cm/naxa/kultiva/FieldReminders.kt",
+      "driveSource": "https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/blob/4de0daab0598167bd277630dbe0084fba4ef80ca/apps/android/kultiva/src/main/java/cm/naxa/kultiva/NativeBackupScreen.kt"
+    },
+    {
+      "name": "BootiK",
+      "repo": "audreymendomo23-netizen/FAMILLE-NAXA",
+      "branch": "work/bootik-ui-apres13-20261229",
+      "sha": "fe27e12610f05b4dd4895242877c6e178939b864",
+      "code": 13,
+      "androidIdOrNamespace": "cm.naxa.bootik",
+      "stage": "config",
+      "postPermission": true,
+      "fcmEvent": true,
+      "fcmDependency": true,
+      "push": "Pilote commandes conditionnel. 51810688696 confirme FCM. 51923040276 simule les accusés. Passerelle d’inscription à requalifier, preuve de réception manquante.",
+      "drive": "Documents locaux. Intégration Drive signalée ouverte, aucun droit déduit.",
+      "notificationAdmission": false,
+      "backupAdmission": false,
+      "native": [
+        {
+          "file": "apps/android/bootik/build.gradle.kts",
+          "blob": "0a5551eb6f628cce709e952317eee14ed79a7ad5"
+        },
+        {
+          "file": "apps/android/bootik/src/main/AndroidManifest.xml",
+          "blob": "72b61a4a5f096dfe8b58bbdeabc5cea8503076f0"
+        },
+        {
+          "file": "apps/android/bootik/src/main/java/cm/naxa/bootik/BootikFirebasePilot.kt",
+          "blob": "b8a8cdeea12cf8f8117f7534d78fa5c590c97329"
+        }
+      ],
+      "documents": [
+        "docs/BOOTIK_CONTINUITE.md",
+        "docs/BOOTIK_CONTINUITE_DESIGN.md",
+        "docs/BOOTIK_CAHIER_DES_CHARGES_V1.1.md",
+        "docs/bootik-n0/order-push.md",
+        "docs/bootik-n0/firebase-android-pilot.md"
+      ],
+      "proof": "https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/blob/fe27e12610f05b4dd4895242877c6e178939b864/docs/BOOTIK_CONTINUITE.md#L188",
+      "manifest": "https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/blob/fe27e12610f05b4dd4895242877c6e178939b864/apps/android/bootik/src/main/AndroidManifest.xml",
+      "gradle": "https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/blob/fe27e12610f05b4dd4895242877c6e178939b864/apps/android/bootik/build.gradle.kts",
+      "entry": "https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/blob/fe27e12610f05b4dd4895242877c6e178939b864/apps/android/bootik/src/main/java/cm/naxa/bootik/BootikFirebasePilot.kt",
+      "driveSource": null
+    },
+    {
+      "name": "Cotiz",
+      "repo": "audreymendomo23-netizen/FAMILLE-NAXA",
+      "branch": "qa/cotiz-android-commercial-20261227",
+      "sha": "99ad2ef830bc7c497419f7dee274243c2bd31bae",
+      "code": 9,
+      "androidIdOrNamespace": "cm.naxa.cotiz",
+      "stage": "local",
+      "postPermission": true,
+      "fcmEvent": false,
+      "fcmDependency": false,
+      "push": "Boîte synchronisée. Affichage système puis effacement au retrait sur banc forcé.",
+      "drive": "Aucun parcours Drive établi.",
+      "notificationAdmission": false,
+      "backupAdmission": false,
+      "native": [
+        {
+          "file": "apps/android/cotiz/build.gradle.kts",
+          "blob": "d83fe1d0a6271a90b2fee7124c94935196b8391a"
+        },
+        {
+          "file": "apps/android/cotiz/src/main/AndroidManifest.xml",
+          "blob": "4e6bca2b724804835801ff81a357a9c8773c21f3"
+        },
+        {
+          "file": "apps/android/cotiz/src/main/java/cm/naxa/cotiz/InboxSync.kt",
+          "blob": "6082d5abfcd95a8f9d52a9e6ce3f23619c5e5249"
+        }
+      ],
+      "documents": [
+        "docs/cotiz/COTIZ_CONTINUITE.md",
+        "docs/cotiz/COTIZ_CONTINUITE_B1_HISTORIQUE_2026-11-29.md",
+        "docs/cahiers-des-charges/COTIZ_360_V2_1.md"
+      ],
+      "proof": "https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/blob/99ad2ef830bc7c497419f7dee274243c2bd31bae/docs/cotiz/COTIZ_CONTINUITE.md#L506",
+      "manifest": "https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/blob/99ad2ef830bc7c497419f7dee274243c2bd31bae/apps/android/cotiz/src/main/AndroidManifest.xml",
+      "gradle": "https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/blob/99ad2ef830bc7c497419f7dee274243c2bd31bae/apps/android/cotiz/build.gradle.kts",
+      "entry": "https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/blob/99ad2ef830bc7c497419f7dee274243c2bd31bae/apps/android/cotiz/src/main/java/cm/naxa/cotiz/InboxSync.kt",
+      "driveSource": null
+    },
+    {
+      "name": "GrillaD",
+      "repo": "audreymendomo23-netizen/FAMILLE-NAXA",
+      "branch": "qa/grillad-15-immersif-20261229",
+      "sha": "02bc7c9c17b7042a08ccd843c84963be1ec89e48",
+      "code": 15,
+      "androidIdOrNamespace": "cm.naxa.grillad",
+      "stage": "validation",
+      "postPermission": true,
+      "fcmEvent": true,
+      "fcmDependency": true,
+      "push": "Compilation configurée 46097826803 tentative 2, validation fournisseur sans distribution. Aucune preuve terminal sur cette version.",
+      "drive": "drive.file, OAuth/PKCE et restauration chiffrée sur banc. Consentement et reprise réelle à qualifier.",
+      "notificationAdmission": false,
+      "backupAdmission": false,
+      "native": [
+        {
+          "file": "apps/android/grillad/build.gradle.kts",
+          "blob": "5ab858aa25fec13ede9afd364978aadf561147cd"
+        },
+        {
+          "file": "apps/android/grillad/src/main/AndroidManifest.xml",
+          "blob": "9097c38eaf34d1eaa045dd082fefe03c250c44a7"
+        },
+        {
+          "file": "apps/android/grillad/src/main/java/cm/naxa/grillad/GrilladBackupSchedule.kt",
+          "blob": "9e29f46c2d62ef330643d5bdacfff3638602456a"
+        },
+        {
+          "file": "apps/android/grillad/src/main/java/cm/naxa/grillad/GrilladPush.kt",
+          "blob": "0f7fa70ae103a8227ab9847b1fa575aa389ae0a6"
+        }
+      ],
+      "documents": [
+        "docs/grillad/GRILLAD_CONTINUITE.md",
+        "docs/grillad/CONTINUITE_C01_C02_C03_20261224.md",
+        "docs/apps/grillad/CAHIER_DES_CHARGES.md",
+        "docs/grillad/android-1.0.4/signature-et-drive.md",
+        "docs/grillad/FIREBASE_CONTINUITY.md",
+        "docs/cahiers-des-charges/GRILLAD_V1_5.md",
+        "docs/cahiers-des-charges/GRILLAD_V1_4.md",
+        "docs/cahiers-des-charges/GRILLAD_V1_3.md"
+      ],
+      "proof": "https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/blob/02bc7c9c17b7042a08ccd843c84963be1ec89e48/docs/grillad/FIREBASE_CONTINUITY.md#L17",
+      "manifest": "https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/blob/02bc7c9c17b7042a08ccd843c84963be1ec89e48/apps/android/grillad/src/main/AndroidManifest.xml",
+      "gradle": "https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/blob/02bc7c9c17b7042a08ccd843c84963be1ec89e48/apps/android/grillad/build.gradle.kts",
+      "entry": "https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/blob/02bc7c9c17b7042a08ccd843c84963be1ec89e48/apps/android/grillad/src/main/java/cm/naxa/grillad/GrilladPush.kt",
+      "driveSource": "https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/blob/02bc7c9c17b7042a08ccd843c84963be1ec89e48/apps/android/grillad/src/main/java/cm/naxa/grillad/GrilladBackupSchedule.kt"
+    },
+    {
+      "name": "Jobly",
+      "repo": "kenzimayaka-glitch/Jobly",
+      "branch": "qa/jobly-c01-offline-20261229",
+      "sha": "c8089e0e44470a74216fb117c07c55b3adb11e3d",
+      "code": 15,
+      "androidIdOrNamespace": "com.jobly.android",
+      "stage": "config",
+      "postPermission": true,
+      "fcmEvent": true,
+      "fcmDependency": true,
+      "push": "Enregistrement FID et réception conditionnelle. Client injecté sur ancien nativeRc, pas de preuve de livraison de la 15. Exclure designDemo.",
+      "drive": "Import Drive distinct de la sauvegarde. Preuve locale seulement.",
+      "notificationAdmission": false,
+      "backupAdmission": false,
+      "native": [
+        {
+          "file": "apps/android/app/build.gradle.kts",
+          "blob": "e732a416b4d6398c5cb1de5e22990796293a7b2a"
+        },
+        {
+          "file": "apps/android/app/src/designDemo/AndroidManifest.xml",
+          "blob": "79eb8a156f3780e7b34a0145212f24a8e13086bc"
+        },
+        {
+          "file": "apps/android/app/src/main/AndroidManifest.xml",
+          "blob": "969d6d62ae8ee9d66efe4651ac5073ab0779d40e"
+        },
+        {
+          "file": "apps/android/app/src/main/java/com/jobly/android/JoblyPush.kt",
+          "blob": "e0bbc5b5f3a1f6a2530076eada840dd38fbae39c"
+        },
+        {
+          "file": "apps/android/app/src/nativeRc/AndroidManifest.xml",
+          "blob": "ab52f943adc21f7ea53aa8a585cef8515bda02e1"
+        },
+        {
+          "file": "apps/android/app/src/publicRc/AndroidManifest.xml",
+          "blob": "acd0ad4fe22f2bac9ea03286a5b822b07fbbfc0d"
+        },
+        {
+          "file": "apps/android/build.gradle.kts",
+          "blob": "b2a16e4c38e37fbd5ae652b434583c7b8fa1e053"
+        }
+      ],
+      "documents": [
+        "docs/qualification/JOBLY-TALENT-CONTINUITE-20261228.md",
+        "docs/design/JOBLY-NOTIFICATIONS-360-20261224.md",
+        "docs/design/JOBLY-FCM-FEDERATION.md",
+        "docs/e2e/JOBLY-BACKUP-LOCAL.md",
+        "docs/continuity/MAIN-54c5e156-Statut.md",
+        "docs/design/NATIVE-IMMERSIVE-CONTINUITY.md",
+        "docs/e2e/JOBLY-HANDOFF-20261210.md"
+      ],
+      "proof": "https://github.com/kenzimayaka-glitch/Jobly/blob/c8089e0e44470a74216fb117c07c55b3adb11e3d/docs/design/JOBLY-NOTIFICATIONS-360-20261224.md#L51",
+      "manifest": "https://github.com/kenzimayaka-glitch/Jobly/blob/c8089e0e44470a74216fb117c07c55b3adb11e3d/apps/android/app/src/main/AndroidManifest.xml",
+      "gradle": "https://github.com/kenzimayaka-glitch/Jobly/blob/c8089e0e44470a74216fb117c07c55b3adb11e3d/apps/android/app/build.gradle.kts",
+      "entry": "https://github.com/kenzimayaka-glitch/Jobly/blob/c8089e0e44470a74216fb117c07c55b3adb11e3d/apps/android/app/src/main/java/com/jobly/android/JoblyPush.kt",
+      "driveSource": null
+    },
+    {
+      "name": "Kiosko",
+      "repo": "audreymendomo23-netizen/FAMILLE-NAXA",
+      "branch": "qa/kiosko-16-fluidite-20261228",
+      "sha": "63fc2cdbcd50c50486ee6eee7f7007de87bce45d",
+      "code": 19,
+      "androidIdOrNamespace": "cm.naxa.kiosko",
+      "stage": "validation",
+      "postPermission": true,
+      "fcmEvent": true,
+      "fcmDependency": true,
+      "push": "Variante firebase et repli noFirebase. Release historique avec FCM, HTTP 200 validate_only. Dispatcher fermé au constat. Pas d’accusé terminal.",
+      "drive": "drive.file, autorisation propriétaire et tests transport. Restauration avec OAuth réel à démontrer.",
+      "notificationAdmission": false,
+      "backupAdmission": false,
+      "native": [
+        {
+          "file": "apps/android/kiosko/build.gradle.kts",
+          "blob": "dda95fb84fd0a074c476d197a87c350d2fafc815"
+        },
+        {
+          "file": "apps/android/kiosko/src/firebase/java/cm/naxa/kiosko/KioskoPushTransport.kt",
+          "blob": "0e61f432cd27b0c077047897b0993275aeaf6a39"
+        },
+        {
+          "file": "apps/android/kiosko/src/main/AndroidManifest.xml",
+          "blob": "1b4d067fe518c28205c6d301d914ecd7b438e15d"
+        },
+        {
+          "file": "apps/android/kiosko/src/main/java/cm/naxa/kiosko/KioskoDriveClient.kt",
+          "blob": "b00cc47a728bd9b9e0d908963908c98348d98766"
+        },
+        {
+          "file": "apps/android/kiosko/src/main/java/cm/naxa/kiosko/KioskoPushLocal.kt",
+          "blob": "a72e4025c5bf4a2c5504df6d1c307d16725fd453"
+        },
+        {
+          "file": "apps/android/kiosko/src/noFirebase/java/cm/naxa/kiosko/KioskoPushTransport.kt",
+          "blob": "f5b1506bfac9f936fcc8f7c0cad2810e90f69bb0"
+        },
+        {
+          "file": "apps/android/kiosko/standalone/build.gradle.kts",
+          "blob": "5651de626007d32e25868ffb78e5f18a9c8da93c"
+        }
+      ],
+      "documents": [
+        "docs/apps/kiosko/CONTINUITE_KIOSKO.md",
+        "docs/apps/kiosko/CONTINUITE_DISTRIBUTION_20261228.md",
+        "docs/apps/kiosko/CDC_ADDENDUM_NOTIFICATIONS_360_20261228.md",
+        "docs/apps/kiosko/FIREBASE_PUSH_CANDIDATE_20261228.md",
+        "docs/apps/kiosko/RECETTE_DRIVE_20261228.md",
+        "docs/apps/kiosko/CDC_ADDENDUM_OFFRES_20261228.md",
+        "docs/apps/kiosko/CONTINUITE_NOTIFICATIONS_CRM_20261228.md",
+        "docs/apps/kiosko/CDC_ADDENDUM_MISE_A_JOUR_20261228.md",
+        "docs/apps/kiosko/CONTINUITE_NOTIFICATIONS_WALLET_20261228.md",
+        "docs/apps/kiosko/CONTINUITE_NOTIFICATIONS360_20261228.md"
+      ],
+      "proof": "https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/blob/63fc2cdbcd50c50486ee6eee7f7007de87bce45d/docs/apps/kiosko/CONTINUITE_KIOSKO.md#L270",
+      "manifest": "https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/blob/63fc2cdbcd50c50486ee6eee7f7007de87bce45d/apps/android/kiosko/src/main/AndroidManifest.xml",
+      "gradle": "https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/blob/63fc2cdbcd50c50486ee6eee7f7007de87bce45d/apps/android/kiosko/build.gradle.kts",
+      "entry": "https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/blob/63fc2cdbcd50c50486ee6eee7f7007de87bce45d/apps/android/kiosko/src/firebase/java/cm/naxa/kiosko/KioskoPushTransport.kt",
+      "driveSource": "https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/blob/63fc2cdbcd50c50486ee6eee7f7007de87bce45d/apps/android/kiosko/src/main/java/cm/naxa/kiosko/KioskoDriveClient.kt"
+    },
+    {
+      "name": "Loyable",
+      "repo": "audreymendomo23-netizen/FAMILLE-NAXA",
+      "branch": "qa/loyable-17-lisibilite-9b856f55",
+      "sha": "97ba615030607d4a7de3dae0c61bf153a8c41a36",
+      "code": 17,
+      "androidIdOrNamespace": "cm.naxa.loyable",
+      "stage": "sdk",
+      "postPermission": true,
+      "fcmEvent": true,
+      "fcmDependency": true,
+      "push": "Réception boîte personnelle et mises à jour. Injection conditionnelle, livraison à 72 h ouverte. Firebase Test Lab ne certifie pas FCM.",
+      "drive": "drive.file, Drive personnel et restauration avec aperçu, confirmation et contrôle des versions. Consentement à vérifier.",
+      "notificationAdmission": false,
+      "backupAdmission": false,
+      "native": [
+        {
+          "file": "apps/android/loyable/build.gradle.kts",
+          "blob": "e94f8d562cf7c5a842d60f4bd51e8f168b413b63"
+        },
+        {
+          "file": "apps/android/loyable/src/main/AndroidManifest.xml",
+          "blob": "16eab74427520fe97650d04e28a1b0abaf0db93c"
+        },
+        {
+          "file": "apps/android/loyable/src/main/java/cm/naxa/loyable/LoyablePushService.kt",
+          "blob": "831950feb0c964743b58fa9052309144f3d0ad77"
+        },
+        {
+          "file": "apps/android/loyable/src/main/java/cm/naxa/loyable/OwnerDrive.kt",
+          "blob": "11d7099f1563c6ab814572391de336fb0953a137"
+        }
+      ],
+      "documents": [
+        "docs/loyable/LOYABLE_ANDROID_LIVING_CONTINUITE.md",
+        "docs/loyable/LOYABLE_CONTINUITE.md",
+        "docs/loyable/LOYABLE_CAHIER_DES_CHARGES_CENTRE_MAINTENANCE_INTERCONNEXION.md",
+        "docs/loyable/qualification/release-157/C08-firebase.md"
+      ],
+      "proof": "https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/blob/97ba615030607d4a7de3dae0c61bf153a8c41a36/docs/loyable/LOYABLE_CONTINUITE.md#L541",
+      "manifest": "https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/blob/97ba615030607d4a7de3dae0c61bf153a8c41a36/apps/android/loyable/src/main/AndroidManifest.xml",
+      "gradle": "https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/blob/97ba615030607d4a7de3dae0c61bf153a8c41a36/apps/android/loyable/build.gradle.kts",
+      "entry": "https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/blob/97ba615030607d4a7de3dae0c61bf153a8c41a36/apps/android/loyable/src/main/java/cm/naxa/loyable/LoyablePushService.kt",
+      "driveSource": "https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/blob/97ba615030607d4a7de3dae0c61bf153a8c41a36/apps/android/loyable/src/main/java/cm/naxa/loyable/OwnerDrive.kt"
+    },
+    {
+      "name": "My NAXA",
+      "repo": "audreymendomo23-netizen/FAMILLE-NAXA",
+      "branch": "qualification/my-naxa-release-remise-20261229",
+      "sha": "a8eb0ff0de600adf6d70deb7cb0feb6c906ac8b5",
+      "code": 12,
+      "androidIdOrNamespace": "cm.naxa.mynaxa.nativeqa",
+      "stage": "absent",
+      "postPermission": false,
+      "fcmEvent": false,
+      "fcmDependency": false,
+      "push": "Centre interne. Pas de réception FCM ni de permission système trouvée. L’administration future ne transforme pas le hub en destinataire.",
+      "drive": "Aucune sauvegarde Drive approuvée relevée.",
+      "notificationAdmission": false,
+      "backupAdmission": false,
+      "native": [
+        {
+          "file": "apps/android/my-naxa/build.gradle.kts",
+          "blob": "de2621ccbeeccad60c26185fc4009567142b81b8"
+        },
+        {
+          "file": "apps/android/my-naxa/src/main/AndroidManifest.xml",
+          "blob": "7bb2bbe85becc86545510615add879087746909d"
+        }
+      ],
+      "documents": [
+        "docs/naxa-control/CONTINUITE.md",
+        "docs/naxa-control/CONTINUITE_MY_NAXA_LIAISONS_ISOLEES.md",
+        "docs/naxa-control/CAHIER_DES_CHARGES_MY_NAXA.md",
+        "docs/naxa-control/CAHIER_DES_CHARGES_BA.md"
+      ],
+      "proof": "https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/blob/a8eb0ff0de600adf6d70deb7cb0feb6c906ac8b5/docs/naxa-control/CONTINUITE.md#L438",
+      "manifest": "https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/blob/a8eb0ff0de600adf6d70deb7cb0feb6c906ac8b5/apps/android/my-naxa/src/main/AndroidManifest.xml",
+      "gradle": "https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/blob/a8eb0ff0de600adf6d70deb7cb0feb6c906ac8b5/apps/android/my-naxa/build.gradle.kts",
+      "entry": null,
+      "driveSource": null
+    },
+    {
+      "name": "NAXA 360",
+      "repo": "audreymendomo23-netizen/FAMILLE-NAXA",
+      "branch": "qualification/naxa360-099-18-20261229",
+      "sha": "619b0738cf04b90cde4688059c5fc9470bfc2295",
+      "code": 18,
+      "androidIdOrNamespace": "cm.naxa.naxa360.nativeqa",
+      "stage": "absent",
+      "postPermission": false,
+      "fcmEvent": false,
+      "fcmDependency": false,
+      "push": "Rappels internes et boîte métier, pas de notification Android démontrée.",
+      "drive": "Aucun raccord Drive établi.",
+      "notificationAdmission": false,
+      "backupAdmission": false,
+      "native": [
+        {
+          "file": "apps/android/naxa360/build.gradle.kts",
+          "blob": "4c2c1093c8ccc7600b9236874fdd0e04ef23509b"
+        },
+        {
+          "file": "apps/android/naxa360/ci/voice/AndroidManifest.xml",
+          "blob": "701d683b8c0592808f1443cbc634a04c241a12ad"
+        },
+        {
+          "file": "apps/android/naxa360/src/main/AndroidManifest.xml",
+          "blob": "cc51752f61fdf5330796f0fea5fe5c65b2e94eb2"
+        },
+        {
+          "file": "apps/android/naxa360/src/main/java/cm/naxa/naxa360/IncidentInbox.kt",
+          "blob": "6e094a156da412076f491b185eeee93b6796f7f6"
+        }
+      ],
+      "documents": [
+        "docs/naxa360/CONTINUITE.md",
+        "docs/naxa360/NAXA360_ANDROID_QA_CONTINUITE_2026-12-21.md",
+        "docs/cahiers-des-charges/NAXA_360_V1_0.md"
+      ],
+      "proof": "https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/blob/619b0738cf04b90cde4688059c5fc9470bfc2295/docs/naxa360/CONTINUITE.md#L269",
+      "manifest": "https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/blob/619b0738cf04b90cde4688059c5fc9470bfc2295/apps/android/naxa360/src/main/AndroidManifest.xml",
+      "gradle": "https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/blob/619b0738cf04b90cde4688059c5fc9470bfc2295/apps/android/naxa360/build.gradle.kts",
+      "entry": "https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/blob/619b0738cf04b90cde4688059c5fc9470bfc2295/apps/android/naxa360/src/main/java/cm/naxa/naxa360/IncidentInbox.kt",
+      "driveSource": null
+    },
+    {
+      "name": "BTP",
+      "repo": "audreymendomo23-netizen/FAMILLE-NAXA",
+      "branch": "qualification/naxa-btp-terrain-698d28b6",
+      "sha": "74e700636296952e3e5a680f57e863dea2c4066b",
+      "code": 28,
+      "androidIdOrNamespace": "cm.naxa.btp",
+      "stage": "local",
+      "postPermission": true,
+      "fcmEvent": false,
+      "fcmDependency": false,
+      "push": "Alertes locales dédupliquées, retour à la pièce. Aucun FCM attesté.",
+      "drive": "Pas de parcours Drive établi.",
+      "notificationAdmission": false,
+      "backupAdmission": false,
+      "native": [
+        {
+          "file": "apps/android/naxa-btp/app/build.gradle.kts",
+          "blob": "e462199f7c96c6189c61b0ebc6bfe9aaf1179289"
+        },
+        {
+          "file": "apps/android/naxa-btp/app/src/main/AndroidManifest.xml",
+          "blob": "4b9886e3b06f59cb8eff3b294a95e297efabc235"
+        },
+        {
+          "file": "apps/android/naxa-btp/app/src/main/java/LocalAlerts.kt",
+          "blob": "182e665b4c5c9f6d9c1cc8dad2e2e7360cceb855"
+        },
+        {
+          "file": "apps/android/naxa-btp/app/src/pilot/AndroidManifest.xml",
+          "blob": "1674772d28bd0a6cbef5ab43888abcda1e83f2a7"
+        },
+        {
+          "file": "apps/android/naxa-btp/app/src/release/AndroidManifest.xml",
+          "blob": "1fb2c6307a56d7ea2b828256c23f0a0e4cd8cb70"
+        }
+      ],
+      "documents": [
+        "docs/apps/naxa-btp/CONTINUITE_NAXA_BTP.md",
+        "docs/apps/naxa-btp/CAHIER_DES_CHARGES_NAXA_BTP.md"
+      ],
+      "proof": "https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/blob/74e700636296952e3e5a680f57e863dea2c4066b/docs/apps/naxa-btp/CONTINUITE_NAXA_BTP.md#L268",
+      "manifest": "https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/blob/74e700636296952e3e5a680f57e863dea2c4066b/apps/android/naxa-btp/app/src/main/AndroidManifest.xml",
+      "gradle": "https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/blob/74e700636296952e3e5a680f57e863dea2c4066b/apps/android/naxa-btp/app/build.gradle.kts",
+      "entry": "https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/blob/74e700636296952e3e5a680f57e863dea2c4066b/apps/android/naxa-btp/app/src/main/java/LocalAlerts.kt",
+      "driveSource": null
+    },
+    {
+      "name": "Collect",
+      "repo": "audreymendomo23-netizen/FAMILLE-NAXA",
+      "branch": "qualification/naxa-collect-035-documents-08f718f4",
+      "sha": "c50b490010568c8bd9d7695aec70e3f77f5bbd71",
+      "code": 35,
+      "androidIdOrNamespace": "cm.naxa.collect",
+      "stage": "local",
+      "postPermission": true,
+      "fcmEvent": false,
+      "fcmDependency": false,
+      "push": "Avis de mise à jour, permission déclarée en release. Adhésion et boîte applicative distinctes du push distant.",
+      "drive": "Pas de parcours Drive établi.",
+      "notificationAdmission": false,
+      "backupAdmission": false,
+      "native": [
+        {
+          "file": "apps/android/naxa-collect/app/build.gradle.kts",
+          "blob": "5944b1f8f7c2c85a1204d893c3ff3c7a236d7cdc"
+        },
+        {
+          "file": "apps/android/naxa-collect/app/src/main/AndroidManifest.xml",
+          "blob": "e2ce72ae09c32877e972315181182c2e8c9674fe"
+        },
+        {
+          "file": "apps/android/naxa-collect/app/src/pilot/AndroidManifest.xml",
+          "blob": "9de0ec35bfbefcf379df5832e84d7934b9ce589a"
+        },
+        {
+          "file": "apps/android/naxa-collect/app/src/release/AndroidManifest.xml",
+          "blob": "1b88df613211931f87b5446a60dacaf39300b6eb"
+        },
+        {
+          "file": "apps/android/naxa-collect/app/src/main/java/UpdateInbox.kt",
+          "blob": "ca263524fce25da49b876826f55d670e4fa6f1c8"
+        }
+      ],
+      "documents": [
+        "docs/apps/naxa-collect/CONTINUITE_ET_CONTRE_AUDIT_NAXA_COLLECT.md",
+        "docs/apps/naxa-collect/CAHIER_DES_CHARGES_NAXA_COLLECT_V1.md"
+      ],
+      "proof": "https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/blob/c50b490010568c8bd9d7695aec70e3f77f5bbd71/docs/apps/naxa-collect/CONTINUITE_ET_CONTRE_AUDIT_NAXA_COLLECT.md#L1",
+      "manifest": "https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/blob/c50b490010568c8bd9d7695aec70e3f77f5bbd71/apps/android/naxa-collect/app/src/main/AndroidManifest.xml",
+      "gradle": "https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/blob/c50b490010568c8bd9d7695aec70e3f77f5bbd71/apps/android/naxa-collect/app/build.gradle.kts",
+      "entry": "https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/blob/c50b490010568c8bd9d7695aec70e3f77f5bbd71/apps/android/naxa-collect/app/src/main/java/UpdateInbox.kt",
+      "driveSource": null
+    },
+    {
+      "name": "Edu",
+      "repo": "audreymendomo23-netizen/FAMILLE-NAXA",
+      "branch": "work/edu22-start-lecture",
+      "sha": "9a7f5d344842ee80d85b30e5dfa016aabf0be1c0",
+      "code": 22,
+      "androidIdOrNamespace": "cm.naxa.campus237",
+      "stage": "local",
+      "postPermission": true,
+      "fcmEvent": false,
+      "fcmDependency": false,
+      "push": "Avis et réveil locaux sous le paquet historique Campus237. Aucune preuve FCM.",
+      "drive": "Pas de parcours Drive établi.",
+      "notificationAdmission": false,
+      "backupAdmission": false,
+      "native": [
+        {
+          "file": "apps/android/campus237/build.gradle.kts",
+          "blob": "fbd4fa21aeb672e46f6cbfe6ddb9157e2050a4f5"
+        },
+        {
+          "file": "apps/android/campus237/src/main/AndroidManifest.xml",
+          "blob": "a4e72a9d8f91886e513d61adfd5bd2f5ce9cd6f6"
+        },
+        {
+          "file": "apps/android/campus237/src/main/java/cm/naxa/campus237/CampusNotices.kt",
+          "blob": "378d64afeac3a061e9186fdc5e349906462c85b8"
+        }
+      ],
+      "documents": [
+        "docs/apps/campus237/CONTINUITE_CAMPUS237.md",
+        "docs/continuite-bulk5/campus237.md",
+        "docs/audit-contradictoire/campus237/CDC-6.md",
+        "docs/audit-contradictoire/campus237/CDC-1.md",
+        "docs/audit-contradictoire/campus237/CDC-3.md"
+      ],
+      "proof": "https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/blob/9a7f5d344842ee80d85b30e5dfa016aabf0be1c0/docs/apps/campus237/CONTINUITE_CAMPUS237.md#L1",
+      "manifest": "https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/blob/9a7f5d344842ee80d85b30e5dfa016aabf0be1c0/apps/android/campus237/src/main/AndroidManifest.xml",
+      "gradle": "https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/blob/9a7f5d344842ee80d85b30e5dfa016aabf0be1c0/apps/android/campus237/build.gradle.kts",
+      "entry": "https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/blob/9a7f5d344842ee80d85b30e5dfa016aabf0be1c0/apps/android/campus237/src/main/java/cm/naxa/campus237/CampusNotices.kt",
+      "driveSource": null
+    },
+    {
+      "name": "Finance",
+      "repo": "audreymendomo23-netizen/FAMILLE-NAXA",
+      "branch": "qualification/naxa-finance-v4-20261226",
+      "sha": "a4c5e975b5f0c1a08c1884e4d0c5addd5102ed6b",
+      "code": 32,
+      "androidIdOrNamespace": "cm.naxa.finance",
+      "stage": "local",
+      "postPermission": true,
+      "fcmEvent": false,
+      "fcmDependency": false,
+      "push": "Notification de version en release. Le calendrier interne n’atteste aucun transport distant.",
+      "drive": "Pas de parcours Drive établi.",
+      "notificationAdmission": false,
+      "backupAdmission": false,
+      "native": [
+        {
+          "file": "apps/android/naxa-finance/app/build.gradle.kts",
+          "blob": "253f3952d7ca5f09fce5a30c33802d13eec1ef0f"
+        },
+        {
+          "file": "apps/android/naxa-finance/app/src/main/AndroidManifest.xml",
+          "blob": "305481634387f26971bbbbd172c071026f865a5f"
+        },
+        {
+          "file": "apps/android/naxa-finance/app/src/pilot/AndroidManifest.xml",
+          "blob": "9dffc23b77f9592a54d1ed810f7e2a0c99c0ac79"
+        },
+        {
+          "file": "apps/android/naxa-finance/app/src/release/AndroidManifest.xml",
+          "blob": "9303324fa042e2acf8fc7d1d7e60bdd955c62258"
+        },
+        {
+          "file": "apps/android/naxa-finance/app/src/main/java/ReleaseNotice.kt",
+          "blob": "ab5c3e5e2fa62546ebc206e503b0fb0820860433"
+        }
+      ],
+      "documents": [
+        "docs/apps/naxa-finance/CONTRE_AUDIT_ET_CONTINUITE_NAXA_FINANCE.md",
+        "docs/apps/naxa-finance/CAHIER_DES_CHARGES_NAXA_FINANCE_V0_1.md"
+      ],
+      "proof": "https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/blob/a4c5e975b5f0c1a08c1884e4d0c5addd5102ed6b/docs/apps/naxa-finance/CONTRE_AUDIT_ET_CONTINUITE_NAXA_FINANCE.md#L1",
+      "manifest": "https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/blob/a4c5e975b5f0c1a08c1884e4d0c5addd5102ed6b/apps/android/naxa-finance/app/src/main/AndroidManifest.xml",
+      "gradle": "https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/blob/a4c5e975b5f0c1a08c1884e4d0c5addd5102ed6b/apps/android/naxa-finance/app/build.gradle.kts",
+      "entry": "https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/blob/a4c5e975b5f0c1a08c1884e4d0c5addd5102ed6b/apps/android/naxa-finance/app/src/main/java/ReleaseNotice.kt",
+      "driveSource": null
+    },
+    {
+      "name": "Logistics",
+      "repo": "audreymendomo23-netizen/FAMILLE-NAXA",
+      "branch": "qa/logistics-isolation-041",
+      "sha": "1dbc5f238d86a7c4538cb021949a4292ecaea6b9",
+      "code": 41,
+      "androidIdOrNamespace": "cm.naxa.logistics",
+      "stage": "local",
+      "postPermission": true,
+      "fcmEvent": false,
+      "fcmDependency": false,
+      "push": "Avis de trajet et de reçus limités à la session. Pas de service Firebase enregistré.",
+      "drive": "Pas de parcours Drive établi.",
+      "notificationAdmission": false,
+      "backupAdmission": false,
+      "native": [
+        {
+          "file": "apps/android/naxa-logistics/app/build.gradle.kts",
+          "blob": "c7916cafe030e78d41128593541cef743fa7cd83"
+        },
+        {
+          "file": "apps/android/naxa-logistics/app/src/lab/AndroidManifest.xml",
+          "blob": "229d05761c67cc383c127c8e1b253c04867b8e06"
+        },
+        {
+          "file": "apps/android/naxa-logistics/app/src/main/AndroidManifest.xml",
+          "blob": "9d44dcc99c223fffbd6dc0995a03b9bbef21061c"
+        },
+        {
+          "file": "apps/android/naxa-logistics/app/src/main/java/ReceiptAlerts.kt",
+          "blob": "d721a669e404977ab15daa5d7010d6728765c131"
+        },
+        {
+          "file": "apps/android/naxa-logistics/app/src/pilot/AndroidManifest.xml",
+          "blob": "3e26c6bfab25cee10b99cccc2a5d7c496c41c51f"
+        },
+        {
+          "file": "apps/android/naxa-logistics/app/src/release/AndroidManifest.xml",
+          "blob": "1fb2c6307a56d7ea2b828256c23f0a0e4cd8cb70"
+        }
+      ],
+      "documents": [
+        "docs/apps/naxa-logistics/CONTINUITE_NAXA_LOGISTICS.md",
+        "docs/apps/naxa-logistics/CAHIER_DES_CHARGES_NAXA_LOGISTICS_V0_1.md"
+      ],
+      "proof": "https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/blob/1dbc5f238d86a7c4538cb021949a4292ecaea6b9/docs/apps/naxa-logistics/CONTINUITE_NAXA_LOGISTICS.md#L448",
+      "manifest": "https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/blob/1dbc5f238d86a7c4538cb021949a4292ecaea6b9/apps/android/naxa-logistics/app/src/main/AndroidManifest.xml",
+      "gradle": "https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/blob/1dbc5f238d86a7c4538cb021949a4292ecaea6b9/apps/android/naxa-logistics/app/build.gradle.kts",
+      "entry": "https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/blob/1dbc5f238d86a7c4538cb021949a4292ecaea6b9/apps/android/naxa-logistics/app/src/main/java/ReceiptAlerts.kt",
+      "driveSource": null
+    },
+    {
+      "name": "NAXA+",
+      "repo": "audreymendomo23-netizen/NAXA",
+      "branch": "android/naxa-plus-16-start01-relecture",
+      "sha": "65a7f0c466389b78709bb4a7dd43f1f9f6bb587f",
+      "code": 16,
+      "androidIdOrNamespace": "cm.naxa.app",
+      "stage": "reported",
+      "postPermission": true,
+      "fcmEvent": true,
+      "fcmDependency": true,
+      "push": "Configuration cliente déclarée, validation 153535242608 sans envoi. Réception physique rapportée par le propriétaire le 16 décembre, sans APK, appareil ni type attribuable. Aucun transfert de preuve au code 16.",
+      "drive": "drive.file, profils séparés et restaurations simulées. Navigation authentifiée Client/Caisse distincte d’une connexion Drive. Respecter les exclusions de modules.",
+      "notificationAdmission": false,
+      "backupAdmission": false,
+      "native": [
+        {
+          "file": "android/app/build.gradle.kts",
+          "blob": "b66c2df453ef330e1ce69d384ef01ff3c5db6c05"
+        },
+        {
+          "file": "android/app/src/main/AndroidManifest.xml",
+          "blob": "8659636fb849432baceea431de4ae5a8fdb48efe"
+        },
+        {
+          "file": "android/app/src/main/java/cm/naxa/app/NaxaBackupDrive.kt",
+          "blob": "d2a42ce2fa849274dad8fe818c317fdb6bc409c9"
+        },
+        {
+          "file": "android/app/src/main/java/cm/naxa/app/NaxaFirebaseMessagingService.kt",
+          "blob": "b10957627743aca6141f271b878187d34e150df6"
+        },
+        {
+          "file": "android/build.gradle.kts",
+          "blob": "797a42f34258eb65b977ce844912d8ebbc000f79"
+        }
+      ],
+      "documents": [
+        "docs/CONTINUITE_IA_NAXA.md",
+        "docs/E2E_CONTINUITE.md",
+        "docs/CAHIER_DES_CHARGES.md",
+        "docs/runbooks/NAXA_DRIVE_SCOPE_AND_RESTORE.md",
+        "docs/SAUVEGARDES_INDEPENDANTES.md",
+        "docs/AUDIT_RETRAIT_DRIVE_NAXA.md",
+        "docs/runbooks/NAXA_CLOUDFLARE_NOTIFICATION_CUTOVER.md",
+        "docs/recettes/client/RECETTE_08_MESSAGERIE_NOTIFICATIONS_POSOLOGIE_HISTORIQUES.md",
+        "docs/CAHIER_DES_CHARGES_MULTICOMPTE.md",
+        "docs/CAHIER_DES_CHARGES_CAISSE_CAISSIERE.md"
+      ],
+      "proof": "https://github.com/audreymendomo23-netizen/NAXA/blob/65a7f0c466389b78709bb4a7dd43f1f9f6bb587f/docs/CONTINUITE_IA_NAXA.md#L786",
+      "manifest": "https://github.com/audreymendomo23-netizen/NAXA/blob/65a7f0c466389b78709bb4a7dd43f1f9f6bb587f/android/app/src/main/AndroidManifest.xml",
+      "gradle": "https://github.com/audreymendomo23-netizen/NAXA/blob/65a7f0c466389b78709bb4a7dd43f1f9f6bb587f/android/app/build.gradle.kts",
+      "entry": "https://github.com/audreymendomo23-netizen/NAXA/blob/65a7f0c466389b78709bb4a7dd43f1f9f6bb587f/android/app/src/main/java/cm/naxa/app/NaxaFirebaseMessagingService.kt",
+      "driveSource": "https://github.com/audreymendomo23-netizen/NAXA/blob/65a7f0c466389b78709bb4a7dd43f1f9f6bb587f/android/app/src/main/java/cm/naxa/app/NaxaBackupDrive.kt"
+    },
+    {
+      "name": "RH",
+      "repo": "audreymendomo23-netizen/FAMILLE-NAXA",
+      "branch": "ui/naxa-rh-immersif-20261229",
+      "sha": "72aa424670b184550cff6cb8490d32def31e27b0",
+      "code": 18,
+      "androidIdOrNamespace": "cm.naxa.rh",
+      "stage": "absent",
+      "postPermission": false,
+      "fcmEvent": false,
+      "fcmDependency": false,
+      "push": "Boîte et agenda internes, affichage système non établi.",
+      "drive": "Option Google Drive chiffrée prévue, archive portable distincte. Pas d’activation.",
+      "notificationAdmission": false,
+      "backupAdmission": false,
+      "native": [
+        {
+          "file": "apps/android/naxa-rh/build.gradle.kts",
+          "blob": "6bf1c5e0de6fda9ed9e260aff7df9f0b9cd5980c"
+        },
+        {
+          "file": "apps/android/naxa-rh/src/main/AndroidManifest.xml",
+          "blob": "396da958d45a995d270fd95c7471edd06daab618"
+        },
+        {
+          "file": "apps/android/naxa-rh/src/main/java/cm/naxa/rh/CalendarInbox.kt",
+          "blob": "24b0356899a7784d217301112bbc9336db6b1698"
+        }
+      ],
+      "documents": [
+        "docs/naxa-rh/NAXA_RH_CONTINUITE.md",
+        "docs/naxa-rh/NAXA_RH_CAHIER_DES_CHARGES_V1.md"
+      ],
+      "proof": "https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/blob/72aa424670b184550cff6cb8490d32def31e27b0/docs/naxa-rh/NAXA_RH_CONTINUITE.md#L1107",
+      "manifest": "https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/blob/72aa424670b184550cff6cb8490d32def31e27b0/apps/android/naxa-rh/src/main/AndroidManifest.xml",
+      "gradle": "https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/blob/72aa424670b184550cff6cb8490d32def31e27b0/apps/android/naxa-rh/build.gradle.kts",
+      "entry": "https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/blob/72aa424670b184550cff6cb8490d32def31e27b0/apps/android/naxa-rh/src/main/java/cm/naxa/rh/CalendarInbox.kt",
+      "driveSource": null
+    },
+    {
+      "name": "Services",
+      "repo": "audreymendomo23-netizen/FAMILLE-NAXA",
+      "branch": "qa/services-039-ime-reader-20261229",
+      "sha": "fe114f829a7f56a130f7f37b8ced46ba59e9cf3e",
+      "code": 14,
+      "androidIdOrNamespace": "cm.naxa.naxaservices",
+      "stage": "sdk",
+      "postPermission": true,
+      "fcmEvent": true,
+      "fcmDependency": true,
+      "push": "Service Firebase et registre de consentement, configuration injectée sous conditions, contrats sans preuve de réception. Rappels locaux distincts.",
+      "drive": "Exigence de restauration métier, pas d’autorisation Drive déduite.",
+      "notificationAdmission": false,
+      "backupAdmission": false,
+      "native": [
+        {
+          "file": "apps/android/naxa-services/build.gradle.kts",
+          "blob": "ff1ff56d5ef6cd136ba37dcc7be4ce4713fd6ae2"
+        },
+        {
+          "file": "apps/android/naxa-services/src/main/AndroidManifest.xml",
+          "blob": "854f24178ee8722511821910c1a4b19823d82da8"
+        },
+        {
+          "file": "apps/android/naxa-services/src/main/java/cm/naxa/naxaservices/NaxaServicesFirebaseMessagingService.kt",
+          "blob": "f507a0df708cdf4a24dde9e44514e2e4022a432a"
+        },
+        {
+          "file": "apps/android/naxa-services/standalone/build.gradle.kts",
+          "blob": "bc918df09dc47df38afe381461d0cb88c6978e80"
+        }
+      ],
+      "documents": [
+        "docs/naxa-services/operations/continuite-85efe082.md",
+        "docs/naxa-services/operations/continuite-aaacb32e.md",
+        "docs/naxa-services/NAXA_SERVICES_CONTINUITY_2026-11-21.md"
+      ],
+      "proof": "https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/blob/fe114f829a7f56a130f7f37b8ced46ba59e9cf3e/docs/naxa-services/NAXA_SERVICES_CONTINUITY_2026-11-21.md#L872",
+      "manifest": "https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/blob/fe114f829a7f56a130f7f37b8ced46ba59e9cf3e/apps/android/naxa-services/src/main/AndroidManifest.xml",
+      "gradle": "https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/blob/fe114f829a7f56a130f7f37b8ced46ba59e9cf3e/apps/android/naxa-services/build.gradle.kts",
+      "entry": "https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/blob/fe114f829a7f56a130f7f37b8ced46ba59e9cf3e/apps/android/naxa-services/src/main/java/cm/naxa/naxaservices/NaxaServicesFirebaseMessagingService.kt",
+      "driveSource": null
+    },
+    {
+      "name": "TV",
+      "repo": "audreymendomo23-netizen/FAMILLE-NAXA",
+      "branch": "work/naxa-tv",
+      "sha": "0356b1ed59d9ccd5f323be436b8c79297a0a6179",
+      "code": 26,
+      "androidIdOrNamespace": "cm.naxa.tv",
+      "stage": "local",
+      "postPermission": true,
+      "fcmEvent": false,
+      "fcmDependency": false,
+      "push": "Alertes Android et relais local. Une recette Web Push ne prouve pas un FCM Android.",
+      "drive": "Pas de parcours Drive établi.",
+      "notificationAdmission": false,
+      "backupAdmission": false,
+      "native": [
+        {
+          "file": "apps/naxa-tv/app/build.gradle.kts",
+          "blob": "badb81bcb6b36ca94e274d496b315e6d521b456c"
+        },
+        {
+          "file": "apps/naxa-tv/app/src/main/AndroidManifest.xml",
+          "blob": "e64f8d081e79202419ec6713679e994ff53a6d50"
+        },
+        {
+          "file": "apps/naxa-tv/app/src/main/java/cm/naxa/tv/Alerts.kt",
+          "blob": "3aa41ecbfd6dfe00afa9ca36aefe728ff67c25e3"
+        }
+      ],
+      "documents": [
+        "docs/apps/naxa-tv/CONTINUITE_NAXA_TV.md",
+        "docs/apps/naxa-tv/continuite/S043.md",
+        "docs/apps/naxa-tv/CAHIER_DES_CHARGES_NAXA_TV_V1.md",
+        "docs/apps/naxa-tv/continuite/ADDENDUM_CDC_PROMPT_ANDROID_APRES_0321.md",
+        "docs/apps/naxa-tv/AUDIT_NOTIFICATIONS_NAXA_TV_360.md",
+        "docs/apps/naxa-tv/continuite/CDC-24.md",
+        "docs/apps/naxa-tv/continuite/CDC-30.md"
+      ],
+      "proof": "https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/blob/0356b1ed59d9ccd5f323be436b8c79297a0a6179/docs/apps/naxa-tv/CONTINUITE_NAXA_TV.md#L936",
+      "manifest": "https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/blob/0356b1ed59d9ccd5f323be436b8c79297a0a6179/apps/naxa-tv/app/src/main/AndroidManifest.xml",
+      "gradle": "https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/blob/0356b1ed59d9ccd5f323be436b8c79297a0a6179/apps/naxa-tv/app/build.gradle.kts",
+      "entry": "https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/blob/0356b1ed59d9ccd5f323be436b8c79297a0a6179/apps/naxa-tv/app/src/main/java/cm/naxa/tv/Alerts.kt",
+      "driveSource": null
+    },
+    {
+      "name": "SUITE",
+      "repo": "audreymendomo23-netizen/FAMILLE-NAXA",
+      "branch": "work/suite-019-start-lecture",
+      "sha": "b68b3bc118bd147eac696c8e9dbd512182012aeb",
+      "code": 10,
+      "androidIdOrNamespace": "cm.naxa.naxahotel",
+      "stage": "local",
+      "postPermission": true,
+      "fcmEvent": false,
+      "fcmDependency": false,
+      "push": "Notification locale de démonstration par site et rôle, sans transport externe.",
+      "drive": "Pas de parcours Drive établi.",
+      "notificationAdmission": false,
+      "backupAdmission": false,
+      "native": [
+        {
+          "file": "apps/android/naxa-hotel/build.gradle.kts",
+          "blob": "16a99d8828a19cd80f54a65b5079baab04e49f5a"
+        },
+        {
+          "file": "apps/android/naxa-hotel/src/main/AndroidManifest.xml",
+          "blob": "f8fe9361dff0d47fabd2044d10ec7f353d97f2c2"
+        },
+        {
+          "file": "apps/android/naxa-hotel/standalone/build.gradle.kts",
+          "blob": "e513ef4ad96cabd81edae4c75c1bf8eab9ffbb37"
+        },
+        {
+          "file": "apps/android/naxa-hotel/src/main/java/cm/naxa/naxahotel/TrainingNotice.kt",
+          "blob": "b2c689f8dc080a3db18c829afdb446952b37b864"
+        }
+      ],
+      "documents": [
+        "docs/apps/naxa-hotel/CONTINUITE_NAXA_HOTEL.md"
+      ],
+      "proof": "https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/blob/b68b3bc118bd147eac696c8e9dbd512182012aeb/docs/apps/naxa-hotel/CONTINUITE_NAXA_HOTEL.md#L663",
+      "manifest": "https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/blob/b68b3bc118bd147eac696c8e9dbd512182012aeb/apps/android/naxa-hotel/src/main/AndroidManifest.xml",
+      "gradle": "https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/blob/b68b3bc118bd147eac696c8e9dbd512182012aeb/apps/android/naxa-hotel/build.gradle.kts",
+      "entry": "https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/blob/b68b3bc118bd147eac696c8e9dbd512182012aeb/apps/android/naxa-hotel/src/main/java/cm/naxa/naxahotel/TrainingNotice.kt",
+      "driveSource": null
+    },
+    {
+      "name": "VIGIL",
+      "repo": "audreymendomo23-netizen/FAMILLE-NAXA",
+      "branch": "work/vigil-frame-4860e2fa",
+      "sha": "9ccaee58c5badb0aa4388d8e19bf4c819177f03b",
+      "code": 5,
+      "androidIdOrNamespace": "cm.naxa.naxasecurity",
+      "stage": "absent",
+      "postPermission": false,
+      "fcmEvent": false,
+      "fcmDependency": false,
+      "push": "Avis internes et alarmes métier, sans preuve de notification système ou Firebase.",
+      "drive": "Pas de parcours Drive établi.",
+      "notificationAdmission": false,
+      "backupAdmission": false,
+      "native": [
+        {
+          "file": "apps/android/naxa-security/build.gradle.kts",
+          "blob": "b856479e9df6c5ae58dcdc56da409ac9937e353d"
+        },
+        {
+          "file": "apps/android/naxa-security/src/main/AndroidManifest.xml",
+          "blob": "8a0981226283113e4c46b278aa9ddea1ab49e057"
+        },
+        {
+          "file": "apps/android/naxa-security/standalone/build.gradle.kts",
+          "blob": "bd4717ae109533a704762fc263bb279ddacabd67"
+        },
+        {
+          "file": "apps/android/naxa-security/src/main/java/cm/naxa/naxasecurity/SecurityActivityInbox.kt",
+          "blob": "673ebd8e299986c3da79e06f176c5a47834a29f6"
+        }
+      ],
+      "documents": [
+        "docs/naxa-security/NAXA_SECURITY_CONTINUITE_2026-11-22.md",
+        "docs/naxa-security/NAXA_SECURITY_CAHIER_DES_CHARGES_V1.1.md",
+        "docs/naxa-security/NAXA_SECURITY_CAHIER_DES_CHARGES_V1.0.md",
+        "docs/naxa-security/CAHIER_ACTIVATION_VIGIL.md"
+      ],
+      "proof": "https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/blob/9ccaee58c5badb0aa4388d8e19bf4c819177f03b/docs/naxa-security/NAXA_SECURITY_CONTINUITE_2026-11-22.md#L1",
+      "manifest": "https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/blob/9ccaee58c5badb0aa4388d8e19bf4c819177f03b/apps/android/naxa-security/src/main/AndroidManifest.xml",
+      "gradle": "https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/blob/9ccaee58c5badb0aa4388d8e19bf4c819177f03b/apps/android/naxa-security/build.gradle.kts",
+      "entry": "https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/blob/9ccaee58c5badb0aa4388d8e19bf4c819177f03b/apps/android/naxa-security/src/main/java/cm/naxa/naxasecurity/SecurityActivityInbox.kt",
+      "driveSource": null
+    },
+    {
+      "name": "WideMeet",
+      "repo": "audreymendomo23-netizen/FAMILLE-NAXA",
+      "branch": "qa/widemeet-018-code9-ce035e6c",
+      "sha": "d36515a1dcc3e53fc40d4c1a8a33268e3fa6d3e4",
+      "code": 9,
+      "androidIdOrNamespace": "cm.naxa.widemeet",
+      "stage": "received",
+      "postPermission": true,
+      "fcmEvent": true,
+      "fcmDependency": true,
+      "push": "Réceptions fournisseur vérifiées sur API 35 au premier plan et en arrière-plan, processus vivant, runs 51878741227 et 51880393563. Récepteur et configuration ont changé depuis 0.1.1. Nouveau contrôle indispensable.",
+      "drive": "Drive autonome hors périmètre sans arbitrage. Ne pas proposer de sauvegarde Drive.",
+      "notificationAdmission": false,
+      "backupAdmission": false,
+      "native": [
+        {
+          "file": "apps/android/widemeet/build.gradle.kts",
+          "blob": "ce749fd5e48256839ba617b5e1d3a995fb84ad75"
+        },
+        {
+          "file": "apps/android/widemeet/src/main/AndroidManifest.xml",
+          "blob": "32eaa7662f5c864c842fbdf13cf7a0961030b949"
+        },
+        {
+          "file": "apps/android/widemeet/src/main/java/cm/naxa/widemeet/PushPreferences.kt",
+          "blob": "d58ee437f50d8a27fe01c984a4d69ae7d3bbce56"
+        }
+      ],
+      "documents": [
+        "docs/widemeet/CONTINUITE_WIDEMEET.md",
+        "docs/widemeet/CONTINUITE_B2_COMMUNICATION.md",
+        "docs/widemeet/CONFIGURATION_CLOUDFLARE_FIREBASE.md"
+      ],
+      "proof": "https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/blob/d36515a1dcc3e53fc40d4c1a8a33268e3fa6d3e4/docs/widemeet/CONTINUITE_WIDEMEET.md#L439",
+      "manifest": "https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/blob/d36515a1dcc3e53fc40d4c1a8a33268e3fa6d3e4/apps/android/widemeet/src/main/AndroidManifest.xml",
+      "gradle": "https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/blob/d36515a1dcc3e53fc40d4c1a8a33268e3fa6d3e4/apps/android/widemeet/build.gradle.kts",
+      "entry": "https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/blob/d36515a1dcc3e53fc40d4c1a8a33268e3fa6d3e4/apps/android/widemeet/src/main/java/cm/naxa/widemeet/PushPreferences.kt",
+      "driveSource": null
+    },
+    {
+      "name": "ZippLe",
+      "repo": "audreymendomo23-netizen/FAMILLE-NAXA",
+      "branch": "work/zipple-android-refonte-service",
+      "sha": "104a9031f4aa8db4774b0d67a89091b6784d2312",
+      "code": 11,
+      "androidIdOrNamespace": "cm.naxa.zipple",
+      "stage": "absent",
+      "postPermission": false,
+      "fcmEvent": false,
+      "fcmDependency": false,
+      "push": "Validation HTTP v1 historique sans distribution. SDK et service absents de la lignée Android examinée. Ne pas confondre pilote séparé et application intégrée.",
+      "drive": "drive.file pour finances et archives chiffrées, hors lot car notifications Android non établies.",
+      "notificationAdmission": false,
+      "backupAdmission": false,
+      "native": [
+        {
+          "file": "apps/android/zipple/build.gradle.kts",
+          "blob": "f0dcf4d73d90f2ada600b243755335d155c79ff5"
+        },
+        {
+          "file": "apps/android/zipple/src/main/AndroidManifest.xml",
+          "blob": "1a7b88d3aa8ab8f88374368ee1fac47dbe876704"
+        },
+        {
+          "file": "apps/android/zipple/src/main/java/cm/naxa/zipple/ZippleFinanceDrive.kt",
+          "blob": "d5f9a93183d1011ebfd0f511b9001ddef818d77e"
+        }
+      ],
+      "documents": [
+        "docs/apps/zipple/CONTINUITE_ZIPPLE.md",
+        "docs/apps/zipple/QA_ANDROID_CONTINUITE_20261221.md",
+        "docs/cahiers-des-charges/ZIPPLE_V2_0.md",
+        "docs/cahiers-des-charges/ZIPPLE_REFONTE_EXPERIENCES_V1_0.md",
+        "docs/apps/zipple/qualification-immersive/CAHIER-RET-360.md"
+      ],
+      "proof": "https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/blob/104a9031f4aa8db4774b0d67a89091b6784d2312/docs/apps/zipple/CONTINUITE_ZIPPLE.md#L516",
+      "manifest": "https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/blob/104a9031f4aa8db4774b0d67a89091b6784d2312/apps/android/zipple/src/main/AndroidManifest.xml",
+      "gradle": "https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/blob/104a9031f4aa8db4774b0d67a89091b6784d2312/apps/android/zipple/build.gradle.kts",
+      "entry": null,
+      "driveSource": "https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/blob/104a9031f4aa8db4774b0d67a89091b6784d2312/apps/android/zipple/src/main/java/cm/naxa/zipple/ZippleFinanceDrive.kt"
+    }
+  ],
+  "wideMeetHistory": [
+    {
+      "s": "dea42bcce0ebbf7be04795e9ac74711fd7f2c0f7",
+      "cmp": [
+        [
+          "build.gradle.kts",
+          "d9bc96be0be19fda8c453ce869bbd6a623c5ac9e",
+          false
+        ],
+        [
+          "src/main/AndroidManifest.xml",
+          "e6fa9926d7a930cbfa6814d9ab68b830f6c4acf8",
+          false
+        ],
+        [
+          "src/main/java/cm/naxa/widemeet/PushPreferences.kt",
+          "42bde5781a2d4fb4861d05dc58b445d96e08f31b",
+          false
+        ]
+      ]
+    },
+    {
+      "s": "4c297e4c4fc669d3297415edcc541a7781fcb8bd",
+      "cmp": [
+        [
+          "build.gradle.kts",
+          "d9bc96be0be19fda8c453ce869bbd6a623c5ac9e",
+          false
+        ],
+        [
+          "src/main/AndroidManifest.xml",
+          "e6fa9926d7a930cbfa6814d9ab68b830f6c4acf8",
+          false
+        ],
+        [
+          "src/main/java/cm/naxa/widemeet/PushPreferences.kt",
+          "42bde5781a2d4fb4861d05dc58b445d96e08f31b",
+          false
+        ]
+      ]
+    },
+    {
+      "id": 51878741227,
+      "conclusion": "success"
+    },
+    {
+      "id": 51880393563,
+      "conclusion": "success"
+    }
+  ]
+}
