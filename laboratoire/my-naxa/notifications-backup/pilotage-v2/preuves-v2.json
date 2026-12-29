@@ -1,0 +1,487 @@
+{
+  "scope": "internal fixtures only",
+  "candidate": "19388cd541e061edd9f52e0b892596bef7a50495",
+  "branch": "qualification/my-naxa-hub-pilotes-20261229",
+  "base": "0ca1be12c16bd9bf300aca7a073fbee498a78aa7",
+  "source": {
+    "GrillaD": {
+      "repo": "audreymendomo23-netizen/FAMILLE-NAXA",
+      "rev": "02bc7c9c17b7042a08ccd843c84963be1ec89e48",
+      "application": "apps/android/grillad",
+      "comparison": null,
+      "objects": [
+        {
+          "path": "apps/android/grillad/src/main/java/cm/naxa/grillad/GrilladBackupCenter.kt",
+          "object": "889718016bdb316dc0657506255b816ea823458a"
+        },
+        {
+          "path": "apps/android/grillad/src/main/java/cm/naxa/grillad/GrilladBackupSchedule.kt",
+          "object": "9e29f46c2d62ef330643d5bdacfff3638602456a"
+        },
+        {
+          "path": "supabase/functions/grillad-drive/worker.mjs",
+          "object": "bafbfedd366bae295728e872032ea1ff42dc3a3b"
+        }
+      ]
+    },
+    "Kiosko": {
+      "repo": "audreymendomo23-netizen/FAMILLE-NAXA",
+      "rev": "63fc2cdbcd50c50486ee6eee7f7007de87bce45d",
+      "application": "apps/android/kiosko",
+      "comparison": null,
+      "objects": [
+        {
+          "path": "apps/android/kiosko/src/main/java/cm/naxa/kiosko/KioskoDriveClient.kt",
+          "object": "b00cc47a728bd9b9e0d908963908c98348d98766"
+        },
+        {
+          "path": "apps/android/kiosko/src/main/java/cm/naxa/kiosko/KioskoDrivePanel.kt",
+          "object": "382f648ea5160b9421dfdd6f9b673430ee146da0"
+        },
+        {
+          "path": "apps/android/kiosko/src/main/java/cm/naxa/kiosko/PortableRecovery.kt",
+          "object": "cdd5e78d3858239da9f38071bc72fc5c7736c784"
+        }
+      ]
+    },
+    "NAXA+": {
+      "repo": "audreymendomo23-netizen/NAXA",
+      "rev": "7c2c96486d4baac47ece36ce06a9a72a9a001668",
+      "application": "android/app",
+      "comparison": {
+        "name": "NAXA+",
+        "ref": "7c2c96486d4baac47ece36ce06a9a72a9a001668",
+        "head": "945fce31ea8d3e494e8af861e7fed27e775fab58",
+        "compared": 585,
+        "full": true,
+        "diff": [],
+        "r": [
+          {
+            "id": 52494247808,
+            "conclusion": "success",
+            "head": "3018ce14b07f46f8a96821a98ebedaf208b4b2d9"
+          },
+          {
+            "id": 52496299581,
+            "conclusion": "success",
+            "head": "94cfadd731dc51da1c61a3a4c43af5d7cf59c4bc"
+          },
+          {
+            "id": 52497552648,
+            "conclusion": "success",
+            "head": "d957b607c495994bbf57557e008c167831077906"
+          }
+        ],
+        "tree": "1364cbffc03f3be3294838d474f4267f8b50077b"
+      },
+      "objects": [
+        {
+          "path": "android/app/src/main/java/cm/naxa/app/FcmRegistrationRepository.kt",
+          "object": "0e55e59a139ab61b6d043ebb965f1c1283fd8d09"
+        },
+        {
+          "path": "android/app/src/main/java/cm/naxa/app/MainActivity.kt",
+          "object": "e4b932859b3fcc3e08b0e1ebc4fac826cf11f440"
+        },
+        {
+          "path": "android/app/src/main/java/cm/naxa/app/NaxaFirebaseMessagingService.kt",
+          "object": "b10957627743aca6141f271b878187d34e150df6"
+        },
+        {
+          "path": "android/app/src/main/java/cm/naxa/app/NaxaNativeDeepLinks.kt",
+          "object": "61e03d3cf901466c64317eded9041c9c6b720690"
+        }
+      ]
+    },
+    "WideMeet": {
+      "repo": "audreymendomo23-netizen/FAMILLE-NAXA",
+      "rev": "8cccb4f52665819ac759ce6c678207857ee6dc87",
+      "application": "apps/android/widemeet",
+      "comparison": {
+        "name": "WideMeet",
+        "ref": "8cccb4f52665819ac759ce6c678207857ee6dc87",
+        "head": "d36515a1dcc3e53fc40d4c1a8a33268e3fa6d3e4",
+        "compared": 134,
+        "full": true,
+        "diff": [],
+        "r": [
+          {
+            "id": 52474846542,
+            "conclusion": "success",
+            "head": "f6d87c22cbe3742b1be13181880c65eecd4686b3"
+          }
+        ],
+        "tree": "1d35021a3191ff05f425582de1b51c3f476af8d2"
+      },
+      "objects": [
+        {
+          "path": "apps/android/widemeet/src/main/java/cm/naxa/widemeet/MainActivity.kt",
+          "object": "c1879d6e8d430091c4b9f38c0931e57c3d776398"
+        },
+        {
+          "path": "apps/android/widemeet/src/main/java/cm/naxa/widemeet/NoticeInbox.kt",
+          "object": "61f456e20147fc227c5ff55aa69a264800dcc3bf"
+        },
+        {
+          "path": "apps/android/widemeet/src/main/java/cm/naxa/widemeet/PushPreferences.kt",
+          "object": "d58ee437f50d8a27fe01c984a4d69ae7d3bbce56"
+        },
+        {
+          "path": "apps/android/widemeet/src/main/java/cm/naxa/widemeet/WideMeetNavigator.kt",
+          "object": "e5d3e3512e476997920692ca19828f3452ef8918"
+        },
+        {
+          "path": "packages/widemeet-domain/push-delivery.mjs",
+          "object": "6d9d91f8ec87e3d99fc363daee86c0b7e723005a"
+        }
+      ]
+    }
+  },
+  "executions": [
+    {
+      "commit": "4aca1f0a057c7b3fd12a68474b4eaef630456ac6",
+      "pins": [
+        [
+          "hub.py",
+          "d90f4a89901299e1dd7e4ae39779985f2eddf806"
+        ],
+        [
+          "fixtures.py",
+          "418c308690ec483538c7445363baec7e42b3d1ad"
+        ],
+        [
+          "adapters.py",
+          "2d5670ef54817a7b378cf50c7dda4d8c1f4e0459"
+        ],
+        [
+          "native.mjs",
+          "e5b419a62b89a44ae36dc34bf9f08398c344714a"
+        ],
+        [
+          "contracts.mjs",
+          "fedc8941ed0e334c82a25493c938fd3a3b3f315a"
+        ],
+        [
+          "probe.py",
+          "e1e988076b4f6a6daf2b77dc7dea0f8501344935"
+        ],
+        [
+          "bench.sh",
+          "76d6be77e771b21298fb8bebc64392fbd924bbe9"
+        ],
+        [
+          "mobile/settings.gradle",
+          "935563b030a20dfa414c434f5d9f523046a781fa"
+        ],
+        [
+          "mobile/build.gradle",
+          "a2b8344ce9ce9e9172d33619f4c40625f1d59824"
+        ],
+        [
+          "mobile/gradle.properties",
+          "5bac8ac504623a676070370da81ec518639e4829"
+        ],
+        [
+          "mobile/src/main/AndroidManifest.xml",
+          "d1033264b16378a2507fd928db002b887fe25dbb"
+        ],
+        [
+          "mobile/src/main/java/cm/naxa/widemeet/NoticeInbox.kt",
+          "61f456e20147fc227c5ff55aa69a264800dcc3bf"
+        ],
+        [
+          "mobile/src/main/java/cm/naxa/widemeet/WideMeetNavigator.kt",
+          "a958a336b98cf5cf225cba8ec14e0557363356d3"
+        ],
+        [
+          "mobile/src/main/java/cm/naxa/widemeet/Presenter.kt",
+          "4d26e9b7ba52f6045c64f6100f87a63864d0cba7"
+        ],
+        [
+          "mobile/src/main/java/cm/naxa/widemeet/auth/Session.kt",
+          "a1b1efd16138bdbf82cd5be012926b2d03b7f9fa"
+        ],
+        [
+          "mobile/src/main/java/cm/naxa/widemeet/MainActivity.kt",
+          "291f4eaa045cbccf2f165745eb2d2f76c9eb4448"
+        ],
+        [
+          "mobile/src/main/java/cm/naxa/widemeet/Adapter.kt",
+          "fda259a46b188bd71562d43dbc16e547038b4aca"
+        ],
+        [
+          "mobile/src/main/java/cm/naxa/widemeet/Probe.kt",
+          "53636efc4cd7e58679eee699a5a24b053cd385ce"
+        ],
+        [
+          "mobile/src/main/java/invalid/lab/drive/Envelope.kt",
+          "3c283699a61011b51949ec038006627d610ce362"
+        ],
+        [
+          "mobile/src/main/java/invalid/lab/plus/PrivateAdapter.kt",
+          "c687d00349dbf1e30c9e7b1a1f2992eeb71b80e7"
+        ]
+      ],
+      "restored": "22daedc1dd6dd1c18e1097681f396d2cb166d823",
+      "jobly": {
+        "id": 52501670227,
+        "job": 162424868625,
+        "source": "6fe1ae720bff7b0e4039ef12e99c67954646a2e9",
+        "status": "failure",
+        "logs": [
+          "MN_ blobs 20",
+          "MN_HUB old_after_new_refused_same_installation",
+          "MN_DRIVE kiosko consent_owner_scope_version1_staged 2",
+          "MN_DRIVE grillad consent_owner_scope_version1_staged 3",
+          "MN_CONTRACT delivery_data_only_120s",
+          "MN_DRIVE verified_grillad_v1 14",
+          "MN_DRIVE verified_grillad_v2 21",
+          "MN_DRIVE verified_grillad_v3 22",
+          "MN_NATIVE_PACKETS_OK",
+          "MN_BUILD_OK",
+          "MN_APK 26 widemeet-pilot 01117a46adf0d833bedce8231414b3c94a52f0a60995415b7d26332f9d6e0906",
+          "MN_ANDROID 26 kiosko_ok",
+          "MN_ANDROID 26 plus_ok",
+          "MN_ANDROID 26 generic_handle_reused",
+          "MN_ANDROID 26 distinct_handles",
+          "MN_STOP 26 failed_Probe.kt_85",
+          "##[error]The process '/usr/bin/sh' failed with exit code 1",
+          "MN_APK 35 widemeet-pilot 01117a46adf0d833bedce8231414b3c94a52f0a60995415b7d26332f9d6e0906",
+          "MN_ANDROID 35 plus_ok",
+          "MN_ANDROID 35 generic_handle_reused",
+          "MN_ANDROID 35 distinct_handles",
+          "MN_ANDROID 35 stale_refused",
+          "MN_ANDROID 35 inbox_no_read",
+          "MN_ANDROID 35 task_authorized",
+          "MN_STOP 35 timeout_replay_refused",
+          "##[error]The process '/usr/bin/sh' failed with exit code 1"
+        ]
+      }
+    },
+    {
+      "commit": "29273825df01e8e617deb25367d9f897af180048",
+      "pins": [
+        [
+          "hub.py",
+          "d90f4a89901299e1dd7e4ae39779985f2eddf806"
+        ],
+        [
+          "fixtures.py",
+          "418c308690ec483538c7445363baec7e42b3d1ad"
+        ],
+        [
+          "adapters.py",
+          "48a6ee9d32acc6ceb9a0e43a0b3c4dfb2f0e16af"
+        ],
+        [
+          "native.mjs",
+          "e5b419a62b89a44ae36dc34bf9f08398c344714a"
+        ],
+        [
+          "contracts.mjs",
+          "0cebad41cb6092c4c011bcdd8a730cac6c2ddcb7"
+        ],
+        [
+          "probe.py",
+          "a175a1734688935a10b2ccdfbdcfe96db99b62a2"
+        ],
+        [
+          "bench.sh",
+          "0e4cdf16f28a8c4365d39216269756ce0337d7ae"
+        ],
+        [
+          "mobile/settings.gradle",
+          "935563b030a20dfa414c434f5d9f523046a781fa"
+        ],
+        [
+          "mobile/build.gradle",
+          "a2b8344ce9ce9e9172d33619f4c40625f1d59824"
+        ],
+        [
+          "mobile/gradle.properties",
+          "5bac8ac504623a676070370da81ec518639e4829"
+        ],
+        [
+          "mobile/src/main/AndroidManifest.xml",
+          "d1033264b16378a2507fd928db002b887fe25dbb"
+        ],
+        [
+          "mobile/src/main/java/cm/naxa/widemeet/NoticeInbox.kt",
+          "61f456e20147fc227c5ff55aa69a264800dcc3bf"
+        ],
+        [
+          "mobile/src/main/java/cm/naxa/widemeet/WideMeetNavigator.kt",
+          "a958a336b98cf5cf225cba8ec14e0557363356d3"
+        ],
+        [
+          "mobile/src/main/java/cm/naxa/widemeet/Presenter.kt",
+          "4d26e9b7ba52f6045c64f6100f87a63864d0cba7"
+        ],
+        [
+          "mobile/src/main/java/cm/naxa/widemeet/auth/Session.kt",
+          "a1b1efd16138bdbf82cd5be012926b2d03b7f9fa"
+        ],
+        [
+          "mobile/src/main/java/cm/naxa/widemeet/MainActivity.kt",
+          "3531568de405c14c3fa15c75d48734420c3cee37"
+        ],
+        [
+          "mobile/src/main/java/cm/naxa/widemeet/Adapter.kt",
+          "8ecf7d245fbab5821f6fd072ab65940021307e8d"
+        ],
+        [
+          "mobile/src/main/java/cm/naxa/widemeet/Probe.kt",
+          "a5b9dc31c87d56bc4605804df5a43d1c946a4879"
+        ],
+        [
+          "mobile/src/main/java/invalid/lab/drive/Envelope.kt",
+          "3c283699a61011b51949ec038006627d610ce362"
+        ],
+        [
+          "mobile/src/main/java/invalid/lab/plus/PrivateAdapter.kt",
+          "c687d00349dbf1e30c9e7b1a1f2992eeb71b80e7"
+        ]
+      ],
+      "restored": "201f114c9a956c1eabbb8ecb199b6b0b33055bf7",
+      "jobly": {
+        "id": 52502702035,
+        "job": 162428381265,
+        "source": "4471bb4dec46329a4b789fb2917f4bd1a264e3ca",
+        "status": "failure",
+        "logs": [
+          "MN_ blobs 20",
+          "MN_HUB old_after_new_refused_same_installation",
+          "MN_CONTRACT delivery_data_only_120s",
+          "MN_NATIVE_PACKETS_OK",
+          "MN_BUILD_OK",
+          "MN_APK 26 widemeet-pilot 464eb16227c73c36cc5104fa290ea41896d48a2bd436f8ed8bdc3e52d0811d57",
+          "MN_ANDROID 26 distinct_handles",
+          "MN_STOP 26 failed_IllegalStateException_Probe.kt_84",
+          "##[error]The process '/usr/bin/sh' failed with exit code 1",
+          "MN_APK 35 widemeet-pilot 464eb16227c73c36cc5104fa290ea41896d48a2bd436f8ed8bdc3e52d0811d57",
+          "MN_ANDROID 35 distinct_handles",
+          "MN_ANDROID 35 stale_refused",
+          "MN_ANDROID 35 previous_action_dispatched",
+          "MN_ANDROID 35 inbox_no_read",
+          "MN_ANDROID 35 task_authorized",
+          "MN_ANDROID 35 replay_dispatched",
+          "MN_ANDROID 35 replay_refused",
+          "MN_PILOT_OK 35"
+        ]
+      }
+    },
+    {
+      "commit": "19388cd541e061edd9f52e0b892596bef7a50495",
+      "pins": [
+        [
+          "hub.py",
+          "d90f4a89901299e1dd7e4ae39779985f2eddf806"
+        ],
+        [
+          "fixtures.py",
+          "418c308690ec483538c7445363baec7e42b3d1ad"
+        ],
+        [
+          "adapters.py",
+          "48a6ee9d32acc6ceb9a0e43a0b3c4dfb2f0e16af"
+        ],
+        [
+          "native.mjs",
+          "e5b419a62b89a44ae36dc34bf9f08398c344714a"
+        ],
+        [
+          "contracts.mjs",
+          "0cebad41cb6092c4c011bcdd8a730cac6c2ddcb7"
+        ],
+        [
+          "probe.py",
+          "5ae9a780ab902cfc6bc3fd541a72b51eb0fb7116"
+        ],
+        [
+          "bench.sh",
+          "0e4cdf16f28a8c4365d39216269756ce0337d7ae"
+        ],
+        [
+          "mobile/settings.gradle",
+          "935563b030a20dfa414c434f5d9f523046a781fa"
+        ],
+        [
+          "mobile/build.gradle",
+          "a2b8344ce9ce9e9172d33619f4c40625f1d59824"
+        ],
+        [
+          "mobile/gradle.properties",
+          "5bac8ac504623a676070370da81ec518639e4829"
+        ],
+        [
+          "mobile/src/main/AndroidManifest.xml",
+          "d1033264b16378a2507fd928db002b887fe25dbb"
+        ],
+        [
+          "mobile/src/main/java/cm/naxa/widemeet/NoticeInbox.kt",
+          "61f456e20147fc227c5ff55aa69a264800dcc3bf"
+        ],
+        [
+          "mobile/src/main/java/cm/naxa/widemeet/WideMeetNavigator.kt",
+          "a958a336b98cf5cf225cba8ec14e0557363356d3"
+        ],
+        [
+          "mobile/src/main/java/cm/naxa/widemeet/Presenter.kt",
+          "4d26e9b7ba52f6045c64f6100f87a63864d0cba7"
+        ],
+        [
+          "mobile/src/main/java/cm/naxa/widemeet/auth/Session.kt",
+          "a1b1efd16138bdbf82cd5be012926b2d03b7f9fa"
+        ],
+        [
+          "mobile/src/main/java/cm/naxa/widemeet/MainActivity.kt",
+          "3531568de405c14c3fa15c75d48734420c3cee37"
+        ],
+        [
+          "mobile/src/main/java/cm/naxa/widemeet/Adapter.kt",
+          "8ecf7d245fbab5821f6fd072ab65940021307e8d"
+        ],
+        [
+          "mobile/src/main/java/cm/naxa/widemeet/Probe.kt",
+          "d97dbd80f66d7973d611e8e1b37749a58f15c8f4"
+        ],
+        [
+          "mobile/src/main/java/invalid/lab/drive/Envelope.kt",
+          "3c283699a61011b51949ec038006627d610ce362"
+        ],
+        [
+          "mobile/src/main/java/invalid/lab/plus/PrivateAdapter.kt",
+          "c687d00349dbf1e30c9e7b1a1f2992eeb71b80e7"
+        ]
+      ],
+      "restored": "f33f3cf065052bfb9730cbe811dae07acacd94a2",
+      "jobly": {
+        "id": 52503737479,
+        "job": 162431912918,
+        "source": "69d1cfb3349aafbf980eacdac914cc026b91e729",
+        "status": "success",
+        "logs": [
+          "MN_ blobs 20",
+          "MN_HUB old_after_new_refused_same_installation",
+          "MN_CONTRACT delivery_data_only_120s",
+          "MN_NATIVE_PACKETS_OK",
+          "MN_BUILD_OK",
+          "MN_APK 26 widemeet-pilot 6ee337f512e6da8cacb247255784fe9d67eb6cf6778925aadabd4e98401aff8c",
+          "MN_ANDROID 26 distinct_handles",
+          "MN_ANDROID 26 stale_refused",
+          "MN_ANDROID 26 previous_action_dispatched",
+          "MN_ANDROID 26 inbox_no_read",
+          "MN_ANDROID 26 task_authorized",
+          "MN_ANDROID 26 replay_dispatched",
+          "MN_ANDROID 26 replay_refused",
+          "MN_PROBE 26 1 recreations",
+          "MN_PILOT_OK 26"
+        ]
+      }
+    }
+  ],
+  "enabledApplications": [],
+  "remoteSends": 0,
+  "remoteDriveOperations": 0,
+  "joblyTree": "36e026b0187519488d3cf44f4e8ef201c1d7438f"
+}
