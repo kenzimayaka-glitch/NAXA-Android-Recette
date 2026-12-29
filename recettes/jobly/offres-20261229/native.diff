@@ -62,7 +62,7 @@
      fun fail(e:Exception){
          if(e is JoblyFailure && e.status==401)expired() else issue=t.error(e)
      }
-@@ -1302,15 +1313,26 @@
+@@ -1302,17 +1313,29 @@
          catch(e:Exception){fail(e)}
      }
      val info=job
@@ -89,9 +89,13 @@
 -        if(session.role=="talent" && !session.institutionOnly)OfferActions(session,t,source,id,info,end,archived || clockClosed,expired)
 +        if(session.role=="talent" && !session.institutionOnly && !received)OfferActions(session,t,source,id,info,end,archived || clockClosed,expired)
          if(!definite && clockClosed)TextButton(onClick={reload++}){Text(t.talentText("Vérifier la date","Check date","التحقق من التاريخ"))}
-         if(!definite)TalentSectionLabel(t.talentText("Candidature","Application","طلب التوظيف"))
+-        if(!definite)TalentSectionLabel(t.talentText("Candidature","Application","طلب التوظيف"))
++        if(!definite && !clockClosed && !received && !reviewable && (source!="recruiter" || status!=null))
++            TalentSectionLabel(t.talentText("Candidature","Application","طلب التوظيف"))
          if(source=="recruiter"){
-@@ -1324,45 +1346,34 @@
+             LaunchedEffect(info){
+                 try{
+@@ -1324,45 +1347,39 @@
                  }catch(e:CancellationException){throw e}
                  catch(e:Exception){if(decision==null || (e as? JoblyFailure)?.status==401)fail(e)}
              }
@@ -134,7 +138,12 @@
 +            if(status!=null && !received && !reviewable && !definite && !clockClosed)
 +                Text(t.applyLabel(if(status.field("state")=="READY") "CV_REQUIRED" else status.field("state")))
 +            if(status==null && issue.isBlank() && !definite)LinearProgressIndicator(Modifier.fillMaxWidth())
-+        }else if(!definite)Text(t.applyLabel("EXTERNAL"))
++        }else if(!definite && !clockClosed){
++            if(offerExternalForm(info,source)!=null) Text(t.applyLabel("EXTERNAL"))
++            else Text(t.talentText("Aucun envoi par Jobly. Consultez les modalités de l’annonce.",
++                "Jobly does not submit this application. Check the listing for instructions.",
++                "لن يرسل جوبيلي طلبًا. راجع تعليمات الإعلان."),Modifier.testTag("offer-source-guidance"))
++        }
 +        }
 +        if(reviewable){
 +            Surface(tonalElevation=3.dp,shadowElevation=2.dp){
