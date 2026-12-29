@@ -1,0 +1,69 @@
+{
+  "kind": "VIGIL_SYNTHETIC_TRANSFER_ONLY",
+  "signed": false,
+  "apk": false,
+  "commercialReceipt": false,
+  "source": "90149e68f14d4eabcbeb9a77b159d93beb0321ac",
+  "repository": "kenzimayaka-glitch/NAXA",
+  "branch": "ci/vigil-android-22b01305",
+  "workflow": ".github/workflows/vigil-android-22b01305.yml",
+  "workflowCommit": "fe697c1584e1f420f484e2a870d0105912e75a12",
+  "workflowBlob": "05ea28affaeb116b1486d656d769ac1ca3e64579",
+  "run": 52508402540,
+  "job": 162447642134,
+  "artifactId": 18138956782,
+  "artifactName": "vigil-synthetic-52508402540",
+  "artifactLifetimeDays": 1,
+  "generatedBeforeSourceReceived": true,
+  "innerName": "vigil-synthetic.bin",
+  "innerSHA256": "8741e265b4c160c50d28e58609791ff68e16457068e73358b6a32b5c85842c04",
+  "innerSize": 12158942,
+  "zipSHA256": "c9b4cc6f71bb54904852274d748c1bd45562c869e0278f21c22c28ce1a5f6915",
+  "zipBytes": 12159094,
+  "archive": {
+    "fileName": "Vigil-TEST-PRIVE-90149e68-52508402540.zip",
+    "scope": "personal",
+    "directory": "/",
+    "libraryFileId": "libfile_b9f3e66655dc819199a54b004047df20",
+    "fileId": "file_000000000b209210b88fb49146445d12",
+    "currentVersion": 0,
+    "created": true,
+    "sharedByThisTask": false,
+    "existingFileReplaced": false,
+    "independentListMatch": true,
+    "independentScopedLookup": true
+  },
+  "reads": [
+    {
+      "number": 1,
+      "pinnedVersion": 0,
+      "pinnedLibraryAndFileId": true,
+      "absentDestinationBefore": true,
+      "separateInode": true,
+      "byteComparison": "equal",
+      "sha256": "c9b4cc6f71bb54904852274d748c1bd45562c869e0278f21c22c28ce1a5f6915",
+      "zipCrc": true,
+      "size": 12159094,
+      "innerSHA256": "8741e265b4c160c50d28e58609791ff68e16457068e73358b6a32b5c85842c04"
+    },
+    {
+      "number": 2,
+      "pinnedVersion": 0,
+      "pinnedLibraryAndFileId": true,
+      "absentDestinationBefore": true,
+      "separateInode": true,
+      "byteComparison": "equal",
+      "sha256": "c9b4cc6f71bb54904852274d748c1bd45562c869e0278f21c22c28ce1a5f6915",
+      "zipCrc": true,
+      "size": 12159094,
+      "innerSHA256": "8741e265b4c160c50d28e58609791ff68e16457068e73358b6a32b5c85842c04"
+    }
+  ],
+  "crossComparison": "equal",
+  "limitations": [
+    "Controlled synthetic transfer only. No private signing environment or real APK used.",
+    "Separate local destinations and metadata lookups use the same authenticated Library connection.",
+    "No authoritative share ACL inventory, atomic create-if-absent, or durable single-use ledger attestation from these APIs.",
+    "Workspace is read-only for shell metadata updates; no local xattrs applied. App-generated version and remote pinned identity verified."
+  ]
+}

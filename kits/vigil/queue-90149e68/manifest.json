@@ -1,0 +1,588 @@
+{
+  "product": "Vigil by Naxa",
+  "package": "cm.naxa.naxasecurity",
+  "versionName": "0.1.4",
+  "versionCode": 5,
+  "minSdk": 26,
+  "targetSdk": 35,
+  "source": {
+    "repo": "audreymendomo23-netizen/FAMILLE-NAXA",
+    "ref": "90149e68f14d4eabcbeb9a77b159d93beb0321ac",
+    "branch": "work/vigil-frame-4860e2fa",
+    "manifest": {
+      "apps/android/naxa-security/build.gradle.kts": [
+        "100644",
+        "b856479e9df6c5ae58dcdc56da409ac9937e353d",
+        3423
+      ],
+      "apps/android/naxa-security/src/main/AndroidManifest.xml": [
+        "100644",
+        "8a0981226283113e4c46b278aa9ddea1ab49e057",
+        773
+      ],
+      "apps/android/naxa-security/src/main/baseline-prof.txt": [
+        "100644",
+        "75de3f5fd58e0768cef1954514c11245699b6725",
+        748
+      ],
+      "apps/android/naxa-security/src/main/java/cm/naxa/naxasecurity/MainActivity.kt": [
+        "100644",
+        "382e2aa8b4421ad8f9acd0382c825a4cf3a6fd7f",
+        39373
+      ],
+      "apps/android/naxa-security/src/main/java/cm/naxa/naxasecurity/MaintenanceCosts.kt": [
+        "100644",
+        "1fa761efc02a5fe95a5d54ebfa53e927ee4febd5",
+        4065
+      ],
+      "apps/android/naxa-security/src/main/java/cm/naxa/naxasecurity/OfflineQueue.kt": [
+        "100644",
+        "f0c8deb3d9117f80147005f46af37c227b9e0527",
+        822
+      ],
+      "apps/android/naxa-security/src/main/java/cm/naxa/naxasecurity/ProductTerms.kt": [
+        "100644",
+        "c9f30ef944b6a50d9d309a2e83d9b72126812400",
+        24275
+      ],
+      "apps/android/naxa-security/src/main/java/cm/naxa/naxasecurity/RosterHoursPanel.kt": [
+        "100644",
+        "86638e831a50979e57c012fd1889e4f5c0e5d71a",
+        11350
+      ],
+      "apps/android/naxa-security/src/main/java/cm/naxa/naxasecurity/RosterSummary.kt": [
+        "100644",
+        "14a0d58127a708f4efe792e85cb8896a9dd4fa18",
+        4296
+      ],
+      "apps/android/naxa-security/src/main/java/cm/naxa/naxasecurity/SecurityActivityInbox.kt": [
+        "100644",
+        "dd0bbaaa40ebca8907ea963670463b457b5e681c",
+        12973
+      ],
+      "apps/android/naxa-security/src/main/java/cm/naxa/naxasecurity/SecurityAttendanceCapture.kt": [
+        "100644",
+        "43c18ce6388a38a2b59967d4e572d0c1b38b277e",
+        10018
+      ],
+      "apps/android/naxa-security/src/main/java/cm/naxa/naxasecurity/SecurityBusinessFields.kt": [
+        "100644",
+        "330cf719a6f8a4135131a5014377d4e7b323ff40",
+        25792
+      ],
+      "apps/android/naxa-security/src/main/java/cm/naxa/naxasecurity/SecurityBusinessPanel.kt": [
+        "100644",
+        "003653ee1ac2a816e0c8e1dd7d80fdf86dbd37d3",
+        3581
+      ],
+      "apps/android/naxa-security/src/main/java/cm/naxa/naxasecurity/SecurityContractCosts.kt": [
+        "100644",
+        "7d6b64432c1f4fc27468d3126c7bf285bd3a3db7",
+        667
+      ],
+      "apps/android/naxa-security/src/main/java/cm/naxa/naxasecurity/SecurityDevicePanel.kt": [
+        "100644",
+        "d2c2fc336dcc91a0d9176ad6d9f48ab2a67215be",
+        8173
+      ],
+      "apps/android/naxa-security/src/main/java/cm/naxa/naxasecurity/SecurityDomain.kt": [
+        "100644",
+        "e7df806249c7d37f974b45fb90ab8a5f9dcfe534",
+        2854
+      ],
+      "apps/android/naxa-security/src/main/java/cm/naxa/naxasecurity/SecurityHardwarePrimitives.kt": [
+        "100644",
+        "2e3d270690667919bb058503423feb45aa4af0f4",
+        1663
+      ],
+      "apps/android/naxa-security/src/main/java/cm/naxa/naxasecurity/SecurityHelp.kt": [
+        "100644",
+        "762cbd617ec65fd434efab1cf81c277cd7e1fe7c",
+        5772
+      ],
+      "apps/android/naxa-security/src/main/java/cm/naxa/naxasecurity/SecurityIncidentDrafts.kt": [
+        "100644",
+        "56c9288c2ecead3a07d2ab324aa3b0367450cfa0",
+        1075
+      ],
+      "apps/android/naxa-security/src/main/java/cm/naxa/naxasecurity/SecurityIncidentNotesTimeline.kt": [
+        "100644",
+        "755a8e8f6f8c0d0323144284c9cd07c9d7152b52",
+        1098
+      ],
+      "apps/android/naxa-security/src/main/java/cm/naxa/naxasecurity/SecurityIncidentRead.kt": [
+        "100644",
+        "8fac0464c4fda43626a6d5500f8044c3444c99ae",
+        1065
+      ],
+      "apps/android/naxa-security/src/main/java/cm/naxa/naxasecurity/SecurityIncidentTimeline.kt": [
+        "100644",
+        "1bb6a6180bfc427b516ccd9d5cee69a8b220fc12",
+        1855
+      ],
+      "apps/android/naxa-security/src/main/java/cm/naxa/naxasecurity/SecurityLocalAccessPin.kt": [
+        "100644",
+        "a4f3b3546df0c24594e8de1e540081b6d5f6f968",
+        11956
+      ],
+      "apps/android/naxa-security/src/main/java/cm/naxa/naxasecurity/SecurityModulePanel.kt": [
+        "100644",
+        "451e09d1b355e5e03d62da095bdf75f3b164915f",
+        14647
+      ],
+      "apps/android/naxa-security/src/main/java/cm/naxa/naxasecurity/SecurityModuleRules.kt": [
+        "100644",
+        "85920f930e2133d56647de4877811278ac48cc1e",
+        7196
+      ],
+      "apps/android/naxa-security/src/main/java/cm/naxa/naxasecurity/SecurityNativeAlarm.kt": [
+        "100644",
+        "eaea362fb75c6ee8a051e8814a4eeec334f98b72",
+        7579
+      ],
+      "apps/android/naxa-security/src/main/java/cm/naxa/naxasecurity/SecurityNativeApi.kt": [
+        "100644",
+        "1b92aaccf2f82b8bb567bf9db06f1a366f41da67",
+        44746
+      ],
+      "apps/android/naxa-security/src/main/java/cm/naxa/naxasecurity/SecurityNativeAudit.kt": [
+        "100644",
+        "b4120b3ffb84041ea534f3c2551b8ebb12da44eb",
+        7582
+      ],
+      "apps/android/naxa-security/src/main/java/cm/naxa/naxasecurity/SecurityNativeBilling.kt": [
+        "100644",
+        "e14ff468442aab7c82001dd27aa4f56f6a08a4ca",
+        3962
+      ],
+      "apps/android/naxa-security/src/main/java/cm/naxa/naxasecurity/SecurityNativeCaseReport.kt": [
+        "100644",
+        "e03b5e664d5fb2120bb28cb0753949e6ec05af0a",
+        13977
+      ],
+      "apps/android/naxa-security/src/main/java/cm/naxa/naxasecurity/SecurityNativeCatalog.kt": [
+        "100644",
+        "e385653031b07384a55e406958f60b7d614ce871",
+        13792
+      ],
+      "apps/android/naxa-security/src/main/java/cm/naxa/naxasecurity/SecurityNativeControl.kt": [
+        "100644",
+        "f5e8cfb951c1b35b54ef077d2370eceec8f10107",
+        8338
+      ],
+      "apps/android/naxa-security/src/main/java/cm/naxa/naxasecurity/SecurityNativeEvidenceInventory.kt": [
+        "100644",
+        "f3981829d448908597f1c3cbdbbf1122f61a718d",
+        11617
+      ],
+      "apps/android/naxa-security/src/main/java/cm/naxa/naxasecurity/SecurityNativeEvidencePolicy.kt": [
+        "100644",
+        "f87d86fe18eafd671b5565507cd10e62e560bb3c",
+        3144
+      ],
+      "apps/android/naxa-security/src/main/java/cm/naxa/naxasecurity/SecurityNativeEvidenceShare.kt": [
+        "100644",
+        "e1af4b779334bb5e5d24f98475c1e6df5845dd1e",
+        7721
+      ],
+      "apps/android/naxa-security/src/main/java/cm/naxa/naxasecurity/SecurityNativeField.kt": [
+        "100644",
+        "fa4be1c431233aa857bf37e7272e1c041420a176",
+        21861
+      ],
+      "apps/android/naxa-security/src/main/java/cm/naxa/naxasecurity/SecurityNativeMedia.kt": [
+        "100644",
+        "7ab1b2d00fade7fd7e2b990d696bd3c066bf6e44",
+        20971
+      ],
+      "apps/android/naxa-security/src/main/java/cm/naxa/naxasecurity/SecurityNativePresence.kt": [
+        "100644",
+        "384187d185950ed47e04082857a62004021d1a4f",
+        8309
+      ],
+      "apps/android/naxa-security/src/main/java/cm/naxa/naxasecurity/SecurityNativePresenceExceptions.kt": [
+        "100644",
+        "3609b2d92f3e12fb25af8b1e5dbce89589f37831",
+        9438
+      ],
+      "apps/android/naxa-security/src/main/java/cm/naxa/naxasecurity/SecurityNativePresenceQr.kt": [
+        "100644",
+        "4c5cafef081c19bf68d31952993ba33d44739acd",
+        5997
+      ],
+      "apps/android/naxa-security/src/main/java/cm/naxa/naxasecurity/SecurityNativeProvision.kt": [
+        "100644",
+        "d5f1062e12f738b4b7bab136bb9664eb81f97c05",
+        10315
+      ],
+      "apps/android/naxa-security/src/main/java/cm/naxa/naxasecurity/SecurityNativeSupportAttachments.kt": [
+        "100644",
+        "8356b3f48adfaf08cc768aa0062af5f4efb19dc5",
+        5414
+      ],
+      "apps/android/naxa-security/src/main/java/cm/naxa/naxasecurity/SecurityNativeSupportRoster.kt": [
+        "100644",
+        "23cb86841996d192424de4e72ee29d207109c2ce",
+        1912
+      ],
+      "apps/android/naxa-security/src/main/java/cm/naxa/naxasecurity/SecurityNativeTracker.kt": [
+        "100644",
+        "f2fd131dbbbc46a8577ec80a0f8adfb0cf955c7d",
+        4700
+      ],
+      "apps/android/naxa-security/src/main/java/cm/naxa/naxasecurity/SecurityNativeVisitorLifecycle.kt": [
+        "100644",
+        "a3de582903d3dd83e1bd19090485f2830949a00b",
+        5369
+      ],
+      "apps/android/naxa-security/src/main/java/cm/naxa/naxasecurity/SecurityNativeVisitorPass.kt": [
+        "100644",
+        "4dc077cb56645fc133f8d7117003a60979a21ee1",
+        5943
+      ],
+      "apps/android/naxa-security/src/main/java/cm/naxa/naxasecurity/SecurityNativeWorkspace.kt": [
+        "100644",
+        "44c076731d9258cc7bece2c7449119b1589ca188",
+        11353
+      ],
+      "apps/android/naxa-security/src/main/java/cm/naxa/naxasecurity/SecurityOperationalPanel.kt": [
+        "100644",
+        "15c4e2248afe592979f297f4f538aa11b8645d2d",
+        3954
+      ],
+      "apps/android/naxa-security/src/main/java/cm/naxa/naxasecurity/SecurityRoutes.kt": [
+        "100644",
+        "981fa74ecbbc6dfb6c7d6ab8d425ee06724fcee6",
+        6373
+      ],
+      "apps/android/naxa-security/src/main/java/cm/naxa/naxasecurity/SecurityScreens.kt": [
+        "100644",
+        "a47b3cd74ab117a3701de631e9b82429bbbf9220",
+        12113
+      ],
+      "apps/android/naxa-security/src/main/java/cm/naxa/naxasecurity/SecuritySessionVault.kt": [
+        "100644",
+        "cc1182a737f876156697754d857f4967f56c3f0f",
+        2617
+      ],
+      "apps/android/naxa-security/src/main/java/cm/naxa/naxasecurity/VigilAccess.kt": [
+        "100644",
+        "dc51146c2e90bad72e4c43e1af3ae51871d707f6",
+        15017
+      ],
+      "apps/android/naxa-security/src/main/java/cm/naxa/naxasecurity/VigilAccountProof.kt": [
+        "100644",
+        "e4823039cb0e1ebb0ec5840024b3cb4bf1a69d61",
+        1128
+      ],
+      "apps/android/naxa-security/src/main/java/cm/naxa/naxasecurity/VigilArabic.kt": [
+        "100644",
+        "da31ce50fc9650fd27db58593c50d3a8ac3aae2f",
+        72486
+      ],
+      "apps/android/naxa-security/src/main/java/cm/naxa/naxasecurity/VigilBinding.kt": [
+        "100644",
+        "1a5d1861bdeaae6fcdc74d8d68b0583adb125177",
+        3172
+      ],
+      "apps/android/naxa-security/src/main/java/cm/naxa/naxasecurity/VigilCaseReceipt.kt": [
+        "100644",
+        "7f994319cc2191c04ba3b9fde3d1f176ba82823c",
+        2545
+      ],
+      "apps/android/naxa-security/src/main/java/cm/naxa/naxasecurity/VigilCatalogueHeading.kt": [
+        "100644",
+        "305cb991cbdb661b09081cf3188ed3421500f74b",
+        3720
+      ],
+      "apps/android/naxa-security/src/main/java/cm/naxa/naxasecurity/VigilCriticalPanel.kt": [
+        "100644",
+        "656415263548c0b6dd33c7660b8c8b75e418d0d2",
+        5735
+      ],
+      "apps/android/naxa-security/src/main/java/cm/naxa/naxasecurity/VigilDeadline.kt": [
+        "100644",
+        "4165590f5f98d601e2817adf3e48d4e1f596de76",
+        1823
+      ],
+      "apps/android/naxa-security/src/main/java/cm/naxa/naxasecurity/VigilEventPage.kt": [
+        "100644",
+        "d03874ffadd2b8941111d89c9b0a03d039616ff8",
+        1429
+      ],
+      "apps/android/naxa-security/src/main/java/cm/naxa/naxasecurity/VigilEvidenceBoundary.kt": [
+        "100644",
+        "572434a6a39b965c2cf23214c300ff8724137f7a",
+        3948
+      ],
+      "apps/android/naxa-security/src/main/java/cm/naxa/naxasecurity/VigilEvidenceExport.kt": [
+        "100644",
+        "521191d25ab7a9263469272414bea3d9090cb429",
+        5214
+      ],
+      "apps/android/naxa-security/src/main/java/cm/naxa/naxasecurity/VigilFamilyLaunch.kt": [
+        "100644",
+        "a472ce9df4cffafed1bb26dd271999d066f8a166",
+        8382
+      ],
+      "apps/android/naxa-security/src/main/java/cm/naxa/naxasecurity/VigilFire.kt": [
+        "100644",
+        "8c4c5de48f3cc7c0abdc19584b318c220f73b2fe",
+        11971
+      ],
+      "apps/android/naxa-security/src/main/java/cm/naxa/naxasecurity/VigilGpsClock.kt": [
+        "100644",
+        "0b3be1f48bf80f7ddb61411a8de8cf8998a3f886",
+        1642
+      ],
+      "apps/android/naxa-security/src/main/java/cm/naxa/naxasecurity/VigilGuidance.kt": [
+        "100644",
+        "1f2fc7398e1a89dd62ad3adfa5266f0833d7e28a",
+        16181
+      ],
+      "apps/android/naxa-security/src/main/java/cm/naxa/naxasecurity/VigilLabCommands.kt": [
+        "100644",
+        "f4ca91ef514cb255b3c02a11414ede74fa926b98",
+        1216
+      ],
+      "apps/android/naxa-security/src/main/java/cm/naxa/naxasecurity/VigilLocale.kt": [
+        "100644",
+        "16e551ed51eb4f30d06bb993a711f4e200e446ea",
+        19802
+      ],
+      "apps/android/naxa-security/src/main/java/cm/naxa/naxasecurity/VigilMediaAccess.kt": [
+        "100644",
+        "7ed40d82fc125ba8acaa393765b83bd48b8fd94d",
+        5719
+      ],
+      "apps/android/naxa-security/src/main/java/cm/naxa/naxasecurity/VigilOperationsGuard.kt": [
+        "100644",
+        "16ee644e8eef9a20a1f79c034bf210d8a98c77cf",
+        6317
+      ],
+      "apps/android/naxa-security/src/main/java/cm/naxa/naxasecurity/VigilP1.kt": [
+        "100644",
+        "9fc1ab4b6e67932969a01e5675f324e74b4ee5c0",
+        2932
+      ],
+      "apps/android/naxa-security/src/main/java/cm/naxa/naxasecurity/VigilPanelWords.kt": [
+        "100644",
+        "f504d5e0ea3fe556b01cfabf72a26af190296e1f",
+        47902
+      ],
+      "apps/android/naxa-security/src/main/java/cm/naxa/naxasecurity/VigilPaths.kt": [
+        "100644",
+        "4bc5d8be2db1011d11962cb2d77146d54d329cfa",
+        4309
+      ],
+      "apps/android/naxa-security/src/main/java/cm/naxa/naxasecurity/VigilPatrolReceipt.kt": [
+        "100644",
+        "d01fed7024c7649f35fe9a7c43a5c1dc18c3c303",
+        3150
+      ],
+      "apps/android/naxa-security/src/main/java/cm/naxa/naxasecurity/VigilPersonalRecords.kt": [
+        "100644",
+        "3f55fcc1ce9a189244477a5e9a4e90a6d1d28aec",
+        9588
+      ],
+      "apps/android/naxa-security/src/main/java/cm/naxa/naxasecurity/VigilRead.kt": [
+        "100644",
+        "cbba01f235031183b2124d741b0f529703c46229",
+        1089
+      ],
+      "apps/android/naxa-security/src/main/java/cm/naxa/naxasecurity/VigilReportRows.kt": [
+        "100644",
+        "04698c26b0eb19a8646c21bfcab5d485265d8297",
+        8177
+      ],
+      "apps/android/naxa-security/src/main/java/cm/naxa/naxasecurity/VigilReview.kt": [
+        "100644",
+        "4dd71187d4f92558520c2e1392dc2a52876fb4e3",
+        17450
+      ],
+      "apps/android/naxa-security/src/main/java/cm/naxa/naxasecurity/VigilSafetyReceipt.kt": [
+        "100644",
+        "43ca488b09275b243dd42801bbb4e66c6c089eba",
+        1882
+      ],
+      "apps/android/naxa-security/src/main/java/cm/naxa/naxasecurity/VigilSearch.kt": [
+        "100644",
+        "e2586715299370d55967fe1b8eeca4019fdac59b",
+        2148
+      ],
+      "apps/android/naxa-security/src/main/java/cm/naxa/naxasecurity/VigilSecretField.kt": [
+        "100644",
+        "1f43d52189bc71f05eee3784c59604dcc10eb013",
+        4252
+      ],
+      "apps/android/naxa-security/src/main/java/cm/naxa/naxasecurity/VigilServerClock.kt": [
+        "100644",
+        "c2d7666cb04e5420a4a6f4a1510aae53684beffd",
+        1826
+      ],
+      "apps/android/naxa-security/src/main/java/cm/naxa/naxasecurity/VigilSessionGuard.kt": [
+        "100644",
+        "f5a13fbad0134ddf5725c2e74a72baa3d98ad90b",
+        7801
+      ],
+      "apps/android/naxa-security/src/main/java/cm/naxa/naxasecurity/VigilSiteMember.kt": [
+        "100644",
+        "34c920bfaf2ed6a65dd44dde61e0891179f6cbac",
+        2803
+      ],
+      "apps/android/naxa-security/src/main/java/cm/naxa/naxasecurity/VigilSiteRevocation.kt": [
+        "100644",
+        "d9c13e5cad37fe7b812b4c09f9aad988912c636c",
+        2822
+      ],
+      "apps/android/naxa-security/src/main/java/cm/naxa/naxasecurity/VigilSupportDeadline.kt": [
+        "100644",
+        "07f99ca1ba98abb2b02db661e770fd55438b4c1c",
+        1661
+      ],
+      "apps/android/naxa-security/src/main/java/cm/naxa/naxasecurity/VigilTransactions.kt": [
+        "100644",
+        "f1170d73a85ab3375226abe70c976f829b5b09a5",
+        11405
+      ],
+      "apps/android/naxa-security/src/main/res/drawable-nodpi/vigil_entrance.webp": [
+        "100644",
+        "4337fb23eaeedc4ed3897a7d112e573dcc9f2ee7",
+        141496
+      ],
+      "apps/android/naxa-security/src/main/res/drawable-nodpi/vigil_official.jpg": [
+        "100644",
+        "0dc9bafffe125d8bab4621e745cec8f0e6c3683b",
+        257848
+      ],
+      "apps/android/naxa-security/src/main/res/drawable-nodpi/vigil_start_family.webp": [
+        "100644",
+        "e2d711f3a176c422ecc65082b57aabc54311cbc4",
+        364394
+      ],
+      "apps/android/naxa-security/src/main/res/drawable-nodpi/vigil_start_jour.webp": [
+        "100644",
+        "42ef7bc07231a4d9041b5ad9f511687993f6f239",
+        12320
+      ],
+      "apps/android/naxa-security/src/main/res/drawable-nodpi/vigil_start_nuit.webp": [
+        "100644",
+        "a841a0b7fc6501a376bbdf2f5992764a70f55966",
+        13244
+      ],
+      "apps/android/naxa-security/src/navigation3/java/cm/naxa/naxasecurity/VigilDestinations.kt": [
+        "100644",
+        "214d3457bb02cdc338c16db84a53f87e7cb0b4d6",
+        1789
+      ],
+      "apps/android/naxa-security/src/release/java/cm/naxa/naxasecurity/VigilReadFixture.kt": [
+        "100644",
+        "9bb8007656951b988d25429445622636b050798a",
+        285
+      ],
+      "apps/android/naxa-security/src/release/java/cm/naxa/naxasecurity/VigilReleaseCommands.kt": [
+        "100644",
+        "d189e61ba53f83d88499d5146e325d329aa1b229",
+        474
+      ],
+      "apps/android/naxa-security/standalone/build.gradle.kts": [
+        "100644",
+        "bd4717ae109533a704762fc263bb279ddacabd67",
+        342
+      ],
+      "apps/android/naxa-security/standalone/gradle.properties": [
+        "100644",
+        "743ad03636f9eef8f82da4db432a141cb78c16ed",
+        52
+      ],
+      "apps/android/naxa-security/standalone/settings.gradle.kts": [
+        "100644",
+        "8dc951db365a0a8c25b25427939e025ba5de98da",
+        487
+      ],
+      "packages/core-android/build.gradle.kts": [
+        "100644",
+        "766ad50b1da1b4284dfa98a4780aa8e0a3ad7652",
+        593
+      ],
+      "packages/core-android/src/main/AndroidManifest.xml": [
+        "100644",
+        "abe5f8c5e09df637512db5a9c5c2c94599a701e0",
+        151
+      ],
+      "packages/core-android/src/main/java/cm/naxa/core/notifications/BriefingScheduler.kt": [
+        "100644",
+        "b2aabc5ff12e49abb4e0b8a0477d1424c255a5c9",
+        1135
+      ],
+      "packages/core-android/src/main/java/cm/naxa/core/notifications/BriefingWorker.kt": [
+        "100644",
+        "6ba190ad9a3ecb28395fc1ac50720e36deacf91e",
+        806
+      ],
+      "packages/core-android/src/main/java/cm/naxa/core/notifications/NotificationChannels.kt": [
+        "100644",
+        "db3bf1d6592d3b91b28014a85a4319d844519f1f",
+        1864
+      ],
+      "packages/core-android/src/main/java/cm/naxa/core/security/BiometricGate.kt": [
+        "100644",
+        "8c04e42911b9f026b84afe5511aa37daf6c187a1",
+        1444
+      ],
+      "packages/core-android/src/main/java/cm/naxa/core/security/LocalAppLock.kt": [
+        "100644",
+        "3c9c61874a84f46fb4c67ee6cc47aad01e05b5bf",
+        3194
+      ]
+    },
+    "manifestSHA256": "25959b73154277d84d2c4e0044a5c156a2d6269fb96fc14ed0421a1a98c2caec",
+    "hashEncoding": "UTF-8 JSON, sorted paths, compact; values [mode, Git blob SHA-1, byte size]",
+    "count": 105,
+    "totalBytes": 1579169,
+    "sourcePayloadSHA256": "641bc67f78fe60eb91bf3e3b6608405e408e8404b482e631b7c88fe974095a6b",
+    "sourcePayloadBytes": 1084319,
+    "configurationIncluded": false
+  },
+  "delta": {
+    "previousSource": "4e28d763ba4a3bf419031f2b91591c63ad8133c6",
+    "previousManifestSHA256": "d1aa828c0f5edde26200f7cef8565e87e64ed65e3640e6c533dd5e9fe0dd926d",
+    "previousContinuity": "d4968944435078c3f74eac10d8792e1cd42725ad",
+    "sourcePath": "apps/android/naxa-security/src/main/java/cm/naxa/naxasecurity/VigilReportRows.kt",
+    "oldBlob": "9cfbdff7cbada44a80424f154bab6257404b46da",
+    "newBlob": "04698c26b0eb19a8646c21bfcab5d485265d8297",
+    "newSHA256": "1b9ab6513a6d222a2446a6cb2ec87f44563fe35325d77a82012420fa2f599730",
+    "reviewRepository": "kenzimayaka-glitch/NAXA-Android-Recette",
+    "reviewCommit": "41c9a7320c0b0c2891557072171a68a0a06b7139",
+    "reviewPath": "kits/vigil/library-4e28d763/preview/VigilReportRows.kt",
+    "matchesInstrumentedPreview": true,
+    "baselineOtherReleaseInputs": 104,
+    "priorUiRun": 52506162635,
+    "priorUiJob": 162440229510,
+    "priorUiResults": "2 instrumentation cases, 8 theme/language combinations on API 35 with 200% font; isolated component only",
+    "priorHandoffCases": [
+      52505311490,
+      52507051181
+    ],
+    "priorHandoffCount": 199,
+    "replay": false
+  },
+  "signature": {
+    "executionAuthorized": false,
+    "repo": "kenzimayaka-glitch/NAXA",
+    "officialWorkflow": ".github/workflows/audrey-famille-vigil-by-naxa-prod1.yml",
+    "referenceCommit": "6477569e3ad75ed25942ea85fe6b2a6ebfa181b1",
+    "referenceWorkflowBlob": "cb095921f1db9e7365ca4355734a611d438619bb",
+    "branch": "main",
+    "environment": "production",
+    "certificateSHA256": "364970e2214382222f03dd71d32ecb86fdb104c836b31b35554edce9235a0f6c",
+    "upgradeFrom": {
+      "versionCode": 4,
+      "sha256": "1a3f79c5c5488b2c7986e2cfaf6d53435f3c6c0bde7ae4b5d8fb9c469a2e0781"
+    },
+    "target": "Vigil-by-Naxa-0.1.4-5.apk",
+    "signedSha256": null,
+    "release": null
+  },
+  "status": "FROZEN_SOURCE_ONLY_NOT_AUTHORIZED"
+}
