@@ -10,14 +10,14 @@ class FinanceCentral37Test {
         val err=runCatching{who.readScope(kind)}.exceptionOrNull()
         check(err is RemoteFailure && err.status==403)
     }
-    @Test fun staffActivationAndWithdrawal(){
+    @Test fun centralRpcAndBoundedAccess(){
         val who=account(402)
         denied(who,"plan")
         val p=who.readScope("plan")
-        check(p.state=="ACTIVE" && p.revision==23 && p.plan==FinancePlan.ACCESS && p.ttl in 1..60000)
+        check(p.state=="ACTIVE" && p.revision==23 && p.plan==FinancePlan.ACCESS && p.ttl in 1..45000)
         check(p.plan?.monthly==7500 && p.plan?.users==2 && p.numbers.isEmpty())
         val h=who.readScope("health")
-        check(h.state=="ACTIVE" && h.revision==23 && h.plan==null && h.numbers==listOf(37,1,0,24,5,8,3))
+        check(h.ttl in 1..p.ttl && h.state=="ACTIVE" && h.revision==23 && h.plan==null && h.numbers==listOf(37,1,0,24,5,8,3))
         denied(account(403),"plan")
         denied(who,"health")
         denied(who,"plan")

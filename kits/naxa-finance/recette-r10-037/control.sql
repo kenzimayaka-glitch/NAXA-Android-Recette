@@ -66,7 +66,9 @@ begin
   if op in ('activate','withdraw') and duty_name='administrator'
     and actor_id<>o.approved_by and naxa_control_private.native_client_admin(actor_id,(auth.jwt()->>'session_id')::uuid) then
    if op='activate' and o.state='pending' and private.finance_control_ready(o) then
-    if naxa_control_private.account_decide(o.client,o.app,'granted','Finance dossier habilite') then
+    if exists(select from naxa_control_private.account_decisions d join famille_core.client_app_access c using(user_id,app_id)
+      where d.user_id=o.client and d.app_id=o.app and d.decision='granted' and d.actor=actor_id
+        and c.status='granted' and c.granted_by=actor_id and c.revoked_at is null for share of d,c) then
      insert into private.finance_status_rights(site,actor,purpose,start_at,ends_at)
      select o.site,o.client,k,clock_timestamp(),o.valid_until from unnest(array['plan','health']) k
      where k='plan' or o.purpose_health;
@@ -105,7 +107,7 @@ end $$;
 -- Restricted service entry. The relay supplies the authenticated principal, never a caller-supplied actor.
 create function private.finance_control_read(s uuid,kind text)
 returns jsonb language plpgsql security definer set search_path=pg_catalog as $$
-declare o private.finance_control_order; a uuid:=private.naxa_six_actor(); result jsonb;
+declare o private.finance_control_order; a uuid:=private.naxa_six_actor(); result jsonb; stop_at timestamptz; ttl integer;
 begin
  select * into o from private.finance_control_order where site=s and client=a and state='active' for share;
  if not found or kind not in ('plan','health') or (kind='health' and not o.purpose_health)
@@ -114,8 +116,42 @@ begin
  then raise insufficient_privilege;end if;
  result:=public.finance_scope(s,kind);
  if (result->>'revision')::int is distinct from o.revision then raise insufficient_privilege;end if;
+ -- A cached metadata response must not extend beyond the shortest related grant.
+ select min(least(o.valid_until,b.ends_at,ra.expires_at,g.ends_at)) into stop_at
+ from famille_core.subscriptions b
+ join famille_core.memberships m on m.organization_id=o.org and m.app_id=o.app and m.user_id=a and m.status='active'
+ join famille_core.role_assignments ra on ra.membership_id=m.id and ra.organization_id=o.org and ra.app_id=o.app and ra.location_id=s
+ join famille_private.account_app_access g on g.user_id=a and g.app_code='naxa_finance' and g.organization_id=o.org
+  and g.location_id=s and g.role_code=ra.role_code
+ where b.id=o.subscription and b.app_id=o.app and b.organization_id=o.org
+ and ra.status='active' and g.status='active' and ra.starts_at<=clock_timestamp() and g.starts_at<=clock_timestamp()
+ and (ra.expires_at is null or ra.expires_at>clock_timestamp()) and (g.ends_at is null or g.ends_at>clock_timestamp());
+ if stop_at is null or stop_at<=clock_timestamp() then raise insufficient_privilege;end if;
+ ttl:=least((result->>'ttl_ms')::integer,floor(extract(epoch from stop_at-clock_timestamp())*1000));
+ if ttl<1 then raise insufficient_privilege;end if;
+ result:=jsonb_set(result,'{ttl_ms}',to_jsonb(ttl));
  insert into naxa_control_private.action_log(actor,action_code,target,reason) values(a,'finance.read.'||kind,o.id,'allowed');
  return result;
 end $$;
 revoke all on function private.finance_control_ready(private.finance_control_order),private.finance_control_staff(uuid,text,integer),
  private.finance_control_read(uuid,text) from public,anon,authenticated;
+
+-- Observe the existing decision in the same transaction. Never create an approval from Finance.
+create function private.finance_after_decision() returns trigger language plpgsql security definer set search_path=pg_catalog as $$
+declare o private.finance_control_order;
+begin
+ if tg_table_schema<>'naxa_control_private' or tg_table_name<>'account_decisions' or tg_op<>'INSERT' then raise insufficient_privilege;end if;
+ select * into o from private.finance_control_order where app=new.app_id and client=new.user_id for update;
+ if not found then return new;end if;
+ if new.actor is distinct from auth.uid() then raise insufficient_privilege;end if;
+ if new.decision='granted' then
+  if private.finance_control_staff(o.id,'activate',o.revision)->>'ok' is distinct from 'true' then
+   raise insufficient_privilege;
+  end if;
+ elsif new.decision='revoked' and o.state='pending' then
+  update private.finance_control_order set state='revoked' where id=o.id;
+  insert into naxa_control_private.action_log(actor,action_code,target,reason) values(new.actor,'finance.decline',o.id,'allowed');
+ end if;
+ return new;
+end $$;
+revoke all on function private.finance_after_decision() from public,anon,authenticated;

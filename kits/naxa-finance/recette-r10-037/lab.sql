@@ -66,4 +66,41 @@ select lab.check_it(not has_table_privilege(r,'private.finance_postings','select
  and not has_function_privilege(r,'public.finance_scope(uuid,text)','execute')) from unnest(array['lab_staff','lab_reader','authenticated','anon'])r;
 select lab.check_it(not has_function_privilege('lab_reader','private.finance_control_staff(uuid,text,integer)','execute'));
 select lab.check_it(not has_function_privilege('lab_staff','private.finance_control_read(uuid,text)','execute'));
+-- Test-only attachment. No migration or change to the central application.
+alter table famille_core.organizations add column legal_name text default 'Synthetic lab';
+create trigger lab_only_finance after insert on naxa_control_private.account_decisions
+ for each row execute function private.finance_after_decision();
+grant usage on schema naxa_control_private to lab_staff;
+grant execute on function naxa_control_private.account_decide(uuid,uuid,text,text),naxa_control_private.staff_dashboard(uuid) to lab_staff;
+revoke all on function public.naxa_control_account_decide(uuid,uuid,text,text),public.naxa_control_dashboard(uuid) from public;
+grant execute on function public.naxa_control_account_decide(uuid,uuid,text,text),public.naxa_control_dashboard(uuid) to lab_staff;
+-- Feed the same parameters as the existing decision panel, with scoped readback.
+create function lab.command(i integer,decision text) returns boolean language plpgsql as $$
+declare u uuid:=lab.id(401); app uuid:=lab.id(100); pre jsonb; post jsonb; success boolean;
+begin
+ perform set_config('lab.actor',lab.id(i)::text,true);
+ perform set_config('lab.claims',jsonb_build_object('session_id',lab.id(i+20),'aal','aal2')::text,true);
+ execute 'set local role lab_staff';
+ pre:=public.naxa_control_dashboard(p_app=>app);
+ success:=public.naxa_control_account_decide(p_user=>u,p_app=>app,p_decision=>decision,p_reason=>'Finance qualification');
+ post:=public.naxa_control_dashboard(p_app=>app);
+ execute 'reset role';
+ if not (success and (pre->'accounts'->0->>'status')='pending' and jsonb_array_length(pre->'decisions')=0
+   and post->'accounts'->0->>'status'=decision and post->'accounts'->0->>'user_id'=u::text
+   and post->'decisions'->0->>'actor'=lab.id(i)::text and post->'decisions'->0->>'decision'=decision
+   and post->'decisions'->0->>'app_id'=app::text and jsonb_array_length(post->'decisions')=1) is true
+ then raise exception 'readback mismatch';end if;
+ return true;
+exception when insufficient_privilege or serialization_failure then return false;
+end $$;
+select lab.check_it(not lab.command(2,'granted'));
+update private.finance_control_order set approved_by=lab.id(1);
+select lab.check_it(not lab.command(1,'granted'));
+update private.finance_control_order set approved_by=lab.id(2);
+select lab.check_it((select status='pending' from famille_core.client_app_access) and not exists(select from naxa_control_private.account_decisions)
+ and not exists(select from private.finance_status_rights) and not exists(select from naxa_control_private.action_log where reason='allowed'));
+savepoint rejected;
+select lab.check_it(lab.command(1,'revoked'));
+select lab.check_it((select state='revoked' from private.finance_control_order) and not exists(select from private.finance_status_rights));
+rollback to rejected;
 commit;

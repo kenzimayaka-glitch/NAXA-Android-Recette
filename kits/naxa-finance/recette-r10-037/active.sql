@@ -1,5 +1,6 @@
 begin;
-select lab.check_it(lab.staff(1,'activate')='{"ok":true,"revision":23}');
+select lab.check_it(lab.command(1,'granted'));
+select lab.check_it(not lab.command(1,'granted'));
 select lab.check_it(lab.staff(1,'activate')='{"ok":false}');
 select lab.check_it((select count(*)=1 from naxa_control_private.account_decisions where actor=lab.id(1) and decision='granted' and user_id=lab.id(401) and app_id=lab.id(100)));
 select lab.check_it((select count(*)=2 from private.finance_status_rights where revoked is null));
@@ -19,7 +20,7 @@ update private.finance_control_viewers set revoked=now() where staff=lab.id(4);
 select lab.check_it(lab.staff(4,'support')='{"ok":false}');
 update famille_core.subscriptions set ends_at=now()-interval '1 second';
 select lab.check_it(lab.read_denied());
-update famille_core.subscriptions set ends_at=now()+interval '2 hours';
+update famille_core.subscriptions set ends_at=clock_timestamp()+interval '45 seconds';
 select lab.check_it(lab.staff(2,'plan')->>'plan'='ACCESS');
 select lab.check_it((naxa_control_private.staff_dashboard(lab.id(100))->'plans')=jsonb_build_array(jsonb_build_object('id',lab.id(130),'app_id',lab.id(100),'name','ACCESS','amount_fcfa',7500,'billing_period','monthly','status','active')));
 select lab.check_it(jsonb_array_length(naxa_control_private.staff_dashboard(lab.id(100))->'subscriptions')=1);
