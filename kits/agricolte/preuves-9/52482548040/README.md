@@ -1,0 +1,3 @@
+# Agricolte · Contre-épreuve de laboratoire
+
+[Jobly 52482548040](https://github.com/kenzimayaka-glitch/NAXA/actions/runs/52482548040) · Banc 38eee057 sur code 9. Les quatre films natifs silencieux et les relevés de démarrage montrent l’import puis la réouverture du carnet depuis un nouveau processus sur chaque API. Les séquences courtes se terminent dès disponibilité. API 26 montre la transition vers la marque NAXA sans établir le déploiement des 23 logos. API 35 montre la famille à l’import et un bref assombrissement entre les indices 31 et 33 à la réouverture. Les 10 contrôles de reprise ont réussi. Aucun APK de livraison dans ce dossier.
