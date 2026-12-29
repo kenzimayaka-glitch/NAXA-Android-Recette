@@ -1,0 +1,72 @@
+"""Inspect the isolated, unsigned Finance release. Emit aggregate checks only."""
+from pathlib import Path
+import os, re, hashlib, subprocess, zipfile, xml.etree.ElementTree as ET
+
+base = Path("apps/android/naxa-finance/app")
+apk, = (base/"build/outputs/apk/release").glob("*-unsigned.apk")
+sdk = Path(os.environ["ANDROID_HOME"])
+bt = max((x for x in (sdk/"build-tools").iterdir() if (x/"apksigner").exists() and x.name[0].isdigit() and "-" not in x.name), key=lambda x: tuple(map(int,x.name.split("."))))
+def run(*args):
+    return subprocess.run(args,stdout=subprocess.PIPE,stderr=subprocess.PIPE,timeout=120)
+errors=[]
+def passed(name, test):
+    print("Gate",name,"pass" if test else "fail",flush=True)
+    if not test:
+        errors.append(name)
+sha=lambda data:hashlib.sha256(data).hexdigest()
+raw=apk.read_bytes()
+print("Unsigned",len(raw),sha(raw),flush=True)
+xml=run(sdk/"cmdline-tools/latest/bin/apkanalyzer","manifest","print",apk)
+passed("manifest",xml.returncode==0)
+root=ET.fromstring(xml.stdout)
+ns="{http://schemas.android.com/apk/res/android}"
+app=root.find("application")
+sdkNode=root.find("uses-sdk")
+passed("identity",root.get("package")=="cm.naxa.finance" and root.get(ns+"versionCode")=="35" and root.get(ns+"versionName")=="0.35")
+passed("sdk",sdkNode.get(ns+"minSdkVersion")=="26" and sdkNode.get(ns+"targetSdkVersion")=="36")
+passed("private",all(app.get(ns+x,"false")=="false" for x in ["debuggable","testOnly"]) and all(app.get(ns+x)=="false" for x in ["allowBackup","usesCleartextTraffic"]) and app.get(ns+"networkSecurityConfig") is None)
+def canonical(name):
+    if name.startswith("."):return root.get("package")+name
+    if "." not in name:return root.get("package")+"."+name
+    return name
+entries=[a for a in app.findall("activity") if canonical(a.get(ns+"name",""))=="cm.naxa.finance.MainActivity"]
+passed("uniqueEntry",len(entries)==1)
+if len(entries)==1:
+    a=entries[0]
+    passed("exported",a.get(ns+"exported")=="true")
+    passed("launcher",any(any(x.get(ns+"name")=="android.intent.action.MAIN" for x in f.findall("action")) and any(x.get(ns+"name")=="android.intent.category.LAUNCHER" for x in f.findall("category")) for f in a.findall("intent-filter")))
+    mode=a.get(ns+"windowSoftInputMode","")
+    print("Gate imeEncoding",mode if re.fullmatch("[0-9A-Za-z|_]+",mode) and len(mode)<70 else "unknown")
+    # SOFT_INPUT_ADJUST_RESIZE = 0x10, SOFT_INPUT_STATE_UNSPECIFIED = 0.
+    numeric=int(mode,16) if re.fullmatch(r"0[xX][0-9a-fA-F]+",mode) else int(mode) if re.fullmatch(r"[0-9]+",mode) else None
+    named=mode.split("|")
+    passed("entry",numeric==0x10 or ("adjustResize" in named and set(named)<={"adjustResize","stateUnspecified"}))
+passed("provider",any(a.get(ns+"authorities")=="cm.naxa.finance.update" and a.get(ns+"exported")=="false" and a.get(ns+"grantUriPermissions")=="true" for a in app.findall("provider")))
+passed("permissions",not any(x.get(ns+"name","").split(".")[-1] in {"READ_SMS","SEND_SMS","READ_CONTACTS","RECORD_AUDIO","WRITE_EXTERNAL_STORAGE","MANAGE_EXTERNAL_STORAGE"} for x in root.findall("uses-permission")))
+passed("nosign",run(bt/"apksigner","verify",apk).returncode!=0 and b"APK Sig Block 42" not in raw)
+passed("align",run(bt/"zipalign","-c","4",apk).returncode==0)
+with zipfile.ZipFile(apk) as z:
+    names=z.namelist()
+    print("CompiledManifest",sha(z.read("AndroidManifest.xml")))
+    passed("testFiles",root.find("instrumentation") is None and not any(re.search(r"(?i)(?:^|/)(?:androidTest|fixtures?|runner[.]json|ci_network[.]xml|.*[.](?:jks|keystore|p12|sql|apk|xlsx|csv|tsv|mp4|mov))$|^META-INF/.*[.](RSA|DSA|EC)$",n) for n in names))
+    dex=[z.read(n) for n in names if re.fullmatch("classes[0-9]*[.]dex",n)]
+    passed("testClasses",dex and not any(x in d for d in dex for x in (b"FinanceCumulativeDeviceTest",b"FinanceFamilyDeviceTest",b"FinanceSilentDeviceTest",b"MockWebServer",b"androidx/test/runner/AndroidJUnitRunner")))
+    passed("localAccess",not any(x in d for d in dex for x in (b"127.0.0.1:54321",b"10.0.2.2:54321",b"localhost:54321",b"runner.json")))
+    passed("noLabIds",not any(token in d for d in dex for token in (b"QA-OPEN-1",b"QA-COST-2",b"QA-COLLECT-1",b"QA-LEDGER-2026",b"QA-OD-2026")))
+    labClasses=["DsfEditDialogKt","DsfHistoryKt","DsfCashBridgeKt","DsfImpactKt","DsfOriginCheckKt","DsfSourceTraceKt","DsfTrialKt","DsfTrialPanelKt","DsfJournalKt","FiscalReviewKt","FiscalReviewPanelKt","HistoricalCellsKt","StatementDisplayKt","StatementControlKt","StatementLabModelKt","LabStatementInput","LabStatements","LabPosting","CheckedLabStatements","DsfEvent","DsfEdit"]
+    passed("noLabClasses",not any(("Lcm/naxa/finance/"+name+";").encode() in d for d in dex for name in labClasses))
+    passed("privateDelivery",any(b"Lcm/naxa/finance/PrivateDelivery;" in d for d in dex) and any(b"NAXA-FINANCE-PRIVATE-1" in d for d in dex))
+    passed("kept",all(any(("Lcm/naxa/finance/"+name+";").encode() in d for d in dex) for name in ["StatementKt","StatementPanelKt","FinanceExtractKt","FiscalTasksKt","MainActivity"]))
+    passed("noProbes",not any(mark in d for d in dex for mark in (b"GraphProbe34",b"GraphOption34",b"FinanceCost34DeviceTest",b"FinanceContrast34DeviceTest",b"FinanceBudget34DeviceTest",b"VoiceBudget")))
+    conf,=(base/"build/generated/source/buildConfig/release").rglob("BuildConfig.java")
+    import json, uuid
+    profile=json.loads(Path("scripts/qualification-naxa-six/mobile-public.json").read_text())
+    expected=str(uuid.uuid5(uuid.NAMESPACE_URL,"https://"+profile["project"]+".supabase.co/cm.naxa.finance"))
+    passed("namespace",profile["bootstrap"]==expected)
+    keys={"ORG_PROJECT":"project","ORG_PUBLIC":"publishable","ORG_SITE":"bootstrap"}
+    passed("profile",all(k+' = "'+profile[v]+'";' in conf.read_text() for k,v in keys.items()))
+    passed("hostedDex",all(any(profile[k].encode() in d for d in dex) for k in keys.values()))
+    passed("pilotOff",all(k+' = "";' in conf.read_text() for k in ("PILOT_PROJECT","PILOT_PUBLIC","PILOT_SITE")))
+    passed("targetOnly",not any(x in d for d in dex for x in (b"FinancePrivacy35DeviceTest",b"FinanceScope34DeviceTest",b"SystemReadings",b"ProbeCounts",b"finance-private-lab")))
+    if errors:raise SystemExit(1)
+    print("Gate release pass")

@@ -1,0 +1,193 @@
+{
+  "schema": 1,
+  "applicationId": "cm.naxa.finance",
+  "versionName": "0.35",
+  "versionCode": 35,
+  "minSdk": 26,
+  "targetSdk": 36,
+  "source": {
+    "repository": "audreymendomo23-netizen/FAMILLE-NAXA",
+    "commit": "faeeb3e60a26eb335a3aa2f3f0eb1a83348f444d",
+    "financeTree": "21be7bbc571d54f691cf4364c4b94a1e5cc653af"
+  },
+  "status": "inactive-private-bridge-preflight",
+  "activation": false,
+  "adb": false,
+  "published": false,
+  "apk": null,
+  "signature": null,
+  "sha256": null,
+  "bytes": null,
+  "expectedSignerSha256": "bf466e564929e349de80e889dc774a18ca724d6b2da1866d16f2acf8d6ed0559",
+  "previous": {
+    "versionName": "0.31",
+    "versionCode": 31,
+    "sha256": "2d46a61a139cf00f8c17c27522bf981ecfd35e3a4e45123aab053deebca053fb",
+    "bytes": 54908135,
+    "library": "libfile_00d9c0edf5b88191b9fb45381da91f2d",
+    "filename": "NAXA-Finance-0.31-31-Audrey.apk",
+    "source": "9a1d873d141edd7d7593acf1b7f285f76831d5e9"
+  },
+  "prequalification": {
+    "variant": "unsigned-configured-historical-organisation-offline",
+    "run": 52521123875,
+    "job": 162490535832,
+    "workflowCommit": "1a69d4a2af3b1a7b755c3d865b754b86521308a8",
+    "transferSha256": "a26f659379378751badfdd4f5d47d36ba076c225a09ea14fa960143e6476c898",
+    "manifestSha256": "a9318cba8472ea272723fe2dc2d072b63264c755b5e166ff775578738dd65eb6",
+    "bytes": 55305027,
+    "sha256": "1279f8a42ad9850602d99b4a7097c70f2144a7c6b2bead442f99054c6c714023",
+    "profileCheckedInDex": true,
+    "liveServiceChecked": false,
+    "apkRetained": false
+  },
+  "approval": null,
+  "channel": {
+    "decision": "private-only",
+    "firstStep": "owner-delivery-31-to-35-in-place",
+    "requiresStrictIncrease": true,
+    "enabled": false,
+    "service": null,
+    "clientGrants": [],
+    "officialNotice": null,
+    "proof": null,
+    "offlineVerifierBlob": "e19d357da84c3b8827d8008080059cf6925ab8a8",
+    "verifierSha256": "533a6f728ed2c48a88d8a7ff1d2a1513e9ad3584b0157f1f57907664d67f684b",
+    "integratedClientFrom": 33
+  },
+  "qualification": {
+    "uiComplete": false,
+    "physical": false,
+    "previousKitRevision": "a9fa91c3bc19a3ad60d6d3781cddd501e58b0788",
+    "reportPath": "docs/apps/naxa-finance/recensement/QUALIFICATION_035_T.md",
+    "tracePath": "docs/apps/naxa-finance/recensement/TRACES_JOBLY_035_T.tsv",
+    "admissionPath": "docs/apps/naxa-finance/recensement/REGISTRE_ADMISSION_035.tsv",
+    "pending": [
+      "M/U/I/P not admitted",
+      "Organisation statements and common receipt, private register and issuers",
+      "Remaining role and transition evidence, initial frames on hardware",
+      "Coordinated slot, environment protections and receiver validation",
+      "In-place upgrade from official 31 to 35, user data and private receipt"
+    ],
+    "reportRevision": "663494dffbd28d66db8414e85845887c4a8b5ff6",
+    "branchAfterCleanup": "0b774b2ce708322683a916a31d596faa7af5828b",
+    "runs": [
+      {
+        "lot": "T1",
+        "run": 52519226599,
+        "job": 162484133215,
+        "joblySha": "21ebf193c7b61242dc0d6d3d31c8c0c3846afebd",
+        "source": "faeeb3e60a26eb335a3aa2f3f0eb1a83348f444d",
+        "tests": "51559d5849957c362b1bb5405b82b25095c0c93c",
+        "zip": "7d7833137717ffc2d5b56217ab118eeba239195291cd3b13f91156e5f2dac1db",
+        "status": "failure",
+        "androidPasses": 1,
+        "cases": [
+          "Failure 35 FinancePrivacy35DeviceTest#invalidFeedAndRecovery",
+          "Failure 35 FinancePrivacy35DeviceTest#privatePreviewReduced",
+          "Failure 26 FinancePrivacy35DeviceTest#invalidFeedAndRecovery",
+          "Passed 26 FinancePrivacy35DeviceTest#privatePreviewReduced"
+        ],
+        "apk": [
+          "fcde739b9f560f12a6f5c7cc91b9f674d69d9de397f66ad57e2143ffe27a519e"
+        ]
+      },
+      {
+        "lot": "T2",
+        "run": 52521123875,
+        "job": 162490535832,
+        "joblySha": "1a69d4a2af3b1a7b755c3d865b754b86521308a8",
+        "source": "faeeb3e60a26eb335a3aa2f3f0eb1a83348f444d",
+        "tests": "95b980fac54d770eabf98ed8e1219b37ce907a6d",
+        "zip": "a26f659379378751badfdd4f5d47d36ba076c225a09ea14fa960143e6476c898",
+        "status": "success",
+        "androidPasses": 0,
+        "cases": [],
+        "apk": []
+      },
+      {
+        "lot": "T3",
+        "run": 52521633703,
+        "job": 162492259753,
+        "joblySha": "dc2e61409268daba9506b2ff8b198395148b67e6",
+        "source": "faeeb3e60a26eb335a3aa2f3f0eb1a83348f444d",
+        "tests": "8f68ca5c7760642dc409f9675e98e8f39c7bb98b",
+        "zip": "d493ebf4e24f2d8e492884570da340f1d41827e4934eb5262d72578106cbe40b",
+        "status": "failure",
+        "androidPasses": 2,
+        "cases": [
+          "Passed 35 FinancePrivacy35DeviceTest#invalidFeedAndRecovery",
+          "Failure 35 FinancePrivacy35DeviceTest#privatePreviewReduced",
+          "Passed 26 FinancePrivacy35DeviceTest#invalidFeedAndRecovery"
+        ],
+        "apk": [
+          "7280d8b46751bbeabb040798038095acc480b88eb76020b32b691c1b2b822256"
+        ]
+      },
+      {
+        "lot": "T4",
+        "run": 52522268481,
+        "job": 162494417533,
+        "joblySha": "1f32106b6d65476c87867acd70d1c4e006583c92",
+        "source": "faeeb3e60a26eb335a3aa2f3f0eb1a83348f444d",
+        "tests": "5ea07b63e7913283b17a7e733569f71bb0c8c36d",
+        "zip": "712b38dce0aae07145b72e7de0763fc875833b3c0d64b9bc4448bbe0e3a03a99",
+        "status": "success",
+        "androidPasses": 0,
+        "cases": [],
+        "apk": []
+      },
+      {
+        "lot": "T5",
+        "run": 52523350084,
+        "job": 162498098128,
+        "joblySha": "f89da434b2d2c2faf5ba267ea64d39ab7fd077d9",
+        "source": "faeeb3e60a26eb335a3aa2f3f0eb1a83348f444d",
+        "tests": "d0dc0c5f3000259b85a1ddbf1e3798fb576fda17",
+        "zip": "af2396e4df6a7abe2b3b1c4c64d08068342fe7fdc8c1937da8f536d4a51a5ef5",
+        "status": "failure",
+        "androidPasses": 0,
+        "cases": [
+          "Failure 35 FinancePrivacy35DeviceTest#privatePreviewReduced"
+        ],
+        "apk": [
+          "de8632fa46a0a7c522ce999d91615e1269d8e1615220f7a477f77306136d1442"
+        ]
+      },
+      {
+        "lot": "T6",
+        "run": 52524714478,
+        "job": 162502748339,
+        "joblySha": "00c21dc5fbaf0db5ac159e894a11d9dca9bf5d50",
+        "source": "faeeb3e60a26eb335a3aa2f3f0eb1a83348f444d",
+        "tests": "0d100fc5aa2fa280e656f9b3686792eb56a7fc1f",
+        "zip": "ae835a3ccfcd723fedb2dc52becfd112fc46c1cbd68946e1680c801890efdeaf",
+        "status": "success",
+        "androidPasses": 1,
+        "cases": [
+          "Passed 35 FinancePrivacy35DeviceTest#privatePreviewReduced"
+        ],
+        "apk": [
+          "4289ef5e670d1ae549ab47c0318d5ab6b48aa603037e2e505d44585c0e9aa96a"
+        ]
+      }
+    ],
+    "sharedRule": "3aabc92e17f161addb741d380876a590e257f0f0"
+  },
+  "reviewOnly": {
+    "locked": true,
+    "executable": false,
+    "admission": null,
+    "templateSha256": "38b4d71faf56fd3b2afea47b36b800a211960e47a7540ec493369ccf7bd4b0d0",
+    "gateSha256": "c91fd9f7f90d4c6d59b6717026881cd560861edb04cbf7da45db7306f29233a5",
+    "baseJobly": "b7bdfe55ed82aad7d5a1c9738dc272732bb1a39d",
+    "historicRun": 52435303240,
+    "historicWorkflow": "8aa4883849eab42d8c05d973b4b3be45804ea636",
+    "transferSha256": "55a7a7e3f6db4dd19005960348c6b6e978d10ccb3e935037d9ae9e5d4c27015e",
+    "transferBytes": 1102824,
+    "files": 515,
+    "registryBlob": "035cd3b873fc2f66f35e1f2492b74fee44bd0f8f",
+    "releaseBlob": "cc474c458d59036db00d06e2bd38a23c46204743",
+    "recipient": null
+  }
+}
