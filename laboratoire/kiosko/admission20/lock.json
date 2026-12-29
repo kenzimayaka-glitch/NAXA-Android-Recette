@@ -1,0 +1,21 @@
+{
+  "package": "cm.naxa.kiosko",
+  "source": "0facf1f40e57ecd06fbd3065a7c9996703b371f0",
+  "tree": "a141b42d57905a76ed5fdf041fe1b62a109ce766",
+  "versionName": "0.1.19",
+  "versionCode": 20,
+  "certificate_sha256": "ae528795d08e6615fa1f48bf341c75afbcc107f683ada0b66fdbea38a02648de",
+  "files": {
+    "docs/apps/kiosko/admission20/admission20.sql.in": "0b1f1cee9f6662adff9b7648a77f7c85f93b3064",
+    "docs/apps/kiosko/admission20/contain20.sql.in": "e21af2c0ea9a634fe08543fca6871a596c94c84b",
+    "docs/apps/kiosko/admission20/contain_scope20.sql.in": "e338902aa7551de0e7fb6d86f71d97d2f366622b",
+    "docs/apps/kiosko/admission20/scope20.sql.in": "f249e992dd67510bb78931949aa17c3f8202be2a",
+    "supabase/functions/kiosko-android-verifier/handler.mjs": "2632fd8f21f79bad0dca49f0ef9e1ba673eeaeba",
+    "supabase/functions/kiosko-android-verifier/release-gate.mjs": "207276ea806090d8baf3c1ed567672109f915cdf",
+    "supabase/functions/kiosko-identity-v2/edge-host.mjs": "5454e23da967e712dff62ec8171c280e25ed882e",
+    "supabase/functions/kiosko-identity-v2/http-handler.mjs": "00a20bb619b5f81783cb83e0f874e1dc6c249f48",
+    "supabase/functions/kiosko-identity-v2/installation-possession.mjs": "26657320a360d3b97380167d8890d0e4d8375c26",
+    "supabase/functions/kiosko-identity-v2/native-issuer.mjs": "177d932496f24a7df3dd6587bd1dcb978eeed15b"
+  },
+  "active": false
+}
