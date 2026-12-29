@@ -367,3 +367,12 @@ Motion native Kotlin/Compose/Nav3 : feuille/photo en profondeur, entrée légèr
 
 ## AGR-IMG-08 — Recette, registre et définition de sortie
 Pour chaque image et mouvement, matrice REF-ID × écran/rôle × geste × états × thème/langue × actif R/G/D/licence × route/commit × preuve avant/après × statut. Captures et vidéo du geste aller/retour interrompu, test de fonctionnement et refus, mode réduit, contraste, performances Android, compatibilité caméra, offline et sécurité. Vérifier chaque référence originale et les vidéos antérieures, adapter la direction artistique sans les remplacer. Les huit familles de cet avenant s'ajoutent aux EV et 150 exigences existantes, aucune baisse de périmètre. 10/10 reste le score de couverture exhaustive, pas une appréciation esthétique ni un résultat de production déclaré par avance. L'agent garde latitude pour composer de meilleures images et effets, mais leur couverture et leur preuve sont obligatoires. Conserver les acquis et l'APK signé historique, ne pas déclarer vert scientifique/commercial au seul rendu.
+
+
+## START-01 · Mandat coordonné du 29 décembre 2026 pour Agricolte
+
+Appliquer l’[addendum transversal START-01](../ADDENDUM_START01.md) à ce produit avec la clé `focus` = `agricolte`. La décision du propriétaire à 07 h 21 valide la composition et les gestes de la référence 01. Utiliser les 23 calques alpha corrigés de la référence 02, sans fond de logo ni plaque ajoutée. La référence est identifiée. Toute mention antérieure de recherche du film ou d’attente de diffusion est ainsi résolue.
+
+L’adaptation du standard de [Kiosko `fb0df3e9`](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/commit/fb0df3e9444d60040b1b999cf3c91d03ced23cec) est désormais autorisée pour les 21 autres applications Android. Intégrer sur le candidat distinct de Agricolte. Adapter le premier plan, la charte, la photo métier et l’ancrage réel d’accès. Conserver droits, langues, parcours et acquis spécifiques. Respecter le splash système, l’accès immédiat dès disponibilité, le mouvement réduit et l’absence de rejeu à la reprise. Plafonds de 464 ms sous Android 8 et 592 ms ensuite. Aucun délai imposé, aucune vidéo ni piste audio embarquée. Vérifier sur le même candidat les critères de l’addendum. Le succès de Kiosko ne qualifie pas les autres produits.
+
+[Kit pilote privé](https://chatgpt.com/api/library/files/libfile_2a17a011da308191960ba8756381e8af/download) · SHA-256 `d6db7e97e261641737fda2fcae227558bbaa8f73bd2014d85620bc4c3e8504b9`.

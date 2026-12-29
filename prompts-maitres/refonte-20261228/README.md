@@ -124,3 +124,39 @@ Conservation de la version précédente des textes ; pour la version enrichie ac
 
 ## Avenant RET-360 — 29 décembre
 [Cahier moteur de rétention et développement commercial 360°](retention/CAHIER_MOTEUR_FIDELITE_360.md). Mandat pour les quatre produits [ZippLe](applications/ZIPPLE.md), [Services](applications/NAXA-SERVICES.md), [GrillaD](applications/GRILLAD.md), [BootiK](applications/BOOTIK.md). Annexe normative intégrale ajoutée à chaque prompt consolidé, bases précédentes intactes.
+
+
+## START-01 · Référence validée et mandat de diffusion du 29 décembre 2026
+
+L’[addendum transversal START-01](ADDENDUM_START01.md) reproduit à l’identique [le texte du pilote à 24ab538e](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/blob/24ab538e157a48583f66cb22930c38c74d67630e/docs/apps/kiosko/ADDENDUM_START01.md). Il documente la validation de la première vidéo à 07 h 21. La décision de diffusion ultérieure autorise désormais l’adaptation du même standard aux **21 autres applications**, chacune sur son propre candidat. La restriction de diffusion du texte original est ainsi levée pour ces adaptations. Le site institutionnel est exclu. Aucun déploiement, changement de droits ou transfert de qualification à un autre produit n’en découle.
+
+La composition et les gestes restent ceux de la référence 01. Les marques transparentes proviennent de la référence 02. Conserver les 22 produits autour de NAXA, sans fond de logo ni plaque. Conserver le splash système natif, le mouvement réduit et l’accès immédiat, sans rejeu à la reprise. Les plafonds de 464 ms sous Android 8 et 592 ms ensuite ne créent aucune attente minimale. Aucun film ni audio embarqué.
+
+- [Kiosko `fb0df3e9`](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/commit/fb0df3e9444d60040b1b999cf3c91d03ced23cec) · [Banc Android 8 et 15](https://github.com/kenzimayaka-glitch/NAXA/actions/runs/52466670732)
+- [Kit pilote privé](https://chatgpt.com/api/library/files/libfile_2a17a011da308191960ba8756381e8af/download) · SHA-256 `d6db7e97e261641737fda2fcae227558bbaa8f73bd2014d85620bc4c3e8504b9`
+- [Maître Kiosko d’origine chez Audrey](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/blob/24ab538e157a48583f66cb22930c38c74d67630e/docs/apps/kiosko/PROMPT_MAITRE_UI_UX_ANDROID_KIOSKO.md). Le miroir local conserve son texte intégral avant l’ajout START-01. Les 21 autres prompts sont complétés en place.
+
+| Prompt Android | Clé de premier plan |
+|---|---|
+| [Agricolte](applications/AGRICOLTE.md) | `agricolte` |
+| [BootiK](applications/BOOTIK.md) | `bootik` |
+| [CotiZ](applications/COTIZ.md) | `cotiz` |
+| [GrillaD](applications/GRILLAD.md) | `grillad` |
+| [Jobly](applications/JOBLY.md) | `jobly` |
+| [Loyable](applications/LOYABLE.md) | `loyable` |
+| [MY NAXA](applications/MY-NAXA.md) | `my-naxa` |
+| [NAXA 360](applications/NAXA-360.md) | `naxa360` |
+| [NAXA BTP](applications/NAXA-BTP.md) | `naxa-btp` |
+| [NAXA Collect](applications/NAXA-COLLECT.md) | `naxa-collect` |
+| [NAXA Edu](applications/NAXA-EDU.md) | `campus237` |
+| [NAXA Finance](applications/NAXA-FINANCE.md) | `naxa-finance` |
+| [NAXA Logistics](applications/NAXA-LOGISTICS.md) | `naxa-logistics` |
+| [NAXA+](applications/NAXA-PLUS.md) | `naxa+` |
+| [NAXA RH](applications/NAXA-RH.md) | `naxa-rh` |
+| [NAXA Services](applications/NAXA-SERVICES.md) | `naxa-services` |
+| [NAXA TV](applications/NAXA-TV.md) | `naxa-tv` |
+| [SUITE by Naxa](applications/SUITE-BY-NAXA.md) | `suite` |
+| [Vigil by Naxa](applications/VIGIL-BY-NAXA.md) | `vigil` |
+| [WideMeet](applications/WIDEMEET.md) | `widemeet` |
+| [ZippLe](applications/ZIPPLE.md) | `zipple` |
+| [Kiosko](PROMPT_MAITRE_UI_UX_ANDROID_KIOSKO.md) | `kiosko` |

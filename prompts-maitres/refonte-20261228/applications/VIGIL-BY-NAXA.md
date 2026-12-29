@@ -364,3 +364,12 @@ Univers sécurité, non interface d'ERP générique. Flux caméra/événements u
 - EV10 — Préférences et support : inventorier toutes routes et états correspondants, mapper les motifs applicables, produire les preuves G.
 
 Ce document est une consolidation documentaire, pas une preuve de réalisation. Vérifier les nouvelles révisions et compléter les matrices détaillées sans modifier les originaux.
+
+
+## START-01 · Mandat coordonné du 29 décembre 2026 pour Vigil by Naxa
+
+Appliquer l’[addendum transversal START-01](../ADDENDUM_START01.md) à ce produit avec la clé `focus` = `vigil`. La décision du propriétaire à 07 h 21 valide la composition et les gestes de la référence 01. Utiliser les 23 calques alpha corrigés de la référence 02, sans fond de logo ni plaque ajoutée. La référence est identifiée. Toute mention antérieure de recherche du film ou d’attente de diffusion est ainsi résolue.
+
+L’adaptation du standard de [Kiosko `fb0df3e9`](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/commit/fb0df3e9444d60040b1b999cf3c91d03ced23cec) est désormais autorisée pour les 21 autres applications Android. Intégrer sur le candidat distinct de Vigil by Naxa. Adapter le premier plan, la charte, la photo métier et l’ancrage réel d’accès. Conserver droits, langues, parcours et acquis spécifiques. Respecter le splash système, l’accès immédiat dès disponibilité, le mouvement réduit et l’absence de rejeu à la reprise. Plafonds de 464 ms sous Android 8 et 592 ms ensuite. Aucun délai imposé, aucune vidéo ni piste audio embarquée. Vérifier sur le même candidat les critères de l’addendum. Le succès de Kiosko ne qualifie pas les autres produits.
+
+[Kit pilote privé](https://chatgpt.com/api/library/files/libfile_2a17a011da308191960ba8756381e8af/download) · SHA-256 `d6db7e97e261641737fda2fcae227558bbaa8f73bd2014d85620bc4c3e8504b9`.
