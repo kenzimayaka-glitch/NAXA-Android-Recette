@@ -1,0 +1,38 @@
+--- a/app/api/jobs/[id]/route.ts
++++ b/app/api/jobs/[id]/route.ts
+@@ -1,5 +1,5 @@
+ import { NextRequest, NextResponse } from "next/server";
+-import { getActivePlanCode, isTestUnlimited } from "../../../../lib/entitlements";
++import { checkBulkApplicationLimit, getActivePlanCode, isTestUnlimited } from "../../../../lib/entitlements";
+ import { getEntitlements } from "../../../../lib/billingCatalog";
+ import { adminClient, getAuthUser, newId } from "../../../../lib/server-auth";
+ import { resolveApplicationContact } from "../../../../lib/applicationEngine";
+@@ -163,6 +163,13 @@
+       if(!version || typeof path!=="string" || !path.startsWith(auth.id+"/") || !/^[a-f0-9-]{36}\.pdf$/i.test(path.slice(auth.id.length+1))) return NextResponse.json({state:"CV_REQUIRED",revision},{status:422});
+       if(body.action==="prepare") return NextResponse.json({state:"READY",revision,version,file:user.data.cvOriginalFileName});
+       if(body.revision!==revision || body.version!==version || body.consent!==true) return reply("STALE",409);
++      // Check the current plan again after consent, even if the mobile preflight passed.
++      // Receipts have already been replayed above. The RPC checks weekly quota atomically.
++      if (body.bulkCount !== undefined) {
++        if (!Number.isSafeInteger(body.bulkCount) || body.bulkCount < 1 || body.bulkCount > 10) return reply("INVALID",400);
++        const limit = await checkBulkApplicationLimit(db,actor,body.bulkCount);
++        if (!limit.allowed) return reply("QUOTA",429);
++      }
+       const bucket=await db.storage.getBucket("talent-cvs");
+       if(bucket.data?.public!==false) return reply("UNAVAILABLE",503);
+       const download=await db.storage.from("talent-cvs").download(path);
+--- a/app/api/applications/bulk-check/route.ts
++++ b/app/api/applications/bulk-check/route.ts
+@@ -10,7 +10,11 @@
+     const supabase = adminClient();
+     const user = await ensureUser(supabase, authUser);
+     const body = await request.json().catch(() => ({}));
+-    const selectedCount = Math.max(0, Math.min(10, Number(body.selectedCount || 0)));
++    if (user.role !== "TALENT") return NextResponse.json({ code: "FORBIDDEN" }, { status: 403 });
++    const selectedCount = body?.selectedCount;
++    if (!Number.isSafeInteger(selectedCount) || selectedCount < 1 || selectedCount > 10) {
++      return NextResponse.json({ code: "INVALID_COUNT" }, { status: 400 });
++    }
+ 
+     const planCode = await getActivePlanCode(supabase, user.id, "TALENT");
+     const entitlements = getEntitlements(planCode);
