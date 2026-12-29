@@ -145,6 +145,8 @@ internal class JiaStage(context:Context,private val limit:JiaSurfaceLimit=JiaSur
     var daylight=false
         set(value){field=value;viewer?.let(::setBackdrop)}
     private fun setBackdrop(model:ModelViewer){
+        // Temporal dithering injects random 1/255 alpha into empty pixels.
+        model.view.dithering=com.google.android.filament.View.Dithering.NONE
         model.scene.skybox=null
         model.view.blendMode=com.google.android.filament.View.BlendMode.TRANSLUCENT
         model.renderer.clearOptions=com.google.android.filament.Renderer.ClearOptions().apply{

@@ -209,7 +209,7 @@ class C01StudioTest {
                 if(idx==1)stage.firstCue=android.os.SystemClock.elapsedRealtime()
                 stage.presented
             }
-            ui.waitUntil(22000){stage.presented>=base+3 || stage.lastError}
+            ui.waitUntil(22000){stage.presented>=base+5 || stage.lastError}
             assertFalse(stage.lastError)
             val tile=ui.runOnIdle{checkNotNull(stage.getBitmap(256,256))}
             samples.add(tile)
@@ -241,7 +241,7 @@ class C01StudioTest {
                 if((x<9 || x>246) && (y<9 || y>246) && alpha!=0)corners++
             }
             log("alpha idx=$idx clear=$outside edge=$edge solid=$covered corners=$corners")
-            check(outside>8500 && covered>7000 && corners==0)
+            check(outside>8500 && covered>7000 && corners==0 && edge>0)
         }
         samples.forEach{it.recycle()};grid.recycle()
         val dark=capture(stage,"C01")
