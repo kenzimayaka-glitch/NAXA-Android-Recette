@@ -10,7 +10,7 @@
   "apps/android/app/src/main/java/com/jobly/android/JiaStage.kt": "53b54349453b511e2dd62271ae45c264a8037893638f5e4d3b25107ccbdf8979",
   "apps/android/app/src/main/java/com/jobly/android/JiaPresence.kt": "6f05f94fe4d6aaf5a74325306291a644da74c0c262ce1649b9fe22acf0e36002",
   "apps/android/app/src/main/java/com/jobly/android/TalentOfferContent.kt": "5969e484ca76fae9d39de5da244959516a684e497a106193e9dcf6baf86b4bfa",
-  "apps/android/app/src/main/java/com/jobly/android/ReviewApplications.kt": "87c6444c75a9e6b59c4ef13270b01d42fe2874f66002842bdcc9e20c46085136",
+  "apps/android/app/src/main/java/com/jobly/android/ReviewApplications.kt": "60035ba7d1adc82f98a91a0c894593aa95093d90b15dda3fd51e9708d42e56cf",
   "apps/android/app/src/androidTest/java/com/jobly/android/C01StudioTest.kt": "149d20428a5759baf6d6f1c2137e368367a530481c40a0f50ce7521a9de31992",
   "apps/android/app/src/androidTest/java/com/jobly/android/OfferLabTest.kt": "0f2025f905ad5647be85d74909e5c1e95fc0190d3afa81ccb875125eb3fbf35b",
   "apps/android/app/build.gradle.kts": "dfc51c10090177ed3e730f4d5a4c0d94c9d00ce048c151a5db34581730ef21d4",
@@ -32,6 +32,7 @@
   "apps/android/app/src/androidTest/java/com/jobly/android/DirectJoblyTest.kt": "3738e27889ddb986abd95d6fe3b71b736ba4fe62d16b2d781e3c3cac2fdda138",
   "apps/android/app/src/androidTest/java/com/jobly/android/JoblyTwoRoleCycleTest.kt": "d6ffa1c28551cded42cfbed41c1fd5595927cc27e861f52fae678336ffcadbe6",
   "apps/android/app/src/androidTest/java/com/jobly/android/Focus16Test.kt": "0e67acb6c192e5cdda45f715947b709121b4987f610a73af7f898872ef0d62fe",
-  "apps/android/app/src/androidTest/java/com/jobly/android/Variants16Test.kt": "e3bd379e7f072d7b2cdea136b405bed469e1a0d778cbcd7059db73b2af13967c",
-  "apps/android/app/src/main/java/com/jobly/android/NativePublicPages.kt": "5e4aef5646a6de8f2deb2e54bfe201549b8c308827b2a02252541044f7da9569"
+  "apps/android/app/src/androidTest/java/com/jobly/android/Variants16Test.kt": "056084f3868a45e1498dbbd41febbcf6ecfcbe70cf5d2a71abe25fd8a718ed42",
+  "apps/android/app/src/main/java/com/jobly/android/NativePublicPages.kt": "5e4aef5646a6de8f2deb2e54bfe201549b8c308827b2a02252541044f7da9569",
+  "apps/android/app/src/main/java/com/jobly/android/DeskRecruitmentActions.kt": "37224194b9b8e0dd0a602bbe012026112726020b0b8519ce88c51af8b4afea85"
 }

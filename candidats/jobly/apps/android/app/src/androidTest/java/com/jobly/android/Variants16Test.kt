@@ -352,4 +352,264 @@ class Variants16Test {
         ui.runOnIdle{assertTrue(closed)}
         log("privacy FR fallback signalled AR200 section9 return EN no notice return")
     }
+
+    // Original test artwork. No photo, external asset, personal record or contact.
+    private fun illustratedSubject():android.graphics.Bitmap{
+        val bmp=android.graphics.Bitmap.createBitmap(480,620,android.graphics.Bitmap.Config.ARGB_8888)
+        val c=android.graphics.Canvas(bmp)
+        val paint=android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG)
+        fun tint(v:Int){paint.color=v or 0xff000000.toInt()}
+        fun area(v:Int,p:String){tint(v);c.drawPath(checkNotNull(androidx.core.graphics.PathParser.createPathFromPathData(p)),paint)}
+        fun disk(v:Int,x:Float,y:Float,r:Float){tint(v);c.drawCircle(x,y,r,paint)}
+        val hair=0x24182A
+        val skin=0xA45638
+        disk(hair,244f,235f,173f)
+        for(i in 0..38){
+            val a=2.0*Math.PI*i/39
+            disk(if(i%4==0)0x332035 else hair,244f+151f*kotlin.math.cos(a).toFloat(),210f+153f*kotlin.math.sin(a).toFloat(),(33+i*19%26).toFloat())
+        }
+        disk(hair,244f,221f,154f)
+        area(0x754033,"M178 277 L303 290 L315 414 L398 445 L340 540 L128 528 L92 449 L167 414 Z")
+        area(skin,"M163 340 Q235 452 311 351 L312 416 L360 449 L235 549 L143 443 Z")
+        area(0x103A76,"M13 620 L31 492 Q41 451 163 406 L238 498 L316 406 Q425 434 450 493 L475 620 Z")
+        area(0xFFF3D4,"M150 422 L176 397 L241 473 L306 399 L332 423 L258 620 L207 620 Z")
+        area(0x2981BC,"M44 462 L150 409 L236 620 L58 620 Z")
+        area(0x488DCB,"M333 410 L425 457 L433 620 L241 620 Z")
+        area(0x174782,"M143 398 L207 540 L232 620 L106 508 L151 497 L96 471 Z")
+        area(0x1456A0,"M333 398 L276 538 L248 620 L368 506 L330 498 L382 472 Z")
+        disk(0xFFCF25,343f,530f,12f)
+        for(x in listOf(122f,357f)){
+            disk(skin,x,253f,25f);disk(0xFFD349,x,281f,10f)
+        }
+        area(skin,"M121 198 Q155 182 193 116 Q247 180 347 178 L341 283 Q324 362 248 379 Q175 376 140 296 Z")
+        area(0xC46D44,"M144 206 Q178 189 196 146 Q247 193 332 190 L314 290 Q289 354 244 370 Q180 351 153 277 Z")
+        for(x in listOf(194f,286f)){
+            c.save();c.translate(x,240f)
+            area(0x382034,"M-35 -22 Q-5 -47 32 -25 L26 -20 Q4 -31 -35 -16 Z")
+            area(0xFFEDDE,"M-28 4 Q0 -17 26 3 Q0 22 -28 4 Z")
+            disk(0x331C29,0f,3f,11f);disk(0xFFF3E7,3f,0f,3f)
+            area(hair,"M-30 3 Q1 -25 29 5 Q3 -8 -30 7 Z")
+            c.restore()
+        }
+        area(0x92432D,"M241 245 L223 280 Q234 293 252 282 L238 278 Z")
+        area(0x7D233B,"M194 307 Q229 315 284 303 Q244 364 194 307 Z")
+        area(0xFFF4E9,"M202 309 Q234 317 279 306 Q243 333 202 309 Z")
+        area(0xF48B75,"M222 331 Q244 322 259 329 Q246 339 222 331 Z")
+        return bmp
+    }
+
+    @Test fun portraitGesture(){
+        val bmp=illustratedSubject()
+        check(usablePortraitMask(bmp))
+        val image=bmp.asImageBitmap()
+        val original=IntArray(bmp.width*bmp.height)
+        bmp.getPixels(original,0,480,0,0,480,620)
+        val partial=original.count{it ushr 24 in 1..254}
+        check(partial>100 && original.count{it ushr 24==0}>50000)
+        val stack=mutableStateOf(listOf(Desk.HOME))
+        val hits=mutableListOf<String>()
+        ui.setContent{Scene{t->
+            WorkspaceNavigation(stack.value,{stack.value=stack.value.dropLast(1)}){d->
+                if(d==Desk.HOME) NativeTalentHomeScreen(
+                    NativeTalentHomeData(firstName="QA",portrait=image,cutout=true,offers=0,completion=65,applications=1),lang.value,
+                    {r->check(r=="/ai/companion");hits.add(r);stack.value=listOf(Desk.HOME,Desk.JIA)},{},{},
+                    modifier=Modifier.safeDrawingPadding().imePadding().clipToBounds())
+                else Text("J’IA",Modifier.testTag("qa-arrival"))
+            }
+        }}
+        ui.mainClock.advanceTimeBy(1200)
+        val layer=ui.onNodeWithTag("portrait-layer")
+        val stage=ui.onNodeWithTag("portrait-stage")
+        val scroll=ui.onNodeWithTag("talent-home-scroll")
+        fun relative()=layer.fetchSemanticsNode().boundsInRoot.bottom-stage.fetchSemanticsNode().boundsInRoot.bottom
+        val a=relative()
+        capture("portraitFR")
+        scroll.performSemanticsAction(androidx.compose.ui.semantics.SemanticsActions.ScrollBy){it(0f,144f)}
+        ui.waitForIdle()
+        val b=relative()
+        log("subject alpha="+partial+" delta="+(b-a))
+        check(b<a-2f && b>=a-46f)
+        scroll.performSemanticsAction(androidx.compose.ui.semantics.SemanticsActions.ScrollBy){it(0f,-144f)}
+        ui.waitForIdle()
+        check(kotlin.math.abs(relative()-a)<2f)
+        ui.onNodeWithText("Parler à J’IA").performScrollTo().performClick()
+        ui.onNodeWithTag("qa-arrival").assertIsDisplayed()
+        back()
+        layer.assertIsDisplayed()
+        ui.runOnIdle{check(hits.size==1);dark.value=true;move.value=false}
+        val atRest=relative()
+        scroll.performTouchInput{swipe(center,androidx.compose.ui.geometry.Offset(center.x,center.y-158f),600)}
+        ui.waitForIdle()
+        val range=scroll.fetchSemanticsNode().config[SemanticsProperties.VerticalScrollAxisRange]
+        check(range.value()>0f && kotlin.math.abs(relative()-atRest)<2f)
+        val after=IntArray(original.size)
+        bmp.getPixels(after,0,480,0,0,480,620)
+        check(original.contentEquals(after))
+        log("portrait FR forward JIA pop reduced touch stationary original unchanged")
+    }
+
+    @Test fun batchCompact(){
+        val attempts=mutableListOf<String>()
+        val acknowledgements=mutableListOf<String>()
+        val offers=listOf("alpha","beta","gamma","partner").map{JobBookmark(
+            if(it=="partner")"discovery" else "recruiter",it,
+            when(it){"alpha"->"اختبار ١";"beta"->"اختبار ٢";"gamma"->"اختبار ٣";else->"اختبار ٤"},null)}
+        var dismissed=false
+        val wire=object:JoblyTransport{
+            override suspend fun request(path:String,method:String,body:JSONObject?,bearer:String):JSONObject{
+                if(path=="/auth/username/login")return JSONObject().put("access_token","demo")
+                check(bearer=="demo")
+                if(path=="/me")return JSONObject().put("user",JSONObject().put("authUserId","qa").put("role","talent").put("firstName","QA"))
+                check(method=="POST")
+                val req=checkNotNull(body)
+                if(path=="/applications/bulk-check"){
+                    check(req.getInt("selectedCount")==3)
+                    return JSONObject().put("ok",true).put("selectedCount",3).put("weeklyRemaining",4)
+                }
+                val key=path.substringAfterLast("/")
+                check(path.startsWith("/jobs/") && key in setOf("alpha","beta","gamma"))
+                if(req.getString("action")=="prepare")return JSONObject().put("state","READY").put("revision","v1").put("version","2026-12-28T04:00:00Z").put("file","QA.pdf")
+                check(req.getString("action")=="apply" && req.getBoolean("consent") && req.getInt("bulkCount")==3)
+                attempts.add(key)
+                if(key=="beta" && attempts.count{it=="beta"}==1)throw java.io.IOException("offline")
+                if(key=="gamma")return JSONObject().put("state","CLOSED")
+                return JSONObject().put("state","RECEIVED").put("reference","QA-"+key).put("submittedAt","2026-12-29T00:00:00Z")
+            }
+        }
+        val session=JoblySession(wire)
+        runBlocking{session.login("fixture","local","talent")}
+        val clock=session.serverTime
+        val tick=clock.tick()
+        check(clock.observe(tick,tick,java.time.Instant.now().epochSecond*1000L,null,"no-store",null))
+        move.value=false;lang.value="ar";scale.value=2f;dark.value=true
+        var compact by mutableStateOf(true)
+        ui.setContent{Scene{t->
+            Column(Modifier.fillMaxSize().safeDrawingPadding()){
+                Box(if(compact)Modifier.height(284.dp).fillMaxWidth() else Modifier.fillMaxSize()){
+                    ReviewApplications(session,t,offers,{error("expired")},{key,_->acknowledgements.add(key)},{dismissed=true})
+                }
+            }
+        }}
+        val submit=ui.onNodeWithTag("confirm-apply")
+        ui.onNodeWithTag("result-partner-EXTERNAL").performScrollTo().assertIsDisplayed()
+        submit.performScrollTo().assertIsDisplayed()
+        check(attempts.isEmpty())
+        submit.performClick()
+        val summary=ui.onNodeWithTag("review-finished")
+        summary.performScrollTo().assertIsDisplayed()
+        ui.onNodeWithTag("result-gamma-CLOSED").performScrollTo().assertIsDisplayed()
+        check(attempts==listOf("alpha","beta","gamma") && acknowledgements==listOf("recruiter:alpha"))
+        submit.performScrollTo().assertIsDisplayed().performClick()
+        ui.onNodeWithTag("result-beta-RECEIVED").performScrollTo().assertIsDisplayed()
+        check(attempts==listOf("alpha","beta","gamma","beta") && acknowledgements==listOf("recruiter:alpha","recruiter:beta"))
+        submit.assertDoesNotExist()
+        ui.runOnIdle{compact=false;lang.value="fr";scale.value=1f;dark.value=false}
+        summary.performScrollTo().assertTextEquals("Envoyées 2 · déjà reçues 0 · à finaliser 1 · échecs 1")
+        capture("bilan")
+        ui.onNodeWithTag("review-back").assertIsDisplayed().performClick()
+        check(dismissed)
+        log("compact 284dp AR200 FR 4 selected 3 internal requests 1 retry 2 synthetic receipts 1 closed 1 external untouched")
+    }
+
+    @Test fun boardSweep(){
+        val rows=listOf("SCREENING","SHORTLISTED").mapIndexed{i,status->
+            JSONObject().put("status",status).put("candidateName","QA "+(i+1)).put("jobTitle","تنسيق الخدمات اللوجستية").put("location","Douala")
+        }
+        val read=mutableListOf<String>()
+        lang.value="ar";scale.value=2f;move.value=false
+        ui.setContent{Scene{t->
+            Column(Modifier.fillMaxSize().safeDrawingPadding().verticalScroll(rememberScrollState()).padding(16.dp)){
+                RecruiterBoard(rows,t){read.add(it.getString("status"))}
+            }
+        }}
+        val lanes=ui.onNodeWithTag("ats-columns")
+        ui.onNodeWithText("الفرز · 1").assertIsDisplayed()
+        lanes.performTouchInput{swipeRight()}
+        ui.waitForIdle()
+        val moved=lanes.fetchSemanticsNode().config[SemanticsProperties.HorizontalScrollAxisRange].value()
+        check(moved>0f)
+        ui.onNodeWithText("QA 2").performScrollTo().assertIsDisplayed().performClick()
+        check(read==listOf("SHORTLISTED"))
+        capture("atsRTL")
+        lanes.performTouchInput{swipeLeft()}
+        ui.waitForIdle()
+        check(lanes.fetchSemanticsNode().config[SemanticsProperties.HorizontalScrollAxisRange].value()<moved)
+        ui.runOnIdle{lang.value="en";dark.value=true;scale.value=1f;move.value=true}
+        ui.onNodeWithText("QA 1").performScrollTo().assertIsDisplayed().performClick()
+        check(read==listOf("SHORTLISTED","SCREENING") && rows.first().getString("status")=="SCREENING")
+        log("ATS RTL200 swipe outward="+moved+" inverse EN dark press no write")
+    }
+    @Test fun coachSilence(){
+        val wire=object:JoblyTransport{
+            override suspend fun request(path:String,method:String,body:JSONObject?,bearer:String):JSONObject{
+                if(path=="/auth/username/login")return JSONObject().put("access_token","test")
+                check(bearer=="test" && method=="GET")
+                if(path=="/me")return JSONObject().put("user",JSONObject().put("authUserId","u1").put("role","recruiter"))
+                check(path=="/jia/conversations?ecosystem=RECRUITER")
+                return JSONObject().put("messages",org.json.JSONArray())
+            }
+        }
+        val session=JoblySession(wire)
+        runBlocking{session.login("fixture","local","recruiter")}
+        val file=java.io.File(context.filesDir,"bench.glb")
+        val digest=java.security.MessageDigest.getInstance("SHA-256").digest(file.readBytes()).joinToString(""){"%02x".format(it)}
+        val assets=listOf(JiaAsset("C01",digest){file.inputStream()})
+        val show=mutableStateOf(true)
+        lang.value="en";dark.value=false
+        ui.setContent{Scene{t->CompositionLocalProvider(LocalJiaBench provides assets,LocalJiaBenchTime provides 2400L){
+            if(show.value)RecruiterJia(session,t,{show.value=false},{error("expired")})
+        }}}
+        ui.waitUntil(30000){ui.onAllNodesWithTag("jia-live").fetchSemanticsNodes().isNotEmpty()}
+        ui.onNodeWithTag("jia-live").assertIsDisplayed()
+        fun find(v:android.view.View):JiaStage?{
+            if(v is JiaStage)return v
+            if(v is android.view.ViewGroup)for(i in 0 until v.childCount)find(v.getChildAt(i))?.let{return it}
+            return null
+        }
+        val stage=ui.runOnIdle{checkNotNull(find(root))}
+        ui.waitUntil(45000){stage.lastError || stage.frames>14 && stage.presented>=6}
+        check(!stage.lastError && stage.daylight && stage.motion)
+        ui.runOnIdle{
+            stage.lowBudgetForBench()
+            stage.silentTrack=JiaAudio(ByteArray(80000),16000,listOf(
+                0f to FloatArray(4),620f to floatArrayOf(.65f,.2f,0f,0f),
+                910f to FloatArray(4),2500f to FloatArray(4)))
+            stage.greet()
+        }
+        fun settle(ms:Long){
+            val n=ui.runOnIdle{stage.reviewMs=ms;stage.wake();stage.presented}
+            ui.waitUntil(40000){stage.presented>=n+5 || stage.lastError}
+            check(!stage.lastError)
+        }
+        fun pixels():IntArray{
+            val b=ui.runOnIdle{checkNotNull(stage.getBitmap(160,160))}
+            val px=IntArray(25600)
+            b.getPixels(px,0,160,0,0,160,160);b.recycle()
+            return px
+        }
+        settle(620L)
+        check(stage.jawValue>.55f)
+        val open=pixels()
+        capture("silence")
+        settle(910L)
+        check(stage.jawValue<.03f)
+        val closed=pixels()
+        val changed=open.indices.count{open[it]!=closed[it]}
+        check(changed>10)
+        ui.runOnIdle{stage.silentTrack=null;stage.interruptC01();move.value=false}
+        ui.waitUntil(45000){!stage.motion && stage.stillReady}
+        val light=pixels()
+        capture("neutral")
+        val n=ui.runOnIdle{dark.value=true;stage.presented}
+        ui.waitUntil(45000){!stage.daylight && stage.presented>n && stage.stillReady}
+        val night=pixels()
+        val clear=light.indices.count{light[it] ushr 24==0 && night[it] ushr 24==0}
+        val full=light.indices.count{light[it] ushr 24>245 && night[it] ushr 24>245}
+        val edges=light.count{it ushr 24 in 1..254}
+        log("R2 silent cues 620 910 delta="+changed+" commonClear="+clear+" commonSolid="+full+" partial="+edges+" frames="+stage.frames+" timestamps="+stage.presented)
+        check(clear>3000 && full>3000 && edges>0)
+        capture("neutralDark")
+        back()
+        ui.runOnIdle{check(!stage.isAttachedToWindow && !show.value)}
+    }
 }

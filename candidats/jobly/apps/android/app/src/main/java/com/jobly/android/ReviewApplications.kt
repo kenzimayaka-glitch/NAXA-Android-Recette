@@ -133,9 +133,27 @@ internal fun DeskLanguage.applyLabel(code:String)=when(code){
             }catch(e:Exception){error=failure(e)}finally{busy=false;stage=""}
         }
     }
-    Column(Modifier.fillMaxWidth().navigationBarsPadding().padding(horizontal=18.dp,vertical=8.dp),verticalArrangement=Arrangement.spacedBy(8.dp)){
-        Column(Modifier.weight(1f,fill=false).verticalScroll(rememberScrollState()),verticalArrangement=Arrangement.spacedBy(8.dp)){
+    // Keep the disclosure, receipt list and exit reachable when the sheet is short.
+    val reviewScroll=rememberScrollState()
+    LaunchedEffect(tried,busy){if(tried && !busy)reviewScroll.scrollTo(0)}
+    BoxWithConstraints(Modifier.fillMaxWidth().navigationBarsPadding()){
+        val large=androidx.compose.ui.platform.LocalDensity.current.fontScale>=1.5f
+        val unified=maxHeight<340.dp || (large && maxHeight<520.dp)
+        val track=Modifier.verticalScroll(reviewScroll)
+        Column(Modifier.fillMaxWidth().then(if(unified)track else Modifier)
+            .padding(horizontal=18.dp,vertical=8.dp),verticalArrangement=Arrangement.spacedBy(8.dp)){
+        val viewport=if(unified)Modifier else Modifier.weight(1f,fill=false).then(track)
+        Column(viewport.fillMaxWidth().testTag("review-content"),verticalArrangement=Arrangement.spacedBy(8.dp)){
             Text(t.talentText("Mon dossier","My application","ملف طلبي")+" · "+snapshot.size,Modifier.semantics{heading()},style=MaterialTheme.typography.titleLarge)
+            if(tried && !busy){
+                val n=items.count{it.sent}
+                val old=items.count{it.state=="RECEIVED" && !it.sent}
+                val other=items.count{it.state in setOf("EXTERNAL","CLASSIC","CV_REQUIRED")}
+                Text(t.talentText("Envoyées $n · déjà reçues $old · à finaliser $other · échecs ${items.size-n-old-other}",
+                    "Sent $n · on file $old · to complete $other · failed ${items.size-n-old-other}",
+                    "أُرسلت $n · مستلمة $old · للإكمال $other · فشل ${items.size-n-old-other}"),
+                    Modifier.fillMaxWidth().testTag("review-finished").semantics{liveRegion=LiveRegionMode.Polite})
+            }
             Text("Talent · "+session.name)
             val shared=ready.firstOrNull()?.data
             if(shared!=null){
@@ -146,9 +164,14 @@ internal fun DeskLanguage.applyLabel(code:String)=when(code){
             }
             for(s in items){
                 HorizontalDivider()
-                Text(s.job.title,style=MaterialTheme.typography.titleMedium)
+                Text(s.job.title,Modifier.semantics{heading()},style=MaterialTheme.typography.titleMedium)
                 val label=if(tried && s.canSend && !busy)t.applyLabel("UNKNOWN") else t.applyLabel(s.state)
-                Text(label,Modifier.testTag("result-"+s.job.id+"-"+s.state))
+                Text(label,Modifier.testTag("result-"+s.job.id+"-"+s.state),
+                    color=when(s.state){
+                        "RECEIVED","READY"->if(tried && s.canSend && !busy) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.primary
+                        "EXTERNAL","CLASSIC","CV_REQUIRED","EXISTING"->MaterialTheme.colorScheme.onSurface
+                        else->MaterialTheme.colorScheme.error
+                    })
                 if(s.state=="RECEIVED")SelectionContainer{
                     Text(s.data.field("reference")+" · "+deskLocalDate(s.data.field("submittedAt"),t))
                 }
@@ -156,16 +179,9 @@ internal fun DeskLanguage.applyLabel(code:String)=when(code){
             if(error.isNotEmpty())Text(t.applyLabel(error),Modifier.testTag("submit-error"),color=MaterialTheme.colorScheme.error)
         }
         if(busy){
-            LinearProgressIndicator(Modifier.fillMaxWidth())
+            if(metricMotion())LinearProgressIndicator(Modifier.fillMaxWidth())
+            else if(stage.isBlank())Text(t.talentText("Vérification du dossier…","Checking application…","جارٍ التحقق من الملف…"),Modifier.semantics{liveRegion=LiveRegionMode.Polite})
             if(stage.isNotBlank())Text(stage,Modifier.semantics{liveRegion=LiveRegionMode.Polite})
-        }else if(tried){
-            val n=items.count{it.sent}
-            val old=items.count{it.state=="RECEIVED" && !it.sent}
-            val other=items.count{it.state in setOf("EXTERNAL","CLASSIC","CV_REQUIRED")}
-            Text(t.talentText("Envoyées $n · déjà reçues $old · à finaliser $other · échecs ${items.size-n-old-other}",
-                "Sent $n · on file $old · to complete $other · failed ${items.size-n-old-other}",
-                "أُرسلت $n · مستلمة $old · للإكمال $other · فشل ${items.size-n-old-other}"),
-                Modifier.testTag("review-finished").semantics{liveRegion=LiveRegionMode.Polite})
         }
         if(!busy && error.isEmpty() && ready.isNotEmpty())ApplyButton(t,"confirm-apply",
             if(tried)t.talentText("Vérifier et réessayer","Check and retry","تحقق وأعد المحاولة")+" · "+ready.size
@@ -173,4 +189,5 @@ internal fun DeskLanguage.applyLabel(code:String)=when(code){
         if(!busy && !tried && error=="UNKNOWN")TextButton(onClick={busy=true;scope.launch{inspect()}}){Text(t.talentText("Revérifier","Check again","تحقق مجددًا"))}
         TextButton(enabled=!busy,onClick=dismiss,modifier=Modifier.testTag("review-back")){Text(t.talentText("Retour","Back","رجوع"))}
     }
+}
 }
