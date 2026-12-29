@@ -1,0 +1,197 @@
+--- a/apps/android/app/src/main/java/com/jobly/android/JoblySession.kt
++++ b/apps/android/app/src/main/java/com/jobly/android/JoblySession.kt
+@@ -580,7 +580,7 @@
+         val result=transport.upload(pdf,bearer)
+         check(ticket==generation && result.getBoolean("ok") && result.getBoolean("stored") && result.field("fileName").isNotBlank())
+     }
+-    suspend fun internalOffer(id:String,action:String,ready:JSONObject?=null):JSONObject {
++    suspend fun internalOffer(id:String,action:String,ready:JSONObject?=null,bulkCount:Int=1):JSONObject {
+         require(role=="talent")
+         val body=JSONObject().put("owner",owner).put("source","recruiter").put("action",action)
+         when(action){
+@@ -589,6 +589,8 @@
+             "apply" -> {
+                 require(ready!=null && ready.field("state")=="READY" && ready.field("file").isNotBlank())
+                 require(ready.field("offerId")==id && ready.field("version").isNotBlank() && ready.field("revision").isNotBlank())
++                require(bulkCount in 1..10)
++                if(bulkCount>1)body.put("bulkCount",bulkCount)
+                 body.put("consent",true).put("revision",ready.getString("revision")).put("version",ready.getString("version"))
+             }
+             else -> error("Unsupported action")
+--- a/apps/android/app/src/main/java/com/jobly/android/JoblyDeskActivity.kt
++++ b/apps/android/app/src/main/java/com/jobly/android/JoblyDeskActivity.kt
+@@ -1,4 +1,5 @@
+ package com.jobly.android
++import androidx.compose.ui.graphics.graphicsLayer
+ 
+ import android.os.Bundle
+ import android.view.WindowManager
+@@ -556,6 +557,10 @@
+                 session.recent.keys.any{it in Desk.allowed(session.role)},
+             offline={open(Desk.OFFLINE)},
+             retry={if(failure!=null){failure=null;revision++}})
++        return
++    }
++    if(page==Desk.JOBS && row!=null && talent){
++        key(row){DetailOffer(session,t,row,expired,close)}
+         return
+     }
+     if(creating || row!=null){
+@@ -1276,15 +1281,21 @@
+     }
+ }
+ 
+-@Composable private fun DetailOffer(session:JoblySession,t:DeskLanguage,row:JSONObject,expired:()->Unit){
++@OptIn(ExperimentalMaterial3Api::class)
++@Composable internal fun DetailOffer(session:JoblySession,t:DeskLanguage,row:JSONObject,expired:()->Unit,close:(()->Unit)?=null){
+     val id=row.field("id")
+     val source=row.field("source")
+     var job by remember(row){mutableStateOf<JSONObject?>(null)}
+     var decision by remember(row){mutableStateOf<JSONObject?>(null)}
+     var issue by remember(row){mutableStateOf("")}
+-    var sending by remember(row){mutableStateOf(false)}
++    var reviewing by remember(row){mutableStateOf(false)}
++    val choices=LocalJobFeed.current.choices
++    val scroll=rememberScrollState()
++    val motion=LocalAlphaMotion.current
++    val reveal=remember(row){androidx.compose.animation.core.Animatable(if(motion)0f else 1f)}
++    LaunchedEffect(row,motion){if(motion)reveal.animateTo(1f,androidx.compose.animation.core.tween(160)) else reveal.snapTo(1f)}
+     var reload by remember(row){mutableIntStateOf(0)}
+-    val scope=rememberCoroutineScope()
++
+     fun fail(e:Exception){
+         if(e is JoblyFailure && e.status==401)expired() else issue=t.error(e)
+     }
+@@ -1302,15 +1313,26 @@
+         catch(e:Exception){fail(e)}
+     }
+     val info=job
+-    if(info!=null){
++    Column(Modifier.fillMaxSize().safeDrawingPadding().imePadding().clipToBounds().testTag("ready"+Desk.JOBS.route)){
++      if(close!=null)TextButton(onClick=close,modifier=Modifier.padding(horizontal=12.dp).testTag("offer-back")){
++        Text(t.talentText("Retour à la liste","Back to list","العودة إلى القائمة"))
++      }
++      if(info!=null){
+         val end=listOfNotNull(joblyDeadline(info.field("deadline")),joblyDeadline(info.field("expirationAt"))).minOrNull()
+         val clockClosed=session.deadlineClosed(end,t)
+         val archived=info.optBoolean("platformExpired") || info.optBoolean("deadlineExpired") || info.field("offerStatus")=="EXPIRED"
+         val definite=archived || (end!=null && end>0L && (session.serverTime.bounds()?.earliest?:0L)>=end)
++        val status=decision
++        val received=status?.field("state")=="RECEIVED"
++        val title=offerHeadline(info,row)
++        val reviewable=source=="recruiter" && status?.field("state")=="READY" && !archived && !clockClosed &&
++            status.field("file").isNotBlank() && issue.isEmpty() && title.isNotBlank()
++        Column(Modifier.weight(1f).fillMaxWidth().graphicsLayer{alpha=reveal.value}.verticalScroll(scroll).padding(horizontal=18.dp,vertical=8.dp),
++            verticalArrangement=Arrangement.spacedBy(12.dp)){
+         TalentOfferContent(info,row,t,source,definite,archived || clockClosed){
+             session.role=="talent" && !archived && session.serverTime.before(end)
+         }
+-        if(session.role=="talent" && !session.institutionOnly)OfferActions(session,t,source,id,info,end,archived || clockClosed,expired)
++        if(session.role=="talent" && !session.institutionOnly && !received)OfferActions(session,t,source,id,info,end,archived || clockClosed,expired)
+         if(!definite && clockClosed)TextButton(onClick={reload++}){Text(t.talentText("Vérifier la date","Check date","التحقق من التاريخ"))}
+         if(!definite)TalentSectionLabel(t.talentText("Candidature","Application","طلب التوظيف"))
+         if(source=="recruiter"){
+@@ -1324,45 +1346,34 @@
+                 }catch(e:CancellationException){throw e}
+                 catch(e:Exception){if(decision==null || (e as? JoblyFailure)?.status==401)fail(e)}
+             }
+-            val status=decision
+-            if(status!=null)when(status.field("state")){
+-                "READY"->{
+-                    Text("CV · "+status.field("file")+" · "+deskCvVersion(status.field("version"),t))
+-                    Text(t("Ce PDF sera envoyé au recruteur de cette offre.","This PDF will be sent to the recruiter for this job."))
+-                    Text(t("Une copie privée reste attachée à cette candidature même si vous remplacez votre CV.",
+-                        "A private copy stays with this application even if you replace your CV."))
+-                    Button(enabled=!sending && !archived && !clockClosed && status.field("file").isNotBlank() && issue.isBlank(),
+-                        colors=ButtonDefaults.buttonColors(containerColor=AlphaDesign.Canary,contentColor=AlphaDesign.Ink),onClick={
+-                        if(!sending && !archived && session.serverTime.before(end)){
+-                            sending=true
+-                            scope.launch{
+-                                try{decision=session.internalOffer(id,"apply",status)}
+-                                catch(e:CancellationException){throw e}
+-                                catch(e:Exception){
+-                                    if((e as? JoblyFailure)?.status==401)expired()
+-                                    else issue=t("Envoi non confirmé. Vérifiez vos candidatures avant de réessayer.","No confirmation. Check your applications before retrying.")
+-                                }finally{sending=false}
+-                            }
+-                        }
+-                    },modifier=Modifier.fillMaxWidth().testTag("desk-apply")){Text(t("Postuler en un clic","Apply in one click"))}
+-                    if(sending)LinearProgressIndicator(Modifier.fillMaxWidth())
+-                }
+-                "RECEIVED"->SelectionContainer{
+-                    Text(t.talentText("Candidature reçue","Application received","تم استلام الطلب")+" · "+status.field("reference")+" · "+deskLocalDate(status.field("submittedAt"),t),
+-                        Modifier.semantics{liveRegion=LiveRegionMode.Polite},style=MaterialTheme.typography.titleMedium)
+-                }
+-                "EXISTING"->Text(t("Un dossier existe déjà. Consultez vos candidatures.","An application exists. Check your applications."))
+-                "CV_REQUIRED"->Text(t("Ajoutez votre PDF dans Mes CV.","Add your PDF in My CVs."))
+-                "CLOSED"->Text(t("Offre clôturée.","Job closed."))
+-                "QUOTA"->Text(t("Quota hebdomadaire atteint.","Weekly quota reached."))
+-                "STALE"->TextButton(onClick={reload++}){Text(t("Actualiser le dossier","Refresh application"))}
+-                else->Text(t("Candidature directe indisponible pour cette offre.","Direct application not available for this job."))
+-            }
+-        }else if(!definite)Text(t.talentText("Offre externe. Consultez les modalités de candidature de l’annonce.","External job. Check the application instructions in the listing.","راجع طريقة التقديم في الإعلان الخارجي."))
++
++            if(status!=null && !received && !reviewable && !definite && !clockClosed)
++                Text(t.applyLabel(if(status.field("state")=="READY") "CV_REQUIRED" else status.field("state")))
++            if(status==null && issue.isBlank() && !definite)LinearProgressIndicator(Modifier.fillMaxWidth())
++        }else if(!definite)Text(t.applyLabel("EXTERNAL"))
++        }
++        if(reviewable){
++            Surface(tonalElevation=3.dp,shadowElevation=2.dp){
++                Box(Modifier.fillMaxWidth().padding(horizontal=18.dp,vertical=8.dp)){
++                    ApplyButton(t,"desk-apply",t.talentText("Postuler","Apply","تقدّم")){reviewing=true}
++                }
++            }
++            if(reviewing)ModalBottomSheet(onDismissRequest={reviewing=false},sheetState=rememberModalBottomSheetState(skipPartiallyExpanded=true)){
++                ReviewApplications(session,t,listOf(JobBookmark(source,id,title,end)),expired,{key,receipt->
++                    choices.basket.remove(key)
++                    decision=receipt
++                    reviewing=false
++                },{reviewing=false})
++            }
++        }else if(received && status!=null)SelectionContainer{
++            Text(t.applyLabel("RECEIVED")+" · "+status.field("reference")+" · "+deskLocalDate(status.field("submittedAt"),t),
++                Modifier.testTag("application-receipt").padding(16.dp).semantics{liveRegion=LiveRegionMode.Polite},style=MaterialTheme.typography.titleMedium)
++        }
+     }else if(issue.isBlank())LinearProgressIndicator(Modifier.fillMaxWidth())
+     if(issue.isNotBlank()){
+         DeskNotice(issue)
+-        TextButton(onClick={reload++}){Text(t("Vérifier à nouveau","Check again"))}
++        TextButton(onClick={reload++}){Text(t.talentText("Vérifier à nouveau","Check again","تحقق مجددًا"))}
++    }
+     }
+ }
+ 
+--- a/apps/android/app/src/main/java/com/jobly/android/TalentChoices.kt
++++ b/apps/android/app/src/main/java/com/jobly/android/TalentChoices.kt
+@@ -95,10 +95,17 @@
+ @Composable internal fun TalentShelf(session:JoblySession,t:DeskLanguage,open:(JSONObject)->Unit,expired:()->Unit){
+     val choices=LocalJobFeed.current.choices
+     var showing by remember{mutableStateOf(false)}
++    var review by remember{mutableStateOf<List<JobBookmark>?>(null)}
++    review?.let{frozen->
++        ModalBottomSheet(onDismissRequest={review=null},sheetState=rememberModalBottomSheetState(skipPartiallyExpanded=true)){
++            ReviewApplications(session,t,frozen,expired,{key,_->choices.basket.remove(key)},{review=null})
++        }
++        return
++    }
+     val total=(choices.favorites.keys+choices.basket.keys).size
+     if(total==0)return
+     TextButton(onClick={showing=true},modifier=Modifier.testTag("job-choices")){
+-        Text(t.talentText("Sélection","Saved","المحفوظات")+" · "+total)
++        Text(t.talentText("Sélection","Saved","المحفوظات")+" · "+total+"  /  "+t.talentText("Panier","Basket","السلة")+" · "+choices.basket.size)
+     }
+     if(!showing)return
+     ModalBottomSheet(onDismissRequest={showing=false}){
+@@ -146,7 +153,10 @@
+                 if(error.isNotBlank())Text(error,Modifier.semantics{liveRegion=LiveRegionMode.Polite},color=MaterialTheme.colorScheme.error)
+                 remaining?.let{Text(t.talentText("Quota hebdomadaire restant","Weekly allowance left","المتبقي هذا الأسبوع")+" · "+it,
+                     Modifier.semantics{liveRegion=LiveRegionMode.Polite}.testTag("job-room"))}
+-                Text(t.talentText("Aucun envoi. Ouvrez chaque offre pour vérifier ses conditions.","Nothing sent. Open each job to check its terms.","لم يُرسل شيء. افتح كل وظيفة للتحقق من شروطها."))
++                ApplyButton(t,"review-selection",t.talentText("Vérifier mes candidatures","Review applications","مراجعة الطلبات")+" · "+entries.size,!busy){
++                    if(entries.size in 1..10){ review=entries.values.sortedBy{it.key};showing=false }
++                }
++                Text(t.talentText("Vous confirmerez avant tout envoi. Les offres externes restent à finaliser chez le partenaire.","Review before sending. External jobs must be completed with the partner.","تأكيد قبل الإرسال. تُستكمل الطلبات الخارجية لدى الشريك."))
+                 Spacer(Modifier.height(16.dp))
+             }
+         }
