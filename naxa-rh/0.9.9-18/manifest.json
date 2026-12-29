@@ -1,0 +1,129 @@
+{
+  "package": "cm.naxa.rh",
+  "versionName": "0.9.9",
+  "versionCode": 18,
+  "minSdk": 26,
+  "targetSdk": 35,
+  "bytes": 9918667,
+  "sha256": "a9f33c9d5b5c72faa0c8100ef3f050e5504ad81f4ac924d69a679191371908f7",
+  "signed": true,
+  "installed": null,
+  "retained": true,
+  "source": "e70e1989600b4ac5ada809b89b469a43ac9a8553",
+  "manifest_ref": "810142e9772053cb611b48fcfcbc759b9fd7c7dd",
+  "profile_sha256": "3e08862afd9e46e7e21059f6744483ffb45f3ea3611e52bd2bc0859a8f38b644",
+  "unsigned_sha256": "5412cd03a673625a9cdcbe877e0b3848b960aad18248727352994485fa86c055",
+  "cert_sha256": "bee82674983e2b0e35aec0e86353cb5bb927602cf84f34bae5b303f1aaab0b51",
+  "workflow": "ab2909c7cb283fe8b0a0f0331a14713f06208c83",
+  "run": 52501367973,
+  "file": "naxa-rh/0.9.9-18/NAXA-RH-0.9.9-18-e70e1989.apk",
+  "blob": "3580749ca20d3edd24635cb89d2da26075b5e447",
+  "visibility": "private candidate only",
+  "parts": [
+    {
+      "path": "naxa-rh/0.9.9-18/payload/part00.bin",
+      "sha256": "d2fddc16400136f0afbc929bbbbcbadb9f2cac57e81ef8ef8cab169bdc285974",
+      "blob": "2c6d58ca803c93a65cac15915e377e106eab6c41"
+    },
+    {
+      "path": "naxa-rh/0.9.9-18/payload/part01.bin",
+      "sha256": "9d5fb5e81a17a828aa9d8ae692797c319741c63156f12d0f2f372473535c6c12",
+      "blob": "c649baf5234ec86095631d10868d4741a59a521a"
+    },
+    {
+      "path": "naxa-rh/0.9.9-18/payload/part02.bin",
+      "sha256": "3fa327abf294a05253bf812116b3eeb3946e860ab9d616092f28fe1095f58f22",
+      "blob": "f7bb4ae29abecd3baaae3b4e2cf0e08113840918"
+    },
+    {
+      "path": "naxa-rh/0.9.9-18/payload/part03.bin",
+      "sha256": "844b0870fa410c9742614f46cbe1feae3c08a061e03406df5559b1c71467e7c0",
+      "blob": "37829fdb2298f7d9de14970e1d50068672339722"
+    },
+    {
+      "path": "naxa-rh/0.9.9-18/payload/part04.bin",
+      "sha256": "17574c8a24df2af82218a8a89aa84c4a961958e2226f6def4203da86d27712f9",
+      "blob": "ee9bd214623b4e899cae3c35e2fc3ad0e5562819"
+    },
+    {
+      "path": "naxa-rh/0.9.9-18/payload/part05.bin",
+      "sha256": "4ca617933459279e64ef53851de73bf50f20b2bba88ed655dbfb0ef090cc6804",
+      "blob": "e22bb83a5903187491b6c9ba95e124b0c91b7c77"
+    },
+    {
+      "path": "naxa-rh/0.9.9-18/payload/part06.bin",
+      "sha256": "7fbf1ff51880859fb00872813d9920c030af3cd05212623d41a59fb0565581cb",
+      "blob": "88e0e397652269e0e52b734cffaf9667a72f0b9d"
+    },
+    {
+      "path": "naxa-rh/0.9.9-18/payload/part07.bin",
+      "sha256": "12d73f2c82d9f731a67cbf63e4d77c894eb7bd7ed1312c45b04b5bdddd9bec7b",
+      "blob": "e326772e0e0262902621adbbaac19fc81e2924e7"
+    },
+    {
+      "path": "naxa-rh/0.9.9-18/payload/part08.bin",
+      "sha256": "e52d4231fb7889407395a7a053ecb9ba3231462bebd3eb9f5b12f2a82ed1c8f4",
+      "blob": "c3f34c2833bc03375f19e534ba284e2b3823e99e"
+    },
+    {
+      "path": "naxa-rh/0.9.9-18/payload/part09.bin",
+      "sha256": "4ea70fc03af583ef373a9d30e4b588bbbfbbd439d24c21726e4d2a48830cc253",
+      "blob": "8ad6512de821f03edfd9c3aa0547726dbe77f50a"
+    },
+    {
+      "path": "naxa-rh/0.9.9-18/payload/part10.bin",
+      "sha256": "af49b5b87500b1bc66a4fc17e85605ad2658bad5a462951248aee159472d7e62",
+      "blob": "1108d9db21489f98297c6cdb31a79218252e9000"
+    },
+    {
+      "path": "naxa-rh/0.9.9-18/payload/part11.bin",
+      "sha256": "258c37ba1fb8c17f8b83cdf26c7994eff0fe9ec551eb3958348311185fa4fd55",
+      "blob": "fa093c148df1e03fa6798a2c957a8922abe26a27"
+    },
+    {
+      "path": "naxa-rh/0.9.9-18/payload/part12.bin",
+      "sha256": "5471e1f12b981894b029f8e04c8fb708add7378492e722558da06d6ce968b7b0",
+      "blob": "ac915dc1ac6d8fc247fdb0b4228468f0fc42d778"
+    },
+    {
+      "path": "naxa-rh/0.9.9-18/payload/part13.bin",
+      "sha256": "600bcb3b9435b4071f5d6e2bfe19c8bd2b4e5e41bef756063cdda21e806a6c07",
+      "blob": "f899009e7baa9581f38044914fcbe9fdf020fcb4"
+    },
+    {
+      "path": "naxa-rh/0.9.9-18/payload/part14.bin",
+      "sha256": "43bff80287e81b40b5a752b33a64e2e319f570ef37b1c544549dbf073589f215",
+      "blob": "dacbcd9ad48c01a263dc06ad316e3f286beb7db6"
+    },
+    {
+      "path": "naxa-rh/0.9.9-18/payload/part15.bin",
+      "sha256": "50999add9bbb438b0ea4c29bacc193030cec772ca0b357175ef739fb08dd90db",
+      "blob": "6668ebaff5acb568f8f69b26211a2896f0e147c6"
+    },
+    {
+      "path": "naxa-rh/0.9.9-18/payload/part16.bin",
+      "sha256": "de592e03f017785814b22f235c9f324d415c0801624b6b22753d05d75d07f5f2",
+      "blob": "d010de2b8fa8829915c728a5be257f5ca1e368b2"
+    },
+    {
+      "path": "naxa-rh/0.9.9-18/payload/part17.bin",
+      "sha256": "590904be42926c3128e37d74fd1c9e57fdc44ee100071a8cb8c9934161978aca",
+      "blob": "2248013aad33e8de4a49925be8df1455f7953d00"
+    },
+    {
+      "path": "naxa-rh/0.9.9-18/payload/part18.bin",
+      "sha256": "6c098a3c42f8ebdfa9c872a5b0565f77e8cbb998eec5d76939aa44e4718da245",
+      "blob": "33343776ceb2714c99513f6932052f8c5edcd3c1"
+    },
+    {
+      "path": "naxa-rh/0.9.9-18/payload/part19.bin",
+      "sha256": "4f3c7813de4daaa596d7c0542b3f14beee00af94cb8a0610781d18a8644aa288",
+      "blob": "c38cef22a6c23e7593329edc5b81e090499e37fd"
+    },
+    {
+      "path": "naxa-rh/0.9.9-18/payload/part20.bin",
+      "sha256": "ab7845f55f2e26615d2b1bba9c09710238649a5e79c8858d6102f3428d1b7dc4",
+      "blob": "d135f31f08a02198cc84f720682fc3c92d200673"
+    }
+  ]
+}
