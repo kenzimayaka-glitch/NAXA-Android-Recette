@@ -3,13 +3,13 @@
   "automatic_dispatch": false,
   "source_repository": "audreymendomo23-netizen/FAMILLE-NAXA",
   "branch": "qa/widemeet-native-collaboration-20261221",
-  "source_commit": "a6c226f6a25c12044637a2cf7fa1789ea1519367",
-  "input_count": 135,
-  "input_map_sha256": "b2b3e88c11a4610e8206bdf553efb49602a998a33f5f5d48ff1fedc8f400ff74",
+  "source_commit": "31914faba44863117e65a1ef355cda0599f542b8",
+  "input_count": 136,
+  "input_map_sha256": "278b2f3f4e4596adffdcf85f829d1712fdaa2677fcacbef44b8e8abefbf91271",
   "input_map_file": "sources.json",
-  "delta_count": 104,
-  "delta_file": "delta104.json",
-  "delta_sha256": "31b6f6a8a43c3a7210cf1be29e6bb5da08c69234583f4f803eb6c354c40a818d",
+  "delta_count": 105,
+  "delta_file": "delta105.json",
+  "delta_sha256": "afb89736ad054c50f7553e6c04f6c1618a85cfe7d13760e76f71d90751ab4965",
   "base_source": "f3974bebef8e5e99999a02d6387d034375924ede",
   "base_input_count": 31,
   "build": {
@@ -40,7 +40,19 @@
       "-PWM_SERIES_ENABLED=true",
       "-PWM_MINUTES_ENABLED=true"
     ],
-    "preflight": null
+    "preflight": {
+      "source_commit": "f66b133363d69e5bf98b361301385657ff97624f",
+      "differences": [
+        "apps/android/widemeet/src/androidTest/java/cm/naxa/widemeet/WideMeetGalleryTest.kt"
+      ],
+      "exact_release_inputs": true,
+      "type": "LAB_UNSIGNED_DESTROYED",
+      "run_id": 52438218953,
+      "job_id": 162214460023,
+      "commit": "75f3b0138bd4d5d1f81f61392476db020523e8e2",
+      "apk_bytes": 57949730,
+      "unsigned_apk_sha256": "c7c4b608281e4f80d185ba518615232f919eae7d45e92e956d3f27c9307043a2"
+    }
   },
   "protected_build": {
     "repository": "kenzimayaka-glitch/NAXA",
@@ -57,13 +69,13 @@
     "one_time_transport_digest": null,
     "approved_workflow_sha": null,
     "run_id": null,
-    "candidate_provenance_sha256": "58d0d365b80ba8de799f8fe50217ba2ea9b9f37ecfaeafddd2c8d79364e3cc35"
+    "candidate_provenance_sha256": "7c19eae4f189b2a9907c102015d287f7803a42ba16e238b48c1309ef4e34193b"
   },
   "verification": {
     "previous_version_code": 7,
     "previous_apk_sha256": "7cb46041b28f3253330c99909c2ed81ec12e0922580eafd0b78bd0dcd06c6773",
     "certificate_sha256": "cbdb4125a4d212c9395358eb0254c3692a7fac415b1e261bd5198d62072bd90c",
-    "file_check_sha256": "42b281525bd5beb91c29b422ae7549f83507e68cc92323ef5bbc288d237dee9b",
+    "file_check_sha256": "2f758af87e5e182db2e0d62871e1a88906843807aaf9ac794288eabaf6019e5a",
     "signed_apk_sha256": null,
     "signed_apk_bytes": null,
     "updated_in_place": false,

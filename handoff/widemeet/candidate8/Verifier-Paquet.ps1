@@ -12,7 +12,7 @@ function Test-WideMeetRelease {
     )
     Set-StrictMode -Version Latest
     $ErrorActionPreference = 'Stop'
-    if ($Source -cne 'a6c226f6a25c12044637a2cf7fa1789ea1519367' -or $ExpectedCode -ne 8 -or $ExpectedName -cne '0.1.7') {
+    if ($Source -cne '31914faba44863117e65a1ef355cda0599f542b8' -or $ExpectedCode -ne 8 -or $ExpectedName -cne '0.1.7') {
         throw 'Unapproved source or version'
     }
     $file = Get-Item -LiteralPath $Apk
