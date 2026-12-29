@@ -1,0 +1,33 @@
+{
+  "scope": "ephemeral-unsigned-offline-only",
+  "source": {
+    "repository": "audreymendomo23-netizen/FAMILLE-NAXA",
+    "commit": "c3f64646cb020671e5eecf5e24635c80ccde2529",
+    "financeTree": "de928bd13cde289a7561cbadb99fedcf4fa6a075"
+  },
+  "applicationId": "cm.naxa.finance",
+  "versionCode": 32,
+  "versionName": "0.32",
+  "activation": false,
+  "organizationProfile": false,
+  "installable": false,
+  "productionManifest": false,
+  "signed": false,
+  "receipt": {
+    "sha256": "685a2fe4964326239a3f0ac8dede6c90d3fdef950ef1a1c1d95946ff08a303e9",
+    "bytes": 55419715,
+    "compiledManifest": "899385147b7874e4115c8152ceb7ed5f4078d6c83568aa6076354e59b4df5c2f",
+    "dexCount": 3,
+    "entryCount": 543,
+    "testMarkers": false,
+    "qaReferenceNames": true,
+    "containsSigBlock": false,
+    "artifact": 18127885370,
+    "source": "c3f64646cb020671e5eecf5e24635c80ccde2529",
+    "run": 52478657360,
+    "zipSha256": "3e2807a4d8619577636ab92cfa8c5e609deca6a1522b515964428d6c74e81cc8",
+    "envelopeSha256": "ac89c657cac436adb0c4a6f132bfd864287dff4157db94e51542e96f5efe3ed2"
+  },
+  "jobly": "f0e6a88afbaf7f59f53e44d8f565c0d037a385ed",
+  "updatedAt": "2026-12-29 08:14:16 UTC"
+}
