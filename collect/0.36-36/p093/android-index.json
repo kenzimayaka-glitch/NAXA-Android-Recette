@@ -1,0 +1,1526 @@
+{
+  "apps/android/naxa-collect/REFERENCES.md": [
+    "100644",
+    "744248659d895e8a253f495580b47516f95f01e7"
+  ],
+  "apps/android/naxa-collect/app/build.gradle.kts": [
+    "100644",
+    "0c87cdac8159e5b277f30f009354df126a8b8b85"
+  ],
+  "apps/android/naxa-collect/app/src/androidTest/java/AccessDisplayTest.kt": [
+    "100644",
+    "e10e9f708fe89609f009f7b269d01f9853628f36"
+  ],
+  "apps/android/naxa-collect/app/src/androidTest/java/AccessImeTest.kt": [
+    "100644",
+    "df8bf2d2960df8ec7501a4a9a689a759d95fb2ea"
+  ],
+  "apps/android/naxa-collect/app/src/androidTest/java/AccessLiquidTest.kt": [
+    "100644",
+    "d71276c12b3a2962b3a0adbc56d340f93e7dffa1"
+  ],
+  "apps/android/naxa-collect/app/src/androidTest/java/AccountRecoveryTest.kt": [
+    "100644",
+    "dc5c5ee82ef2f1d6c9f7d16f17db26f1e866784f"
+  ],
+  "apps/android/naxa-collect/app/src/androidTest/java/AccountTest.kt": [
+    "100644",
+    "bec5cbd643f6606613bcced4d70a5ba000eb33b0"
+  ],
+  "apps/android/naxa-collect/app/src/androidTest/java/AdaptiveWorkspaceTest.kt": [
+    "100644",
+    "bbff82d5c890bdcd222d40accbe7747a12295e8b"
+  ],
+  "apps/android/naxa-collect/app/src/androidTest/java/AgentFlowTest.kt": [
+    "100644",
+    "c0a925d6541a6e8391ca22e960edc7c20325d4c8"
+  ],
+  "apps/android/naxa-collect/app/src/androidTest/java/ArabicFieldTest.kt": [
+    "100644",
+    "42219db718ccf94a67f7e32d3589db622105c825"
+  ],
+  "apps/android/naxa-collect/app/src/androidTest/java/AssignedVisitTest.kt": [
+    "100644",
+    "cc27045c13360e383dc8d3a7354c42a9e03644c6"
+  ],
+  "apps/android/naxa-collect/app/src/androidTest/java/AuditFlowTest.kt": [
+    "100644",
+    "fd6facd73f994f6e894da4de0705169c12af7ac5"
+  ],
+  "apps/android/naxa-collect/app/src/androidTest/java/BookletTest.kt": [
+    "100644",
+    "43f1dfa01849fed453ee925087563d5c22f9af6b"
+  ],
+  "apps/android/naxa-collect/app/src/androidTest/java/BranchReadingTest.kt": [
+    "100644",
+    "d96a2b5558ff6dbd92a30f3c56c8ca22d6b67689"
+  ],
+  "apps/android/naxa-collect/app/src/androidTest/java/BulkRegisterTest.kt": [
+    "100644",
+    "d492c7bf9e486e98802bf7710511a181477813dc"
+  ],
+  "apps/android/naxa-collect/app/src/androidTest/java/BusinessDeviceTest.kt": [
+    "100644",
+    "741c05a15adb7223bd7916287f6776d868bd1e27"
+  ],
+  "apps/android/naxa-collect/app/src/androidTest/java/CandidateTest.kt": [
+    "100644",
+    "78104c6100a3910b971ffe306ffb85597cc9ee6d"
+  ],
+  "apps/android/naxa-collect/app/src/androidTest/java/CareTest.kt": [
+    "100644",
+    "fde38ba16149033f279e32aa2bfd35256d4a6da0"
+  ],
+  "apps/android/naxa-collect/app/src/androidTest/java/CaseDeviceTest.kt": [
+    "100644",
+    "be2759d38433bb46e38316e8461bde40b1aa85cc"
+  ],
+  "apps/android/naxa-collect/app/src/androidTest/java/CaseScreensTest.kt": [
+    "100644",
+    "700d5125becafd8cc3432cd454a76f9c9ef72fea"
+  ],
+  "apps/android/naxa-collect/app/src/androidTest/java/ClientScreensTest.kt": [
+    "100644",
+    "6c03c75be56ad42e56c2cc678c66b10b49db3abe"
+  ],
+  "apps/android/naxa-collect/app/src/androidTest/java/CollectNavigationTest.kt": [
+    "100644",
+    "5661d3cbc4335229663f8fafceece2817ee8a457"
+  ],
+  "apps/android/naxa-collect/app/src/androidTest/java/CollectionScreensTest.kt": [
+    "100644",
+    "7222b70f86d8ad65aae33cbad3d4ecce73a7b4d4"
+  ],
+  "apps/android/naxa-collect/app/src/androidTest/java/ConflictReviewTest.kt": [
+    "100644",
+    "c555ca51680638655283c14cb894eb06249642d7"
+  ],
+  "apps/android/naxa-collect/app/src/androidTest/java/ConflictScreensTest.kt": [
+    "100644",
+    "375c78be601007e2ed18257a1b031999f0841234"
+  ],
+  "apps/android/naxa-collect/app/src/androidTest/java/ConnectedSiteTest.kt": [
+    "100644",
+    "7ed5d78a79cd4904a9a3c1f25ede31ba58f8672c"
+  ],
+  "apps/android/naxa-collect/app/src/androidTest/java/ContractReadingTest.kt": [
+    "100644",
+    "ed12130af87c0ceba9e8f1973d67db6fc5f78ad8"
+  ],
+  "apps/android/naxa-collect/app/src/androidTest/java/CreditFileTest.kt": [
+    "100644",
+    "87aca7448cbd65ec79bf508482fbbb529e6a80da"
+  ],
+  "apps/android/naxa-collect/app/src/androidTest/java/DeskTest.kt": [
+    "100644",
+    "d3d3833689865fed3f4c5838be57361dddf5492c"
+  ],
+  "apps/android/naxa-collect/app/src/androidTest/java/DeviceScreensTest.kt": [
+    "100644",
+    "41d66d63f5d32ccdcd743bec501d6137a30b2a2d"
+  ],
+  "apps/android/naxa-collect/app/src/androidTest/java/DocumentCheckTest.kt": [
+    "100644",
+    "1f5eb3e4ab13b322ee182c272e463ce2e42a641f"
+  ],
+  "apps/android/naxa-collect/app/src/androidTest/java/DraftScreensTest.kt": [
+    "100644",
+    "5b38de36f562f516b032effefd3685078061f9f9"
+  ],
+  "apps/android/naxa-collect/app/src/androidTest/java/EvidenceScreensTest.kt": [
+    "100644",
+    "3848d302eb54f4891325cef8fb4ab36c4c8644a5"
+  ],
+  "apps/android/naxa-collect/app/src/androidTest/java/EvidenceTest.kt": [
+    "100644",
+    "0a7505ecc52bb3267dde8f01087956bb2145f978"
+  ],
+  "apps/android/naxa-collect/app/src/androidTest/java/ExchangeTest.kt": [
+    "100644",
+    "3b64123ac22e34454e04a4ea250ea033d8242720"
+  ],
+  "apps/android/naxa-collect/app/src/androidTest/java/ExpiryTest.kt": [
+    "100644",
+    "9e86b86571fea4d61d6bb0f8141bbe1f37fb2a85"
+  ],
+  "apps/android/naxa-collect/app/src/androidTest/java/FactorTest.kt": [
+    "100644",
+    "ae950c128d7dc02c99b2a6537028e0be1cf9e864"
+  ],
+  "apps/android/naxa-collect/app/src/androidTest/java/FieldChartsTest.kt": [
+    "100644",
+    "7196330441c0ca8792f2924ce7cd6127b2904409"
+  ],
+  "apps/android/naxa-collect/app/src/androidTest/java/FollowScreensTest.kt": [
+    "100644",
+    "262e873414560546331d2c522f35732318e05694"
+  ],
+  "apps/android/naxa-collect/app/src/androidTest/java/FollowupTest.kt": [
+    "100644",
+    "dcfade26d2287268d1128f2c62329927a1d341c9"
+  ],
+  "apps/android/naxa-collect/app/src/androidTest/java/ForegroundAccessTest.kt": [
+    "100644",
+    "3be442820743cb9610789b391ae684876ce1df17"
+  ],
+  "apps/android/naxa-collect/app/src/androidTest/java/GroupReceiptTest.kt": [
+    "100644",
+    "b9196e860fcca4eed79282790618637b69d79f57"
+  ],
+  "apps/android/naxa-collect/app/src/androidTest/java/HandoffTest.kt": [
+    "100644",
+    "00fb74bc0f63f5fe94b4f5723653050f443b77d4"
+  ],
+  "apps/android/naxa-collect/app/src/androidTest/java/HierarchyTest.kt": [
+    "100644",
+    "9262a34c81347c16622d3126b64d6913c4320e05"
+  ],
+  "apps/android/naxa-collect/app/src/androidTest/java/HistoryScreensTest.kt": [
+    "100644",
+    "079715148f02e2460586804b09c11c23508a8245"
+  ],
+  "apps/android/naxa-collect/app/src/androidTest/java/HolderReadingTest.kt": [
+    "100644",
+    "bb927d4721df1e6901a7c488569e8ee26a844e39"
+  ],
+  "apps/android/naxa-collect/app/src/androidTest/java/IdentityTest.kt": [
+    "100644",
+    "44645fadadfdb3a4363a0aed55de343c89d86494"
+  ],
+  "apps/android/naxa-collect/app/src/androidTest/java/IntegrationScreensTest.kt": [
+    "100644",
+    "6d9ca6a4ccad5ef62adb4c2e872fde73dc1dea64"
+  ],
+  "apps/android/naxa-collect/app/src/androidTest/java/InterruptedDeliveryTest.kt": [
+    "100644",
+    "f1f55230078e826fa65e9da1fab700b57256a9ea"
+  ],
+  "apps/android/naxa-collect/app/src/androidTest/java/JoinPresentationTest.kt": [
+    "100644",
+    "0481f06490921578a1e6362e32c226bb9ef6ff70"
+  ],
+  "apps/android/naxa-collect/app/src/androidTest/java/JournalEntryTest.kt": [
+    "100644",
+    "2c856e86aa022ae9dac1ae9f8f6a3782fa969ad8"
+  ],
+  "apps/android/naxa-collect/app/src/androidTest/java/JournalSyncTest.kt": [
+    "100644",
+    "2ce50ef7dbb3549ab683f24259a74bb84d14af2d"
+  ],
+  "apps/android/naxa-collect/app/src/androidTest/java/LedgerScreensTest.kt": [
+    "100644",
+    "a59dc631da6e57dc5041a71949fb9e1445a2b5a6"
+  ],
+  "apps/android/naxa-collect/app/src/androidTest/java/LegacyOpening.kt": [
+    "100644",
+    "3228aadbc413afa6a50c5c0ad014996813a99b32"
+  ],
+  "apps/android/naxa-collect/app/src/androidTest/java/LocaleOpeningTest.kt": [
+    "100644",
+    "0c29d9ce88a5aed7f46e3c8e2bba6a0751e14df1"
+  ],
+  "apps/android/naxa-collect/app/src/androidTest/java/MailDeliveryTest.kt": [
+    "100644",
+    "8061e3d8024b7d48f51e39be1ce09bff248b2491"
+  ],
+  "apps/android/naxa-collect/app/src/androidTest/java/MandateTest.kt": [
+    "100644",
+    "4de04f1540a7c3f47d79360a8bd4bf055a13805f"
+  ],
+  "apps/android/naxa-collect/app/src/androidTest/java/MeteredQuotaTest.kt": [
+    "100644",
+    "c698eacf8b214c2d7c6ec407e55977d40ddb348e"
+  ],
+  "apps/android/naxa-collect/app/src/androidTest/java/NetworkTest.kt": [
+    "100644",
+    "24794709cebc801ed99ff7923f35771b88b4287c"
+  ],
+  "apps/android/naxa-collect/app/src/androidTest/java/OperationsDeviceTest.kt": [
+    "100644",
+    "8cdfc3e833eee67fd261957195417be478ce317d"
+  ],
+  "apps/android/naxa-collect/app/src/androidTest/java/OpsKitDeviceTest.kt": [
+    "100644",
+    "cf5130d647655c40db5406984ce660042a1a8541"
+  ],
+  "apps/android/naxa-collect/app/src/androidTest/java/OriginalAuditTest.kt": [
+    "100644",
+    "5f5e4243ad9e5a3f16b19a9fc791440a8b5e3f78"
+  ],
+  "apps/android/naxa-collect/app/src/androidTest/java/OwnerRestoreTest.kt": [
+    "100644",
+    "2461dd128eabec7bb30fdb7369b6b7343df4a272"
+  ],
+  "apps/android/naxa-collect/app/src/androidTest/java/PaymentTest.kt": [
+    "100644",
+    "14277b1e7e3b987b96e98ed2b1ea13c2b8dd81c2"
+  ],
+  "apps/android/naxa-collect/app/src/androidTest/java/PeriodControlTest.kt": [
+    "100644",
+    "66f12f849fff33debbb2df3d4eeb5c13b0d87289"
+  ],
+  "apps/android/naxa-collect/app/src/androidTest/java/PeriodExportTest.kt": [
+    "100644",
+    "1d7fe43fee9fd3bf54538f19e63c39993bcd1145"
+  ],
+  "apps/android/naxa-collect/app/src/androidTest/java/PeriodVisitsDeviceTest.kt": [
+    "100644",
+    "6084c357572d9507bbae3da2d2464795b378a6db"
+  ],
+  "apps/android/naxa-collect/app/src/androidTest/java/ProofScreensTest.kt": [
+    "100644",
+    "b778814d8b8abb082db9b173dfc74274a455e9db"
+  ],
+  "apps/android/naxa-collect/app/src/androidTest/java/QualificationOperations.kt": [
+    "100644",
+    "2769a2c5b6bd0b42e43c3ec0af81be7178ced4dd"
+  ],
+  "apps/android/naxa-collect/app/src/androidTest/java/QuotaTest.kt": [
+    "100644",
+    "bc6a2deabc63ec267526f93d611e16c7908cefe0"
+  ],
+  "apps/android/naxa-collect/app/src/androidTest/java/RateGuideTest.kt": [
+    "100644",
+    "b41f28c924610c59a2c4cfbb3389a8375f135e03"
+  ],
+  "apps/android/naxa-collect/app/src/androidTest/java/ReceiptConsentTest.kt": [
+    "100644",
+    "73b2c8164669ce18018e88f19a606c7f525855a5"
+  ],
+  "apps/android/naxa-collect/app/src/androidTest/java/RecountDeviceTest.kt": [
+    "100644",
+    "66a720bc98f6a69553e07f259b338c83a1143d7d"
+  ],
+  "apps/android/naxa-collect/app/src/androidTest/java/RecoveryDrillTest.kt": [
+    "100644",
+    "ebdd059c4095d42fac77f5f8e7193a5bbd8d1b82"
+  ],
+  "apps/android/naxa-collect/app/src/androidTest/java/RecoveryFlowTest.kt": [
+    "100644",
+    "49465193476f5c4480c3e7fc04b6c3e49eb8a63e"
+  ],
+  "apps/android/naxa-collect/app/src/androidTest/java/RecoveryTest.kt": [
+    "100644",
+    "35f871bcf40d37d8b1590a981bb74d7a09500077"
+  ],
+  "apps/android/naxa-collect/app/src/androidTest/java/RegisterHistoryTest.kt": [
+    "100644",
+    "7f1fa9802b23765dfc9bd8f819a01151575a4f34"
+  ],
+  "apps/android/naxa-collect/app/src/androidTest/java/RegistersTest.kt": [
+    "100644",
+    "72084664ce2e9c6995b9c13cef5b62adf0ccb15c"
+  ],
+  "apps/android/naxa-collect/app/src/androidTest/java/RehearsalTest.kt": [
+    "100644",
+    "51964a4cc30477a42583246bf0ec1bba7f3409e0"
+  ],
+  "apps/android/naxa-collect/app/src/androidTest/java/ReinstallTest.kt": [
+    "100644",
+    "a61646fc4835961dd97ef761fa3594f0fa446f4b"
+  ],
+  "apps/android/naxa-collect/app/src/androidTest/java/RelayWindowTest.kt": [
+    "100644",
+    "d5dc8df9f92a5d36ca72455aba50f61a8a916b4e"
+  ],
+  "apps/android/naxa-collect/app/src/androidTest/java/ReleaseNoticeTest.kt": [
+    "100644",
+    "d1cc5bc3999cbe01ec80925304f592f798e7fa66"
+  ],
+  "apps/android/naxa-collect/app/src/androidTest/java/ReleaseReviewTest.kt": [
+    "100644",
+    "7b88fd4ce1fe96a7e92cf2f44cb95f2ea89b3867"
+  ],
+  "apps/android/naxa-collect/app/src/androidTest/java/ReplyReviewTest.kt": [
+    "100644",
+    "f358f98ff15f8ea7eef943730db4455810be77d2"
+  ],
+  "apps/android/naxa-collect/app/src/androidTest/java/RepresentativeTest.kt": [
+    "100644",
+    "20640edd7603db780269b6ced249047356a1b1d2"
+  ],
+  "apps/android/naxa-collect/app/src/androidTest/java/RequestReviewTest.kt": [
+    "100644",
+    "c83d96f1a8e6466160e4531fb4d5d3a2731b6481"
+  ],
+  "apps/android/naxa-collect/app/src/androidTest/java/RestrictedTest.kt": [
+    "100644",
+    "7fe3da61645983f08bd8360bc098a2abc72de48b"
+  ],
+  "apps/android/naxa-collect/app/src/androidTest/java/RetirementTest.kt": [
+    "100644",
+    "051e12fe5bdb7d7fd2b3c9259e78456f809600a7"
+  ],
+  "apps/android/naxa-collect/app/src/androidTest/java/ReviewContextDeviceTest.kt": [
+    "100644",
+    "51ede28dbbce851606a6d71c332e250c7c2c3362"
+  ],
+  "apps/android/naxa-collect/app/src/androidTest/java/ReviewHoldTest.kt": [
+    "100644",
+    "be233d085c64c9cf28b0c3f719f115d09c5ea94b"
+  ],
+  "apps/android/naxa-collect/app/src/androidTest/java/ReviewScaleTest.kt": [
+    "100644",
+    "28ab046dfbf1abe1b69eeb8a1064bab636b2d18d"
+  ],
+  "apps/android/naxa-collect/app/src/androidTest/java/ReviewScreensTest.kt": [
+    "100644",
+    "2135f170efded69d191c74f45aa7a17fc146297e"
+  ],
+  "apps/android/naxa-collect/app/src/androidTest/java/RoleScaleTest.kt": [
+    "100644",
+    "f3e9bf3916964e748bda9ab0771797e6583d9f98"
+  ],
+  "apps/android/naxa-collect/app/src/androidTest/java/RoundTest.kt": [
+    "100644",
+    "a46cdf6a0d49407863740158bfa224a78a17a2e9"
+  ],
+  "apps/android/naxa-collect/app/src/androidTest/java/RouteFilesTest.kt": [
+    "100644",
+    "c3885d55028d3beb0150fc628f7a57ed9cb38250"
+  ],
+  "apps/android/naxa-collect/app/src/androidTest/java/RouteScreensTest.kt": [
+    "100644",
+    "b4a26082e5132e299fc77ce9db16560aa3b3dc1f"
+  ],
+  "apps/android/naxa-collect/app/src/androidTest/java/SavingsTest.kt": [
+    "100644",
+    "13fe66242f9570d32411aa76ce5d70a26f5e70d9"
+  ],
+  "apps/android/naxa-collect/app/src/androidTest/java/ScaleTest.kt": [
+    "100644",
+    "751cb2e3c57228c800d50589b7c39302499c038d"
+  ],
+  "apps/android/naxa-collect/app/src/androidTest/java/ScaledAccessTest.kt": [
+    "100644",
+    "356878564978f2753e82fd882540316d35837def"
+  ],
+  "apps/android/naxa-collect/app/src/androidTest/java/ScaledCheck.kt": [
+    "100644",
+    "97b85026e7c1ea5f2d854033535327a6a5ed1aa2"
+  ],
+  "apps/android/naxa-collect/app/src/androidTest/java/ServiceTest.kt": [
+    "100644",
+    "8893dcced7d67ef6d5d218b6dc86cc49cb0fb7d7"
+  ],
+  "apps/android/naxa-collect/app/src/androidTest/java/SessionScreensTest.kt": [
+    "100644",
+    "24778dff99bd4d41cd71ac886958cd6c555c71d8"
+  ],
+  "apps/android/naxa-collect/app/src/androidTest/java/SiteDetachTest.kt": [
+    "100644",
+    "2b2d8de8f9cd810f78571c47d5a542cd2e4dadf7"
+  ],
+  "apps/android/naxa-collect/app/src/androidTest/java/SiteReviewDeviceTest.kt": [
+    "100644",
+    "02dca19791dbd2a0747f221c144df8826b52e331"
+  ],
+  "apps/android/naxa-collect/app/src/androidTest/java/SiteReviewTouchTest.kt": [
+    "100644",
+    "290e0efb7a9db5561bf26245a0ecd60ad58ed33b"
+  ],
+  "apps/android/naxa-collect/app/src/androidTest/java/SupportScreensTest.kt": [
+    "100644",
+    "e823146fa719c00fae4603b760fe192437ddb2da"
+  ],
+  "apps/android/naxa-collect/app/src/androidTest/java/SurfaceTest.kt": [
+    "100644",
+    "b891fe135749cbb1053b1ffd93b667f5f5e24c63"
+  ],
+  "apps/android/naxa-collect/app/src/androidTest/java/SyncTest.kt": [
+    "100644",
+    "36e8f895141e6ed8bca05e41e6c2ab2290e3f21f"
+  ],
+  "apps/android/naxa-collect/app/src/androidTest/java/TargetedDocumentsTest.kt": [
+    "100644",
+    "dfcd6020f88b705e99e6302c907ad834d5f8e2fc"
+  ],
+  "apps/android/naxa-collect/app/src/androidTest/java/TermsDeviceTest.kt": [
+    "100644",
+    "e40fe5eff96b0c851a3e9b83c38be375085e9224"
+  ],
+  "apps/android/naxa-collect/app/src/androidTest/java/UtilitiesTest.kt": [
+    "100644",
+    "e9361d7ca244f914014ad16c930a8e590f689880"
+  ],
+  "apps/android/naxa-collect/app/src/androidTest/java/VisaDeviceTest.kt": [
+    "100644",
+    "812abddcced5395fe1df037fb3c4c1c632de3523"
+  ],
+  "apps/android/naxa-collect/app/src/debug/AndroidManifest.xml": [
+    "100644",
+    "14886a5a7ba16c721f0c2172fe07f6b2f4f55def"
+  ],
+  "apps/android/naxa-collect/app/src/debug/java/LocalTransport.kt": [
+    "100644",
+    "ec34e48443aaec5ce94343f5834465b9693d4129"
+  ],
+  "apps/android/naxa-collect/app/src/debug/java/RecoveryDrill.kt": [
+    "100644",
+    "247c2aad2a4af2ed6862052ffedc8f1afd429a11"
+  ],
+  "apps/android/naxa-collect/app/src/debug/res/xml/ci_network.xml": [
+    "100644",
+    "7f6d8eed639ab8c6c80795d3fc0719807405af7c"
+  ],
+  "apps/android/naxa-collect/app/src/hosted/java/LocalTransport.kt": [
+    "100644",
+    "34c4128cf075438a268f581575fe36d675a60449"
+  ],
+  "apps/android/naxa-collect/app/src/main/AndroidManifest.xml": [
+    "100644",
+    "e2ce72ae09c32877e972315181182c2e8c9674fe"
+  ],
+  "apps/android/naxa-collect/app/src/main/java/AccessEnvelope.kt": [
+    "100644",
+    "d14dd50c909b6446e9f1dea4360b718a9782f2aa"
+  ],
+  "apps/android/naxa-collect/app/src/main/java/ApplicationForm.kt": [
+    "100644",
+    "70809eb730c6b538b3f0a0952e0a399cc0ecf9d6"
+  ],
+  "apps/android/naxa-collect/app/src/main/java/AuthorityKit.kt": [
+    "100644",
+    "7a310a02902630067441c86a26181ff729fa58cf"
+  ],
+  "apps/android/naxa-collect/app/src/main/java/BookRestore.kt": [
+    "100644",
+    "ddf1dd7ff6b0d4b145cc44a0299dd23abcd68f18"
+  ],
+  "apps/android/naxa-collect/app/src/main/java/BookletPanel.kt": [
+    "100644",
+    "1830976143e447d2c3b78e413e1ea8f052e2b7ed"
+  ],
+  "apps/android/naxa-collect/app/src/main/java/Business.kt": [
+    "100644",
+    "a648e3e484529558f91eb4f1f4e3ce0c7f728a19"
+  ],
+  "apps/android/naxa-collect/app/src/main/java/BusinessPage.kt": [
+    "100644",
+    "671211847a1e5cacef3fdff8d890f5d96de805ab"
+  ],
+  "apps/android/naxa-collect/app/src/main/java/CandidatePanel.kt": [
+    "100644",
+    "c977d2fe4a87c5d55663ba46859973e57ed8ed0f"
+  ],
+  "apps/android/naxa-collect/app/src/main/java/CarePanel.kt": [
+    "100644",
+    "4e7004e966f94ab3a8d811130dd5746017faccc6"
+  ],
+  "apps/android/naxa-collect/app/src/main/java/CaseBook.kt": [
+    "100644",
+    "9344e950c1ea9b35368166e9a45af69b8b2d1baa"
+  ],
+  "apps/android/naxa-collect/app/src/main/java/CaseCatalog.kt": [
+    "100644",
+    "7acbde4cb4c096fe3adaa71c5775cd64bc25d443"
+  ],
+  "apps/android/naxa-collect/app/src/main/java/CaseDesk.kt": [
+    "100644",
+    "c97e1693c6ca0fcd10f0f99f321718ff06cd6728"
+  ],
+  "apps/android/naxa-collect/app/src/main/java/CashAssignment.kt": [
+    "100644",
+    "08e710210bc7048e4e8b067776d08923ac9d2ef7"
+  ],
+  "apps/android/naxa-collect/app/src/main/java/CashKit.kt": [
+    "100644",
+    "8e1df23e3d7badacc950b67f44bceb886f78edea"
+  ],
+  "apps/android/naxa-collect/app/src/main/java/CheckPanel.kt": [
+    "100644",
+    "161f85b4d2041cfe1bedf19965d8aba62fdf43be"
+  ],
+  "apps/android/naxa-collect/app/src/main/java/ClientKit.kt": [
+    "100644",
+    "7199add744768f9ab5ff67cf265cc755a1bb6913"
+  ],
+  "apps/android/naxa-collect/app/src/main/java/CollectFamilyLaunch.kt": [
+    "100644",
+    "e0c45472272699fd258e5203ae65479d678094e4"
+  ],
+  "apps/android/naxa-collect/app/src/main/java/CollectOpening.kt": [
+    "100644",
+    "9a530b35f2050e18e86f3230f89eea6d4d596ed7"
+  ],
+  "apps/android/naxa-collect/app/src/main/java/CollectTheme.kt": [
+    "100644",
+    "be9e7c980213f1b71f1cef1ed0b46ffff16c787b"
+  ],
+  "apps/android/naxa-collect/app/src/main/java/CollectWorkspace.kt": [
+    "100644",
+    "a815d6f9ea7a1e64302428467b2c446beb6c1ea9"
+  ],
+  "apps/android/naxa-collect/app/src/main/java/ConflictPanel.kt": [
+    "100644",
+    "8c0323283cfb9fdb046685f83d37e2f6a0060419"
+  ],
+  "apps/android/naxa-collect/app/src/main/java/ContractPanel.kt": [
+    "100644",
+    "5f337e67d1482708c9bceffed562f3671fbb6127"
+  ],
+  "apps/android/naxa-collect/app/src/main/java/CreditFilePanel.kt": [
+    "100644",
+    "b26386099faa1dbb618efa1494d6e4000fcb352e"
+  ],
+  "apps/android/naxa-collect/app/src/main/java/CreditKit.kt": [
+    "100644",
+    "f486166d86ce7a0775c85794266b8b5a1dd8e7f3"
+  ],
+  "apps/android/naxa-collect/app/src/main/java/CreditKitContracts.kt": [
+    "100644",
+    "27aa058fef145f554c4e4f22780a83aa0fdb1ed2"
+  ],
+  "apps/android/naxa-collect/app/src/main/java/CreditKitFiles.kt": [
+    "100644",
+    "2c0f46ea30260f8218004a86b659ef20e8585f7c"
+  ],
+  "apps/android/naxa-collect/app/src/main/java/DeliveryWorker.kt": [
+    "100644",
+    "f79d8c7c5b6b214f3ebc80f611e11ef6bb0206a0"
+  ],
+  "apps/android/naxa-collect/app/src/main/java/DepositEvidence.kt": [
+    "100644",
+    "20949dfc0c6c6de55aefd8f252777163a4fc2f93"
+  ],
+  "apps/android/naxa-collect/app/src/main/java/DepositPanel.kt": [
+    "100644",
+    "b0e2fad52790443ac16fcd883436304e0fa78ce1"
+  ],
+  "apps/android/naxa-collect/app/src/main/java/DeskPanel.kt": [
+    "100644",
+    "26a17a851b9d270e4c86f6953f00a3afb815e0b1"
+  ],
+  "apps/android/naxa-collect/app/src/main/java/DocumentReviewTrace.kt": [
+    "100644",
+    "9d7f45ab9a41fd64ba672c049c6c3eea7fb01b8b"
+  ],
+  "apps/android/naxa-collect/app/src/main/java/Domain.kt": [
+    "100644",
+    "87ca01e7c26821914d8e6a7f4e1373f5a8ec2877"
+  ],
+  "apps/android/naxa-collect/app/src/main/java/DraftSession.kt": [
+    "100644",
+    "ef05b9edf77fef01f5af3a724b9ae18ed2c76c5b"
+  ],
+  "apps/android/naxa-collect/app/src/main/java/EvidencePanel.kt": [
+    "100644",
+    "1157871d74b01c49f9a3a396089d132f0098a5f1"
+  ],
+  "apps/android/naxa-collect/app/src/main/java/ExchangePanel.kt": [
+    "100644",
+    "ef4601c8c9720ed220d8539bca90016d56d8d364"
+  ],
+  "apps/android/naxa-collect/app/src/main/java/FieldCharts.kt": [
+    "100644",
+    "0679dcd4daefca5b1626655757ac72450db3a880"
+  ],
+  "apps/android/naxa-collect/app/src/main/java/FieldMetrics.kt": [
+    "100644",
+    "420d3a0152950e81ef3486c9075974bc39be64e6"
+  ],
+  "apps/android/naxa-collect/app/src/main/java/FirstJoin.kt": [
+    "100644",
+    "2c290440c2d4485fcc5e83acf81cfe40a98d4e2d"
+  ],
+  "apps/android/naxa-collect/app/src/main/java/FollowupPanel.kt": [
+    "100644",
+    "66eda3480e34691c38c090510a294d3c2fe104d1"
+  ],
+  "apps/android/naxa-collect/app/src/main/java/HandoffPanel.kt": [
+    "100644",
+    "8f7da1612b4b85428bc129860f1ddae3d7379dd6"
+  ],
+  "apps/android/naxa-collect/app/src/main/java/HierarchyPanel.kt": [
+    "100644",
+    "56dddd673a0e1fcabfea210116f7f9758780cbf4"
+  ],
+  "apps/android/naxa-collect/app/src/main/java/ImportPanel.kt": [
+    "100644",
+    "975a5997d893e0aaf5093cfc05cbf72f9ffe8ee8"
+  ],
+  "apps/android/naxa-collect/app/src/main/java/ImportReview.kt": [
+    "100644",
+    "4ae748af2ae5e834506adbc6ebde18059c1a0fdb"
+  ],
+  "apps/android/naxa-collect/app/src/main/java/InstallationPanel.kt": [
+    "100644",
+    "61184a9ef82008c177469f804b9130fc807eeaba"
+  ],
+  "apps/android/naxa-collect/app/src/main/java/InstitutionPanel.kt": [
+    "100644",
+    "d8d24279312fadd3700d084132b73705c904c3de"
+  ],
+  "apps/android/naxa-collect/app/src/main/java/InstitutionRates.kt": [
+    "100644",
+    "d551838081a3b50daab1695115446fc27e86947a"
+  ],
+  "apps/android/naxa-collect/app/src/main/java/JoinService.kt": [
+    "100644",
+    "6c8dbbb67c5a508850eaad0dc440e75da61c4272"
+  ],
+  "apps/android/naxa-collect/app/src/main/java/LabDirectory.kt": [
+    "100644",
+    "cd155fb010184787d4a80e0ff1bccd34432923b3"
+  ],
+  "apps/android/naxa-collect/app/src/main/java/LedgerKit.kt": [
+    "100644",
+    "3e5de6840dc3785a6d00de88440aa1e76df3ecce"
+  ],
+  "apps/android/naxa-collect/app/src/main/java/Linked.kt": [
+    "100644",
+    "8976692ab9686751e525157e73fb04264e9c6c39"
+  ],
+  "apps/android/naxa-collect/app/src/main/java/LinkedPanel.kt": [
+    "100644",
+    "fe3e858d712cfa53f277e02bdbbce632fb274d6f"
+  ],
+  "apps/android/naxa-collect/app/src/main/java/MainActivity.kt": [
+    "100644",
+    "4243c08aa8550e668d0cc842479e456c09e553a4"
+  ],
+  "apps/android/naxa-collect/app/src/main/java/ManagedTransport.kt": [
+    "100644",
+    "4a35c0759eeb0ccb7010e3794378524cc30bed52"
+  ],
+  "apps/android/naxa-collect/app/src/main/java/MandatePanel.kt": [
+    "100644",
+    "da2a8e44177fa66cb02888835184926602c36395"
+  ],
+  "apps/android/naxa-collect/app/src/main/java/Operations.kt": [
+    "100644",
+    "0eb88b750573d2727acdda66759f9c60f9c44f92"
+  ],
+  "apps/android/naxa-collect/app/src/main/java/OperationsPage.kt": [
+    "100644",
+    "3224608e7d14186c212ad3f84146d45439092a23"
+  ],
+  "apps/android/naxa-collect/app/src/main/java/OpsKit.kt": [
+    "100644",
+    "437d6a62686b73e384230c14b9e64b690d6f0ec0"
+  ],
+  "apps/android/naxa-collect/app/src/main/java/Paper.kt": [
+    "100644",
+    "054a8d412e8775e585e381b10d3e4d1e98c99b03"
+  ],
+  "apps/android/naxa-collect/app/src/main/java/PaperProof.kt": [
+    "100644",
+    "9bb408ea4c9ee585595fc55f3901eb2111a6753a"
+  ],
+  "apps/android/naxa-collect/app/src/main/java/PaperProofDialog.kt": [
+    "100644",
+    "16f5db20ad2daf1015c698575c0c675e9bc84375"
+  ],
+  "apps/android/naxa-collect/app/src/main/java/PaymentPanel.kt": [
+    "100644",
+    "94b56bee941ad0720ff3eb3c704cc169e7627275"
+  ],
+  "apps/android/naxa-collect/app/src/main/java/PeriodReview.kt": [
+    "100644",
+    "a5fcbf458b9b37afb15bc15c9d139bdf9a676781"
+  ],
+  "apps/android/naxa-collect/app/src/main/java/PeriodVisits.kt": [
+    "100644",
+    "8261ef4949c80d57944b0e4316fc6e7b1e5513d2"
+  ],
+  "apps/android/naxa-collect/app/src/main/java/Pilot.kt": [
+    "100644",
+    "4a10328cbf5defa171d6df36212500fd3ababeb9"
+  ],
+  "apps/android/naxa-collect/app/src/main/java/PositionPanel.kt": [
+    "100644",
+    "89d6559f24a89556b3ef96efeee6ccf0ae57912c"
+  ],
+  "apps/android/naxa-collect/app/src/main/java/PrivateField.kt": [
+    "100644",
+    "1599a8567a3b28398d1f333b14692e62eeefa0fd"
+  ],
+  "apps/android/naxa-collect/app/src/main/java/PublishedUpdate.kt": [
+    "100644",
+    "1f39dece1f90f0d9afffe1dcd0d87bf201f1b2cc"
+  ],
+  "apps/android/naxa-collect/app/src/main/java/PurposePanel.kt": [
+    "100644",
+    "705f6e4c67ca917d8c36ad4c667c918dfe905429"
+  ],
+  "apps/android/naxa-collect/app/src/main/java/Queue.kt": [
+    "100644",
+    "2814dbaa8a3ede923fc89ac13ca63aaafd75b905"
+  ],
+  "apps/android/naxa-collect/app/src/main/java/ReadingPanel.kt": [
+    "100644",
+    "14e1b347bfcd6bdd200e81371e916694b41c19c4"
+  ],
+  "apps/android/naxa-collect/app/src/main/java/Recount.kt": [
+    "100644",
+    "11ade40a91901a367107ad7176b0e780abfb60f3"
+  ],
+  "apps/android/naxa-collect/app/src/main/java/RecountPanel.kt": [
+    "100644",
+    "8a11807a56b2c5c8bcddf6ffc82451883a7e2f35"
+  ],
+  "apps/android/naxa-collect/app/src/main/java/RecoveryPanel.kt": [
+    "100644",
+    "c3323027f64630228a78c78aa32e1ce5753edaf6"
+  ],
+  "apps/android/naxa-collect/app/src/main/java/RegisterActions.kt": [
+    "100644",
+    "64a9a1688d25c5836e093dc7c829862f7e523cc1"
+  ],
+  "apps/android/naxa-collect/app/src/main/java/ReleaseChannel.kt": [
+    "100644",
+    "db0f84ee88d00eca4dd349ed925ba59614ce9d37"
+  ],
+  "apps/android/naxa-collect/app/src/main/java/ReleaseReview.kt": [
+    "100644",
+    "2bf9153726e41d4dd0fdfef41c470cfbf29d0e6b"
+  ],
+  "apps/android/naxa-collect/app/src/main/java/RepresentativePanel.kt": [
+    "100644",
+    "3a6cf1f8ac8c2f0f341ded07b854b4e05dda5dad"
+  ],
+  "apps/android/naxa-collect/app/src/main/java/RestrictedPanel.kt": [
+    "100644",
+    "fca289d046a621a232d1fe637d84fe285fdfe418"
+  ],
+  "apps/android/naxa-collect/app/src/main/java/Review.kt": [
+    "100644",
+    "7f8ec9f8e36b8e9b33112631cbf91106bc3712ce"
+  ],
+  "apps/android/naxa-collect/app/src/main/java/ReviewLanguage.kt": [
+    "100644",
+    "781959a6ee16f3e1dec740932dcec6ca9691abc9"
+  ],
+  "apps/android/naxa-collect/app/src/main/java/ReviewPanel.kt": [
+    "100644",
+    "b92afdb3df48d764f5e26777aa7b9293d5ef1ab5"
+  ],
+  "apps/android/naxa-collect/app/src/main/java/RoundPanel.kt": [
+    "100644",
+    "5c1e48cc6dd1071fda9947e25053a3c5f9a29bde"
+  ],
+  "apps/android/naxa-collect/app/src/main/java/RouteKit.kt": [
+    "100644",
+    "7e7fe5ec32f58cbf9679655070a2b3861d9f1930"
+  ],
+  "apps/android/naxa-collect/app/src/main/java/RouteKitReview.kt": [
+    "100644",
+    "1c32272f258a13e1cb9e42ff1e2efb0b4f32a4b8"
+  ],
+  "apps/android/naxa-collect/app/src/main/java/SavingKit.kt": [
+    "100644",
+    "4b8b93606b32a3bf0a72efb74e09940ccd9de440"
+  ],
+  "apps/android/naxa-collect/app/src/main/java/SavingKitReview.kt": [
+    "100644",
+    "58cc17263f52b6f9ba6bbe93cd23b880abce4004"
+  ],
+  "apps/android/naxa-collect/app/src/main/java/SavingKitState.kt": [
+    "100644",
+    "afa9bd34c1d996a535e21396136be3584997929e"
+  ],
+  "apps/android/naxa-collect/app/src/main/java/SavingsPanel.kt": [
+    "100644",
+    "805b3f7309c12ccd74323e54be5515335f78d04d"
+  ],
+  "apps/android/naxa-collect/app/src/main/java/Search.kt": [
+    "100644",
+    "fe8b64c04ffe8c888f498cc4da2ec131f26374c1"
+  ],
+  "apps/android/naxa-collect/app/src/main/java/ServicePanel.kt": [
+    "100644",
+    "7525bbb4c9584627814bb804cfcd7efea283a880"
+  ],
+  "apps/android/naxa-collect/app/src/main/java/SiteAccessCycle.kt": [
+    "100644",
+    "f022eaaa0ac260c23976dffd4fe80b946f319926"
+  ],
+  "apps/android/naxa-collect/app/src/main/java/SiteReviewPanel.kt": [
+    "100644",
+    "4a0520ef75db5bff45c8500a3b6a963d9c479759"
+  ],
+  "apps/android/naxa-collect/app/src/main/java/TeamPanel.kt": [
+    "100644",
+    "330c0c433fcf6c20374638fd215f048c598b8cc6"
+  ],
+  "apps/android/naxa-collect/app/src/main/java/TellerKit.kt": [
+    "100644",
+    "e4b3288abb65d4e568688f1e04a2680c58d4fc02"
+  ],
+  "apps/android/naxa-collect/app/src/main/java/Terms.kt": [
+    "100644",
+    "3a0434ea0dfd2b73684adf01fb23b7f3e4e2f8db"
+  ],
+  "apps/android/naxa-collect/app/src/main/java/UpdateInbox.kt": [
+    "100644",
+    "ca263524fce25da49b876826f55d670e4fa6f1c8"
+  ],
+  "apps/android/naxa-collect/app/src/main/java/Vault.kt": [
+    "100644",
+    "4620a5b5077b45f6eba37be00f13549e2e71ba61"
+  ],
+  "apps/android/naxa-collect/app/src/main/java/Workspace.kt": [
+    "100644",
+    "d7c2a0dc36996d0d250251eb03f19369e0f1b6e1"
+  ],
+  "apps/android/naxa-collect/app/src/main/res/drawable-nodpi/brand.png": [
+    "100644",
+    "0e6b3e94f90c1ce5a0031f0b1e1541f12964428d"
+  ],
+  "apps/android/naxa-collect/app/src/main/res/drawable-nodpi/collect_field.webp": [
+    "100644",
+    "90af43b53e800ffb85eb17e62c20555e72b3cb32"
+  ],
+  "apps/android/naxa-collect/app/src/main/res/drawable-nodpi/collect_start_family.webp": [
+    "100644",
+    "a54e2b7c8cd85098c8a33ac305d950849d1b249a"
+  ],
+  "apps/android/naxa-collect/app/src/main/res/drawable-nodpi/collect_start_jour.webp": [
+    "100644",
+    "42ef7bc07231a4d9041b5ad9f511687993f6f239"
+  ],
+  "apps/android/naxa-collect/app/src/main/res/drawable-nodpi/collect_start_nuit.webp": [
+    "100644",
+    "a841a0b7fc6501a376bbdf2f5992764a70f55966"
+  ],
+  "apps/android/naxa-collect/app/src/main/res/drawable-nodpi/naxa_family.png": [
+    "100644",
+    "35bcabde901a60c7e92f44e9003fb22a1e722007"
+  ],
+  "apps/android/naxa-collect/app/src/pilot/AndroidManifest.xml": [
+    "100644",
+    "9de0ec35bfbefcf379df5832e84d7934b9ce589a"
+  ],
+  "apps/android/naxa-collect/app/src/receiptTest/java/ArchiveFixtureStore.kt": [
+    "100644",
+    "b776007caa1806b51b887afc11b45bfb588caf9e"
+  ],
+  "apps/android/naxa-collect/app/src/receiptTest/java/DepositComposeTest.kt": [
+    "100644",
+    "3662e5662a187071a30bfebdacff45bf27369ad1"
+  ],
+  "apps/android/naxa-collect/app/src/receiptTest/java/DepositConsentGuardTest.kt": [
+    "100644",
+    "dd6c6be6f1b87bf776730574592240583cf02ed9"
+  ],
+  "apps/android/naxa-collect/app/src/receiptTest/java/DepositContinuityTest.kt": [
+    "100644",
+    "f9f0c4b55fc22a5a1cc66af4571d2d4cb92845ac"
+  ],
+  "apps/android/naxa-collect/app/src/receiptTest/java/DepositDeskTest.kt": [
+    "100644",
+    "a0315da29e7c7c2f736be48d0fb534a21db62847"
+  ],
+  "apps/android/naxa-collect/app/src/receiptTest/java/DepositDocketTest.kt": [
+    "100644",
+    "eb1cbe4dca9b6d9aa00b19a28f1f200663c7b119"
+  ],
+  "apps/android/naxa-collect/app/src/receiptTest/java/DepositFinalGuardTest.kt": [
+    "100644",
+    "1ba943be89d415ed1d739bb5df50f0d3e6b236cf"
+  ],
+  "apps/android/naxa-collect/app/src/receiptTest/java/DepositGuards.kt": [
+    "100644",
+    "9cda1fb4f931ae0f0b2f0c9f5dfab1336231e9d1"
+  ],
+  "apps/android/naxa-collect/app/src/receiptTest/java/DepositInstitutionGuardTest.kt": [
+    "100644",
+    "1a937d2143f39d236ee20242e42909377d610172"
+  ],
+  "apps/android/naxa-collect/app/src/receiptTest/java/DepositPositionTest.kt": [
+    "100644",
+    "80e35878b9bf19b2c0480465bacf9fb175171307"
+  ],
+  "apps/android/naxa-collect/app/src/receiptTest/java/DepositPurposeTest.kt": [
+    "100644",
+    "2548563c055508bda0ddcdfedffa16564ca519b3"
+  ],
+  "apps/android/naxa-collect/app/src/receiptTest/java/DepositReviewTraceTest.kt": [
+    "100644",
+    "6fb613582185156798ff701ca08f6a792ce2a150"
+  ],
+  "apps/android/naxa-collect/app/src/release/AndroidManifest.xml": [
+    "100644",
+    "3453d92394cb7bb18b1275ba1df5020f1f367d70"
+  ],
+  "apps/android/naxa-collect/app/src/release/res/values-ar/collect_transport.xml": [
+    "100644",
+    "257140a69ec07b6883fe1f494de67d53ce8ee705"
+  ],
+  "apps/android/naxa-collect/app/src/release/res/values-en/collect_transport.xml": [
+    "100644",
+    "b1966c67209be0cb652893ea7902245e4efc12cd"
+  ],
+  "apps/android/naxa-collect/app/src/release/res/values/collect_transport.xml": [
+    "100644",
+    "2d6e5d173b31a3b81dc1d3ddb9fe31b99e07fff6"
+  ],
+  "apps/android/naxa-collect/app/src/release/res/xml/collect_transport.xml": [
+    "100644",
+    "bc74002b040ca68cdc8729bcb4940059064ff12a"
+  ],
+  "apps/android/naxa-collect/app/src/release/res/xml/collect_updates.xml": [
+    "100644",
+    "23fcadcdd8a53bb8731f463a5caba9e63e99a8bb"
+  ],
+  "apps/android/naxa-collect/app/src/test/java/AuthorityKitTest.kt": [
+    "100644",
+    "7f9b227af2905cd46bc2f04d359a7ca85ed686d8"
+  ],
+  "apps/android/naxa-collect/app/src/test/java/BlindCountInputTest.kt": [
+    "100644",
+    "616d288e3f18f724f51d94c155def185ab877215"
+  ],
+  "apps/android/naxa-collect/app/src/test/java/BookImportTest.kt": [
+    "100644",
+    "b34370de9aff6dcffe46941dcd4f172ecd9e75e3"
+  ],
+  "apps/android/naxa-collect/app/src/test/java/BusinessTest.kt": [
+    "100644",
+    "0159fceff41705743c858f485bd81af3f7084012"
+  ],
+  "apps/android/naxa-collect/app/src/test/java/CaseContractTest.kt": [
+    "100644",
+    "463530bfd87ab7d811a8e7644fb4e5329ef6643c"
+  ],
+  "apps/android/naxa-collect/app/src/test/java/CashAssignmentTest.kt": [
+    "100644",
+    "f61657280713b665cbeb7b1f0e3dab9154e93e5d"
+  ],
+  "apps/android/naxa-collect/app/src/test/java/CashKitTest.kt": [
+    "100644",
+    "6497ecb3c9e5945eadab840624cc39547326b57c"
+  ],
+  "apps/android/naxa-collect/app/src/test/java/ClientKitTest.kt": [
+    "100644",
+    "bcb31f71de16f4c051ecddac95d204d1df190ff6"
+  ],
+  "apps/android/naxa-collect/app/src/test/java/ConflictRecoveryTest.kt": [
+    "100644",
+    "883f6ded14ee8a7fba47a22c3af586d148639783"
+  ],
+  "apps/android/naxa-collect/app/src/test/java/CreditKitTest.kt": [
+    "100644",
+    "9e7856d96aba10f2177cdaf48c6b2f5752879814"
+  ],
+  "apps/android/naxa-collect/app/src/test/java/DepositEvidenceTest.kt": [
+    "100644",
+    "1a121bb7a9ad276499a1b0291597fdf6054b9b7f"
+  ],
+  "apps/android/naxa-collect/app/src/test/java/DomainTest.kt": [
+    "100644",
+    "3b3debc6729493f3895b7e17a3aeea6e0c0ae91c"
+  ],
+  "apps/android/naxa-collect/app/src/test/java/FieldMetricsTest.kt": [
+    "100644",
+    "17a4780cbef230dfc7a49ed457e18a601b8ee652"
+  ],
+  "apps/android/naxa-collect/app/src/test/java/FieldRulesTest.kt": [
+    "100644",
+    "cd0125e6b95d473c63b88b2d7d1c916b50c87c59"
+  ],
+  "apps/android/naxa-collect/app/src/test/java/ImportReviewTest.kt": [
+    "100644",
+    "4c45e3b18357bd63362e6152ee35512e80aed434"
+  ],
+  "apps/android/naxa-collect/app/src/test/java/LedgerKitTest.kt": [
+    "100644",
+    "34bcca92b5e37400fb7b339bb2804fc9cd5c861d"
+  ],
+  "apps/android/naxa-collect/app/src/test/java/ManagedTransportTest.kt": [
+    "100644",
+    "654a2a585f4064354d0aefadf0291af6fbb8ae1c"
+  ],
+  "apps/android/naxa-collect/app/src/test/java/MicrofinanceDeltaTest.kt": [
+    "100644",
+    "3dd370f4eced6d9ca241b80a8a6f97a796401927"
+  ],
+  "apps/android/naxa-collect/app/src/test/java/OrganisationProfileTest.kt": [
+    "100644",
+    "e4cf5f8dc4ccc33c93e74418e6d7f215a1f8bae5"
+  ],
+  "apps/android/naxa-collect/app/src/test/java/PaperProofTest.kt": [
+    "100644",
+    "d9c68a2c7d327677544b650fdb17bf6890cb6403"
+  ],
+  "apps/android/naxa-collect/app/src/test/java/PaperTest.kt": [
+    "100644",
+    "0fc6662fbf66e1a85aa4023046d2b81bc0d68f40"
+  ],
+  "apps/android/naxa-collect/app/src/test/java/PeriodVisitsTest.kt": [
+    "100644",
+    "b9b4d371831d4fb5475e57e0d763b033a6476973"
+  ],
+  "apps/android/naxa-collect/app/src/test/java/PilotTargetTest.kt": [
+    "100644",
+    "b7bcce3eef5d3aca6df30c051332b38b4669fe8d"
+  ],
+  "apps/android/naxa-collect/app/src/test/java/QueuePolicyTest.kt": [
+    "100644",
+    "cfc5ceee09a0ab50836fa76a68ed33262314049b"
+  ],
+  "apps/android/naxa-collect/app/src/test/java/RecountTest.kt": [
+    "100644",
+    "9c0250684d44c1e38afa19418c0d13ac4415a16c"
+  ],
+  "apps/android/naxa-collect/app/src/test/java/RecoveryPolicyTest.kt": [
+    "100644",
+    "3f844ccd7b2fd5823fb183e34f892547f93c14c9"
+  ],
+  "apps/android/naxa-collect/app/src/test/java/RegisterActionsTest.kt": [
+    "100644",
+    "fc26a1b12220c5c2ccf0898a2816c8bf349d7133"
+  ],
+  "apps/android/naxa-collect/app/src/test/java/RegisterStatusTest.kt": [
+    "100644",
+    "9d8d05beefe98bfbe9a60a13060818f0a36ff1d5"
+  ],
+  "apps/android/naxa-collect/app/src/test/java/ReleaseChannelTest.kt": [
+    "100644",
+    "0b31717ca5e825fad77722ba7c013fffb05c9e2f"
+  ],
+  "apps/android/naxa-collect/app/src/test/java/ResolutionInputTest.kt": [
+    "100644",
+    "35f6da5d3abf67ee0526edd1135e202ac80d5625"
+  ],
+  "apps/android/naxa-collect/app/src/test/java/ReviewTest.kt": [
+    "100644",
+    "7590611e2809451e8cf45ea6172bc9d7d00cf5e1"
+  ],
+  "apps/android/naxa-collect/app/src/test/java/RouteKitTest.kt": [
+    "100644",
+    "2978ff2ff7c0fb9fa4525041dfeee946ceccf7fc"
+  ],
+  "apps/android/naxa-collect/app/src/test/java/SavingKitTest.kt": [
+    "100644",
+    "680ed60c18ed1af8f2d6d716bf7490ec5d2908b4"
+  ],
+  "apps/android/naxa-collect/app/src/test/java/SearchQueriesTest.kt": [
+    "100644",
+    "7385f7683b824fc3a9f402c9777800d54a4b74c1"
+  ],
+  "apps/android/naxa-collect/app/src/test/java/SiteAccessCycleTest.kt": [
+    "100644",
+    "565e6962a2a2a3d5b8feff08eb1050aef89acfad"
+  ],
+  "apps/android/naxa-collect/app/src/test/java/TeamContractTest.kt": [
+    "100644",
+    "cbda318ad2133f26e204b45e23c0167a223567b7"
+  ],
+  "apps/android/naxa-collect/app/src/test/java/TellerKitTest.kt": [
+    "100644",
+    "b67fa24bb7cceacb6624157628bf34869e7a75fb"
+  ],
+  "apps/android/naxa-collect/app/src/test/java/TransportBoundaryTest.kt": [
+    "100644",
+    "1f02380daa4d288beb4c50c37e65a942051dd250"
+  ],
+  "apps/android/naxa-collect/app/src/test/java/VolumeTest.kt": [
+    "100644",
+    "49f04dfac01bdbb480e11e87d4cc60eb1800aa0d"
+  ],
+  "apps/android/naxa-collect/database/001_drafts.sql": [
+    "100644",
+    "c5938ecd8c14bea3f64410c9bf9cf65151273ce8"
+  ],
+  "apps/android/naxa-collect/database/002_links.sql": [
+    "100644",
+    "7fd9f984931071a5132f376fd7440f10dc588446"
+  ],
+  "apps/android/naxa-collect/database/003_session.sql": [
+    "100644",
+    "edcbbc11fa1cbb126f0cdceaca059ad2a7eb5194"
+  ],
+  "apps/android/naxa-collect/database/004_book.sql": [
+    "100644",
+    "65e4779ada1b842e0146e2e5403689df7e8d778f"
+  ],
+  "apps/android/naxa-collect/database/005_review.sql": [
+    "100644",
+    "6e92f00529d69676f99f13509b0cd514649a3b9e"
+  ],
+  "apps/android/naxa-collect/database/006_review_context.sql": [
+    "100644",
+    "870b150846b243e15b23b2b6e51dbb255e417120"
+  ],
+  "apps/android/naxa-collect/database/007_collect_institution.sql": [
+    "100644",
+    "2d94870a839b67c4dda4231929d1bae95185ccd0"
+  ],
+  "apps/android/naxa-collect/database/008_collect_session.sql": [
+    "100644",
+    "e3e82b5947f481333c29052e042f68419ee54647"
+  ],
+  "apps/android/naxa-collect/database/009_collect_candidates.sql": [
+    "100644",
+    "8bf690ee8511724cb650fe74d0a7aa71c070d6d6"
+  ],
+  "apps/android/naxa-collect/database/010_collect_care.sql": [
+    "100644",
+    "0ad56c441911ae34f9b0ace64ca9d51ce099731d"
+  ],
+  "apps/android/naxa-collect/database/011_collect_factor.sql": [
+    "100644",
+    "ee09344ddb371bdc7633226f2ee723930f2d7e4c"
+  ],
+  "apps/android/naxa-collect/database/012_collect_rounds.sql": [
+    "100644",
+    "1f867593f9338a949dc257de7eb97ec7a44e11d7"
+  ],
+  "apps/android/naxa-collect/database/013_collect_restricted.sql": [
+    "100644",
+    "45d7afbec556c1b84849ece228272909eff61be2"
+  ],
+  "apps/android/naxa-collect/database/014_collect_separation.sql": [
+    "100644",
+    "7f5126002366ebd9c2b54329bf82a42c51de2b35"
+  ],
+  "apps/android/naxa-collect/database/015_collect_network.sql": [
+    "100644",
+    "98aa55016b12ded95bd793ad101fc2f7b37412d2"
+  ],
+  "apps/android/naxa-collect/database/016_collect_evidence.sql": [
+    "100644",
+    "c5fb00ca89d8a153b915baf5fe9e48ef1f4ddc98"
+  ],
+  "apps/android/naxa-collect/database/017_collect_mandate.sql": [
+    "100644",
+    "b7984c984517f24143c4b4474e9e35e09558b6a5"
+  ],
+  "apps/android/naxa-collect/database/018_collect_handoff.sql": [
+    "100644",
+    "47514e7bc031b14f725b7e4d725a97e1239af32c"
+  ],
+  "apps/android/naxa-collect/database/019_collect_savings.sql": [
+    "100644",
+    "37cc17e2e12071f462a0e5e0a200d3e481cb6d8b"
+  ],
+  "apps/android/naxa-collect/database/020_collect_representative.sql": [
+    "100644",
+    "0dcc19fc51f3cf80bb099e4d8f9b1c7d41a3f37a"
+  ],
+  "apps/android/naxa-collect/database/021_collect_credit.sql": [
+    "100644",
+    "84951f00c50f6b53275033de5d30772edfea88d4"
+  ],
+  "apps/android/naxa-collect/database/022_collect_payment.sql": [
+    "100644",
+    "34175ec1820dc61588baf0f76efb2255ece73758"
+  ],
+  "apps/android/naxa-collect/database/023_collect_followup.sql": [
+    "100644",
+    "fde2e7ba04438241855a82e7af4bd0a84f8ebcb1"
+  ],
+  "apps/android/naxa-collect/database/024_collect_booklet.sql": [
+    "100644",
+    "7bf0477a6cb73badd9f13ed8282d1f605b092032"
+  ],
+  "apps/android/naxa-collect/database/025_collect_service.sql": [
+    "100644",
+    "0f8c15c5f9a80f6f293fa01115d9ed3511631c10"
+  ],
+  "apps/android/naxa-collect/database/026_collect_exchange.sql": [
+    "100644",
+    "498e15dd800789c292c1cd865a6b9a6256ac854f"
+  ],
+  "apps/android/naxa-collect/database/027_collect_rehearsal.sql": [
+    "100644",
+    "f00c020b2c2cc89eb0ac1ce0af3392a22c0cf63a"
+  ],
+  "apps/android/naxa-collect/database/028_collect_directory.sql": [
+    "100644",
+    "c1d0e78a6d16c0a4449aebb3e2dab442aed97fd9"
+  ],
+  "apps/android/naxa-collect/database/029_collect_round_window.sql": [
+    "100644",
+    "347c58f6f0f5cb4cb5fc50764ea2e3457e14965f"
+  ],
+  "apps/android/naxa-collect/database/030_collect_period_review.sql": [
+    "100644",
+    "db82b5093912b6d5aa4060210bdc1014905a50a0"
+  ],
+  "apps/android/naxa-collect/database/031_collect_period_export.sql": [
+    "100644",
+    "e8ba588d22f94e772bce4f3e7e863b074f0baadb"
+  ],
+  "apps/android/naxa-collect/database/032_collect_conflict.sql": [
+    "100644",
+    "7931ebe7eda2bc2cc865fe953c8b888218913f00"
+  ],
+  "apps/android/naxa-collect/database/033_collect_audit_originals.sql": [
+    "100644",
+    "ca1f0b0c648ef3c97d68155dcaf4fbeccf259ae1"
+  ],
+  "apps/android/naxa-collect/database/034_collect_route_files.sql": [
+    "100644",
+    "290662ca00b02430aa700a9ec4b5081423235453"
+  ],
+  "apps/android/naxa-collect/database/035_collect_allocation_trace.sql": [
+    "100644",
+    "b56017d963ecc60faa3e2f470394aa11e4c0d816"
+  ],
+  "apps/android/naxa-collect/database/036_collect_closure.sql": [
+    "100644",
+    "93c96dee6cf9cb7bb7d4e70a1272cd8b47b78cbe"
+  ],
+  "apps/android/naxa-collect/database/037_collect_reading.sql": [
+    "100644",
+    "40e2591478b25a4591295c92a3b83bdd5da878a8"
+  ],
+  "apps/android/naxa-collect/database/038_collect_application.sql": [
+    "100644",
+    "6973940392107881191e69822b6a241c1f35e1c2"
+  ],
+  "apps/android/naxa-collect/database/039_collect_contract.sql": [
+    "100644",
+    "c502dc54c3b0174f3547d7c3373bcb3e6b7ea1ab"
+  ],
+  "apps/android/naxa-collect/database/040_collect_review_status.sql": [
+    "100644",
+    "8997c15fe064e394f3024291401395da76e47f1e"
+  ],
+  "apps/android/naxa-collect/database/041_collect_document_checks.sql": [
+    "100644",
+    "ac21c787bbb275882159a10081d438cd6629393c"
+  ],
+  "apps/android/naxa-collect/database/042_collect_receipt_status.sql": [
+    "100644",
+    "741ec4f1f1f6cb7ea47fb6f539abacd0bbb4d7a5"
+  ],
+  "apps/android/naxa-collect/database/043_collect_purpose.sql": [
+    "100644",
+    "c17350a003a82847d3ce801947f92ade951544a3"
+  ],
+  "apps/android/naxa-collect/database/044_collect_desk.sql": [
+    "100644",
+    "1b62107f81dbedbc5905633b67d5d0fc2e4ebab9"
+  ],
+  "apps/android/naxa-collect/database/045_collect_retained_records.sql": [
+    "100644",
+    "173eea67abc1569de47849c9191fd3cbfddb84af"
+  ],
+  "apps/android/naxa-collect/database/046_collect_channel_evidence.sql": [
+    "100644",
+    "280fa88fde8d519b32775a609d0a8e9385547570"
+  ],
+  "apps/android/naxa-collect/database/047_collect_docket.sql": [
+    "100644",
+    "a6f13d10e35c101604e5faaa0f754237cd8e5b21"
+  ],
+  "apps/android/naxa-collect/database/048_collect_positions.sql": [
+    "100644",
+    "54456c21a921d707144e70400a6c87bc996a681c"
+  ],
+  "apps/android/naxa-collect/database/049_collect_case_review.sql": [
+    "100644",
+    "a6a07b261e5c2964702a33d6eb2750b72b86b9aa"
+  ],
+  "apps/android/naxa-collect/database/050_collect_document_mail.sql": [
+    "100644",
+    "5b398f638e1d324136ac16b332307818f733e73c"
+  ],
+  "apps/android/naxa-collect/database/051_collect_audit_archive.sql": [
+    "100644",
+    "5172f7adc6f547b1706ad3ccf211f1c8cdb0702f"
+  ],
+  "apps/android/naxa-collect/database/052_collect_preserve_receipts.sql": [
+    "100644",
+    "4cbbf6ff7700c9d078b53cdc7d6a8392209f52dd"
+  ],
+  "apps/android/naxa-collect/gradle.properties": [
+    "100644",
+    "37b1b0c48a2dd25f9694b7f6ed64f82b846646d3"
+  ],
+  "apps/android/naxa-collect/settings.gradle.kts": [
+    "100644",
+    "3377f8c62e6821d42066f48dc192a950f4b4a659"
+  ],
+  "apps/android/naxa-collect/tests/ConflictTouchTest.kt": [
+    "100644",
+    "66384d46bc86adbc0cae74bf7c6730e09e3a3c53"
+  ],
+  "apps/android/naxa-collect/tests/PaperTouchTest.kt": [
+    "100644",
+    "4de49c09b72aacdb976bbc9edbdb3f11d131c111"
+  ],
+  "apps/android/naxa-collect/tests/ReviewTouchTest.kt": [
+    "100644",
+    "a10f28a993280ab0eb9562f4c1c88e9d4de70c49"
+  ],
+  "apps/android/naxa-collect/tests/access.py": [
+    "100644",
+    "278695bee5f8df79dbc60eb43502fb1dbce1c787"
+  ],
+  "apps/android/naxa-collect/tests/access_branch.py": [
+    "100644",
+    "2c8681d4a2f8b115b0a1f5ab3ab39ffed6941da3"
+  ],
+  "apps/android/naxa-collect/tests/analysis_denials.py": [
+    "100644",
+    "fcac7248985b8dfe7422fa2433ad90a842024740"
+  ],
+  "apps/android/naxa-collect/tests/audit_archive.py": [
+    "100644",
+    "69b9e2dc32b4c7ec84c49ba107a5d29d2627356f"
+  ],
+  "apps/android/naxa-collect/tests/case_review.py": [
+    "100644",
+    "b3df0317e7df06fcc99d2c63779d58c10d65adc3"
+  ],
+  "apps/android/naxa-collect/tests/catalogue_029.sql": [
+    "100644",
+    "74b0dc871028f4a889b1be2675dd526ab1becc22"
+  ],
+  "apps/android/naxa-collect/tests/channel_evidence.py": [
+    "100644",
+    "d8e19a4ea9cdacaf6f50c65b22eb20fc74ef1041"
+  ],
+  "apps/android/naxa-collect/tests/check_distribution.py": [
+    "100644",
+    "5217e68e35217aa8f03b90f56815afda6a606e77"
+  ],
+  "apps/android/naxa-collect/tests/check_fixture.py": [
+    "100644",
+    "156f69aed478f7444e29817645a854f70c62c19f"
+  ],
+  "apps/android/naxa-collect/tests/check_loss.py": [
+    "100644",
+    "a837d87e2365961b7435b397f6afcb92d4722356"
+  ],
+  "apps/android/naxa-collect/tests/check_restricted_audit.py": [
+    "100644",
+    "ca70701ae1a1daf744a3e8bde760a4a92879264e"
+  ],
+  "apps/android/naxa-collect/tests/clock_profile.py": [
+    "100644",
+    "5a09e5075778f355e905df85f064e93fb94c23bc"
+  ],
+  "apps/android/naxa-collect/tests/contract_029.py": [
+    "100644",
+    "b5f871d5fa147444645bf3518e69b137d761784f"
+  ],
+  "apps/android/naxa-collect/tests/contract_fixture.py": [
+    "100644",
+    "cfcd4f89c947c147efe837077366409ec199d1f8"
+  ],
+  "apps/android/naxa-collect/tests/cumulative_release.py": [
+    "100644",
+    "9fe6dd65e4f3fc590e60e5619aa3ba0ab1dea3d1"
+  ],
+  "apps/android/naxa-collect/tests/desk.py": [
+    "100644",
+    "bd9d8fc441488f75a80b9ae2dbfa3bd79273249e"
+  ],
+  "apps/android/naxa-collect/tests/docket.py": [
+    "100644",
+    "23e19399d6fc56da17e6e75da8ea248b9e208639"
+  ],
+  "apps/android/naxa-collect/tests/document_mail.py": [
+    "100644",
+    "84cfbb68099957659bd4743e79c1bab7d9daa440"
+  ],
+  "apps/android/naxa-collect/tests/factor_fixture.py": [
+    "100644",
+    "63eb65229ea026dd8343982fee9c3bbb45706f2a"
+  ],
+  "apps/android/naxa-collect/tests/holder_reading.py": [
+    "100644",
+    "8d203b7fe9dae8abb03a8357d2a16458a85459bd"
+  ],
+  "apps/android/naxa-collect/tests/institution_fixture.py": [
+    "100644",
+    "34b06b81db694c5b4d16e69e2475be25b5caf8dc"
+  ],
+  "apps/android/naxa-collect/tests/journal_lab.py": [
+    "100644",
+    "9eb40aec432dbd5ec231eff60967f48f8898967f"
+  ],
+  "apps/android/naxa-collect/tests/loss.py": [
+    "100644",
+    "08260375a87b0c486e4c4bc26e8d59077a2266a7"
+  ],
+  "apps/android/naxa-collect/tests/metered_quota.py": [
+    "100644",
+    "e3ee022b593010071383f6d664b8fd0f6f7adfb7"
+  ],
+  "apps/android/naxa-collect/tests/period_receiver.py": [
+    "100644",
+    "02002081ba8ee2951ac4441b63513dc2ced6a2f6"
+  ],
+  "apps/android/naxa-collect/tests/positions.py": [
+    "100644",
+    "64b1a260443c63a993bdb16650c82a5283410a7c"
+  ],
+  "apps/android/naxa-collect/tests/preflight_044_046.sql": [
+    "100644",
+    "42fe76a7f4066f3a8aa1a81859cf76f1e156d143"
+  ],
+  "apps/android/naxa-collect/tests/purpose.py": [
+    "100644",
+    "fbf0e94be091368ba4f1aca31b0cb4f97d76dfe4"
+  ],
+  "apps/android/naxa-collect/tests/quota.py": [
+    "100644",
+    "a3b38a22bf88b2456a9ddc4d965140f1a30b1e66"
+  ],
+  "apps/android/naxa-collect/tests/reading_fixture.py": [
+    "100644",
+    "e4c328cdfaef17696f07b81e916b97d045966c0f"
+  ],
+  "apps/android/naxa-collect/tests/receipt_chain.py": [
+    "100644",
+    "00d7de533198ee49b454bad00541ee0e3228ff24"
+  ],
+  "apps/android/naxa-collect/tests/receipt_status.py": [
+    "100644",
+    "9ef0e7a77e0b44230f7124544ed65d9cae957cd9"
+  ],
+  "apps/android/naxa-collect/tests/receipt_ui_fixture.py": [
+    "100644",
+    "e01ef976fe91e498fd271f07051e5d572f55b2ae"
+  ],
+  "apps/android/naxa-collect/tests/retained_records.py": [
+    "100644",
+    "e1ad0262f83097c18e67a3f04726a5256bb3631a"
+  ],
+  "apps/android/naxa-collect/tests/review_fixture.py": [
+    "100644",
+    "6d9233961c4a65fafe39d4bc141bbde02e46e6e8"
+  ],
+  "apps/android/naxa-collect/tests/rollback_044_046.py": [
+    "100644",
+    "367975a3bb67e6e2b1f3ddb9b6eff0e8f139a468"
+  ],
+  "apps/android/naxa-collect/tests/run_access.py": [
+    "100644",
+    "01a5c6acf565d988b44fad27c5e78d48ee853321"
+  ],
+  "apps/android/naxa-collect/tests/seed.py": [
+    "100644",
+    "a004bb04b295ece3700d1081f0781467acf49c3f"
+  ],
+  "apps/android/naxa-collect/tests/verify_care_retention.py": [
+    "100644",
+    "e5b495a587775224b1339ea28cc88ca2280d8625"
+  ],
+  "apps/android/naxa-collect/tests/verify_followup_retention.py": [
+    "100644",
+    "64b2f3710e8ed217170673325cc8da2a21a6789c"
+  ],
+  "apps/android/naxa-collect/tests/volume_fixture.py": [
+    "100644",
+    "2edd880cd7104c4f5de5ebac743c577681c95432"
+  ],
+  "apps/android/naxa-collect/app/src/institutionBackup/java/cm/naxa/collect/InstitutionArchive.java": [
+    "100644",
+    "23162a7c8f91f78bbd273933d47d2965877ed4eb"
+  ],
+  "apps/android/naxa-collect/app/src/institutionBackup/java/cm/naxa/collect/InstitutionDepositTest.kt": [
+    "100644",
+    "a8182c904c925e38e90c3bc5b614a0f5bbba17e1"
+  ],
+  "apps/android/naxa-collect/tests/institution/InstitutionArchiveCases.java": [
+    "100644",
+    "078255ed4978f5058c9f43aca7c563e6e62e7269"
+  ]
+}
