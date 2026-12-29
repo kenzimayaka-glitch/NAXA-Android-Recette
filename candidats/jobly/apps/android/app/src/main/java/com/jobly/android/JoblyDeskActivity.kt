@@ -419,6 +419,7 @@ internal fun matchesDeskRow(page:Desk,r:JSONObject,needle:String,filter:String,t
     if(needle.isEmpty())return true
     val fields=mutableListOf(entryTitle(page,r),status,statusLabel(status,t))
     for(key in listOf("companyName","jobTitle","location","headline","body","accountType"))fields.add(r.field(key))
+    if(page==Desk.FILES || page==Desk.INBOX || page==Desk.ATS)fields.add(r.field("id"))
     if(page==Desk.SMS)fields.add(r.field("merchantAccount"))
     if(page==Desk.SPACES)fields.add(r.field("code"))
     if(page==Desk.ACCOUNTS){
@@ -598,6 +599,7 @@ private fun entryTitle(tab:Desk,r:JSONObject):String=when(tab){
     val searchable=page in listOf(Desk.AMOB,Desk.RSET,Desk.EVENTS,Desk.GROUPS,Desk.DEALS,Desk.CAMPUS,Desk.PROGRAMS,Desk.RADAR,Desk.JOURNEY,Desk.LISTINGS,Desk.PROCESS,Desk.REPORTS,Desk.CODES,Desk.MODERATION,Desk.MANUAL,Desk.SMS,Desk.JOBS,Desk.OFFERS,Desk.MATCH,Desk.INBOX,Desk.ATS,Desk.FILES,Desk.PEOPLE,Desk.SUPPORT,Desk.CASES,Desk.SECURITY,Desk.ALERTS,Desk.ACCOUNTS,Desk.SPACES)
     var alphabetical by remember{mutableStateOf(page==Desk.JOBS && feed.alphabetical)}
     SideEffect { if(page==Desk.JOBS){feed.term=talentSearch;feed.alphabetical=alphabetical} }
+    val historyPage=page==Desk.FILES || page==Desk.INBOX || page==Desk.ATS
     val shown=remember(query,filter,rows,t,alphabetical){
         val needle=searchKey(query)
         val visible=rows.filter{r->
@@ -609,6 +611,7 @@ private fun entryTitle(tab:Desk,r:JSONObject):String=when(tab){
         }
         if(page==Desk.JOBS && alphabetical)visible.sortedBy{searchKey(it.field("title"))} else visible
     }
+    val historyKey=remember(shown,historyPage){if(historyPage)historyKeys(shown) else null}
     LazyColumn(Modifier.fillMaxSize().safeDrawingPadding().imePadding().clipToBounds().testTag("ready"+page.route),state=state,
         contentPadding=PaddingValues(horizontal=if(talent)alphaContentGutter() else 18.dp,vertical=8.dp),
         verticalArrangement=Arrangement.spacedBy(10.dp)){
@@ -691,20 +694,21 @@ private fun entryTitle(tab:Desk,r:JSONObject):String=when(tab){
                     }
                     return@item
                 }
-                OutlinedTextField(query,{query=it.take(160)},Modifier.fillMaxWidth().keepFieldVisible(),label={
+                OutlinedTextField(query,{query=it.take(160)},Modifier.fillMaxWidth().keepFieldVisible().testTag("desk-search"),label={
+                    if(historyPage)Text(t.talentText("Titre, nom ou référence","Title, name or reference","المسمى أو الاسم أو المرجع")) else
                     Text(if(talent)t.talentText("Rechercher dans la liste","Search this list","البحث في القائمة") else t("Rechercher dans la liste","Search this list"))
                 },singleLine=true)
                 if(query.isNotEmpty() || filter.isNotEmpty()){
-                    Text(t("Résultats sur cette page","Results on this page")+" · "+shown.size+" / "+rows.size,
+                    Text(t.talentText("Résultats sur cette page","Results on this page","نتائج هذه الصفحة")+" · "+shown.size+" / "+rows.size,
                         Modifier.semantics{liveRegion=LiveRegionMode.Polite})
                     TextButton(onClick={query="";filter="";scope.launch{state.scrollToItem(0)}}){
-                        Text(t("Effacer la recherche et les filtres","Clear search and filters"))
+                        Text(t.talentText("Effacer la recherche et les filtres","Clear search and filters","مسح البحث وعوامل التصفية"))
                     }
                 }
                 val statuses=(rows.map{it.field(if(page==Desk.DEALS)"category" else "status")}+filter).filter{it.isNotBlank()}.distinct()
                 if(statuses.isNotEmpty()||filter.isNotBlank()) Row(Modifier.horizontalScroll(rememberScrollState()),horizontalArrangement=Arrangement.spacedBy(8.dp)){
                     (listOf("")+statuses).forEach{status->
-                        FilterChip(selected=filter==status,onClick={filter=if(filter==status)"" else status},label={Text(if(status.isBlank())t("Tous","All") else if(page==Desk.DEALS)status else statusLabel(status,t))})
+                        FilterChip(selected=filter==status,onClick={filter=if(filter==status)"" else status},label={Text(if(status.isBlank())t.talentText("Tous","All","الكل") else if(page==Desk.DEALS)status else statusLabel(status,t))})
                     }
                 }
             }
@@ -722,7 +726,7 @@ private fun entryTitle(tab:Desk,r:JSONObject):String=when(tab){
                     if(hint.isNotEmpty())Text(hint,color=MaterialTheme.colorScheme.onSurfaceVariant)
                 }
             }
-            if(page==Desk.ATS && shown.isNotEmpty())item{RecruiterBoard(shown,t){notice="";selected=it}} else items(shown){r->
+            if(page==Desk.ATS && shown.isNotEmpty())item{RecruiterBoard(shown,t){notice="";selected=it}} else items(shown,key=historyKey){r->
                 val title=entryTitle(page,r).ifBlank{if(talent)t.talentName(page) else t.name(page)}
                     val secondary=when(page){
                         Desk.FILES->r.optJSONObject("job")?.field("companyName").orEmpty()
@@ -742,6 +746,7 @@ private fun entryTitle(tab:Desk,r:JSONObject):String=when(tab){
                     if(page==Desk.ALERTS && r.isNull("readAt"))Text(t("Non lue","Unread"),color=MaterialTheme.colorScheme.primary)
                     Text(title,style=MaterialTheme.typography.titleMedium)
                     if(secondary.isNotBlank())Text(secondary,color=MaterialTheme.colorScheme.onSurfaceVariant)
+                    if(page==Desk.INBOX)ApplicationStamp(r,t)
                     if(page==Desk.MATCH) DeskMatchGauge(r,t)
                     if(r.field("status").isNotBlank())Text(statusLabel(r.field("status"),t),color=MaterialTheme.colorScheme.primary)
                     if(page==Desk.ATS)Text(t("Entretien","Interview")+" · "+deskLocalDate(r.field("interviewAt"),t).ifBlank{"—"})
@@ -806,6 +811,7 @@ private fun payoutProviderLabel(code:String)=when(code){
 }
 
 internal fun statusLabel(code:String,t:DeskLanguage)=when(code.uppercase(java.util.Locale.ROOT)){
+    "PREPARED"->t.talentText("Préparée","Prepared","مُجهّز")
     "PAYABLE"->t("À verser","Payable")
     "ACTIVE"->t("Actif","Active")
     "PROPOSED"->t("Proposée","Proposed")
@@ -815,7 +821,7 @@ internal fun statusLabel(code:String,t:DeskLanguage)=when(code.uppercase(java.ut
     "ASSIGNED"->t("Affecté","Assigned")
     "COMPLETED"->t("Terminé","Completed")
     "PAUSED"->t("En pause","Paused")
-    "ARCHIVED"->t("Archivé","Archived")
+    "ARCHIVED"->t.talentText("Archivé","Archived","مؤرشف")
     "VERIFIED"->t("Vérifié","Verified")
     "NOT_STARTED"->t("À démarrer","Not started")
     "VIEWED"->t("Consultée","Viewed")
@@ -827,7 +833,7 @@ internal fun statusLabel(code:String,t:DeskLanguage)=when(code.uppercase(java.ut
     "CLOSED"->t("Clôturé","Closed")
     "HIRED"->t("Embauche confirmée","Hired")
     "NEGOTIATION"->t("Négociation","Negotiation")
-    "WITHDRAWN"->t("Candidature retirée","Application withdrawn")
+    "WITHDRAWN"->t.talentText("Candidature retirée","Application withdrawn","تم سحب الطلب")
     "OFFER_DECLINED"->t("Offre refusée","Offer declined")
     "OFFER_ACCEPTED"->t("Offre acceptée","Offer accepted")
     "COUNTERED"->t("Contre-proposition","Counteroffer made")
@@ -850,12 +856,12 @@ internal fun statusLabel(code:String,t:DeskLanguage)=when(code.uppercase(java.ut
     "IN_PROGRESS"->t("En cours","In progress")
     "WAITING_USER"->t("Réponse attendue","Awaiting reply")
     "RESOLVED"->t("Résolu","Resolved")
-    "SUBMITTED"->t("Envoyée","Submitted")
-    "USER_REVIEW"->t("À vérifier","Review needed")
-    "ACKNOWLEDGED"->t("Vue","Viewed")
-    "INTERVIEW"->t("Entretien","Interview")
-    "OFFER"->t("Proposition d’embauche","Job offer")
-    "REJECTED"->t("Refusée","Declined")
+    "SUBMITTED"->t.talentText("Envoyée","Submitted","تم الإرسال")
+    "USER_REVIEW"->t.talentText("À vérifier","Review needed","بانتظار المراجعة")
+    "ACKNOWLEDGED"->t.talentText("Vue","Viewed","تمت المشاهدة")
+    "INTERVIEW"->t.talentText("Entretien","Interview","مقابلة")
+    "OFFER"->t.talentText("Proposition d’embauche","Job offer","عرض عمل")
+    "REJECTED"->t.talentText("Refusée","Declined","مرفوض")
     "ACCEPTED"->t("Acceptée","Accepted")
     else->code.replace('_',' ')
 }
@@ -1263,19 +1269,24 @@ internal fun acceptsJoblyPdf(job:JSONObject):Boolean{
         Desk.FILES,Desk.INBOX,Desk.ATS->{
             Text(r.optJSONObject("job")?.field("companyName")?:r.field("jobTitle"))
             Text(statusLabel(r.field("status"),t),style=MaterialTheme.typography.titleLarge)
-            if(page==Desk.FILES && session.role=="talent")TalentApplicationTrail(r,t)
+            if((page==Desk.FILES && session.role=="talent") || (page in setOf(Desk.ATS,Desk.INBOX) && session.role=="recruiter"))TalentApplicationTrail(r,t)
             else mapOf("createdAt" to t("Création","Created"),"submittedAt" to t("Envoi","Submitted"),"viewedAt" to t("Consultation","Viewed"),"interviewAt" to t("Entretien","Interview")).forEach{(k,label)->
                 if(r.field(k).isNotBlank())Text(label+" · "+deskLocalDate(r.field(k),t))
             }
-            SelectionContainer{Text(t("Référence","Reference")+" · "+r.field("id"))}
+            SelectionContainer{Text(t.talentText("Référence","Reference","المرجع")+" · "+r.field("id"))}
             if(r.field("letterText").isNotBlank())Text(r.field("letterText"))
             if(page==Desk.FILES && r.field("status") in setOf("USER_REVIEW","PREPARED"))ReviewFile(t,session,r.field("id"),expired)
             if(page==Desk.FILES && r.field("recruiterJobId").isNotBlank())RecruitmentFile(t,session,r,expired)
             if(page==Desk.ATS || page==Desk.INBOX){
                 DeskRecruiterPdf(session,t,r,busy,expired)
-                for(next in listOf("INTERVIEW","OFFER","REJECTED").filter{it!=r.field("status")}){
+                val expectedVersion=r.field("updatedAt")
+                if(r.field("status")=="WITHDRAWN") {
+                    Text(t.talentText("Cette candidature a été retirée.","This application was withdrawn.","تم سحب هذا الطلب."))
+                } else if(expectedVersion.isBlank()){
+                    Text(t.talentText("Actualisez la liste avant de décider.","Refresh the list before deciding.","حدّث القائمة قبل اتخاذ القرار."))
+                } else for(next in listOf("INTERVIEW","OFFER","REJECTED").filter{it!=r.field("status")}){
                     ConfirmAction(t,statusLabel(next,t),entryTitle(page,r)+" · "+r.field("jobTitle")+"\n"+statusLabel(r.field("status"),t)+" → "+statusLabel(next,t),busy){
-                        write{session.changeApplication(r.getString("id"),next)}
+                        write{session.changeApplication(r.getString("id"),next,expectedVersion)}
                     }
                 }
             }
