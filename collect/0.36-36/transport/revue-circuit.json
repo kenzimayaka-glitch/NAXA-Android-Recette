@@ -1,0 +1,86 @@
+{
+  "type": "REVIEW_ONLY",
+  "enabled": false,
+  "dispatch": false,
+  "sharedChange": false,
+  "application": "naxa-collect",
+  "upstream": {
+    "repository": "kenzimayaka-glitch/NAXA",
+    "observedRef": "96f3e4539a6d3057eb1e074700c4bcaee0afada4",
+    "workflow": ".github/workflows/audrey-six-qualification.yml",
+    "blob": "a93d128aeb47f65abdfd1092b6e6c245032e3cc5",
+    "previousCollect": {
+      "app": "naxa-collect",
+      "base": "657ba118a6b98a085bb47dcd1940ae8ea878021c",
+      "digest": "073f55760ab3aa221ef52c0ab18230c475839626561975fd1218d279b40ced3d",
+      "gradle": "8.14.3"
+    }
+  },
+  "pinnedSource": {
+    "source": "2825ba4223083b64132edc445f8254c8ab53622e",
+    "version": "0.21",
+    "code": 21,
+    "androidTree": "e8fd93386855783cd3435f25b20e893b691fd726",
+    "sourcesBlob": "1f98eb93d634f5e66ababf8fb0b131ae2d699e81",
+    "releaseBlob": "7962f0059a486aa296b57253e1475e742b24b177"
+  },
+  "branchGuard": {
+    "source": "fcb07f3127d1efcc81442b11c5bd1729ea3cabd3",
+    "androidTreeExpectedByLegacyScript": "f313d57a9862b96614fc200d84b67ba655a77a8b",
+    "version": "0.25",
+    "code": 25,
+    "blobs": {
+      "scripts/qualification-naxa-six/sources.tsv": "89632b199b04e5bec6346cafd18aeb716b46c2f8",
+      "scripts/qualification-naxa-six/release.sh": "43d1cb686a407a8da8fa74b30b716f0dc86664de"
+    }
+  },
+  "request": {
+    "app": "naxa-collect",
+    "source": "fcb07f3127d1efcc81442b11c5bd1729ea3cabd3",
+    "tree": "4b7b67191f1fc98ebaeb14d8b74098d0d5a6dd65",
+    "base": "86fd55ef536d272f3ea61af9cfd166f73eb26d5c",
+    "gradle": "8.14.3",
+    "digest": null,
+    "applicationId": "cm.naxa.collect",
+    "versionName": "0.36",
+    "versionCode": 36,
+    "minSDK": 26,
+    "targetSDK": 36,
+    "signerSHA256": "edd24d6f2d638d471cfee2d303810985ee42581c2c7996307940a766850a1f9b",
+    "acceptGenericInstitutionProfile": false,
+    "firstJoin": true,
+    "requiredPublicParameters": [
+      "NAXA_COLLECT_JOIN_HOST",
+      "NAXA_COLLECT_JOIN_SPKI",
+      "NAXA_COLLECT_NOTICE_HOST",
+      "NAXA_COLLECT_NOTICE_SPKI"
+    ],
+    "emptyParameters": [
+      "NAXA_COLLECT_ORG_PROJECT",
+      "NAXA_COLLECT_ORG_PUBLISHABLE_KEY",
+      "NAXA_COLLECT_ORG_SITE",
+      "NAXA_COLLECT_PILOT_PROJECT",
+      "NAXA_COLLECT_PILOT_PUBLISHABLE_KEY",
+      "NAXA_COLLECT_PILOT_SITE"
+    ],
+    "rollbackReferenceAPK": "acc4a27959933fd9bc43b30fe38fb602c3b5f82597af86c27ae12c7f47307c2b",
+    "managedTransportVerified": false
+  },
+  "evidenceBeforeAdmission": {
+    "individualRevocableTransport": null,
+    "distinctApprovedEndpoints": null,
+    "dualVaultAttestation": null,
+    "approvedProfileDigest": null,
+    "configuredRun": null,
+    "configuredArtifactDigest": null,
+    "centralApproval": null
+  },
+  "evidenceBeforeDistribution": {
+    "signedApkSHA256": null,
+    "signerMatch": null,
+    "installation": null,
+    "upgradeFrom21PreservingData": null,
+    "originAndRevocation": null,
+    "privateDelivery": null
+  }
+}
