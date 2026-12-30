@@ -1,0 +1,11 @@
+# Finance 0.39 · Demande institutionnelle de recette
+
+Dossier fictif `QA-FIN39-52648986423` créé une seule fois sur la cible institutionnelle. Réutiliser ce code de site et le nom d’organisation identique. Ne pas créer un doublon. Le contrôle après création a observé une organisation en attente, un site inactif, une liaison en attente à la seule application naxa_finance, zéro membre, zéro souscription, zéro liaison d’autorité. Le catalogue institutionnel de l’application ne contient aucune offre. Aucun compte personnel, rôle, mouvement financier, facture ou décision de personnel ajouté.
+
+## Admission à effectuer dans le circuit existant
+
+Le responsable My NAXA doit rattacher un titulaire de recette vérifiable à l’organisation et au site via la voie habilitée, avec la décision centrale horodatée. Faire admettre une offre mensuelle de recette éligible au dossier privé, sans facturation et sans rendre un plan de test visible aux clients. Pour Premium, le contrat requiert PREMIUM, 15 000 FCFA, cinq utilisateurs par dossier. Ne pas substituer un paiement ou une preuve de souscription à une habilitation de recette.
+
+L’autorité Finance distincte du titulaire et du décideur My NAXA doit valider le rattachement à la révision de service, ses dates et les deux finalités. Prévoir les pièces synthétiques du dossier et le reçu d’extrait V3 sous mandat. Les contrôles de lecture du contrat déployé sont décrits dans [le dossier technique](README.md). Ne pas insérer de décision ou d’identité fictive dans les registres du personnel, ni reproduire les sessions du banc.
+
+Seul le complément hébergé reste à établir avec le client 0.39 et une session de recette ouverte par la voie normale. Vérifier plan et santé puis lecture et confirmation du dossier depuis les rubriques 42 et 41. Attacher les résultats expurgés, fermer les accès de recette après preuve et soumettre au pilote pour la signature officielle. Le modèle de signature est encore inactif et son destinataire doit être confirmé par le pilote.
