@@ -1,0 +1,152 @@
+{
+  "status": "HOLD",
+  "activation": false,
+  "app": "cm.naxa.naxasecurity",
+  "versionName": "0.1.4",
+  "versionCode": 5,
+  "source": {
+    "repository": "audreymendomo23-netizen/FAMILLE-NAXA",
+    "commit": "1a6ebb346ddc231eaf4c7737ac43151f4b8b13cd",
+    "branch": "work/vigil-rapport-fa23567e",
+    "lastAndroid": "1a6ebb346ddc231eaf4c7737ac43151f4b8b13cd"
+  },
+  "manifest": {
+    "file": "manifest-source.json",
+    "sha256": "4b69a3c5e42d4f7f55bf0c5a1c9e53a91f9f6042494b544197e511e99642a607",
+    "count": 116,
+    "bytes": 1676150,
+    "serialization": "UTF-8 compact sorted keys without trailing newline"
+  },
+  "candidate": {
+    "configured": false,
+    "releaseDigest": null,
+    "releaseSize": null,
+    "signedDigest": null,
+    "receipt": null
+  },
+  "inheritedFrom": "0bd4ce7fe87f8c1395c6d85c008c039cb0b5e721",
+  "policyReference": "kits/vigil/first-d597ec70/first-policy.json",
+  "requiredClientInputs": [
+    "securityPublishableKey",
+    "securityMediaOrigin",
+    "VIGIL_FCM_CLIENT"
+  ],
+  "historicalSigner": "364970e2214382222f03dd71d32ecb86fdb104c836b31b35554edce9235a0f6c",
+  "officialWorkflow": {
+    "repo": "kenzimayaka-glitch/NAXA",
+    "path": ".github/workflows/audrey-famille-vigil-by-naxa-prod1.yml",
+    "commit": "6477569e3ad75ed25942ea85fe6b2a6ebfa181b1",
+    "blob": "cb095921f1db9e7365ca4355734a611d438619bb",
+    "stageOrder": [
+      "build",
+      "sign",
+      "install"
+    ],
+    "retainedJobPermissions": {
+      "actions": "read",
+      "contents": "read"
+    },
+    "allowedDelta": "Rebind source and configuration, pin exact candidate, extend installation evidence, replace only confirmation lines 706-766 with authenticated single-use Library readback. No IAM change.",
+    "neverUse": "HTTP relay, public release, other product signer, old signed package as delivery"
+  },
+  "observedWorkflow": "fe65217826ffb537281c41873c2e4db1dd557b6b",
+  "install": {
+    "jobs": [
+      "build",
+      "sign",
+      "install"
+    ],
+    "env": "production",
+    "apis": [
+      26,
+      35
+    ],
+    "runner": "fresh.sh",
+    "freshBaseMustEqualSigned": true,
+    "requireV2": true,
+    "requireV3": true,
+    "upgradeFrom4": "deferred-unverified",
+    "oldBytesRequiredForFirst": false,
+    "priorDigestForLineage": "1a3f79c5c5488b2c7986e2cfaf6d53435f3c6c0bde7ae4b5d8fb9c469a2e0781"
+  },
+  "delivery": {
+    "status": "HOLD",
+    "allowRelay": false,
+    "controller": null,
+    "independentReadback": null,
+    "singleUseReservation": null,
+    "liveReceipt": null
+  },
+  "evidence": [
+    {
+      "run": 52748517189,
+      "workflow": "acbe16683788b257d89a989786d170625127713d",
+      "source": "ec408200467ffe0a5e2843110e612ebc1a938bd1",
+      "result": [
+        "SOURCE_OK 124",
+        "COMPILE_ERROR SecurityNativePresence.kt:47",
+        "COMPILE_ERROR SecurityNativePresence.kt:47",
+        "##[error]Process completed with exit code 1."
+      ]
+    },
+    {
+      "run": 52749572890,
+      "workflow": "5cef353ca99f3607bdd3382251c12f4e92c5aae5",
+      "source": "ba2ff86f1fdfeae3586f0ca94c2790f0c5645b84",
+      "result": [
+        "SOURCE_OK 124",
+        "TEST_attendanceScopeAndOvertime",
+        "TEST_collectiveFileAndMultiSiteDowngrade",
+        "TEST_customerReceiptSelectionAndWithdrawal",
+        "TEST_exportUsesLocalizedSafeValues",
+        "TEST_privateFileCancelThenSaveFromPanel",
+        "TEST_privateSupportCategories",
+        "TEST_realReportRowsAtDoubleText",
+        "TEST_receiptCannotOutliveScopeOrFile",
+        "TEST_reportGeometryAndContrast",
+        "TEST_visitorPassRolesAndRevoke",
+        "VigilReportProofTest.kt:218",
+        "stack=java.lang.AssertionError",
+        "VigilReportProofTest.kt:218",
+        "VigilReportProofTest.kt:218",
+        "##[error]The process '/usr/bin/sh' failed with exit code 1",
+        "TEST_attendanceScopeAndOvertime",
+        "TEST_collectiveFileAndMultiSiteDowngrade",
+        "TEST_customerReceiptSelectionAndWithdrawal",
+        "TEST_exportUsesLocalizedSafeValues",
+        "TEST_privateFileCancelThenSaveFromPanel",
+        "TEST_privateSupportCategories",
+        "TEST_realReportRowsAtDoubleText",
+        "TEST_receiptCannotOutliveScopeOrFile",
+        "TEST_reportGeometryAndContrast",
+        "TEST_visitorPassRolesAndRevoke",
+        "stack=java.lang.AssertionError",
+        "VigilReportProofTest.kt:218",
+        "VigilReportProofTest.kt:218",
+        "VigilReportProofTest.kt:218",
+        "##[error]The process '/usr/bin/sh' failed with exit code 1"
+      ]
+    },
+    {
+      "run": 52750153819,
+      "workflow": "421af043f6cf918851431d6886beea8f82f27ea6",
+      "source": "60f589cb86479752692b22a0a399c765587de996",
+      "result": [
+        "SOURCE_OK 28",
+        "VIGIL_JOINT_OK site=1 other_denied=1 scope_states=23 rpc_denials=92 row_filters=46 expired_denials=2 local_preserved=1 replay_events=1"
+      ]
+    },
+    {
+      "run": 52751102603,
+      "workflow": "7d714cb66a64cf9b304b546539036edf54bd3baa",
+      "source": "1a6ebb346ddc231eaf4c7737ac43151f4b8b13cd",
+      "result": [
+        "SOURCE_OK 124",
+        "TEST_realReportRowsAtDoubleText",
+        "OK (1 test)",
+        "TEST_realReportRowsAtDoubleText",
+        "OK (1 test)"
+      ]
+    }
+  ]
+}
