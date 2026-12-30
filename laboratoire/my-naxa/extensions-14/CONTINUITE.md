@@ -1,5 +1,12 @@
 # My NAXA · Notifications et Drive · 29 décembre 2026
 
+## 30 décembre 2026 — Préparation fournisseur terminée
+
+- Quota gratuit accordé ; 13 projets Android supplémentaires créés et ZippLe conservé, 14/14 projets Android séparés, certificats publics contrôlés. Les huit intégrations indépendantes restent inchangées.
+- L'identité d'envoi commune est créée et active. Le propriétaire a exécuté l'ajout de l'unique rôle Firebase Cloud Messaging API Admin sur les 14 projets cibles ; les 14 opérations ont réussi. Aucun rôle propriétaire, aucune clé privée créée, aucun envoi réel.
+- Les 14 fichiers de configuration Android ont été reçus et vérifiés en privé : exactement 14 fichiers, chaque projet et package correspond à une application attendue, sans clé privée. Ils ne sont pas publiés dans le dépôt.
+- Reste : identité d'exécution du serveur sans clé exportée, raccordement SDK/client et enregistrement authentifié des appareils, recette de réception réellement isolée par application (nom, icône, droits, consentement, révocation). Aucune de ces qualifications n'est inférée des droits IAM. BTP code 29 : signature en attente sur instruction du propriétaire ; code 28 conservé.
+
 ## Décision du propriétaire · 29 décembre 2026, 22 h 05 (UTC+1)
 
 Le nouveau raccordement FCM mutualisé des 14 applications ne bloque plus l'admission à la signature, la livraison de l'APK commercial ni la recette physique. Les APK déjà livrés (Edu 22, BTP 28) restent inchangés. Pour chaque produit, conserver les autres exigences métier, UI/UX, provenance, intégrations nécessaires et signature : ne pas déduire leur validation de cette décision. Distinguer la disponibilité du produit et la mise en exploitation ultérieure des notifications distantes. Le raccordement Firebase reste ouvert, avec alerte distante désactivée tant que l'émetteur, le client et leur réception ne sont pas vérifiés ; les fonctions locales acquises demeurent intactes. Pour les huit systèmes historiques, aucun changement ni dérogation à la non-régression. Attendre la réponse de Google au quota gratuit ; aucune duplication dans un autre compte ni relance Codex en l'absence de nécessité et de mandat ciblé.
