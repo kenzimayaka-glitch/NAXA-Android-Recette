@@ -1,0 +1,93 @@
+name: Kiosko · projection scope20 et admission sans digest
+on:
+  push:
+    branches: ['ci/kiosko20-perimetre-20261229']
+    paths: ['.github/workflows/kiosko-scope20-encrypted.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  isolated:
+    if: github.repository == 'kenzimayaka-glitch/NAXA-Android-Recette' && github.run_attempt == 1
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - id: recipient
+        run: |
+          umask 077
+          python - <<'PY'
+          import os,pathlib
+          from cryptography.hazmat.primitives.asymmetric.x25519 import X25519PrivateKey
+          from cryptography.hazmat.primitives.serialization import Encoding,PrivateFormat,PublicFormat,NoEncryption
+          root=pathlib.Path(os.environ['RUNNER_TEMP'])/'kiosko-scope20-private'
+          root.mkdir(mode=0o700,exist_ok=False)
+          key=X25519PrivateKey.generate()
+          (root/'receiver.key').write_bytes(key.private_bytes(Encoding.Raw,PrivateFormat.Raw,NoEncryption()))
+          pub=key.public_key().public_bytes(Encoding.Raw,PublicFormat.Raw).hex()
+          (root/'receiver.pub').write_text(pub)
+          with open(os.environ['GITHUB_OUTPUT'],'a') as f: f.write('key='+pub+'\n')
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: kiosko20scope-${{ steps.recipient.outputs.key }}
+          path: ${{ runner.temp }}/kiosko-scope20-private/receiver.pub
+          retention-days: 1
+      - name: Réception chiffrée et vérification des entrées privées
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          umask 077
+          python - <<'PY'
+          import os,pathlib,base64,hashlib,json,zlib,time,urllib.request,urllib.error
+          from cryptography.hazmat.primitives.asymmetric.x25519 import X25519PrivateKey,X25519PublicKey
+          from cryptography.hazmat.primitives.ciphers.aead import AESGCM
+          root=pathlib.Path(os.environ['RUNNER_TEMP'])/'kiosko-scope20-private'
+          key=X25519PrivateKey.from_private_bytes((root/'receiver.key').read_bytes())
+          pub=(root/'receiver.pub').read_text()
+          repo='kenzimayaka-glitch/NAXA-Android-Recette'
+          event=json.loads(pathlib.Path(os.environ['GITHUB_EVENT_PATH']).read_text())['repository']
+          assert event['full_name']==repo and event['private'] is False and os.environ['GITHUB_REF']=='refs/heads/ci/kiosko20-perimetre-20261229' and os.environ['GITHUB_RUN_ATTEMPT']=='1'
+          def get(path):
+              request=urllib.request.Request('https://api.github.com/repos/'+repo+'/'+path,headers={'Authorization':'Bearer '+os.environ['GH_TOKEN'],'Accept':'application/vnd.github+json'})
+              with urllib.request.urlopen(request,timeout=15) as r: return json.load(r)
+          manifest='contents/.github/kiosko/scope20-'+os.environ['GITHUB_RUN_ID']+'.json?ref=ci%2Fkiosko20-perimetre-20261229'
+          for _ in range(90):
+              try:
+                  parts=json.loads(base64.b64decode(get(manifest)['content']))
+                  break
+              except urllib.error.HTTPError as e:
+                  if e.code not in (404,429): raise
+                  time.sleep(5)
+          else: raise SystemExit('No authenticated encrypted transfer')
+          assert parts['recipient']==pub and parts['run']==os.environ['GITHUB_RUN_ID']
+          refs=parts['blobs']
+          assert 1<=len(refs)<=20 and len(set(refs))==len(refs)
+          def open_chunk(h):
+              assert len(h)==40
+              b=base64.b64decode(get('git/blobs/'+h)['content'])
+              assert hashlib.sha1(b'blob %d\0'%len(b)+b).hexdigest()==h
+              aes=hashlib.sha256(key.exchange(X25519PublicKey.from_public_bytes(b[:32]))).digest()
+              return AESGCM(aes).decrypt(b[32:44],b[44:],('kiosko-scope20:'+os.environ['GITHUB_RUN_ID']).encode())
+          packed=b''.join(open_chunk(x) for x in refs)
+          assert hashlib.sha256(packed).hexdigest()==parts['packed_sha256']
+          data=json.loads(zlib.decompress(packed))
+          assert data['source']=='fcc47290ff4f78f1eaa56170355228b70137c768'
+          expected={"docs/apps/kiosko/admission20/qualifier_projection20.sh":"0862d176dec65870b690a8b43181405badb717d3","docs/apps/kiosko/admission20/qualifier_projection20_encrypted.sh":"19ca2588c9a001ade376b7c9fc7dc5acc6813223","docs/apps/kiosko/admission20/scope20.sql.in":"f249e992dd67510bb78931949aa17c3f8202be2a","docs/apps/kiosko/admission20/contain_scope20.sql.in":"e338902aa7551de0e7fb6d86f71d97d2f366622b","docs/apps/kiosko/admission20/admission20.sql.in":"0b1f1cee9f6662adff9b7648a77f7c85f93b3064","docs/apps/kiosko/admission20/contain20.sql.in":"e21af2c0ea9a634fe08543fca6871a596c94c84b"}
+          assert set(data['files'])==set(expected)
+          for name,sha in expected.items():
+              p=pathlib.PurePosixPath(name);assert not p.is_absolute() and '..' not in p.parts
+              raw=base64.b64decode(data['files'][name]);assert hashlib.sha1(b'blob %d\0'%len(raw)+raw).hexdigest()==sha
+              dest=root/p;dest.parent.mkdir(mode=0o700,parents=True,exist_ok=True);dest.write_bytes(raw)
+          (root/'receiver.key').unlink()
+          paths=expected
+          (root/'receiver-proof.json').write_text(json.dumps({'repository':repo,'repository_private':False,'source':data['source'],'run_id':os.environ['GITHUB_RUN_ID'],'run_attempt':os.environ['GITHUB_RUN_ATTEMPT'],'inputs':paths,'recipient':pub,'cipher_blobs':refs},sort_keys=True))
+          print('PROOF',data['source'],len(expected),'private staging verified; public repository unchanged')
+          PY
+      - name: Exécuter les contrôles métier inchangés sur socket PostgreSQL isolé
+        run: |
+          set -euo pipefail
+          umask 077
+          root="$RUNNER_TEMP/kiosko-scope20-private"
+          trap 'rm -rf -- "$root"' EXIT
+          test -x "$(pg_config --bindir)/initdb"
+          bash "$root/docs/apps/kiosko/admission20/qualifier_projection20_encrypted.sh"
