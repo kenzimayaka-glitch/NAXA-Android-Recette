@@ -116,6 +116,7 @@ jobs:
         run: |
           set -euo pipefail
           root="$RUNNER_TEMP/kiosko-team20-private"
+          export PATH="$ANDROID_HOME/cmdline-tools/latest/bin:$ANDROID_HOME/emulator:$ANDROID_HOME/platform-tools:$PATH"
           sdkmanager 'platforms;android-36' 'emulator' >"$root/sdk.log" 2>&1
           gradle -p "$root/mini" --no-daemon :app:assembleDebug :app:assembleDebugAndroidTest >"$root/gradle.log" 2>&1
           echo 'LAB_BUILD_OK'
@@ -123,6 +124,7 @@ jobs:
         run: |
           set -euo pipefail
           root="$RUNNER_TEMP/kiosko-team20-private"
+          export PATH="$ANDROID_HOME/cmdline-tools/latest/bin:$ANDROID_HOME/emulator:$ANDROID_HOME/platform-tools:$PATH"
           sudo chmod 666 /dev/kvm
           testapk="$root/mini/app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk"
           appapk="$root/mini/app/build/outputs/apk/debug/app-debug.apk"
