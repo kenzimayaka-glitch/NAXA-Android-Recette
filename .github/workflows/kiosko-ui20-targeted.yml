@@ -71,8 +71,8 @@ jobs:
           packed=b''.join(open_chunk(x) for x in refs)
           assert hashlib.sha256(packed).hexdigest()==parts['packed_sha256']
           data=json.loads(zlib.decompress(packed))
-          assert data['source']=='9df529996e27eb9857b99dd05cc1713ed6593939'
-          expected={"apps/android/kiosko/src/main/java/cm/naxa/kiosko/KioskoNavigation.kt":"5ac5a9af6401a7baed05f48dfe5f503e1b46279d","apps/android/kiosko/src/main/java/cm/naxa/kiosko/KioskoSiteShell.kt":"3d80484d41f599a5b2489132a98efe139b1abd93","apps/android/kiosko/src/main/java/cm/naxa/kiosko/KioskoSiteArt.kt":"55e47976ccaf9e4d4c1789c305b532868ee04361","apps/android/kiosko/src/main/java/cm/naxa/kiosko/SiteTeamPolicy.kt":"7e856e5380d9ed17cbad25fa70f7792f23c0fd1a","apps/android/kiosko/src/main/java/cm/naxa/kiosko/KioskoAppearancePreferences.kt":"0b11c2d010ed65364fded5506609739f7e57d9f7","apps/android/kiosko/src/main/java/cm/naxa/kiosko/KioskoArabicCopy.kt":"77e039315b7934882328420b79cd664ddbc7059b","apps/android/kiosko/src/main/java/cm/naxa/kiosko/TreasuryContract.kt":"62490b7e6cd91f896c48b462d7aa0f502712639e","apps/android/kiosko/src/main/java/cm/naxa/kiosko/ConnectedHost.kt":"d4c795573e4ace05f9637dfa5494ff6079324b93","apps/android/kiosko/src/androidTest/java/cm/naxa/kiosko/SiteTabsComposeTest.kt":"8644bc73af8ee9d1b225708c0d59a5a76220a792","docs/apps/kiosko/admission20/team20-android-targeted-lab.json":"ba289a9507efc042835874715f51898f23233d32"}
+          assert data['source']=='81d28d4df478382f082a5f31ea2c16b955bfa353'
+          expected={"apps/android/kiosko/src/main/java/cm/naxa/kiosko/KioskoNavigation.kt":"5ac5a9af6401a7baed05f48dfe5f503e1b46279d","apps/android/kiosko/src/main/java/cm/naxa/kiosko/KioskoSiteShell.kt":"3d80484d41f599a5b2489132a98efe139b1abd93","apps/android/kiosko/src/main/java/cm/naxa/kiosko/KioskoSiteArt.kt":"55e47976ccaf9e4d4c1789c305b532868ee04361","apps/android/kiosko/src/main/java/cm/naxa/kiosko/SiteTeamPolicy.kt":"7e856e5380d9ed17cbad25fa70f7792f23c0fd1a","apps/android/kiosko/src/main/java/cm/naxa/kiosko/KioskoAppearancePreferences.kt":"0b11c2d010ed65364fded5506609739f7e57d9f7","apps/android/kiosko/src/main/java/cm/naxa/kiosko/KioskoArabicCopy.kt":"77e039315b7934882328420b79cd664ddbc7059b","apps/android/kiosko/src/main/java/cm/naxa/kiosko/TreasuryContract.kt":"62490b7e6cd91f896c48b462d7aa0f502712639e","apps/android/kiosko/src/main/java/cm/naxa/kiosko/ConnectedHost.kt":"d4c795573e4ace05f9637dfa5494ff6079324b93","apps/android/kiosko/src/androidTest/java/cm/naxa/kiosko/SiteTabsComposeTest.kt":"8644bc73af8ee9d1b225708c0d59a5a76220a792","docs/apps/kiosko/admission20/team20-android-targeted-lab.json":"df5aa2a9f0571f196b3a7cde0dbba7cc00cd0e31"}
           assert set(data['files'])==set(expected)
           for name,sha in expected.items():
               p=pathlib.PurePosixPath(name);assert not p.is_absolute() and '..' not in p.parts
@@ -110,7 +110,7 @@ jobs:
           java-version: '17'
       - uses: gradle/actions/setup-gradle@ed408507eac070d1f99cc633dbcf757c94c7933a
         with:
-          gradle-version: '8.7'
+          gradle-version: '8.11.1'
           cache-disabled: true
       - name: Compiler uniquement le banc et son test
         run: |
