@@ -1,0 +1,116 @@
+{
+  "purpose": "Admission review only. No application credential, repository write or signing action.",
+  "state": "HOLD",
+  "source": "14a0b3bdc75e2ef07e2c3937fe2b4f6654621dcc",
+  "permissionsChanged": false,
+  "identity": {
+    "status": "NOT_BOUND",
+    "types": [
+      {
+        "expected_names": 75,
+        "compatible": 75,
+        "varchar_names": 0,
+        "review": [],
+        "protected_relations": 6,
+        "catalog_rpc": true,
+        "field_role": true,
+        "scope_bound": false,
+        "context_markers": true
+      }
+    ],
+    "auth": [
+      {
+        "binder_present": true,
+        "service_can_bind": true,
+        "user_can_bind": false,
+        "direct_hook": false,
+        "binder_access_marker": false
+      }
+    ],
+    "functions": [
+      {
+        "contract": "famille_core.has_app_access",
+        "present": false,
+        "client_execute": null,
+        "multi_marker": null,
+        "erp_marker": null,
+        "professional_marker": null
+      },
+      {
+        "contract": "public.sec_billing_status",
+        "present": true,
+        "client_execute": true,
+        "multi_marker": false,
+        "erp_marker": false,
+        "professional_marker": false
+      },
+      {
+        "contract": "public.sec_catalog_action",
+        "present": true,
+        "client_execute": true,
+        "multi_marker": false,
+        "erp_marker": false,
+        "professional_marker": false
+      },
+      {
+        "contract": "public.sec_org_report",
+        "present": true,
+        "client_execute": true,
+        "multi_marker": false,
+        "erp_marker": false,
+        "professional_marker": false
+      },
+      {
+        "contract": "public.sec_professional_scope",
+        "present": false,
+        "client_execute": null,
+        "multi_marker": null,
+        "erp_marker": null,
+        "professional_marker": null
+      },
+      {
+        "contract": "sec_private.catalog_action",
+        "present": true,
+        "client_execute": true,
+        "multi_marker": false,
+        "erp_marker": false,
+        "professional_marker": false
+      },
+      {
+        "contract": "sec_private.field_role",
+        "present": true,
+        "client_execute": true,
+        "multi_marker": false,
+        "erp_marker": false,
+        "professional_marker": false
+      },
+      {
+        "contract": "sec_private.professional_sites",
+        "present": false,
+        "client_execute": null,
+        "multi_marker": null,
+        "erp_marker": null,
+        "professional_marker": null
+      }
+    ],
+    "scope": "Not attested on host. Missing RPC and central app predicate. Marker checks are not behavioral proof."
+  },
+  "distribution": {
+    "status": "UNBOUND",
+    "trustPolicyCommit": "0bd4ce7fe87f8c1395c6d85c008c039cb0b5e721",
+    "trustPolicy": "kits/vigil/first-d597ec70/first.py",
+    "purpose": "First distribution of package cm.naxa.naxasecurity, version code 5",
+    "conditions": [
+      "A distribution authority must independently pin the existing controller identity, historical owner, issuer, subject, audience and authenticated public verification reference. Never trust data supplied in the delivery itself.",
+      "Reserve exclusively for the admitted source, candidate, protected job, run, attempt 1, receiver and expiry. The sender and receiver cannot attest their own identity.",
+      "After private exclusive creation and full readback verify the immutable version, content digest and receiver receipt with the same independent controller.",
+      "Absent a signed reservation or independent confirmation the gate stays closed. Do not issue a receipt from this review."
+    ],
+    "liveAuthority": null,
+    "realReservation": null,
+    "archivedApk": null,
+    "priorVerifierBoundToHistoricalCandidate": true,
+    "releaseDigestRequiredBeforeRebinding": true,
+    "signAndPublishPermitted": false
+  }
+}

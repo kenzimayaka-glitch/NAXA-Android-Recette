@@ -1,0 +1,123 @@
+{
+  "status": "HOLD",
+  "activation": false,
+  "app": "cm.naxa.naxasecurity",
+  "versionName": "0.1.4",
+  "versionCode": 5,
+  "source": {
+    "repository": "audreymendomo23-netizen/FAMILLE-NAXA",
+    "commit": "14a0b3bdc75e2ef07e2c3937fe2b4f6654621dcc",
+    "branch": "work/vigil-rapport-fa23567e",
+    "lastAndroid": "14a0b3bdc75e2ef07e2c3937fe2b4f6654621dcc"
+  },
+  "manifest": {
+    "file": "manifest-source.json",
+    "sha256": "a40646173d760d297962aa2e16eae128c3eb2d544daa6b007cab54c743b8a1ed",
+    "count": 116,
+    "bytes": 1678037,
+    "serialization": "UTF-8 compact sorted keys without trailing newline"
+  },
+  "candidate": {
+    "configured": false,
+    "releaseDigest": null,
+    "releaseSize": null,
+    "signedDigest": null,
+    "receipt": null
+  },
+  "inheritedFrom": "ac9b57e7a01b9c4987db7ae4c7a17560ad3dde89",
+  "policyReference": "kits/vigil/first-d597ec70/first-policy.json",
+  "requiredClientInputs": [
+    "securityPublishableKey",
+    "securityMediaOrigin",
+    "VIGIL_FCM_CLIENT"
+  ],
+  "historicalSigner": "364970e2214382222f03dd71d32ecb86fdb104c836b31b35554edce9235a0f6c",
+  "officialWorkflow": {
+    "repo": "kenzimayaka-glitch/NAXA",
+    "path": ".github/workflows/audrey-famille-vigil-by-naxa-prod1.yml",
+    "commit": "6477569e3ad75ed25942ea85fe6b2a6ebfa181b1",
+    "blob": "cb095921f1db9e7365ca4355734a611d438619bb",
+    "stageOrder": [
+      "build",
+      "sign",
+      "install"
+    ],
+    "retainedJobPermissions": {
+      "actions": "read",
+      "contents": "read"
+    },
+    "allowedDelta": "Rebind source and configuration, pin exact candidate, extend installation evidence, replace only confirmation lines 706-766 with authenticated single-use Library readback. No IAM change.",
+    "neverUse": "HTTP relay, public release, other product signer, old signed package as delivery"
+  },
+  "observedWorkflow": "fe65217826ffb537281c41873c2e4db1dd557b6b",
+  "install": {
+    "jobs": [
+      "build",
+      "sign",
+      "install"
+    ],
+    "env": "production",
+    "apis": [
+      26,
+      35
+    ],
+    "runner": "fresh.sh",
+    "freshBaseMustEqualSigned": true,
+    "requireV2": true,
+    "requireV3": true,
+    "upgradeFrom4": "deferred-unverified",
+    "oldBytesRequiredForFirst": false,
+    "priorDigestForLineage": "1a3f79c5c5488b2c7986e2cfaf6d53435f3c6c0bde7ae4b5d8fb9c469a2e0781"
+  },
+  "delivery": {
+    "status": "HOLD",
+    "allowRelay": false,
+    "controller": null,
+    "independentReadback": null,
+    "singleUseReservation": null,
+    "liveReceipt": null
+  },
+  "evidence": [
+    {
+      "run": 52753113627,
+      "workflow": "be2d3a36ef868b0a8bae9084c089cacedab15464",
+      "source": "33b97a1c3f10eee9718ba7fc53ddb1aaeed2530c",
+      "result": [
+        "SOURCE_OK 125",
+        "TEST_catalogueBoundaries",
+        "TEST_customerReceiptSelectionAndWithdrawal",
+        "TEST_inventoryRetryAndArchive",
+        "TEST_sevenFormsByRoleAndLanguage",
+        "OK (4 tests)",
+        "TEST_catalogueBoundaries",
+        "TEST_customerReceiptSelectionAndWithdrawal",
+        "TEST_inventoryRetryAndArchive",
+        "TEST_sevenFormsByRoleAndLanguage",
+        "OK (4 tests)"
+      ]
+    },
+    {
+      "run": 52753384199,
+      "workflow": "d11197d994a37a03c06df04828d637082d7de918",
+      "source": "e7aa9f07c52eb48f224d75b5f77daac06c278dbe",
+      "result": [
+        "SOURCE_OK 29",
+        "VIGIL_CATALOG_OK kinds=7 created=7 revised=7 archived=7 stock=2 replay=23 events=23 stale=7 inactive=7 withdrawn=35 hidden_sets=5 stock_and_dependencies=5"
+      ]
+    },
+    {
+      "run": 52754237490,
+      "workflow": "7ed1df076121958c760a412a1f020a42564b2157",
+      "source": "14a0b3bdc75e2ef07e2c3937fe2b4f6654621dcc",
+      "result": [
+        "SOURCE_OK 125",
+        "TEST_inventoryRetryAndArchive",
+        "TEST_stockReadNoticesAtDoubleText",
+        "OK (2 tests)",
+        "TEST_inventoryRetryAndArchive",
+        "TEST_stockReadNoticesAtDoubleText",
+        "OK (2 tests)"
+      ]
+    }
+  ]
+}
