@@ -72,6 +72,19 @@ class FinanceTerms39Test {
     @Test fun terms(){
         val who=account()
         val server=okhttp3.mockwebserver.MockWebServer()
+        val replies=java.util.concurrent.LinkedBlockingQueue<okhttp3.mockwebserver.MockResponse>()
+        val reads=java.util.concurrent.atomic.AtomicInteger()
+        server.dispatcher=object:okhttp3.mockwebserver.Dispatcher(){
+            override fun dispatch(request:okhttp3.mockwebserver.RecordedRequest):okhttp3.mockwebserver.MockResponse{
+                fun denied()=okhttp3.mockwebserver.MockResponse().setResponseCode(403)
+                if(request.path!="/rest/v1/rpc/finance_scope")return denied()
+                reads.incrementAndGet()
+                val q=JSONObject(request.body.readUtf8())
+                if(request.getHeader("Authorization")!="Bearer QA" || q.length()!=2 ||
+                    q.optString("kind")!="plan" || q.optString("s")!=who.session.site)return denied()
+                return replies.poll()?:denied()
+            }
+        }
         server.start(java.net.InetAddress.getByName("127.0.0.1"),54321)
         try{
             fun basic(kind:String)=JSONObject().put("site",who.session.site).put("actor",who.session.actor)
@@ -81,7 +94,7 @@ class FinanceTerms39Test {
                 val data=basic("plan").put("plan",name).put("monthly_base_xaf",price)
                     .put("allowance",limit).put("unit",if(firm)"independent_files" else "users_per_file")
                     .put("starting_price",firm).put("state",state)
-                server.enqueue(okhttp3.mockwebserver.MockResponse().setBody(data.toString()))
+                replies.add(okhttp3.mockwebserver.MockResponse().setBody(data.toString()))
             }
             variants{host,p,i,dark->
                 mount(host,p){App(who.local,who,true){}}
@@ -104,7 +117,7 @@ class FinanceTerms39Test {
                 shown("scopeLimit").assertTextEquals(if(j==2)listOf("5 dossiers indépendants sous mandat","5 separate files under mandate","خمسة ملفات منفصلة بتفويض")[i]
                     else listOf("Par dossier · $limit utilisateurs","Per file · $limit users","لكل ملف · $limit مستخدمين")[i])
                 if(dark)reply(code,price,limit+1,state)
-                else server.enqueue(okhttp3.mockwebserver.MockResponse().setResponseCode(403))
+                else replies.add(okhttp3.mockwebserver.MockResponse().setResponseCode(403))
                 shown("scopePlan").performClick()
                 shown("scopeFailure").assert(SemanticsMatcher.expectValue(SemanticsProperties.LiveRegion,LiveRegionMode.Assertive))
                 for(k in listOf("scopeState","scopeName","scopePrice","scopeLimit"))t(k).assertDoesNotExist()
@@ -112,7 +125,7 @@ class FinanceTerms39Test {
                 Espresso.pressBack()
                 ui.waitUntil(20000){ui.onAllNodesWithTag("planGuide").fetchSemanticsNodes().isEmpty()}
             }
-            check(server.requestCount==12)
+            check(reads.get()==12 && replies.isEmpty())
         }finally{server.shutdown()}
     }
 }
