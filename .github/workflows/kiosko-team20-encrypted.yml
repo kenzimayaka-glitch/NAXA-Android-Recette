@@ -1,0 +1,93 @@
+name: Kiosko · preuve équipe 20 chiffrée
+on:
+  push:
+    branches: ['ci/kiosko20-perimetre-20261229']
+    paths: ['.github/workflows/kiosko-team20-encrypted.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  isolated:
+    if: github.repository == 'kenzimayaka-glitch/NAXA-Android-Recette' && github.run_attempt == 1
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - id: recipient
+        run: |
+          umask 077
+          python - <<'PY'
+          import os,pathlib
+          from cryptography.hazmat.primitives.asymmetric.x25519 import X25519PrivateKey
+          from cryptography.hazmat.primitives.serialization import Encoding,PrivateFormat,PublicFormat,NoEncryption
+          root=pathlib.Path(os.environ['RUNNER_TEMP'])/'kiosko-team20-private'
+          root.mkdir(mode=0o700,exist_ok=False)
+          key=X25519PrivateKey.generate()
+          (root/'receiver.key').write_bytes(key.private_bytes(Encoding.Raw,PrivateFormat.Raw,NoEncryption()))
+          pub=key.public_key().public_bytes(Encoding.Raw,PublicFormat.Raw).hex()
+          (root/'receiver.pub').write_text(pub)
+          with open(os.environ['GITHUB_OUTPUT'],'a') as f: f.write('key='+pub+'\n')
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: kiosko20-${{ steps.recipient.outputs.key }}
+          path: ${{ runner.temp }}/kiosko-team20-private/receiver.pub
+          retention-days: 1
+      - name: Réception chiffrée et vérification des entrées privées
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          umask 077
+          python - <<'PY'
+          import os,pathlib,base64,hashlib,json,zlib,time,urllib.request,urllib.error
+          from cryptography.hazmat.primitives.asymmetric.x25519 import X25519PrivateKey,X25519PublicKey
+          from cryptography.hazmat.primitives.ciphers.aead import AESGCM
+          root=pathlib.Path(os.environ['RUNNER_TEMP'])/'kiosko-team20-private'
+          key=X25519PrivateKey.from_private_bytes((root/'receiver.key').read_bytes())
+          pub=(root/'receiver.pub').read_text()
+          repo='kenzimayaka-glitch/NAXA-Android-Recette'
+          event=json.loads(pathlib.Path(os.environ['GITHUB_EVENT_PATH']).read_text())['repository']
+          assert event['full_name']==repo and event['private'] is False and os.environ['GITHUB_REF']=='refs/heads/ci/kiosko20-perimetre-20261229' and os.environ['GITHUB_RUN_ATTEMPT']=='1'
+          def get(path):
+              request=urllib.request.Request('https://api.github.com/repos/'+repo+'/'+path,headers={'Authorization':'Bearer '+os.environ['GH_TOKEN'],'Accept':'application/vnd.github+json'})
+              with urllib.request.urlopen(request,timeout=15) as r: return json.load(r)
+          manifest='contents/.github/kiosko/team20-'+os.environ['GITHUB_RUN_ID']+'.json?ref=ci%2Fkiosko20-perimetre-20261229'
+          for _ in range(90):
+              try:
+                  parts=json.loads(base64.b64decode(get(manifest)['content']))
+                  break
+              except urllib.error.HTTPError as e:
+                  if e.code not in (404,429): raise
+                  time.sleep(5)
+          else: raise SystemExit('No authenticated encrypted transfer')
+          assert parts['recipient']==pub and parts['run']==os.environ['GITHUB_RUN_ID']
+          refs=parts['blobs']
+          assert 1<=len(refs)<=20 and len(set(refs))==len(refs)
+          def open_chunk(h):
+              assert len(h)==40
+              b=base64.b64decode(get('git/blobs/'+h)['content'])
+              assert hashlib.sha1(b'blob %d\0'%len(b)+b).hexdigest()==h
+              aes=hashlib.sha256(key.exchange(X25519PublicKey.from_public_bytes(b[:32]))).digest()
+              return AESGCM(aes).decrypt(b[32:44],b[44:],('kiosko-team20:'+os.environ['GITHUB_RUN_ID']).encode())
+          packed=b''.join(open_chunk(x) for x in refs)
+          assert hashlib.sha256(packed).hexdigest()==parts['packed_sha256']
+          data=json.loads(zlib.decompress(packed))
+          assert data['source']=='ad4ee8ca7dac0c0b659c65f80104f5007f4795f9'
+          expected={"supabase/drafts/kiosko/0005_roster_rewards_candidate.sql":"857da6ebf02b104ebc379eaad8d08290b37abe6d","supabase/drafts/kiosko/0009_gateway_candidate.sql":"a5ea2b0e430774c52a3fde91a3072fb5af6d4a1a","supabase/drafts/kiosko/0010_workspace_read_candidate.sql":"8fc4afed7073fb9e7c9473d0e09e669f83906fc0","supabase/drafts/kiosko/0020_residual_controls_candidate.sql":"d239c28015c00cb26ecfff227a81b8fce1f54d83","docs/apps/kiosko/admission20/team20.sql.in":"94427b7932cee8c53fa599f682870c784a368374","docs/apps/kiosko/admission20/team20_down.sql.in":"1bbde852cd05a66b3dfb7a91b19c8134c1284370","docs/apps/kiosko/admission20/qualifier_team20.py":"cbf93d0a9e12b8ac79abd9dd4d0aa83e892a2ed7","docs/apps/kiosko/admission20/qualifier_team20_encrypted.py":"28f14b63c2fbd5933bdd350b09accc3fa19d0fd5"}
+          assert set(data['files'])==set(expected)
+          for name,sha in expected.items():
+              p=pathlib.PurePosixPath(name);assert not p.is_absolute() and '..' not in p.parts
+              raw=base64.b64decode(data['files'][name]);assert hashlib.sha1(b'blob %d\0'%len(raw)+raw).hexdigest()==sha
+              dest=root/p;dest.parent.mkdir(mode=0o700,parents=True,exist_ok=True);dest.write_bytes(raw)
+          (root/'receiver.key').unlink()
+          paths={"supabase/drafts/kiosko/0005_roster_rewards_candidate.sql":"857da6ebf02b104ebc379eaad8d08290b37abe6d","supabase/drafts/kiosko/0009_gateway_candidate.sql":"a5ea2b0e430774c52a3fde91a3072fb5af6d4a1a","supabase/drafts/kiosko/0010_workspace_read_candidate.sql":"8fc4afed7073fb9e7c9473d0e09e669f83906fc0","supabase/drafts/kiosko/0020_residual_controls_candidate.sql":"d239c28015c00cb26ecfff227a81b8fce1f54d83","docs/apps/kiosko/admission20/team20.sql.in":"94427b7932cee8c53fa599f682870c784a368374","docs/apps/kiosko/admission20/team20_down.sql.in":"1bbde852cd05a66b3dfb7a91b19c8134c1284370"}
+          (root/'receiver-proof.json').write_text(json.dumps({'repository':repo,'repository_private':False,'source':'bad2100ca33c72b87e6ee66f52b491d52d00e999','run_id':os.environ['GITHUB_RUN_ID'],'run_attempt':os.environ['GITHUB_RUN_ATTEMPT'],'inputs':paths,'recipient':pub,'cipher_blobs':refs},sort_keys=True))
+          print('PROOF',data['source'],len(expected),'private staging verified; public repository unchanged')
+          PY
+      - name: Exécuter les contrôles métier inchangés sur socket PostgreSQL isolé
+        run: |
+          set -euo pipefail
+          umask 077
+          root="$RUNNER_TEMP/kiosko-team20-private"
+          trap 'rm -rf -- "$root"' EXIT
+          test -x "$(pg_config --bindir)/initdb"
+          python3 "$root/docs/apps/kiosko/admission20/qualifier_team20_encrypted.py"
