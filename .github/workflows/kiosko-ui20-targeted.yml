@@ -71,8 +71,8 @@ jobs:
           packed=b''.join(open_chunk(x) for x in refs)
           assert hashlib.sha256(packed).hexdigest()==parts['packed_sha256']
           data=json.loads(zlib.decompress(packed))
-          assert data['source']=='81d28d4df478382f082a5f31ea2c16b955bfa353'
-          expected={"apps/android/kiosko/src/main/java/cm/naxa/kiosko/KioskoNavigation.kt":"5ac5a9af6401a7baed05f48dfe5f503e1b46279d","apps/android/kiosko/src/main/java/cm/naxa/kiosko/KioskoSiteShell.kt":"3d80484d41f599a5b2489132a98efe139b1abd93","apps/android/kiosko/src/main/java/cm/naxa/kiosko/KioskoSiteArt.kt":"55e47976ccaf9e4d4c1789c305b532868ee04361","apps/android/kiosko/src/main/java/cm/naxa/kiosko/SiteTeamPolicy.kt":"7e856e5380d9ed17cbad25fa70f7792f23c0fd1a","apps/android/kiosko/src/main/java/cm/naxa/kiosko/KioskoAppearancePreferences.kt":"0b11c2d010ed65364fded5506609739f7e57d9f7","apps/android/kiosko/src/main/java/cm/naxa/kiosko/KioskoArabicCopy.kt":"77e039315b7934882328420b79cd664ddbc7059b","apps/android/kiosko/src/main/java/cm/naxa/kiosko/TreasuryContract.kt":"62490b7e6cd91f896c48b462d7aa0f502712639e","apps/android/kiosko/src/main/java/cm/naxa/kiosko/ConnectedHost.kt":"d4c795573e4ace05f9637dfa5494ff6079324b93","apps/android/kiosko/src/androidTest/java/cm/naxa/kiosko/SiteTabsComposeTest.kt":"8644bc73af8ee9d1b225708c0d59a5a76220a792","docs/apps/kiosko/admission20/team20-android-targeted-lab.json":"df5aa2a9f0571f196b3a7cde0dbba7cc00cd0e31"}
+          assert data['source']=='1605faa8eae58eca3145cc2582f3406399156bef'
+          expected={"apps/android/kiosko/src/main/java/cm/naxa/kiosko/KioskoNavigation.kt":"5ac5a9af6401a7baed05f48dfe5f503e1b46279d","apps/android/kiosko/src/main/java/cm/naxa/kiosko/KioskoSiteShell.kt":"3d80484d41f599a5b2489132a98efe139b1abd93","apps/android/kiosko/src/main/java/cm/naxa/kiosko/KioskoSiteArt.kt":"55e47976ccaf9e4d4c1789c305b532868ee04361","apps/android/kiosko/src/main/java/cm/naxa/kiosko/SiteTeamPolicy.kt":"7e856e5380d9ed17cbad25fa70f7792f23c0fd1a","apps/android/kiosko/src/main/java/cm/naxa/kiosko/KioskoAppearancePreferences.kt":"0b11c2d010ed65364fded5506609739f7e57d9f7","apps/android/kiosko/src/main/java/cm/naxa/kiosko/KioskoArabicCopy.kt":"77e039315b7934882328420b79cd664ddbc7059b","apps/android/kiosko/src/main/java/cm/naxa/kiosko/TreasuryContract.kt":"62490b7e6cd91f896c48b462d7aa0f502712639e","apps/android/kiosko/src/main/java/cm/naxa/kiosko/ConnectedHost.kt":"d4c795573e4ace05f9637dfa5494ff6079324b93","apps/android/kiosko/src/androidTest/java/cm/naxa/kiosko/SiteTabsComposeTest.kt":"8644bc73af8ee9d1b225708c0d59a5a76220a792","docs/apps/kiosko/admission20/team20-android-targeted-lab.json":"5a188fde5ee015278faf9eeaa784145698da709e","apps/android/kiosko/src/main/java/cm/naxa/kiosko/NativeBusinessPolicy.kt":"f0016b51008451c49cd722c64b4aed6f4841165e","apps/android/kiosko/src/main/java/cm/naxa/kiosko/LoadingStrokes.kt":"3bcb8bf9d544f2fded8fd8aceec585c4750a738e","apps/android/kiosko/src/main/java/cm/naxa/kiosko/TreasurySyncStatus.kt":"be0906ee4a6a81b122683ad080eb7926832bf9b7"}
           assert set(data['files'])==set(expected)
           for name,sha in expected.items():
               p=pathlib.PurePosixPath(name);assert not p.is_absolute() and '..' not in p.parts
@@ -95,10 +95,13 @@ jobs:
               p=mini/name;p.parent.mkdir(parents=True,exist_ok=True);p.write_text(content)
           source=root/'apps/android/kiosko/src/main/java/cm/naxa/kiosko'
           dest=mini/'app/src/main/java/cm/naxa/kiosko'
-          names=['KioskoNavigation.kt','KioskoSiteShell.kt','KioskoSiteArt.kt','SiteTeamPolicy.kt','KioskoAppearancePreferences.kt','KioskoArabicCopy.kt','TreasuryContract.kt']
+          names=['KioskoNavigation.kt','KioskoSiteShell.kt','KioskoSiteArt.kt','SiteTeamPolicy.kt','KioskoAppearancePreferences.kt','KioskoArabicCopy.kt','TreasuryContract.kt','NativeBusinessPolicy.kt','LoadingStrokes.kt']
           for name in names: (dest/name).write_bytes((source/name).read_bytes())
           extracted=re.search(r'^data class AuthorizedSite\([^\n]+\)',(source/'ConnectedHost.kt').read_text(),re.M).group(0)
           assert extracted in (dest/'OnlyExcludedRoutes.kt').read_text()
+          formatting=(source/'TreasurySyncStatus.kt').read_text()
+          exact_formatter=formatting[formatting.index('private val doualaTime'):formatting.index('/** A successful balance read')]
+          assert exact_formatter in (dest/'OnlyExcludedRoutes.kt').read_text()
           test=root/'apps/android/kiosko/src/androidTest/java/cm/naxa/kiosko/SiteTabsComposeTest.kt'
           testdir=mini/'app/src/androidTest/java/cm/naxa/kiosko';testdir.mkdir(parents=True,exist_ok=True)
           (testdir/test.name).write_bytes(test.read_bytes())
