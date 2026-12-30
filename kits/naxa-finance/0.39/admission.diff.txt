@@ -1,0 +1,19 @@
+--- a/scripts/qualification-naxa-six/sources.tsv
++++ b/scripts/qualification-naxa-six/sources.tsv
+@@ -2,3 +2,3 @@
+ d7ace9f13c112ad21c3a42f51bfcdecb3b2be9ee	apps/android/naxa-collect
+-5c9be0165ba4f0a04946a9cb6eb2fa24a7d96c9b	apps/android/naxa-finance
++b735c1c44f42154dc47c0494cec56fc6051ffae6	apps/android/naxa-finance
+ 20703d11cea345624b904cbbb4ce74b8d07daeb8	apps/android/naxa-logistics
+--- a/scripts/qualification-naxa-six/release.sh
++++ b/scripts/qualification-naxa-six/release.sh
+@@ -74,3 +74,3 @@
+  "naxa-logistics":("cm.naxa.logistics",24,36),
+- "naxa-finance":("cm.naxa.finance",24,36),
++ "naxa-finance":("cm.naxa.finance",39,36),
+  "naxa-collect":("cm.naxa.collect",23,36),
+@@ -88,3 +88,3 @@
+ assert "uses-permission: name='android.permission.INTERNET'" in info
+-expected={8:"0.8.0",9:"0.9.0",23:"0.23",24:"0.24"}[version]
++expected="0.39" if app=="naxa-finance" else {8:"0.8.0",9:"0.9.0",23:"0.23",24:"0.24"}[version]
+ assert f"versionName='{expected}'" in info and "-pilot" not in info

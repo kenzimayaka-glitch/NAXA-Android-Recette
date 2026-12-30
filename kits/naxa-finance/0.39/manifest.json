@@ -1,0 +1,44 @@
+{
+  "schema": "finance-private-preflight-039",
+  "applicationId": "cm.naxa.finance",
+  "versionName": "0.39",
+  "versionCode": 39,
+  "minSdk": 26,
+  "targetSdk": 36,
+  "source": {
+    "repository": "audreymendomo23-netizen/FAMILLE-NAXA",
+    "commit": "d8d95058f1fe77bc7733e30c711be8b086485a1b",
+    "financeTree": "b735c1c44f42154dc47c0494cec56fc6051ffae6"
+  },
+  "status": "HOLD_UNTIL_ACCEPTED",
+  "activation": false,
+  "published": false,
+  "signature": null,
+  "apk": null,
+  "channel": "private",
+  "expectedSignerSha256": "bf466e564929e349de80e889dc774a18ca724d6b2da1866d16f2acf8d6ed0559",
+  "previous": {
+    "versionCode": 31,
+    "sha256": "2d46a61a139cf00f8c17c27522bf981ecfd35e3a4e45123aab053deebca053fb"
+  },
+  "input": {
+    "files": 520,
+    "bytes": 1114980,
+    "sha256": "581d6ff2db88d685aef9c9ce288689573730d26b3fa840500527bfadd2e2df2e"
+  },
+  "prequalification": {
+    "run": 52644607348,
+    "id": 162914598951,
+    "sha": "3b5eb4d9ad90f6c80ab04f835748860f4b99ca2a",
+    "digest": "91ac5c7431b3ca7982494bfc00a9471ac03c90c9ce406bd1a3ba1d52e41cb09b",
+    "variant": "unsigned release",
+    "bytes": 55370563,
+    "sha256": "d9f105d7e5c49f6ec6dbec7330c373dd4deeb4d53c08830194b551de93440f07",
+    "manifestSha256": "13f77dd7e9de451e29f6a30ba0673cb76879bc487936f4a62fde7759b472ad6b",
+    "profileCheckedInDex": true,
+    "liveServiceChecked": false,
+    "apkRetained": false
+  },
+  "templateSha256": "fa62b19586c8c70bda72c97f08891db3e0755d74bc1f0c7c395d6a33b995b7cc",
+  "controlSha256": "97e89be4bd4fe486a38f043e9135fd7a521ba23e626afe89d0d941e7b0464ec5"
+}
