@@ -1,0 +1,609 @@
+name: Kiosko · reprise TalkBack x86_64 API 35 et 26
+on:
+  push:
+    branches: ['ci/kiosko20-perimetre-20261229']
+    paths: ['.github/workflows/kiosko-ui20-targeted.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  isolated:
+    if: github.repository == 'kenzimayaka-glitch/NAXA-Android-Recette' && github.run_attempt == 1
+    runs-on: ubuntu-24.04
+    timeout-minutes: 350
+    steps:
+      - id: recipient
+        run: |
+          umask 077
+          python - <<'PY'
+          import os,pathlib
+          from cryptography.hazmat.primitives.asymmetric.x25519 import X25519PrivateKey
+          from cryptography.hazmat.primitives.serialization import Encoding,PrivateFormat,PublicFormat,NoEncryption
+          root=pathlib.Path(os.environ['RUNNER_TEMP'])/'kiosko-team20-private'
+          root.mkdir(mode=0o700,exist_ok=False)
+          key=X25519PrivateKey.generate()
+          (root/'receiver.key').write_bytes(key.private_bytes(Encoding.Raw,PrivateFormat.Raw,NoEncryption()))
+          pub=key.public_key().public_bytes(Encoding.Raw,PublicFormat.Raw).hex()
+          (root/'receiver.pub').write_text(pub)
+          with open(os.environ['GITHUB_OUTPUT'],'a') as f: f.write('key='+pub+'\n')
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: kioskoui20-${{ steps.recipient.outputs.key }}
+          path: ${{ runner.temp }}/kiosko-team20-private/receiver.pub
+          retention-days: 1
+      - name: Réception chiffrée et vérification des entrées privées
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          umask 077
+          python - <<'PY'
+          import os,pathlib,base64,hashlib,json,zlib,time,urllib.request,urllib.error
+          from cryptography.hazmat.primitives.asymmetric.x25519 import X25519PrivateKey,X25519PublicKey
+          from cryptography.hazmat.primitives.ciphers.aead import AESGCM
+          root=pathlib.Path(os.environ['RUNNER_TEMP'])/'kiosko-team20-private'
+          key=X25519PrivateKey.from_private_bytes((root/'receiver.key').read_bytes())
+          pub=(root/'receiver.pub').read_text()
+          repo='kenzimayaka-glitch/NAXA-Android-Recette'
+          event=json.loads(pathlib.Path(os.environ['GITHUB_EVENT_PATH']).read_text())['repository']
+          assert event['full_name']==repo and event['private'] is False and os.environ['GITHUB_REF']=='refs/heads/ci/kiosko20-perimetre-20261229' and os.environ['GITHUB_RUN_ATTEMPT']=='1'
+          def get(path):
+              request=urllib.request.Request('https://api.github.com/repos/'+repo+'/'+path,headers={'Authorization':'Bearer '+os.environ['GH_TOKEN'],'Accept':'application/vnd.github+json'})
+              with urllib.request.urlopen(request,timeout=15) as r: return json.load(r)
+          manifest='contents/.github/kiosko/ui20-'+os.environ['GITHUB_RUN_ID']+'.json?ref=ci%2Fkiosko20-perimetre-20261229'
+          for _ in range(90):
+              try:
+                  parts=json.loads(base64.b64decode(get(manifest)['content']))
+                  break
+              except urllib.error.HTTPError as e:
+                  if e.code not in (404,429): raise
+                  time.sleep(5)
+          else: raise SystemExit('No authenticated encrypted transfer')
+          assert parts['recipient']==pub and parts['run']==os.environ['GITHUB_RUN_ID']
+          refs=parts['blobs']
+          assert 1<=len(refs)<=20 and len(set(refs))==len(refs)
+          def open_chunk(h):
+              assert len(h)==40
+              b=base64.b64decode(get('git/blobs/'+h)['content'])
+              assert hashlib.sha1(b'blob %d\0'%len(b)+b).hexdigest()==h
+              aes=hashlib.sha256(key.exchange(X25519PublicKey.from_public_bytes(b[:32]))).digest()
+              return AESGCM(aes).decrypt(b[32:44],b[44:],('kiosko-ui20:'+os.environ['GITHUB_RUN_ID']).encode())
+          packed=b''.join(open_chunk(x) for x in refs)
+          assert hashlib.sha256(packed).hexdigest()==parts['packed_sha256']
+          data=json.loads(zlib.decompress(packed))
+          assert data['source']=='de3c4b4f3e1616da4af3e94a9760eeb32e71f03f'
+          assert data['delta']=='e448aaa1cb2a0c758dee6605b7ac8c039b080d6c'
+          expected=data['expected']
+          assert len(expected)==228 and hashlib.sha256(json.dumps(expected,sort_keys=True).encode()).hexdigest()=='40557f3c7951440a00087d8102f24393b3850a7e975f7aa7c18c87679fca6b6f'
+          assert parts['packed_sha256']=='bc5226882e34452f0e5fb9e7f7ec2a7c660ac540bcf91cc54bf8d323ce134cae'
+          assert data['publishable'].startswith('sb_publishable_') and data['firebase'].startswith('AIza')
+          (root/'client-a').write_text(data['firebase'])
+          (root/'client-b').write_text(data['publishable'])
+          assert set(data['files'])==set(expected)
+          for name,sha in expected.items():
+              p=pathlib.PurePosixPath(name);assert not p.is_absolute() and '..' not in p.parts
+              raw=base64.b64decode(data['files'][name]);assert hashlib.sha1(b'blob %d\0'%len(raw)+raw).hexdigest()==sha
+              dest=root/p;dest.parent.mkdir(mode=0o700,parents=True,exist_ok=True);dest.write_bytes(raw)
+          (root/'receiver.key').unlink()
+          paths=expected
+          (root/'receiver-proof.json').write_text(json.dumps({'repository':repo,'repository_private':False,'source':'de3c4b4f3e1616da4af3e94a9760eeb32e71f03f','run_id':os.environ['GITHUB_RUN_ID'],'run_attempt':os.environ['GITHUB_RUN_ATTEMPT'],'inputs':paths,'recipient':pub,'cipher_blobs':refs},sort_keys=True))
+          print('PROOF',data['source'],len(expected),'private staging verified; public repository unchanged')
+          PY
+      - uses: actions/setup-java@cf277c60eb25467037889841efdb72551f06f6c3
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@ed408507eac070d1f99cc633dbcf757c94c7933a
+        with:
+          gradle-version: '8.14.3'
+          cache-disabled: true
+      - id: build
+        name: Compiler les références avec les deux dépendances attestées
+        run: |
+          set -euo pipefail
+          umask 077
+          root="$RUNNER_TEMP/kiosko-team20-private"
+          export PATH="$ANDROID_HOME/cmdline-tools/latest/bin:$ANDROID_HOME/emulator:$ANDROID_HOME/platform-tools:$PATH"
+          sdkmanager 'platforms;android-36' 'emulator' >"$root/sdk.log" 2>&1
+          export KIOSKO_FIREBASE_API_KEY="$(cat "$root/client-a")"
+          export KIOSKO_PUBLISHABLE_KEY="$(cat "$root/client-b")"
+          rm "$root/client-a" "$root/client-b"
+          app="$root/apps/android/kiosko"
+          test ! -e "$app/src/debug"
+          mkdir -p "$app/src/debug"
+          cp -r "$app/src/release/java" "$app/src/debug/"
+          diff -qr "$app/src/release/java" "$app/src/debug/java"
+          echo "TEST_ENTRY_FROM_RELEASE_VERIFIED"
+          test "$(find "$app/src/androidTest" -name '*.kt' | wc -l)" -eq 15
+          gradle --continue --console=plain -p "$app/standalone" --no-daemon --no-build-cache -PkioskoDemo=false -PkioskoGoogleDrive=true -PkioskoFirebasePush=true :kiosko:assembleDebug :kiosko:assembleDebugAndroidTest >"$root/gradle.log" 2>&1 || {
+            if test -s "$app/build/outputs/apk/release/kiosko-release-unsigned.apk"; then
+              echo "UNSIGNED_BEFORE_TEST $(sha256sum "$app/build/outputs/apk/release/kiosko-release-unsigned.apk" | cut -d' ' -f1)"
+            fi
+            grep -oE ':[a-zA-Z]+:[a-zA-Z0-9]+ FAILED|[.]kt[s]?:[0-9]+:[0-9]+|review incomplete|digest changed|Could not resolve|Unresolved reference|Cannot access|Duplicate class|Compilation error' "$root/gradle.log" | head -15 || true
+            exit 1
+          }
+          unset KIOSKO_FIREBASE_API_KEY KIOSKO_PUBLISHABLE_KEY
+          test -s "$app/build/outputs/apk/debug/kiosko-debug.apk"
+          test -s "$app/build/outputs/apk/androidTest/debug/kiosko-debug-androidTest.apk"
+          echo "DELTA_DEBUG_OK"
+          cat >"$root/observe.py" <<'ENDPY'
+          import subprocess,os,sys,pathlib,time,itertools,re,hashlib,struct,io,tarfile,json
+          root=pathlib.Path(os.environ['RUNNER_TEMP'])/'kiosko-team20-private'
+          api=int(sys.argv[1])
+          def adb(*args,timeout=20):
+              r=subprocess.run(['adb','-s','emulator-5554',*args],stdout=subprocess.PIPE,stderr=subprocess.PIPE,timeout=timeout)
+              return r.stdout
+          def sh(*args):
+              return adb('shell',*map(str,args)).decode(errors="replace").strip()
+          assert sh('getprop','ro.build.version.sdk')==str(api)
+          width,height,factor=map(int,sys.argv[2:5])
+          dims=(width*factor,height*factor)
+          print('PANEL',api,width,sh('wm','size'),sh('wm','density'),flush=True)
+          assert sh('wm','size').endswith('%dx%d'%dims)
+          assert sh('wm','density').endswith(str(factor*160))
+          script=root/'apps/android/kiosko/standalone/check-talkback.sh'
+          out=root/('frames'+str(api));out.mkdir(exist_ok=True)
+          def step(action,limit):
+              if action=='enable':
+                  wrapper="set -E\ntrap 'rc=$?; printf \"ENABLE line=%d rc=%d\\n\" \"$LINENO\" \"$rc\" >&3; exit \"$rc\"' ERR\nsource \"$0\" enable\n"
+                  assert hashlib.sha256(wrapper.encode()).hexdigest()=='421588478b5d8cbf4bc3b6bee0bfefca0124d764689a25a559b4a18918ec5e71'
+                  try:
+                      r=subprocess.run(['bash','-c','exec 3>&1; exec bash -c "$1" "$0" >/dev/null 2>&1',str(script),wrapper],stdout=subprocess.PIPE,stderr=subprocess.DEVNULL,timeout=limit)
+                  except subprocess.TimeoutExpired:
+                      print("ENABLE line=0 rc=124",flush=True)
+                      return False
+                  if r.returncode:
+                      diag=re.findall(rb'^ENABLE line=([0-9]{1,3}) rc=([0-9]{1,3})$',r.stdout,re.M)
+                      line,code=map(int,diag[0]) if diag else (0,r.returncode)
+                      print(f'ENABLE line={line} rc={code}',flush=True)
+                      return False
+                  return True
+              with open(root/f'{api}-{width}-{action}.log','ab') as stream:
+                  r=subprocess.run(['bash',str(script),action],stdout=stream,stderr=subprocess.STDOUT,timeout=limit)
+              return r.returncode==0
+          def put(ns,key,value):
+              sh('settings','put',ns,key,value)
+              assert float(sh('settings','get',ns,key))==float(value)
+          def test(voice,scale,anim,rev):
+              langs=['ar'] if not voice else ['fr','en','ar']
+              ids=['03','04','06','08','20','22']
+              tag=f'{api}_{width}_{scale}_{anim}_{rev}_{int(voice)}'
+              sh('am','force-stop','cm.naxa.kiosko')
+              sh('run-as','cm.naxa.kiosko','rm','-rf','files/references','files/kiosko-talkback.txt')
+              sh('logcat','-c')
+              methods=[prefix+name for name in (['Arabic'] if not voice else ['Arabic','French','English']) for prefix in ['firstSignIn','siteAndTheme']]
+              cls=','.join('cm.naxa.kiosko.NavigationVisualTest#'+m for m in methods)
+              r06=voice and width==320 and api==35 and scale==200
+              raw=adb('shell','am','instrument','-w','-r','-e','reverseTheme',rev,'-e','r06',str(r06).lower(),'-e','talkback',str(voice).lower(),'-e','class',cls,'cm.naxa.kiosko.test/androidx.test.runner.AndroidJUnitRunner',timeout=300)
+          
+              body=raw.decode(errors='replace')
+              result={}
+              method=''
+              for line in body.splitlines():
+                  if line.startswith('INSTRUMENTATION_STATUS: test='):method=line.split('=',1)[1]
+                  if line.startswith('INSTRUMENTATION_STATUS_CODE: ') and method:result[method]=int(line.split(': ')[1])
+              statuses=[result.get(m,9) for m in methods]
+              lines=sorted(set(re.findall(r'(?:NavigationVisualTest|ReferenceCapture|TalkBackReference)\.kt:(\d+)',body)))
+              issues=[i for i,issue in enumerate(['AssertionError','No visible labelled','not displayed','Failed to assert','expected','IllegalStateException','No compose hierarchies','NullPointerException','Missing display capture','No node','timeout','Ambiguous','No matching','No activity','Exception','Process crashed','No fresh TalkBack word','touch exploration unavailable']) if issue.lower() in body.lower()]
+              log=sh('logcat','-b','main','-d','-v','raw','-s','KioskoProof:I')
+              tree={x:[int(l),int(a)] for x,l,a in re.findall(r'TREE (\d\d-(?:fr|en|ar)) labels=(\d+) labelledActions=(\d+)',log)}
+              talk=sorted(re.findall(r'TALKBACK (\d\d-(?:fr|en|ar)) labels=[1-9][0-9]* focus=verified tts=matched',log))
+              actions=sorted(re.findall(r'ACTION (\d\d-(?:fr|en|ar)) focus=verified tts=matched',log))
+              images={}
+              expected={i+'-'+l for i in ids for l in langs}
+              for k in sorted(expected):
+                  raw=adb('exec-out','run-as','cm.naxa.kiosko','cat','files/references/R'+k+'.png')
+                  if raw[:8]!=b'\x89PNG\r\n\x1a\n' or struct.unpack('>II',raw[16:24])!=dims or b'IEND' not in raw[-12:]:continue
+                  images[k]=hashlib.sha256(raw).hexdigest()
+          
+              verified=step('verify',30) if voice else None
+              required=sorted([i+'-'+l for l in langs for i in ['03','20']]+(['06-fr','06-en'] if r06 else []))
+              good=(f'OK ({len(methods)} tests)' in body and statuses==[0]*len(methods) and set(images)==expected==set(tree)
+                  and (not voice or (verified and talk==sorted(expected) and actions==required)))
+              proof=dict(tag=tag,pass_all=good,status=statuses,lines=lines,issues=issues,tree=tree,images=images,spoken=talk,actions=actions,verified=verified)
+              (out/(tag+'.json')).write_text(json.dumps(proof))
+              print('OBS20 '+json.dumps(proof,separators=(',',':')),flush=True)
+              return good
+          failed=0
+          gate=root/f'unavailable-{api}'
+          for voice in [True]:
+              if voice and (gate.exists() or not (root/'reader-ready').exists()):
+                  print('NO_READER',api,width,flush=True);failed+=1;break
+              try:
+                  if voice:
+                      gate.touch()
+                      if not step('enable',230):
+                          print('HANDSHAKE_FAILED',api,width,flush=True);failed+=1;break
+                      gate.unlink()
+                      print('FIRST_REQUEST_UID_OK',api,width,flush=True)
+                      (root/f'uid-ready-{api}').touch()
+                      if sys.argv[5:] == ['uid-only']: continue
+                      assert all((root/f'uid-ready-{a}').exists() for a in (26,35))
+                  for scale,anim in itertools.product([100,150,200],[1,0]):
+                      put('system','font_scale',scale/100)
+                      for key in ['window_animation_scale','transition_animation_scale','animator_duration_scale']:put('global',key,anim)
+                      time.sleep(1)
+                      for rev in ['false','true']:
+                          try:
+                              if not test(voice,scale,anim,rev): failed+=1
+                          except subprocess.TimeoutExpired:
+                              failed+=1;print('TIMEOUT',api,width,scale,anim,rev,int(voice),flush=True)
+              finally:
+                  if voice:
+                      assert step('disable',90)
+                      print('REMOVED',api,width,flush=True)
+          print('END20',api,width,failed,flush=True)
+          assert not failed
+          ENDPY
+      - name: Vérifier et compiler le lecteur officiel et la sonde Kiosko
+        run: |
+          set -eu
+          root="$RUNNER_TEMP/kiosko-team20-private"
+          umask 077
+          cat > "$root/abi.gradle" <<'ABI_SCRIPT'
+          gradle.beforeProject { project ->
+              ['com.android.application','com.android.library'].each { id ->
+                  project.pluginManager.withPlugin(id) {
+                      project.extensions.getByName('androidComponents').finalizeDsl { dsl ->
+                          def abis = dsl.defaultConfig.ndk.abiFilters
+                          if (abis.size() == 2 && abis.containsAll(['armeabi-v7a','arm64-v8a'])) {
+                              abis.clear()
+                              abis.add('x86_64')
+                          }
+                      }
+                  }
+              }
+          }
+          ABI_SCRIPT
+          echo "a8122f77fbfd44ed8c8bf42ccbfe8b98d25b407e273ab7adb980353fe4124043  $root/abi.gradle" | sha256sum -c -
+          if bash -c 'gradle() { command gradle -I "$RUNNER_TEMP/kiosko-team20-private/abi.gradle" "$@"; }; source "$0" build' "$root/apps/android/kiosko/standalone/check-talkback.sh" > "$root/reader.log" 2>&1; then
+            grep -Fx "native-code: 'x86_64'" "$RUNNER_TEMP/kiosko-reader/reader.meta"
+            unzip -Z1 "$RUNNER_TEMP/kiosko-reader/reader.apk" | awk -F/ '/^lib\/x86_64\/.*[.]so$/ {print $3}' | sort > "$root/native.list"
+            printf '%s\n' libandroidx.graphics.path.so libbrlttywrap.so libc++_shared.so liblouis.so liblouiswrap.so | sort | cmp - "$root/native.list"
+            echo READER_ABI_CONFIRMED
+            echo "GOOGLE_VERIFIED 229212fdf5842191d0a93fc95d9ca1423b346866"
+            cat "$RUNNER_TEMP/kiosko-reader/sealed.sha256"
+            touch "$root/reader-ready"
+          else
+            echo "READER_NOT_BUILT"; exit 1
+            grep -oE 'Could not resolve|Could not download|Could not find|SDK location not found|Compilation error|Could not GET|No space left|Permission denied|Manifest merger failed|BUILD FAILED|BUILD SUCCESSFUL|:([A-Za-z]+:)?[A-Za-z]+ FAILED|Minimum supported Gradle version|Connection timed out|not found|not installed|license not accepted|OutOfMemoryError' "$root/reader.log" | head -20 || true
+          fi
+      - name: Enable KVM on disposable GitHub runner
+        run: sudo chmod 666 /dev/kvm
+      - name: API 35 · 320 dp · accusé UID seulement
+        if: success()
+        uses: reactivecircus/android-emulator-runner@a421e43855164a8197daf9d8d40fe71c6996bb0d
+        timeout-minutes: 51
+        with:
+          api-level: 35
+          avd-name: ks35uid
+          pre-emulator-launch-script: >-
+            set -eu; ini="$HOME/.android/avd/ks35uid.avd/config.ini";
+            test -s "$ini";
+            sed -i -E '/^(hw.lcd.(width|height|density)|skin.(name|path))[[:space:]]*=/d' "$ini";
+            printf '\nhw.lcd.width=320\nhw.lcd.height=720\nhw.lcd.density=160\nskin.name=320x720\nskin.path=320x720\n' >> "$ini"
+          target: default
+          arch: x86_64
+          disk-size: 2048M
+          cores: 2
+          disable-animations: false
+          emulator-boot-timeout: 300
+          emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim
+          script: >-
+            bash -euo pipefail -c 'root="$RUNNER_TEMP/kiosko-team20-private";
+            echo "BOOT_API_35_READY";
+            timeout 90s adb -s emulator-5554 install -r "$root/apps/android/kiosko/build/outputs/apk/debug/kiosko-debug.apk" >"$root/install-26.log" 2>&1;
+            timeout 90s adb -s emulator-5554 install -r "$root/apps/android/kiosko/build/outputs/apk/androidTest/debug/kiosko-debug-androidTest.apk" >>"$root/install-26.log" 2>&1;
+            echo "INSTALL_API_35_OK";
+            echo "ISOLATE_35";
+            adb -s emulator-5554 shell settings put global airplane_mode_on 1 || echo "MODE_ADB_RETURN_$?";
+            adb -s emulator-5554 shell am broadcast -a android.intent.action.AIRPLANE_MODE --ez state true >"$root/airplane.log" || echo "BROADCAST_ADB_RETURN_$?";
+            sleep 4;
+            adb -s emulator-5554 shell settings get global airplane_mode_on | grep -q "1";
+            adb -s emulator-5554 shell dumpsys connectivity >"$root/conn.log";
+            if ! grep -Eiq "Active default network: (none|null|-1)" "$root/conn.log"; then
+            adb -s emulator-5554 shell svc data disable || echo "DATA_ADB_RETURN_$?";
+            adb -s emulator-5554 shell svc wifi disable || echo "WIFI_ADB_RETURN_$?";
+            sleep 4;
+            adb -s emulator-5554 shell dumpsys connectivity >"$root/conn.log";
+            fi;
+            grep -Eiq "Active default network: (none|null|-1)" "$root/conn.log";
+            echo "OFFLINE_35";
+            python3 "$root/observe.py" 35 320 720 1 uid-only'
+      - name: Retirer le profil éphémère ks35uid
+        if: always() && steps.build.outcome == 'success'
+        run: |
+          if test -f "$HOME/.android/avd/ks35uid.ini"; then
+            "$ANDROID_HOME/cmdline-tools/latest/bin/avdmanager" delete avd -n ks35uid
+          fi
+      - name: API 26 · 320 dp · voix uniquement
+        if: success()
+        uses: reactivecircus/android-emulator-runner@a421e43855164a8197daf9d8d40fe71c6996bb0d
+        timeout-minutes: 51
+        with:
+          api-level: 26
+          avd-name: ks26w320
+          pre-emulator-launch-script: >-
+            set -eu; ini="$HOME/.android/avd/ks26w320.avd/config.ini";
+            test -s "$ini";
+            sed -i -E '/^(hw.lcd.(width|height|density)|skin.(name|path))[[:space:]]*=/d' "$ini";
+            printf '\nhw.lcd.width=320\nhw.lcd.height=720\nhw.lcd.density=160\nskin.name=320x720\nskin.path=320x720\n' >> "$ini"
+          target: default
+          arch: x86_64
+          disk-size: 2048M
+          cores: 2
+          disable-animations: false
+          emulator-boot-timeout: 300
+          emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim
+          script: >-
+            bash -euo pipefail -c 'root="$RUNNER_TEMP/kiosko-team20-private";
+            echo "BOOT_API_26_READY";
+            timeout 90s adb -s emulator-5554 install -r "$root/apps/android/kiosko/build/outputs/apk/debug/kiosko-debug.apk" >"$root/install-26.log" 2>&1;
+            timeout 90s adb -s emulator-5554 install -r "$root/apps/android/kiosko/build/outputs/apk/androidTest/debug/kiosko-debug-androidTest.apk" >>"$root/install-26.log" 2>&1;
+            echo "INSTALL_API_26_OK";
+            echo "ISOLATE_26";
+            adb -s emulator-5554 shell settings put global airplane_mode_on 1 || echo "MODE_ADB_RETURN_$?";
+            adb -s emulator-5554 shell am broadcast -a android.intent.action.AIRPLANE_MODE --ez state true >"$root/airplane.log" || echo "BROADCAST_ADB_RETURN_$?";
+            sleep 4;
+            adb -s emulator-5554 shell settings get global airplane_mode_on | grep -q "1";
+            adb -s emulator-5554 shell dumpsys connectivity >"$root/conn.log";
+            if ! grep -Eiq "Active default network: (none|null|-1)" "$root/conn.log"; then
+            adb -s emulator-5554 shell svc data disable || echo "DATA_ADB_RETURN_$?";
+            adb -s emulator-5554 shell svc wifi disable || echo "WIFI_ADB_RETURN_$?";
+            sleep 4;
+            adb -s emulator-5554 shell dumpsys connectivity >"$root/conn.log";
+            fi;
+            grep -Eiq "Active default network: (none|null|-1)" "$root/conn.log";
+            echo "OFFLINE_26";
+            python3 "$root/observe.py" 26 320 720 1'
+      - name: Retirer le profil éphémère ks26w320
+        if: always() && steps.build.outcome == 'success'
+        run: |
+          if test -f "$HOME/.android/avd/ks26w320.ini"; then
+            "$ANDROID_HOME/cmdline-tools/latest/bin/avdmanager" delete avd -n ks26w320
+          fi
+      - name: API 26 · 600 dp · voix uniquement
+        if: success()
+        uses: reactivecircus/android-emulator-runner@a421e43855164a8197daf9d8d40fe71c6996bb0d
+        timeout-minutes: 51
+        with:
+          api-level: 26
+          avd-name: ks26w600
+          pre-emulator-launch-script: >-
+            set -eu; ini="$HOME/.android/avd/ks26w600.avd/config.ini";
+            test -s "$ini";
+            sed -i -E '/^(hw.lcd.(width|height|density)|skin.(name|path))[[:space:]]*=/d' "$ini";
+            printf '\nhw.lcd.width=600\nhw.lcd.height=1024\nhw.lcd.density=160\nskin.name=600x1024\nskin.path=600x1024\n' >> "$ini"
+          target: default
+          arch: x86_64
+          disk-size: 2048M
+          cores: 2
+          disable-animations: false
+          emulator-boot-timeout: 300
+          emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim
+          script: >-
+            bash -euo pipefail -c 'root="$RUNNER_TEMP/kiosko-team20-private";
+            echo "BOOT_API_26_READY";
+            timeout 90s adb -s emulator-5554 install -r "$root/apps/android/kiosko/build/outputs/apk/debug/kiosko-debug.apk" >"$root/install-26.log" 2>&1;
+            timeout 90s adb -s emulator-5554 install -r "$root/apps/android/kiosko/build/outputs/apk/androidTest/debug/kiosko-debug-androidTest.apk" >>"$root/install-26.log" 2>&1;
+            echo "INSTALL_API_26_OK";
+            echo "ISOLATE_26";
+            adb -s emulator-5554 shell settings put global airplane_mode_on 1 || echo "MODE_ADB_RETURN_$?";
+            adb -s emulator-5554 shell am broadcast -a android.intent.action.AIRPLANE_MODE --ez state true >"$root/airplane.log" || echo "BROADCAST_ADB_RETURN_$?";
+            sleep 4;
+            adb -s emulator-5554 shell settings get global airplane_mode_on | grep -q "1";
+            adb -s emulator-5554 shell dumpsys connectivity >"$root/conn.log";
+            if ! grep -Eiq "Active default network: (none|null|-1)" "$root/conn.log"; then
+            adb -s emulator-5554 shell svc data disable || echo "DATA_ADB_RETURN_$?";
+            adb -s emulator-5554 shell svc wifi disable || echo "WIFI_ADB_RETURN_$?";
+            sleep 4;
+            adb -s emulator-5554 shell dumpsys connectivity >"$root/conn.log";
+            fi;
+            grep -Eiq "Active default network: (none|null|-1)" "$root/conn.log";
+            echo "OFFLINE_26";
+            python3 "$root/observe.py" 26 600 1024 1'
+      - name: Retirer le profil éphémère ks26w600
+        if: always() && steps.build.outcome == 'success'
+        run: |
+          if test -f "$HOME/.android/avd/ks26w600.ini"; then
+            "$ANDROID_HOME/cmdline-tools/latest/bin/avdmanager" delete avd -n ks26w600
+          fi
+      - name: API 26 · 411 dp · voix uniquement
+        if: success()
+        uses: reactivecircus/android-emulator-runner@a421e43855164a8197daf9d8d40fe71c6996bb0d
+        timeout-minutes: 51
+        with:
+          api-level: 26
+          avd-name: ks26w411
+          pre-emulator-launch-script: >-
+            set -eu; ini="$HOME/.android/avd/ks26w411.avd/config.ini";
+            test -s "$ini";
+            sed -i -E '/^(hw.lcd.(width|height|density)|skin.(name|path))[[:space:]]*=/d' "$ini";
+            printf '\nhw.lcd.width=1644\nhw.lcd.height=3564\nhw.lcd.density=640\nskin.name=1644x3564\nskin.path=1644x3564\n' >> "$ini"
+          target: default
+          arch: x86_64
+          disk-size: 2048M
+          cores: 2
+          disable-animations: false
+          emulator-boot-timeout: 300
+          emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim
+          script: >-
+            bash -euo pipefail -c 'root="$RUNNER_TEMP/kiosko-team20-private";
+            echo "BOOT_API_26_READY";
+            timeout 90s adb -s emulator-5554 install -r "$root/apps/android/kiosko/build/outputs/apk/debug/kiosko-debug.apk" >"$root/install-26.log" 2>&1;
+            timeout 90s adb -s emulator-5554 install -r "$root/apps/android/kiosko/build/outputs/apk/androidTest/debug/kiosko-debug-androidTest.apk" >>"$root/install-26.log" 2>&1;
+            echo "INSTALL_API_26_OK";
+            echo "ISOLATE_26";
+            adb -s emulator-5554 shell settings put global airplane_mode_on 1 || echo "MODE_ADB_RETURN_$?";
+            adb -s emulator-5554 shell am broadcast -a android.intent.action.AIRPLANE_MODE --ez state true >"$root/airplane.log" || echo "BROADCAST_ADB_RETURN_$?";
+            sleep 4;
+            adb -s emulator-5554 shell settings get global airplane_mode_on | grep -q "1";
+            adb -s emulator-5554 shell dumpsys connectivity >"$root/conn.log";
+            if ! grep -Eiq "Active default network: (none|null|-1)" "$root/conn.log"; then
+            adb -s emulator-5554 shell svc data disable || echo "DATA_ADB_RETURN_$?";
+            adb -s emulator-5554 shell svc wifi disable || echo "WIFI_ADB_RETURN_$?";
+            sleep 4;
+            adb -s emulator-5554 shell dumpsys connectivity >"$root/conn.log";
+            fi;
+            grep -Eiq "Active default network: (none|null|-1)" "$root/conn.log";
+            echo "OFFLINE_26";
+            python3 "$root/observe.py" 26 411 891 4'
+      - name: Retirer le profil éphémère ks26w411
+        if: always() && steps.build.outcome == 'success'
+        run: |
+          if test -f "$HOME/.android/avd/ks26w411.ini"; then
+            "$ANDROID_HOME/cmdline-tools/latest/bin/avdmanager" delete avd -n ks26w411
+          fi
+      - name: API 35 · 320 dp · voix uniquement
+        if: success()
+        uses: reactivecircus/android-emulator-runner@a421e43855164a8197daf9d8d40fe71c6996bb0d
+        timeout-minutes: 51
+        with:
+          api-level: 35
+          avd-name: ks35w320
+          pre-emulator-launch-script: >-
+            set -eu; ini="$HOME/.android/avd/ks35w320.avd/config.ini";
+            test -s "$ini";
+            sed -i -E '/^(hw.lcd.(width|height|density)|skin.(name|path))[[:space:]]*=/d' "$ini";
+            printf '\nhw.lcd.width=320\nhw.lcd.height=720\nhw.lcd.density=160\nskin.name=320x720\nskin.path=320x720\n' >> "$ini"
+          target: default
+          arch: x86_64
+          disk-size: 2048M
+          cores: 2
+          disable-animations: false
+          emulator-boot-timeout: 300
+          emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim
+          script: >-
+            bash -euo pipefail -c 'root="$RUNNER_TEMP/kiosko-team20-private";
+            echo "BOOT_API_35_READY";
+            timeout 90s adb -s emulator-5554 install -r "$root/apps/android/kiosko/build/outputs/apk/debug/kiosko-debug.apk" >"$root/install-26.log" 2>&1;
+            timeout 90s adb -s emulator-5554 install -r "$root/apps/android/kiosko/build/outputs/apk/androidTest/debug/kiosko-debug-androidTest.apk" >>"$root/install-26.log" 2>&1;
+            echo "INSTALL_API_35_OK";
+            echo "ISOLATE_35";
+            adb -s emulator-5554 shell settings put global airplane_mode_on 1 || echo "MODE_ADB_RETURN_$?";
+            adb -s emulator-5554 shell am broadcast -a android.intent.action.AIRPLANE_MODE --ez state true >"$root/airplane.log" || echo "BROADCAST_ADB_RETURN_$?";
+            sleep 4;
+            adb -s emulator-5554 shell settings get global airplane_mode_on | grep -q "1";
+            adb -s emulator-5554 shell dumpsys connectivity >"$root/conn.log";
+            if ! grep -Eiq "Active default network: (none|null|-1)" "$root/conn.log"; then
+            adb -s emulator-5554 shell svc data disable || echo "DATA_ADB_RETURN_$?";
+            adb -s emulator-5554 shell svc wifi disable || echo "WIFI_ADB_RETURN_$?";
+            sleep 4;
+            adb -s emulator-5554 shell dumpsys connectivity >"$root/conn.log";
+            fi;
+            grep -Eiq "Active default network: (none|null|-1)" "$root/conn.log";
+            echo "OFFLINE_35";
+            python3 "$root/observe.py" 35 320 720 1'
+      - name: Retirer le profil éphémère ks35w320
+        if: always() && steps.build.outcome == 'success'
+        run: |
+          if test -f "$HOME/.android/avd/ks35w320.ini"; then
+            "$ANDROID_HOME/cmdline-tools/latest/bin/avdmanager" delete avd -n ks35w320
+          fi
+      - name: API 35 · 600 dp · voix uniquement
+        if: success()
+        uses: reactivecircus/android-emulator-runner@a421e43855164a8197daf9d8d40fe71c6996bb0d
+        timeout-minutes: 51
+        with:
+          api-level: 35
+          avd-name: ks35w600
+          pre-emulator-launch-script: >-
+            set -eu; ini="$HOME/.android/avd/ks35w600.avd/config.ini";
+            test -s "$ini";
+            sed -i -E '/^(hw.lcd.(width|height|density)|skin.(name|path))[[:space:]]*=/d' "$ini";
+            printf '\nhw.lcd.width=600\nhw.lcd.height=1024\nhw.lcd.density=160\nskin.name=600x1024\nskin.path=600x1024\n' >> "$ini"
+          target: default
+          arch: x86_64
+          disk-size: 2048M
+          cores: 2
+          disable-animations: false
+          emulator-boot-timeout: 300
+          emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim
+          script: >-
+            bash -euo pipefail -c 'root="$RUNNER_TEMP/kiosko-team20-private";
+            echo "BOOT_API_35_READY";
+            timeout 90s adb -s emulator-5554 install -r "$root/apps/android/kiosko/build/outputs/apk/debug/kiosko-debug.apk" >"$root/install-26.log" 2>&1;
+            timeout 90s adb -s emulator-5554 install -r "$root/apps/android/kiosko/build/outputs/apk/androidTest/debug/kiosko-debug-androidTest.apk" >>"$root/install-26.log" 2>&1;
+            echo "INSTALL_API_35_OK";
+            echo "ISOLATE_35";
+            adb -s emulator-5554 shell settings put global airplane_mode_on 1 || echo "MODE_ADB_RETURN_$?";
+            adb -s emulator-5554 shell am broadcast -a android.intent.action.AIRPLANE_MODE --ez state true >"$root/airplane.log" || echo "BROADCAST_ADB_RETURN_$?";
+            sleep 4;
+            adb -s emulator-5554 shell settings get global airplane_mode_on | grep -q "1";
+            adb -s emulator-5554 shell dumpsys connectivity >"$root/conn.log";
+            if ! grep -Eiq "Active default network: (none|null|-1)" "$root/conn.log"; then
+            adb -s emulator-5554 shell svc data disable || echo "DATA_ADB_RETURN_$?";
+            adb -s emulator-5554 shell svc wifi disable || echo "WIFI_ADB_RETURN_$?";
+            sleep 4;
+            adb -s emulator-5554 shell dumpsys connectivity >"$root/conn.log";
+            fi;
+            grep -Eiq "Active default network: (none|null|-1)" "$root/conn.log";
+            echo "OFFLINE_35";
+            python3 "$root/observe.py" 35 600 1024 1'
+      - name: Retirer le profil éphémère ks35w600
+        if: always() && steps.build.outcome == 'success'
+        run: |
+          if test -f "$HOME/.android/avd/ks35w600.ini"; then
+            "$ANDROID_HOME/cmdline-tools/latest/bin/avdmanager" delete avd -n ks35w600
+          fi
+      - name: API 35 · 411 dp · voix uniquement
+        if: success()
+        uses: reactivecircus/android-emulator-runner@a421e43855164a8197daf9d8d40fe71c6996bb0d
+        timeout-minutes: 51
+        with:
+          api-level: 35
+          avd-name: ks35w411
+          pre-emulator-launch-script: >-
+            set -eu; ini="$HOME/.android/avd/ks35w411.avd/config.ini";
+            test -s "$ini";
+            sed -i -E '/^(hw.lcd.(width|height|density)|skin.(name|path))[[:space:]]*=/d' "$ini";
+            printf '\nhw.lcd.width=1644\nhw.lcd.height=3564\nhw.lcd.density=640\nskin.name=1644x3564\nskin.path=1644x3564\n' >> "$ini"
+          target: default
+          arch: x86_64
+          disk-size: 2048M
+          cores: 2
+          disable-animations: false
+          emulator-boot-timeout: 300
+          emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim
+          script: >-
+            bash -euo pipefail -c 'root="$RUNNER_TEMP/kiosko-team20-private";
+            echo "BOOT_API_35_READY";
+            timeout 90s adb -s emulator-5554 install -r "$root/apps/android/kiosko/build/outputs/apk/debug/kiosko-debug.apk" >"$root/install-26.log" 2>&1;
+            timeout 90s adb -s emulator-5554 install -r "$root/apps/android/kiosko/build/outputs/apk/androidTest/debug/kiosko-debug-androidTest.apk" >>"$root/install-26.log" 2>&1;
+            echo "INSTALL_API_35_OK";
+            echo "ISOLATE_35";
+            adb -s emulator-5554 shell settings put global airplane_mode_on 1 || echo "MODE_ADB_RETURN_$?";
+            adb -s emulator-5554 shell am broadcast -a android.intent.action.AIRPLANE_MODE --ez state true >"$root/airplane.log" || echo "BROADCAST_ADB_RETURN_$?";
+            sleep 4;
+            adb -s emulator-5554 shell settings get global airplane_mode_on | grep -q "1";
+            adb -s emulator-5554 shell dumpsys connectivity >"$root/conn.log";
+            if ! grep -Eiq "Active default network: (none|null|-1)" "$root/conn.log"; then
+            adb -s emulator-5554 shell svc data disable || echo "DATA_ADB_RETURN_$?";
+            adb -s emulator-5554 shell svc wifi disable || echo "WIFI_ADB_RETURN_$?";
+            sleep 4;
+            adb -s emulator-5554 shell dumpsys connectivity >"$root/conn.log";
+            fi;
+            grep -Eiq "Active default network: (none|null|-1)" "$root/conn.log";
+            echo "OFFLINE_35";
+            python3 "$root/observe.py" 35 411 891 4'
+      - name: Retirer le profil éphémère ks35w411
+        if: always() && steps.build.outcome == 'success'
+        run: |
+          if test -f "$HOME/.android/avd/ks35w411.ini"; then
+            "$ANDROID_HOME/cmdline-tools/latest/bin/avdmanager" delete avd -n ks35w411
+          fi
+      - name: Vérifier la couverture vocale et les huit retours
+        run: |
+          python - <<'PY'
+          import pathlib,os,json
+          root=pathlib.Path(os.environ['RUNNER_TEMP'])/'kiosko-team20-private'
+          rows=[json.loads(p.read_text()) for p in root.glob('frames*/*.json')]
+          assert len(rows)==len({r['tag'] for r in rows})==72 and all(r['pass_all'] and r['tag'].endswith('_1') for r in rows)
+          assert sum(len(r['spoken']) for r in rows)==1296
+          assert sum(a.startswith('06-') for r in rows for a in r['actions'])==8
+          print('VOICE_PROFILES_OK 216 R06_OK 8')
+          PY
+      - name: Effacer les fichiers privés du banc
+        if: always()
+        run: |
+          rm -rf -- "$RUNNER_TEMP/kiosko-team20-private" "$RUNNER_TEMP/kiosko-reader"
